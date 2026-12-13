@@ -1,63 +1,58 @@
-# 第 1 層全感官環境規格（Floor 1 Sensory Environment Spec）
+# 第 1 層環境規格（Floor 1 Environment Spec）
+#
+# 本 fork 原則：只寫原作（小說／動畫／劇場版）有描寫的環境特徵。
+# 原作未給出的數值（溫度、風速、氣壓、光照色溫等）一律設為 null 並註記，
+# 不以推測或範例數字補完。日後官方若有新描寫，再依出處補入。
 floor: 1
-zone_id: "floor-001-town-and-plains"
-zone_name: "起點之鎮與翡翠草原"
-human_curator: "community-starter"
+zone_id: "floor-001"
+zone_name: "起始之鎮與第 1 層野外"
+human_curator: "a22641862"
 ai_assisted: true
+canon_policy: "canon-only"
 
 physics:
-  gravity_m_s2: 9.81
-  atmospheric_pressure_kpa: 101.2
-  air_density_kg_m3: 1.224
+  gravity_m_s2: null # 原作未記載數值；作中僅表現為與現實近似的體感
+  atmospheric_pressure_kpa: null # 原作未記載
 
 climate:
   base_temp_c:
-    day: 22.0
-    night: 13.5
-  humidity_percent: 55
-  wind:
-    dominant_direction: "S-SW"
-    speed_m_s_range: [1.8, 5.4]
-    gust_character: "掠過草原後帶著青草暖意的柔和微風；靠近外環雲崖時轉為冰涼強勁的高空氣流"
-  weather_cycle:
-    - state: "clear_sky"
-      probability: 0.72
-    - state: "passing_clouds"
-      probability: 0.20
-    - state: "gentle_shower"
-      probability: 0.08
+    day: null # 原作未記載
+    night: null # 原作未記載
+  humidity_percent: null # 原作未記載
+  qualitative_notes:
+    - "起始之鎮為石造中世紀風格城鎮，中央廣場設有轉移門（小說／動畫）"
+    - "城外為開闊草原，西北方為深森林、東北方為湖沼，之後是山岳與遺跡地帶（小說）"
+    - "迷宮塔內部為石造走廊與房間，照明以火把為主的昏暗光線（動畫／劇場版畫面）"
 
 lighting:
-  sky_dome_ceiling_height_m: 420
-  sunlight_kelvin_noon: 5700
-  sunset_kelvin: 2800
-  night_ambient_source: "人工天幕星海與起點之鎮廣場的鍛鐵火盆暖光"
-  steel_castle_visibility: "白天幾乎融入藍天白雲；黃昏逆光或靠近邊界護欄時，可清晰看見上方第 2 層底盤的龐大鋼鐵陰影與外露鉚釘桁架"
+  sky_dome: "每層上方的人工天穹，具有日夜循環（小說／動畫）"
+  sunlight_kelvin_noon: null # 原作未記載色溫數值
+  sunset_kelvin: null # 原作未記載
+  night_ambient_source: "城鎮燈火與迷宮塔內的火把（動畫／劇場版畫面）"
+
+zones:
+  - zone: "起始之鎮"
+    features: ["半圓形城區懸於浮游城南端邊緣", "中央廣場與轉移門", "黑鐵宮與生命之碑"]
+    source: "小說本篇／動畫第 1 話"
+  - zone: "起始之鎮周邊草原"
+    features: ["野豬、狼等獸類怪物與蟲類怪物棲息"]
+    source: "小說本篇／Progressive"
+  - zone: "西北森林與霍倫卡"
+    features: ["深森林地帶", "食人花類怪物出沒"]
+    source: "Progressive 卷 1"
+  - zone: "東北湖沼與山岳遺跡"
+    features: ["湖沼地帶", "山岳、遺跡與峽谷，怪物強度較高"]
+    source: "小說本篇"
+  - zone: "托爾巴納"
+    features: ["圓形劇場", "風車（動畫與劇場版畫面可見）", "距迷宮塔步行約 30 分鐘"]
+    source: "小說本篇／Progressive／動畫第 2 話"
+  - zone: "第 1 層迷宮塔"
+    features: ["位於全層最北端", "直徑約 300 公尺、高約 100 公尺", "狗頭人系怪物為主"]
+    source: "小說本篇／Progressive"
 
 sensory_details:
-  olfactory_scents:
-    - source: "起點之鎮中央商業街"
-      intensity: 0.55
-      note: "新鮮黑麥麵包、燉肉湯氣、皮革護甲油與炭火混合的生活氣息"
-    - source: "翡翠草原"
-      intensity: 0.65
-      note: "踩碎嫩草的微甜汁液味與陽光曬暖的泥土芬芳"
-    - source: "第 1 層迷宮塔內部"
-      intensity: 0.70
-      note: "潮濕石苔、舊火把松脂煙味與淡淡的金屬鏽氣"
-  tactile_surfaces:
-    - material: "主城磨光青石板"
-      friction: 0.74
-      temperature_feel: "正午微暖，入夜後透出石材涼意"
-      footstep_feedback: "硬底皮靴踩踏時回彈紮實、聲響清脆"
-    - material: "翡翠草原草地"
-      friction: 0.62
-      temperature_feel: "柔軟微涼，清晨帶有露水濕意"
-      footstep_feedback: "鞋底略微下陷，奔跑時阻力適中"
-  soundscape_layers:
-    ambient_bed: "廣場噴泉水聲、遠處市集交談聲、風拂過城牆旗幟的獵獵聲"
-    midground_events:
-      - "鍛造街規律清亮的敲鐵聲"
-      - "黑鐵宮整點低沉悠遠的鐘聲"
-      - "草原遠方偶爾傳來的野豬低吼與群鳥掠空聲"
-    spatial_acoustics: "黑鐵宮大廳有宏大莊嚴的石柱長殘響；草原完全開闊，聲音隨風快速衰減"
+  note: "五感細節僅收錄原作有描寫者；其餘留空，不以生成內容填補。"
+  attested:
+    - "宣告事件時中央廣場上空的 GM 形象與系統廣播（小說／動畫／劇場版）"
+    - "Boss 房間推門後火把亮起、伊爾方起身低吼（動畫／劇場版）"
+  unattested_fields: ["氣味", "材質觸感參數", "聲景分貝數值"]
