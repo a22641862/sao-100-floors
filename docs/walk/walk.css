@@ -29,3 +29,4 @@ button:disabled{opacity:.45}
 #go{background:#d79a3c;color:#1d2b2e;border:0;min-height:50px;padding:0 28px;font-size:17px}
 #error{position:absolute;inset:0;padding:10vh 7vw;background:#1d2b2e;overflow:auto;z-index:9;touch-action:auto}
 #error pre{white-space:pre-wrap;font:15px/1.7 ui-monospace,monospace;user-select:text;-webkit-user-select:text}
+#report{position:absolute;left:calc(18px + env(safe-area-inset-left));top:calc(44px + env(safe-area-inset-top));max-width:min(70vw,44em);margin:0;padding:8px 12px;white-space:pre-wrap;font:13px/1.6 ui-monospace,monospace;background:#1d2b2ed0;border-left:3px solid #e9b75c;pointer-events:none}

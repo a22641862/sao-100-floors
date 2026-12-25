@@ -9,6 +9,11 @@ export function overlaps(a, b) {
   }
   return true;
 }
+function modelErrors(m, n, err) {
+  if (typeof m.src !== 'string' || !/\.(glb|gltf)$/i.test(m.src)) err.push(`${n}：model.src 要是 .glb 或 .gltf 路徑`);
+  if (m.collision && !['footprint', 'nodes', 'boxes', 'none'].includes(m.collision)) err.push(`${n}：model.collision 只能是 footprint、nodes、boxes、none`);
+  if (m.scale != null && !(m.scale > 0)) err.push(`${n}：model.scale 要大於 0`);
+}
 export function validate(L) {
   const err = [], ids = new Set(), num = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
   if (L.unit !== 'metre') err.push('unit 必須是 "metre"');
@@ -18,12 +23,21 @@ export function validate(L) {
     if (!b.id || ids.has(b.id)) err.push(`${n}：id 缺少或重複`); ids.add(b.id);
     if (!num(b.position, 2)) err.push(`${n}：position 要是 [x, z]`);
     if (!num(b.size, 2)) err.push(`${n}：size 要是 [寬, 深]`);
+    if (b.model) {
+      modelErrors(b.model, n, err); if (!(b.height > 0)) err.push(`${n}：用模型的建築要有 height（公尺）`);
+      if (b.model.collision === 'boxes' && !(b.model.boxes || []).length) err.push(`${n}：collision 是 boxes，但沒有 model.boxes`);
+      for (const [i, q] of (b.model.boxes || []).entries()) if (!num(q.at, 3) || !num(q.size, 3)) err.push(`${n}：model.boxes 第 ${i + 1} 個要有 at [x, y, z] 與 size [寬, 高, 深]`);
+      for (const [i, q] of (b.model.doors || []).entries()) if (!num(q.at, 2)) err.push(`${n}：model.doors 第 ${i + 1} 個要有 at [x, z]`);
+      for (const [i, q] of (b.model.lights || []).entries()) if (!num(q.at, 3)) err.push(`${n}：model.lights 第 ${i + 1} 個要有 at [x, y, z]`);
+      continue;
+    }
     if (!(b.storeys >= 1)) err.push(`${n}：storeys 至少 1`);
     if (!(b.storeyHeight >= 3)) err.push(`${n}：storeyHeight 至少 3 m`);
     for (const k of ['ground', 'upper', 'roof', 'frame']) if (!b.materials || !b.materials[k]) err.push(`${n}：缺 materials.${k}`);
     if (b.enterable && !(L.furnitureSets || {})[b.furniture]) err.push(`${n}：找不到傢俱組 ${b.furniture}`);
     if (b.enterable && !b.door) err.push(`${n}：可進入的建築要有 door`);
   }
+  for (const [i, p] of (L.props || []).entries()) { const n = `街道物件第 ${i + 1} 個`; if (!num(p.position, 2)) err.push(`${n}：position 要是 [x, z]`); if (!p.type === !p.model) err.push(`${n}：type 與 model 要擇一`); if (p.model) { modelErrors(p.model, n, err); if (p.model.collision === 'boxes') err.push(`${n}：街道物件不支援 boxes，請用 footprint、nodes 或 none`); } }
   if (err.length) return err;
   const F = L.buildings.map(footprint);
   for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) if (overlaps(F[i], F[j])) err.push(`建築 ${L.buildings[i].id} 與 ${L.buildings[j].id} 重疊`);

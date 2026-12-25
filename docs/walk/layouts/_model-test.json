@@ -1,0 +1,27 @@
+{
+  "$schema": "../layout.schema.json",
+  "$comment": "glTF 功能測試：四種碰撞方式、旋轉、缺檔佔位。模型是方塊組成的原創門架。",
+  "schema": 1, "id": "_model-test", "name": "模型載入測試", "canon": false, "unit": "metre",
+  "spawn": { "position": [0, -2], "yaw": 0 },
+  "street": { "centre": [0, -30], "length": 64, "road": 9, "sidewalk": 2.2, "zone": 44 },
+  "perimeter": { "height": 4.6, "x": 21.5 },
+  "terrace": { "centre": [0, -67], "size": [44, 11] },
+  "buildings": [
+    { "id": "gate-nodes", "name": "門架（COL_ 節點）", "position": [0, -30], "rotation": 0, "size": [8, 4], "height": 5,
+      "model": { "src": "../models/_test-gate.glb", "collision": "nodes" } },
+    { "id": "gate-boxes", "name": "門架（資料碰撞＋自動門）", "position": [-12, -16], "rotation": 90, "size": [8, 4], "height": 5,
+      "model": { "src": "../models/_test-gate.glb", "collision": "boxes",
+        "boxes": [ { "at": [-3, 0, 0], "size": [2, 5, 4] }, { "at": [3, 0, 0], "size": [2, 5, 4] }, { "at": [0, 3, 0], "size": [4, 2, 4] } ],
+        "doors": [ { "at": [0, 1.8], "width": 4, "height": 3, "color": "#4f7f86" } ],
+        "lights": [ { "at": [0, 2.8, 0], "power": 10 } ] },
+      "note": { "label": "查看", "text": "模型建築也能放互動文字。" } },
+    { "id": "gate-solid", "name": "門架（整塊擋住）", "position": [12, -16], "rotation": -60, "size": [8, 4], "height": 5,
+      "model": { "src": "../models/_test-gate.glb" } },
+    { "id": "gate-missing", "name": "還沒做的地標", "position": [12, -44], "rotation": -90, "size": [10, 8], "height": 9,
+      "model": { "src": "../models/not-made-yet.glb", "collision": "nodes" } }
+  ],
+  "props": [
+    { "type": "streetlamp", "position": [-4.75, -8] },
+    { "position": [-8, -44], "yaw": 30, "size": [2, 1], "height": 1.25, "model": { "src": "../models/_test-gate.glb", "scale": 0.25 } }
+  ]
+}

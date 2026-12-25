@@ -25,6 +25,12 @@ const inside=(c,x,y,z,m)=>{const dx=x-c.x,dz=z-c.z;return c.on&&y>c.y0+m&&y<c.y1
 const cs=W.colliders.list;for(let t=0;t<14000;t++){if(t%45===0){P.yaw=r()*6.283;P.pitch=r()*1.6-1.1;I.mz=-1;I.mx=r()*2-1;P.dist=2+r()*5}if(t%700===0){const b=__walk.L.buildings[(r()*__walk.L.buildings.length)|0];const a=b.rotation*Math.PI/180;P.p={x:b.position[0]+Math.sin(a)*(b.size[1]/2+2),z:b.position[1]+Math.cos(a)*(b.size[1]/2+2)};W.colliders.resolve(P.p,.3,.3,1.7)}
 step(1/30);n++;for(const c of cs){if(W.doors.some(d=>d.col===c))continue;if(inside(c,P.p.x,P.y+1,P.p.z,.02))bad.push(['body',t,P.p.x,P.p.z]);if(!c.noCam&&inside(c,C.x,C.y,C.z,.0))cam++}}
 I.sprint=false;I.mx=I.mz=0;return{n,body:bad.length,cam,first:bad[0]}}"""
+MODELS = """()=>{const {P,W,I,L,step}=__walk;I.poll=()=>{};I.mx=0;I.run=I.sprint=false;const go=(x,z,yaw,n)=>{P.p={x,z};P.v={x:0,z:0};P.yaw=yaw;I.mz=-1;let m=0;for(let i=0;i<n;i++){step(1/30);m=Math.max(m,...W.doors.map(d=>d.open))}I.mz=0;return{...P.p,m}};
+const o={};o.through=go(0,-22,0,130).z;o.pillar=go(3,-22,0,130).z;o.hidden=true;W.group.traverse(n=>{if(/^COL_/.test(n.name))o.hidden=false});
+let r=go(-6,-16,Math.PI/2,45);o.door=r.m;o.inside=W.roomAt(r.x,r.z)?.id==='gate-boxes';
+r=go(4,-16,-Math.PI/2,90);o.solid=W.roomAt(r.x,r.z)?.id!=='gate-solid';r=go(4,-44,-Math.PI/2,90);o.missing=W.roomAt(r.x,r.z)?.id!=='gate-missing'&&r.x>7;
+let q=7;const R=()=>(q=(q*16807)%2147483647)/2147483647,C=__walk.cam.position,ins=(c,x,y,z,m)=>{const dx=x-c.x,dz=z-c.z;return c.on&&y>c.y0+m&&y<c.y1-m&&Math.abs(dx*c.cos-dz*c.sin)<c.hx-m&&Math.abs(dx*c.sin+dz*c.cos)<c.hz-m};
+P.view='third';I.sprint=true;o.body=o.cam=0;for(let t=0;t<6000;t++){if(t%40===0){P.yaw=R()*6.283;P.pitch=R()*1.6-1.1;I.mz=-1;I.mx=R()*2-1}if(t%500===0){P.p={x:0,z:-22}}step(1/30);for(const c of W.colliders.list){if(W.doors.some(d=>d.col===c))continue;if(ins(c,P.p.x,P.y+1,P.p.z,.02))o.body++;if(!c.noCam&&ins(c,C.x,C.y,C.z,0))o.cam++}}I.sprint=false;I.mz=I.mx=0;return o}"""
 SPEED = """()=>{const {P,I,step}=__walk;I.poll=()=>{};const o={};for(const [k,run,sp] of [['walk',0,0],['run',1,0],['sprint',0,1]]){P.p={x:0,z:-4};P.v={x:0,z:0};P.yaw=0;I.mz=-1;I.mx=0;I.run=!!run;I.sprint=!!sp;for(let i=0;i<60;i++)step(1/60);o[k]=+P.speed.toFixed(2)}I.mz=0;I.run=I.sprint=false;return o}"""
 
 exe = next((p for p in map(shutil.which, ['google-chrome', 'chromium', 'chromium-browser']) if p), None)
@@ -45,6 +51,12 @@ with sync_playwright() as p:
     r = g.evaluate("()=>{const f=__walk.W.roomAt(%f,-16);const d=__walk.W.doors[0];return{door:d.x,room:!!f}}" % (old - 1.5)); check('改 JSON 的建築位置會生效', abs(r['door'] - (old - 1.5 + src['buildings'][0]['size'][1] / 2 - .13)) < .01 and r['room'], r)
     src['buildings'][0]['position'] = src['buildings'][1]['position']; ready(g); check('重疊的資料會擋下並指名', '重疊' in g.inner_text('#errorText'), g.inner_text('#errorText')[:60]); g.close()
     g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=_template'); check('空白範本可載入', g.evaluate('!!window.__walk'), g.inner_text('#errorText')); g.close()
+
+    # glTF 模型
+    g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=_model-test'); rep = g.evaluate('window.__walk&&__walk.report')
+    check('模型載入，缺檔用佔位並指名', bool(rep) and len(rep['missing']) == 1 and 'gate-missing' in rep['missing'][0] and 'not-made-yet' in g.inner_text('#report'), rep or g.inner_text('#errorText')); check('模型尺寸與資料相符', not rep['notes'], rep['notes'] or '')
+    r = g.evaluate(MODELS); check('COL_ 節點：可穿過、撞柱、節點不顯示', r['through'] < -36 and r['pillar'] > -28 and r['hidden'], r)
+    check('資料碰撞＋模型自動門可走進', r['door'] > .9 and r['inside'], ''); check('整塊碰撞與佔位都擋得住', r['solid'] and r['missing'], ''); check('模型旁亂走，相機與身體不穿牆', r['body'] == 0 and r['cam'] == 0, [r['body'], r['cam']]); g.close()
 
     # 手機：真的送觸控事件
     c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, device_scale_factor=1); g = c.new_page(); ready(g); g.tap('#go')

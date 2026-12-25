@@ -430,19 +430,41 @@
             ],
             "additionalProperties": false,
             "description": "互動文字；at 為室內比例座標 -1~1"
+          },
+          "model": {
+            "$ref": "#/$defs/model"
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "模型建築的總高，公尺；佔位與碰撞用"
           }
         },
         "required": [
           "id",
           "name",
           "position",
-          "size",
-          "storeys",
-          "storeyHeight",
-          "materials",
-          "roof"
+          "size"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "model"
+          ]
+        },
+        "then": {
+          "required": [
+            "height"
+          ]
+        },
+        "else": {
+          "required": [
+            "storeys",
+            "storeyHeight",
+            "materials",
+            "roof"
+          ]
+        }
       }
     },
     "props": {
@@ -535,13 +557,38 @@
             },
             "minItems": 2,
             "maxItems": 2
+          },
+          "model": {
+            "$ref": "#/$defs/model"
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "height": {
+            "type": "number"
           }
         },
         "required": [
-          "type",
           "position"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "required": [
+              "model"
+            ]
+          }
+        ]
       }
     },
     "bunting": {
@@ -704,5 +751,150 @@
     "street",
     "buildings"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "model": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "\\.([gG][lL][bB]|[gG][lL][tT][fF])$",
+          "description": "模型路徑，相對於 layout 檔"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "預設 1；模型應以公尺製作"
+        },
+        "yaw": {
+          "type": "number",
+          "description": "修正模型本身朝向，度；模型正面應朝 +z"
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "[x, y, z] 公尺"
+        },
+        "shadow": {
+          "type": "boolean"
+        },
+        "collision": {
+          "enum": [
+            "footprint",
+            "nodes",
+            "boxes",
+            "none"
+          ],
+          "description": "footprint 整塊佔地擋住；nodes 用模型內 COL_ 節點；boxes 用下面的 boxes；none 不擋"
+        },
+        "boxes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "底面中心 [x, y, z]，建築局部座標"
+              },
+              "size": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "[寬, 高, 深]"
+              },
+              "yaw": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "at",
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "doors": {
+          "type": "array",
+          "description": "引擎加上的雙扇自動門",
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "門中心 [x, z]"
+              },
+              "yaw": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "required": [
+              "at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "lights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "power": {
+                "type": "number"
+              },
+              "flicker": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "at"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "src"
+      ],
+      "additionalProperties": false
+    }
+  }
 }

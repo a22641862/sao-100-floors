@@ -47,13 +47,46 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 之後在建築寫 `"upper": "wall-a"`。`metres` 是貼圖一格代表幾公尺；圖片建議 1024 或 2048 見方、可無縫拼接。
 
+### 地標用 glTF 模型
+
+建築加上 `model` 就改用模型，不再需要 `storeys`、`materials`、`roof`，但要有 `height`：
+
+```json
+{
+  "id": "landmark-01", "name": "地標", "position": [0, -40], "rotation": 0,
+  "size": [30, 24], "height": 22,
+  "model": {
+    "src": "../models/landmark-01.glb",
+    "collision": "nodes",
+    "doors": [{ "at": [0, 11.8], "width": 3, "height": 3 }],
+    "lights": [{ "at": [0, 4, 0], "power": 14 }]
+  }
+}
+```
+
+| `collision` | 用途 |
+| :--- | :--- |
+| `footprint`（建築預設） | 整塊 `size` × `height` 擋住，不能進入 |
+| `nodes` | 模型裡名稱以 `COL_` 開頭的方塊當碰撞，畫面上不顯示。可進入的地標建議用這個 |
+| `boxes` | 碰撞方塊寫在 `model.boxes`，不用改模型 |
+| `none` | 不擋 |
+
+- **模型規格**：公尺制、Y 軸朝上、正面朝 +z、原點在佔地中心的地面。不合時用 `scale`、`yaw`、`offset` 修正。
+- **門**：`model.doors` 由引擎加上自動門，模型的門洞請留空。`doors`、`boxes`、`lights` 都用建築局部座標，單位公尺。
+- **缺檔**：模型還沒做好也能先填，會顯示同尺寸的佔位方塊，並在左上角列出缺哪些檔。
+- **街道物件**：`props` 也能用 `model` 取代 `type`；有填 `size` 才會擋人。
+- **檢查**：網址加 `&debug=1` 會畫出所有碰撞方塊，並列出模型尺寸與資料不符的項目。
+
+`layouts/_model-test.json` 有每一種寫法的範例，開 `/walk/?layout=_model-test&debug=1` 可以看到。
+
 ## 手感參數
 
 速度、相機、門、搖桿都在 `js/config.js`。
 
 ## 目前限制
 
-- 只有一樓可進入，樓上是外觀。
+- 只有一樓可進入，樓上是外觀（P2）。
 - 室內沒有樓梯，地面高度只有路面和人行道兩種。
-- 街道是一條南北向直街；要彎路或多條街，需先擴充 `street` 格式。
-- 建築由參數生成，還不能載入 glTF 模型。
+- 街道是一條南北向直街（P2 再擴充 `street` 格式）。
+- 地面是平的，模型裡的台階和坡道不會讓人走高。
+- 模型不播動畫，也不支援 Draco 壓縮（Meshopt 可以）。

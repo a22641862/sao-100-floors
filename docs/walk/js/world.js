@@ -64,7 +64,7 @@ export function buildWorld(L, { mobile, base }) {
     }; return K;
   };
   const ctx = { b, kit, colliders, doors, signs, interact, floorY: FLOOR_Y };
-  for (const d of L.buildings) buildBuilding(ctx, d, L.furnitureSets?.[d.furniture]);
+  for (const d of L.buildings) d.model ? modelParts(ctx, d, lights) : buildBuilding(ctx, d, L.furnitureSets?.[d.furniture]);
 
   // ---- 地面 ----
   const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk;
@@ -81,7 +81,7 @@ export function buildWorld(L, { mobile, base }) {
     rail(tx, tz0 + .3, tw, .32); for (const q of [-1, 1]) rail(tx + q * (tw / 2 - .2), tz, .32, td); }
   const K0 = r => kit(b, (x, z, w, d, y0, y1, a = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: a, y0, y1 }), (x, z) => [x, z], 0, r, 'street');
   const onRoad = (x, z) => Math.abs(x - sx) < hr && z > z0 && z < z1, terr = L.terrace, heightAt = (x, z) => onRoad(x, z) && !(terr && z < terr.centre[1] + terr.size[1] / 2) ? 0 : FLOOR_Y;
-  for (const p of L.props || []) { if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z))); b.at(x, heightAt(x, z), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
+  for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z))); b.at(x, heightAt(x, z), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
   for (const [z, y] of L.bunting || []) { const n = 22, X = i => sx - e + i * 2 * e / n, Y = i => y - 1.1 * (1 - ((i / n) * 2 - 1) ** 2); for (let i = 0; i < n; i++) { const dx = X(i + 1) - X(i), dy = Y(i + 1) - Y(i); b.at((X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2, z, 0, 0, Math.atan2(dy, dx), () => { b.box('cloth', 0, 0, 0, Math.hypot(dx, dy), .02, .02, 0xd8c8a0); b.poly('cloth', [[-.2, -.01, 0], [0, -.42, 0], [.2, -.01, 0]], [0x3f7a78, 0xe9dfc8, 0xb8573f, 0xc9a55a][i % 4]); }); } }
 
   // ---- 招牌圖集 ----
@@ -105,9 +105,18 @@ export function buildWorld(L, { mobile, base }) {
 }
 const W0 = 0xffffff;
 
+// 模型建築裡由資料決定的部分：門、燈、碰撞方塊、互動文字。外觀由 models.js 載入。
+function modelParts({ doors, colliders, interact }, d, lights) {
+  const a = (d.rotation || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (x, z) => [d.position[0] + x * c + z * s, d.position[1] - x * s + z * c], m = d.model;
+  for (const q of m.doors || []) { const [x, z] = at(...q.at); doors.push({ x, z, yaw: a + (q.yaw || 0) * Math.PI / 180, w: q.width || 1.4, h: q.height || 2.1, y: FLOOR_Y, color: q.color || 0x5a7a74, open: 0 }); }
+  if (m.collision === 'boxes') for (const q of m.boxes) { const [x, z] = at(q.at[0], q.at[2]); colliders.add({ x, z, hx: q.size[0] / 2, hz: q.size[2] / 2, yaw: a + (q.yaw || 0) * Math.PI / 180, y0: FLOOR_Y + q.at[1], y1: FLOOR_Y + q.at[1] + q.size[1] }); }
+  for (const q of m.lights || []) { const [x, z] = at(q.at[0], q.at[2]); lights.push({ x, y: FLOOR_Y + q.at[1], z, color: q.color || 0xffc27a, power: q.power || 10, fire: q.flicker, room: d.id }); }
+  if (d.note) interact.push({ p: at(...(d.note.at ? [d.note.at[0] * d.size[0] / 2, d.note.at[1] * d.size[1] / 2] : [0, d.size[1] / 2 + 1])), text: d.note.text, label: d.note.label || '查看', name: d.name });
+}
+
 export function updateDoors(doors, p, dt, cfg) {
   for (const d of doors) {
-    const near = Math.hypot(p.x - d.x, p.z - d.z) < cfg.trigger; d.open += ((near ? 1 : 0) - d.open) * (1 - Math.exp(-cfg.speed * dt)); if (Math.abs((near ? 1 : 0) - d.open) < .002) d.open = near ? 1 : 0;
+    const near = Math.hypot(p.x - d.x, p.z - d.z) < Math.max(cfg.trigger, d.w); d.open += ((near ? 1 : 0) - d.open) * (1 - Math.exp(-cfg.speed * dt)); if (Math.abs((near ? 1 : 0) - d.open) < .002) d.open = near ? 1 : 0;
     d.col.on = d.open < .55; for (const [g, s] of d.leaves) g.rotation.y = d.yaw + s * d.open * cfg.angle;
   }
 }

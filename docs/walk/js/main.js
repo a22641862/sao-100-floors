@@ -3,6 +3,7 @@ import { CONFIG } from './config.js';
 import { validate } from './layout.js';
 import { buildWorld, updateDoors } from './world.js';
 import { makeSky, SUN } from './sky.js';
+import { loadModels, debugColliders } from './models.js';
 import { createInput } from './input.js';
 import { Player } from './player.js';
 
@@ -21,6 +22,9 @@ async function boot() {
   const sky = makeSky(mobile), es = new THREE.Scene(); es.add(sky.dome); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, .03, 1, 5000).texture; scene.environmentIntensity = .42; sky.group.add(sky.dome); scene.add(sky.group);
   const hemi = new THREE.HemisphereLight(0xc4d6ee, 0x9a7d62, .75), sun = new THREE.DirectionalLight(0xffdcae, 3.7), SR = 42, SM = mobile ? 1536 : 2048; scene.add(hemi, sun, sun.target); sun.castShadow = true; sun.shadow.mapSize.set(SM, SM); Object.assign(sun.shadow.camera, { left: -SR, right: SR, top: SR, bottom: -SR, near: 1, far: 160 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035;
   const W = buildWorld(L, { mobile, base: url }); scene.add(W.group);
+  const report = await loadModels(L, W, url, (i, n) => { $('loading').textContent = `正在載入模型 ${i}／${n}…`; }), DEBUG = Q.has('debug');
+  if (DEBUG) scene.add(debugColliders(W));
+  const lines = [...report.missing.map(x => `缺模型（先用佔位方塊）　${x}`), ...(DEBUG ? report.notes : [])]; if (lines.length) { $('report').textContent = lines.join('\n'); $('report').hidden = false; }
   const ui = { stick: $('stick'), knob: $('knob'), stickZone: $('stickZone'), view: $('bView'), sprint: $('bSprint'), use: $('bUse') }, I = createInput(canvas, ui, CONFIG), P = new Player(CONFIG, W, L.spawn); scene.add(P.body.g);
 
   // 固定數量的點光源，永遠分配給最近的燈；換燈時先淡出再淡入，不會閃。
@@ -45,7 +49,7 @@ async function boot() {
   }
   const draw = () => { if (!mobile || frame++ % 2 === 0) renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); };
   const size = () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 82 : CONFIG.fov; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size(); step(0); draw();
-  window.__walk = { P, W, I, L, step, draw, cam, renderer };
+  window.__walk = { report, P, W, I, L, step, draw, cam, renderer };
   $('loading').hidden = true; $('go').hidden = false; document.body.classList.add('ready');
   let on = false; const go = () => { on = true; $('start').hidden = true; document.body.classList.add('playing'); if (!I.touch) try { canvas.requestPointerLock?.()?.catch?.(() => {}); } catch {} }; $('go').addEventListener('click', go);
   if (TEST) return; let last = performance.now(), acc = 0, cnt = 0;
