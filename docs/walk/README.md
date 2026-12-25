@@ -47,6 +47,17 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 之後在建築寫 `"upper": "wall-a"`。`metres` 是貼圖一格代表幾公尺；圖片建議 1024 或 2048 見方、可無縫拼接。
 
+### 街道材質
+
+`street.materials` 可換三種地面，沒填的用預設：
+
+```json
+"street": { "centre": [0, -64], "length": 128, "road": 11, "sidewalk": 3, "zone": 44,
+  "materials": { "road": "setts", "sidewalk": "ashlar", "ground": "grass" } }
+```
+
+`ground` 是人行道外側的整片地面，包含房屋之間的小巷；目前不能只換單一條小巷。
+
 ### 地標用 glTF 模型
 
 建築加上 `model` 就改用模型，不再需要 `storeys`、`materials`、`roof`，但要有 `height`：

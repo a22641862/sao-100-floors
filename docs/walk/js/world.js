@@ -67,9 +67,10 @@ export function buildWorld(L, { mobile, base }) {
   for (const d of L.buildings) d.model ? modelParts(ctx, d, lights) : buildBuilding(ctx, d, L.furnitureSets?.[d.furniture]);
 
   // ---- 地面 ----
-  const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk;
-  b.box('setts', sx, -.1, sz, S.road, .2, S.length); b.box('rubble', sx, -15.3, sz, S.zone, 30, S.length, 0xb0a8a4);
-  for (const q of [-1, 1]) { b.box('ashlar', sx + q * (hr + .13), .02, sz, .26, .26, S.length, 0xd8cec8); b.box('ashlar', sx + q * (hr + .26 + (S.sidewalk - .26) / 2), .01, sz, S.sidewalk - .26, .25, S.length, 0xb9b0ac); b.box('grass', sx + q * (e + (hz - e) / 2), .0, sz, hz - e, .26, S.length); }
+  const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk, SM = { road: 'setts', sidewalk: 'ashlar', ground: 'grass', ...S.materials };
+  for (const [k, code] of Object.entries(SM)) if (!mats[code]) throw new Error(`street.materials.${k}：沒有材質 ${code}`);
+  b.box(SM.road, sx, -.1, sz, S.road, .2, S.length); b.box('rubble', sx, -15.3, sz, S.zone, 30, S.length, 0xb0a8a4);
+  for (const q of [-1, 1]) { b.box('ashlar', sx + q * (hr + .13), .02, sz, .26, .26, S.length, 0xd8cec8); b.box(SM.sidewalk, sx + q * (hr + .26 + (S.sidewalk - .26) / 2), .01, sz, S.sidewalk - .26, .25, S.length, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac); b.box(SM.ground, sx + q * (e + (hz - e) / 2), .0, sz, hz - e, .26, S.length); }
   const block = (x, z, w, h, d, y = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: 0, y0: y, y1: y + h });
   if (L.perimeter) { const h = L.perimeter.height, px = L.perimeter.x; for (const q of [-1, 1]) { const x = sx + q * px; b.box('rubble', x, h / 2, sz, .9, h, S.length, 0xe6dcd6, .6); b.box('ashlar', x, h + .08, sz, 1.15, .18, S.length); for (let z = z0 + 1; z < z1; z += 2.2) b.box('ashlar', x, h + .55, z, .8, .8, 1.2, 0xeee2dc); block(x, sz, .9, h + 1, S.length); }
     // 南門：圓拱、封閉的木門

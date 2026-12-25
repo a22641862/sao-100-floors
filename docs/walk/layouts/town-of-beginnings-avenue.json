@@ -1,1 +1,1052 @@
-{"$comment":"正典街區：第 1 層起始之鎮・中央大道南段（南門往中央廣場方向）。依據：動畫第 1 集起始之鎮全景（中央軸線：南門→大道→水池公園→圓形廣場→黑鐵宮）、本篇小說 Vol.1、Progressive Vol.1 Floor Data。單位公尺；x 向東、z 向南；rotation 0 正面朝南。本檔為大道 120 公尺代表段，建築配置為依官方城鎮風格之代表性編排。貼圖為 Soda 原創生成，非動畫截圖。","$schema":"../layout.schema.json","buildings":[{"backWindows":[0],"door":{"offset":0,"width":1.4},"enterable":true,"furniture":"inn","id":"tob-inn-hajimari","jetty":0.45,"materials":{"floor":"planks","frame":"timber","ground":"soda-stone","roof":"soda-roof-terra","upper":"soda-wall"},"name":"起始之宿","note":{"at":[0.5,0.0],"label":"看住宿簿","text":"住宿簿第一頁只有一行字：「歡迎來到起始之鎮。」"},"position":[-14,-20],"roof":{"dormers":[-5,0,5],"pitch":50,"type":"eaves"},"rotation":90,"shopWindows":[-6,-3.2,3.2,6],"sign":{"text":"起始之宿"},"size":[16,11],"storeyHeight":3.4,"storeys":3},{"awning":{"color":"#4f7f86","offset":2.8,"width":6},"backWindows":[0],"door":{"offset":-3,"width":1.4},"enterable":true,"furniture":"shop","id":"tob-item-shop","jetty":0.4,"materials":{"floor":"planks","frame":"timber","ground":"soda-stone","roof":"soda-roof-terra","upper":"soda-wall-cream"},"name":"旅人道具店","position":[14,-24],"roof":{"pitch":46,"type":"gable"},"rotation":-90,"shopWindows":[1.2,4.4],"sign":{"text":"旅人道具店"},"size":[13,10],"storeyHeight":3.3,"storeys":2},{"backWindows":[0],"door":{"offset":0,"width":1.4},"enterable":true,"furniture":"weapons","id":"tob-weapon-shop","jetty":0.4,"materials":{"floor":"planks","frame":"timber","ground":"soda-stone","roof":"soda-roof-slate","upper":"soda-wall"},"name":"鐵風武器店","position":[-14,-42],"roof":{"pitch":46,"type":"gable"},"rotation":90,"shopWindows":[-4,4],"sign":{"text":"鐵風武器店"},"size":[13,10],"storeyHeight":3.3,"storeys":2},{"backWindows":[0],"door":{"offset":2.5,"width":1.6},"enterable":true,"furniture":"smithy","id":"tob-smithy","materials":{"floor":"soda-cobble","frame":"stone","ground":"soda-stone","roof":"soda-roof-slate","upper":"soda-wall"},"name":"南門鍛冶屋","position":[14,-46],"roof":{"pitch":44,"type":"gable"},"rotation":-90,"shopWindows":[-3.5],"sign":{"text":"南門鍛冶屋"},"size":[13,10],"storeyHeight":3.4,"storeys":2},{"backWindows":[0],"door":{"offset":0,"width":1.2},"enterable":true,"furniture":"house","id":"tob-house-west-1","materials":{"floor":"planks","frame":"timber","ground":"soda-wall","roof":"soda-roof-terra","upper":"soda-wall-cream"},"name":"大道西側民家","position":[-14,-63],"roof":{"pitch":48,"type":"gable"},"rotation":90,"sign":{"text":"民家"},"size":[11,9],"storeyHeight":3.2,"storeys":2},{"backWindows":[0],"door":{"offset":0,"width":1.2},"enterable":true,"furniture":"house","id":"tob-house-east-1","materials":{"floor":"planks","frame":"timber","ground":"soda-wall","roof":"soda-roof-slate","upper":"soda-wall-cream"},"name":"大道東側民家","position":[14,-66],"roof":{"pitch":46,"type":"stepped"},"rotation":-90,"sign":{"text":"民家"},"size":[11,9],"storeyHeight":3.2,"storeys":2},{"awning":{"color":"#b8573f","offset":2.5,"width":6.4},"backWindows":[0],"door":{"offset":-3.5,"width":1.4},"enterable":true,"furniture":"eatery","id":"tob-eatery","jetty":0.4,"materials":{"floor":"planks","frame":"timber","ground":"soda-stone","roof":"soda-roof-slate","upper":"soda-wall-cream"},"name":"南門食堂","position":[-14,-84],"roof":{"pitch":48,"type":"eaves"},"rotation":90,"shopWindows":[0.6,4.4],"sign":{"text":"南門食堂"},"size":[14,10.5],"storeyHeight":3.3,"storeys":2},{"awning":{"color":"#6d7f4e","offset":0,"width":7},"backWindows":[0],"door":{"offset":0,"width":1.4},"enterable":true,"furniture":"cafe","id":"tob-cafe","jetty":0.4,"materials":{"floor":"planks","frame":"timber","ground":"soda-stone","roof":"soda-roof-terra","upper":"soda-wall"},"name":"大道茶館","position":[14,-88],"roof":{"pitch":48,"type":"eaves"},"rotation":-90,"shopWindows":[-4,4],"sign":{"text":"大道茶館"},"size":[12,10],"storeyHeight":3.3,"storeys":2},{"backWindows":[0],"door":{"offset":0,"width":1.2},"enterable":true,"furniture":"house","id":"tob-house-west-2","materials":{"floor":"planks","frame":"timber","ground":"soda-wall","roof":"soda-roof-slate","upper":"soda-wall-cream"},"name":"大道西側民家・二","position":[-14,-106],"roof":{"pitch":48,"type":"gable"},"rotation":90,"sign":{"text":"民家"},"size":[10,9],"storeyHeight":3.2,"storeys":2},{"backWindows":[0],"door":{"offset":3,"width":1.4},"enterable":true,"furniture":"armor","id":"tob-armor-shop","jetty":0.4,"materials":{"floor":"planks","frame":"timber","ground":"soda-stone","roof":"soda-roof-terra","upper":"soda-wall-cream"},"name":"皮革防具店","position":[14,-108],"roof":{"pitch":46,"type":"gable"},"rotation":-90,"shopWindows":[-4.2,-1],"sign":{"text":"皮革防具店"},"size":[12,10],"storeyHeight":3.3,"storeys":2}],"canon":true,"furnitureSets":{"armor":{"items":[{"at":[0,0.4],"type":"counter"},{"at":[-0.55,-0.35],"type":"mannequin"},{"at":[0.55,-0.35],"type":"mannequin"},{"at":[0,-0.85],"type":"bolts"},{"at":[-0.75,-0.7],"type":"shelf"},{"at":[0,-0.05],"type":"table"}]},"cafe":{"items":[{"at":[-0.4,-0.25],"type":"table"},{"at":[-0.65,-0.25],"type":"chair"},{"at":[-0.15,-0.25],"type":"stool"},{"at":[0.45,-0.35],"type":"table"},{"at":[0.7,-0.35],"type":"chair"},{"at":[0,0.6],"type":"counter"},{"at":[0.6,-0.85],"type":"shelf"}]},"eatery":{"items":[{"at":[-0.45,-0.3],"type":"table"},{"at":[-0.45,-0.6],"type":"bench"},{"at":[0.45,-0.3],"type":"table"},{"at":[0.45,-0.6],"type":"bench"},{"at":[-0.7,0.6],"type":"oven"},{"at":[0.2,0.65],"type":"cauldron"},{"at":[0.65,0.55],"type":"counter"}]},"house":{"items":[{"at":[0,-0.1],"type":"table"},{"at":[-0.35,-0.1],"type":"chair"},{"at":[0.35,-0.1],"type":"chair"},{"at":[0,-0.85],"type":"shelf"},{"at":[0,0.1],"type":"rug"},{"at":[0.55,-0.55],"type":"bed"},{"at":[0,0.2],"type":"chandelier"}]},"inn":{"items":[{"at":[0,0.55],"type":"counter"},{"at":[-0.45,-0.25],"type":"table"},{"at":[-0.45,-0.55],"type":"bench"},{"at":[0,0],"type":"chandelier"},{"at":[0,0.05],"type":"rug"},{"at":[0.6,-0.6],"type":"bed"},{"at":[0.75,0.6],"type":"lantern"}]},"shop":{"items":[{"at":[0,0.4],"type":"counter"},{"at":[-0.7,-0.8],"type":"shelf"},{"at":[0.7,-0.8],"type":"shelf"},{"at":[-0.75,0.3],"type":"crate"},{"at":[0.78,0.35],"type":"barrel"},{"at":[0,-0.85],"type":"herbs"},{"at":[0,-0.2],"type":"table"}]},"smithy":{"items":[{"at":[0,-0.75],"type":"forge"},{"at":[0,-0.25],"type":"anvil"},{"at":[-0.8,-0.6],"type":"toolrack"},{"at":[0.75,-0.5],"type":"barrel"},{"at":[0.7,0.4],"type":"crate"},{"at":[-0.4,0.3],"type":"table"}]},"weapons":{"items":[{"at":[0,0.4],"type":"counter"},{"at":[-0.6,-0.3],"type":"mannequin"},{"at":[0.6,-0.3],"type":"mannequin"},{"at":[0,-0.85],"type":"shelf"},{"at":[0,-0.1],"type":"table"},{"at":[-0.8,-0.7],"type":"toolrack"}]}},"id":"town-of-beginnings-avenue","materials":{"soda-cobble":{"base":"rubble","map":"../assets/cobble_gray.png","metres":3},"soda-roof-slate":{"base":"scale","color":"#7e8894","metres":2},"soda-roof-terra":{"base":"scale","map":"../assets/roof_terracotta.png","metres":2},"soda-stone":{"base":"ashlar","map":"../assets/wall_stone_pale.png","metres":4},"soda-wall":{"base":"plaster","map":"../assets/wall_stone_pale.png","metres":3},"soda-wall-cream":{"base":"plaster","color":"#f3e6cf","metres":3}},"name":"起始之鎮・中央大道","perimeter":{"height":4.6,"x":21.5},"props":[{"position":[3.6,-6],"type":"noticeboard"},{"position":[-7,-14],"type":"streetlamp"},{"position":[7,-26],"type":"streetlamp"},{"position":[-7,-38],"type":"streetlamp"},{"position":[7,-50],"type":"streetlamp"},{"position":[-7,-62],"type":"streetlamp"},{"position":[7,-74],"type":"streetlamp"},{"position":[-7,-86],"type":"streetlamp"},{"position":[7,-98],"type":"streetlamp"},{"position":[-7,-110],"type":"streetlamp"},{"position":[7.2,-32],"type":"stall"},{"position":[-7.2,-56],"type":"stall"},{"position":[7.4,-70],"type":"cart"},{"position":[-6.8,-120],"type":"bench"},{"position":[6.8,-120],"type":"bench"},{"position":[-6.8,-124],"type":"planter"},{"position":[6.8,-124],"type":"planter"}],"schema":1,"spawn":{"position":[0,-2],"yaw":0},"street":{"centre":[0,-64],"length":128,"road":11,"sidewalk":3,"zone":44},"terrace":{"centre":[0,-133],"size":[44,11]},"unit":"metre"}
+{
+  "$comment": "街區：第 1 層起始之鎮・中央大道南段（南門往中央廣場方向）。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：本段的店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false，待日後有出處再逐項調整。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。",
+  "$schema": "../layout.schema.json",
+  "buildings": [
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "inn",
+      "id": "tob-inn-hajimari",
+      "jetty": 0.45,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall"
+      },
+      "name": "起始之宿",
+      "note": {
+        "at": [
+          0.5,
+          0.0
+        ],
+        "label": "看住宿簿",
+        "text": "住宿簿第一頁只有一行字：「歡迎來到起始之鎮。」"
+      },
+      "position": [
+        -14,
+        -20
+      ],
+      "roof": {
+        "dormers": [
+          -5,
+          0,
+          5
+        ],
+        "pitch": 50,
+        "type": "eaves"
+      },
+      "rotation": 90,
+      "shopWindows": [
+        -6,
+        -3.2,
+        3.2,
+        6
+      ],
+      "sign": {
+        "text": "起始之宿",
+        "icon": "lamp"
+      },
+      "size": [
+        16,
+        11
+      ],
+      "storeyHeight": 3.4,
+      "storeys": 3
+    },
+    {
+      "awning": {
+        "color": "#4f7f86",
+        "offset": 2.8,
+        "width": 6
+      },
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": -3,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "shop",
+      "id": "tob-item-shop",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall-cream"
+      },
+      "name": "旅人道具店",
+      "position": [
+        14,
+        -24
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": -90,
+      "shopWindows": [
+        1.2,
+        4.4
+      ],
+      "sign": {
+        "text": "旅人道具店",
+        "icon": "pack"
+      },
+      "size": [
+        13,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "weapons",
+      "id": "tob-weapon-shop",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall"
+      },
+      "name": "鐵風武器店",
+      "position": [
+        -14,
+        -42
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": 90,
+      "shopWindows": [
+        -4,
+        4
+      ],
+      "sign": {
+        "text": "鐵風武器店",
+        "icon": "compass"
+      },
+      "size": [
+        13,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 2.5,
+        "width": 1.6
+      },
+      "enterable": true,
+      "furniture": "smithy",
+      "id": "tob-smithy",
+      "materials": {
+        "floor": "soda-cobble",
+        "frame": "stone",
+        "ground": "soda-stone",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall"
+      },
+      "name": "南門鍛冶屋",
+      "position": [
+        14,
+        -46
+      ],
+      "roof": {
+        "pitch": 44,
+        "type": "gable"
+      },
+      "rotation": -90,
+      "shopWindows": [
+        -3.5
+      ],
+      "sign": {
+        "text": "南門鍛冶屋",
+        "icon": "anvil"
+      },
+      "size": [
+        13,
+        10
+      ],
+      "storeyHeight": 3.4,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.2
+      },
+      "enterable": true,
+      "furniture": "house",
+      "id": "tob-house-west-1",
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-wall",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall-cream"
+      },
+      "name": "大道西側民家",
+      "position": [
+        -14,
+        -63
+      ],
+      "roof": {
+        "pitch": 48,
+        "type": "gable"
+      },
+      "rotation": 90,
+      "sign": {
+        "text": "民家"
+      },
+      "size": [
+        11,
+        9
+      ],
+      "storeyHeight": 3.2,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.2
+      },
+      "enterable": true,
+      "furniture": "house",
+      "id": "tob-house-east-1",
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-wall",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall-cream"
+      },
+      "name": "大道東側民家",
+      "position": [
+        14,
+        -66
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "stepped"
+      },
+      "rotation": -90,
+      "sign": {
+        "text": "民家"
+      },
+      "size": [
+        11,
+        9
+      ],
+      "storeyHeight": 3.2,
+      "storeys": 2
+    },
+    {
+      "awning": {
+        "color": "#b8573f",
+        "offset": 2.5,
+        "width": 6.4
+      },
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": -3.5,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "eatery",
+      "id": "tob-eatery",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall-cream"
+      },
+      "name": "南門食堂",
+      "position": [
+        -14,
+        -84
+      ],
+      "roof": {
+        "pitch": 48,
+        "type": "eaves"
+      },
+      "rotation": 90,
+      "shopWindows": [
+        0.6,
+        4.4
+      ],
+      "sign": {
+        "text": "南門食堂",
+        "icon": "mug"
+      },
+      "size": [
+        14,
+        10.5
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "awning": {
+        "color": "#6d7f4e",
+        "offset": 0,
+        "width": 7
+      },
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "cafe",
+      "id": "tob-cafe",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall"
+      },
+      "name": "大道茶館",
+      "position": [
+        14,
+        -88
+      ],
+      "roof": {
+        "pitch": 48,
+        "type": "eaves"
+      },
+      "rotation": -90,
+      "shopWindows": [
+        -4,
+        4
+      ],
+      "sign": {
+        "text": "大道茶館",
+        "icon": "leaf"
+      },
+      "size": [
+        12,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.2
+      },
+      "enterable": true,
+      "furniture": "house",
+      "id": "tob-house-west-2",
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-wall",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall-cream"
+      },
+      "name": "大道西側民家・二",
+      "position": [
+        -14,
+        -106
+      ],
+      "roof": {
+        "pitch": 48,
+        "type": "gable"
+      },
+      "rotation": 90,
+      "sign": {
+        "text": "民家"
+      },
+      "size": [
+        10,
+        9
+      ],
+      "storeyHeight": 3.2,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 3,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "armor",
+      "id": "tob-armor-shop",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall-cream"
+      },
+      "name": "皮革防具店",
+      "position": [
+        14,
+        -108
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": -90,
+      "shopWindows": [
+        -4.2,
+        -1
+      ],
+      "sign": {
+        "text": "皮革防具店",
+        "icon": "needle"
+      },
+      "size": [
+        12,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    }
+  ],
+  "canon": false,
+  "furnitureSets": {
+    "armor": {
+      "items": [
+        {
+          "at": [
+            0,
+            0.4
+          ],
+          "type": "counter"
+        },
+        {
+          "at": [
+            -0.55,
+            -0.35
+          ],
+          "type": "mannequin"
+        },
+        {
+          "at": [
+            0.55,
+            -0.35
+          ],
+          "type": "mannequin"
+        },
+        {
+          "at": [
+            0,
+            -0.85
+          ],
+          "type": "bolts"
+        },
+        {
+          "at": [
+            -0.75,
+            -0.7
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0,
+            -0.05
+          ],
+          "type": "table"
+        }
+      ]
+    },
+    "cafe": {
+      "items": [
+        {
+          "at": [
+            -0.4,
+            -0.25
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            -0.65,
+            -0.25
+          ],
+          "type": "chair"
+        },
+        {
+          "at": [
+            -0.15,
+            -0.25
+          ],
+          "type": "stool"
+        },
+        {
+          "at": [
+            0.45,
+            -0.35
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            0.7,
+            -0.35
+          ],
+          "type": "chair"
+        },
+        {
+          "at": [
+            0,
+            0.6
+          ],
+          "type": "counter"
+        },
+        {
+          "at": [
+            0.6,
+            -0.85
+          ],
+          "type": "shelf"
+        }
+      ]
+    },
+    "eatery": {
+      "items": [
+        {
+          "at": [
+            -0.45,
+            -0.3
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            -0.45,
+            -0.6
+          ],
+          "type": "bench"
+        },
+        {
+          "at": [
+            0.45,
+            -0.3
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            0.45,
+            -0.6
+          ],
+          "type": "bench"
+        },
+        {
+          "at": [
+            -0.7,
+            0.6
+          ],
+          "type": "oven"
+        },
+        {
+          "at": [
+            0.2,
+            0.65
+          ],
+          "type": "cauldron"
+        },
+        {
+          "at": [
+            0.65,
+            0.55
+          ],
+          "type": "counter"
+        }
+      ]
+    },
+    "house": {
+      "items": [
+        {
+          "at": [
+            0,
+            -0.1
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            -0.35,
+            -0.1
+          ],
+          "type": "chair"
+        },
+        {
+          "at": [
+            0.35,
+            -0.1
+          ],
+          "type": "chair"
+        },
+        {
+          "at": [
+            0,
+            -0.85
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0,
+            0.1
+          ],
+          "type": "rug"
+        },
+        {
+          "at": [
+            0.55,
+            -0.55
+          ],
+          "type": "bed"
+        },
+        {
+          "at": [
+            0,
+            0.2
+          ],
+          "type": "chandelier"
+        }
+      ]
+    },
+    "inn": {
+      "items": [
+        {
+          "at": [
+            0,
+            0.55
+          ],
+          "type": "counter"
+        },
+        {
+          "at": [
+            -0.45,
+            -0.25
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            -0.45,
+            -0.55
+          ],
+          "type": "bench"
+        },
+        {
+          "at": [
+            0,
+            0
+          ],
+          "type": "chandelier"
+        },
+        {
+          "at": [
+            0,
+            0.05
+          ],
+          "type": "rug"
+        },
+        {
+          "at": [
+            0.6,
+            -0.6
+          ],
+          "type": "bed"
+        },
+        {
+          "at": [
+            0.75,
+            0.6
+          ],
+          "type": "lantern"
+        }
+      ]
+    },
+    "shop": {
+      "items": [
+        {
+          "at": [
+            0,
+            0.4
+          ],
+          "type": "counter"
+        },
+        {
+          "at": [
+            -0.7,
+            -0.8
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0.7,
+            -0.8
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            -0.75,
+            0.3
+          ],
+          "type": "crate"
+        },
+        {
+          "at": [
+            0.78,
+            0.35
+          ],
+          "type": "barrel"
+        },
+        {
+          "at": [
+            0,
+            -0.85
+          ],
+          "type": "herbs"
+        },
+        {
+          "at": [
+            0,
+            -0.2
+          ],
+          "type": "table"
+        }
+      ]
+    },
+    "smithy": {
+      "items": [
+        {
+          "at": [
+            0,
+            -0.75
+          ],
+          "type": "forge"
+        },
+        {
+          "at": [
+            0,
+            -0.25
+          ],
+          "type": "anvil"
+        },
+        {
+          "at": [
+            -0.8,
+            -1
+          ],
+          "type": "toolrack",
+          "dz": 0.06
+        },
+        {
+          "at": [
+            0.75,
+            -0.5
+          ],
+          "type": "barrel"
+        },
+        {
+          "at": [
+            0.7,
+            0.4
+          ],
+          "type": "crate"
+        },
+        {
+          "at": [
+            -0.4,
+            0.3
+          ],
+          "type": "table"
+        }
+      ]
+    },
+    "weapons": {
+      "items": [
+        {
+          "at": [
+            0,
+            0.4
+          ],
+          "type": "counter"
+        },
+        {
+          "at": [
+            -0.6,
+            -0.3
+          ],
+          "type": "mannequin"
+        },
+        {
+          "at": [
+            0.6,
+            -0.3
+          ],
+          "type": "mannequin"
+        },
+        {
+          "at": [
+            0,
+            -0.85
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0,
+            -0.1
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            -0.8,
+            -1
+          ],
+          "type": "toolrack",
+          "dz": 0.06
+        }
+      ]
+    }
+  },
+  "id": "town-of-beginnings-avenue",
+  "materials": {
+    "soda-cobble": {
+      "base": "rubble",
+      "map": "../assets/cobble_gray.png",
+      "metres": 3
+    },
+    "soda-roof-slate": {
+      "base": "scale",
+      "color": "#7e8894",
+      "metres": 2
+    },
+    "soda-roof-terra": {
+      "base": "scale",
+      "map": "../assets/roof_terracotta.png",
+      "metres": 2
+    },
+    "soda-stone": {
+      "base": "ashlar",
+      "map": "../assets/wall_stone_pale.png",
+      "metres": 4
+    },
+    "soda-wall": {
+      "base": "plaster",
+      "map": "../assets/wall_stone_pale.png",
+      "metres": 3
+    },
+    "soda-wall-cream": {
+      "base": "plaster",
+      "color": "#f3e6cf",
+      "metres": 3
+    }
+  },
+  "name": "起始之鎮・中央大道",
+  "perimeter": {
+    "height": 4.6,
+    "x": 21.5
+  },
+  "props": [
+    {
+      "position": [
+        7,
+        -6
+      ],
+      "type": "noticeboard"
+    },
+    {
+      "position": [
+        -7,
+        -14
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        7,
+        -26
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -7,
+        -38
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        7,
+        -50
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -7,
+        -62
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        7,
+        -74
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -7,
+        -86
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        7,
+        -98
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -7,
+        -110
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        7.2,
+        -32
+      ],
+      "type": "stall"
+    },
+    {
+      "position": [
+        -7.2,
+        -56
+      ],
+      "type": "stall"
+    },
+    {
+      "position": [
+        7.4,
+        -70
+      ],
+      "type": "cart"
+    },
+    {
+      "position": [
+        -6.8,
+        -120
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        6.8,
+        -120
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        -6.8,
+        -124
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        6.8,
+        -124
+      ],
+      "type": "planter"
+    }
+  ],
+  "schema": 1,
+  "spawn": {
+    "position": [
+      0,
+      -2
+    ],
+    "yaw": 0
+  },
+  "street": {
+    "centre": [
+      0,
+      -64
+    ],
+    "length": 128,
+    "road": 11,
+    "sidewalk": 3,
+    "zone": 44
+  },
+  "terrace": {
+    "centre": [
+      0,
+      -133
+    ],
+    "size": [
+      44,
+      11
+    ]
+  },
+  "unit": "metre"
+}

@@ -69,6 +69,25 @@
         "zone": {
           "type": "number",
           "description": "整塊地的寬度"
+        },
+        "materials": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "街道材質代號，可用內建或頂層 materials 自訂的；沒填的用預設",
+          "properties": {
+            "road": {
+              "type": "string",
+              "description": "車道，預設 setts"
+            },
+            "sidewalk": {
+              "type": "string",
+              "description": "人行道，預設 ashlar"
+            },
+            "ground": {
+              "type": "string",
+              "description": "人行道外側與房屋之間（含小巷）的地面，預設 grass"
+            }
+          }
         }
       },
       "required": [

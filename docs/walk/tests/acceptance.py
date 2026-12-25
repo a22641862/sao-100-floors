@@ -52,6 +52,12 @@ with sync_playwright() as p:
     src['buildings'][0]['position'] = src['buildings'][1]['position']; ready(g); check('重疊的資料會擋下並指名', '重疊' in g.inner_text('#errorText'), g.inner_text('#errorText')[:60]); g.close()
     g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=_template'); check('空白範本可載入', g.evaluate('!!window.__walk'), g.inner_text('#errorText')); g.close()
 
+    # 街道材質
+    src = json.loads((ROOT / 'layouts/dawnbell-row.json').read_text('utf-8')); src['materials'] = {'t-road': {'base': 'rubble', 'map': '../assets/cobble_gray.png', 'metres': 3}}; src['street']['materials'] = {'road': 't-road', 'ground': 'planks'}
+    g = b.new_page(viewport={'width': 640, 'height': 360}); g.route('**/layouts/dawnbell-row.json', lambda rt: rt.fulfill(body=json.dumps(src), content_type='application/json')); ready(g)
+    names = "window.__walk&&__walk.W.group.children.map(m=>m.name)"; r = g.evaluate(names); check('street.materials 換路面會生效', bool(r) and 't-road' in r and 'setts' not in r, g.inner_text('#errorText'))
+    src['street']['materials'] = {'road': 'nope'}; ready(g); check('街道材質代號打錯會指名', 'street.materials.road' in g.inner_text('#errorText'), g.inner_text('#errorText')); g.close()
+
     # glTF 模型
     g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=_model-test'); rep = g.evaluate('window.__walk&&__walk.report')
     check('模型載入，缺檔用佔位並指名', bool(rep) and len(rep['missing']) == 1 and 'gate-missing' in rep['missing'][0] and 'not-made-yet' in g.inner_text('#report'), rep or g.inner_text('#errorText')); check('模型尺寸與資料相符', not rep['notes'], rep['notes'] or '')
