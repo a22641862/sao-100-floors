@@ -1,0 +1,708 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "可走街區 layout",
+  "description": "單位公尺；x 向東、z 向南；角度為度。",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$comment": {
+      "type": "string"
+    },
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "canon": {
+      "type": "boolean"
+    },
+    "unit": {
+      "const": "metre"
+    },
+    "spawn": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "yaw": {
+          "type": "number",
+          "description": "0 看向 -z"
+        }
+      },
+      "required": [
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "street": {
+      "type": "object",
+      "properties": {
+        "centre": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "length": {
+          "type": "number"
+        },
+        "road": {
+          "type": "number"
+        },
+        "sidewalk": {
+          "type": "number"
+        },
+        "zone": {
+          "type": "number",
+          "description": "整塊地的寬度"
+        }
+      },
+      "required": [
+        "centre",
+        "length",
+        "road",
+        "sidewalk",
+        "zone"
+      ],
+      "additionalProperties": false
+    },
+    "terrace": {
+      "type": "object",
+      "properties": {
+        "centre": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "centre",
+        "size"
+      ],
+      "additionalProperties": false
+    },
+    "perimeter": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "height",
+        "x"
+      ],
+      "additionalProperties": false
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "enum": [
+              "setts",
+              "ashlar",
+              "rubble",
+              "plaster",
+              "timber",
+              "planks",
+              "scale",
+              "grass",
+              "cloth",
+              "paper",
+              "gloss",
+              "metal",
+              "brass"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "map": {
+            "type": "string",
+            "description": "貼圖路徑，相對於 layout 檔"
+          },
+          "normalMap": {
+            "type": "string"
+          },
+          "metres": {
+            "type": "number",
+            "description": "貼圖一格代表幾公尺"
+          },
+          "roughness": {
+            "type": "number"
+          },
+          "metalness": {
+            "type": "number"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "唯一代號"
+          },
+          "name": {
+            "type": "string"
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "佔地中心 [x, z]，公尺"
+          },
+          "rotation": {
+            "type": "number",
+            "description": "度；0 正面朝 +z，90 朝 +x，-90 朝 -x"
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[面寬, 進深]，公尺"
+          },
+          "storeys": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "storeyHeight": {
+            "type": "number",
+            "minimum": 3
+          },
+          "upperHeight": {
+            "type": "number"
+          },
+          "jetty": {
+            "type": "number",
+            "description": "二樓外挑，公尺"
+          },
+          "materials": {
+            "type": "object",
+            "properties": {
+              "ground": {
+                "type": "string"
+              },
+              "upper": {
+                "type": "string"
+              },
+              "roof": {
+                "type": "string"
+              },
+              "floor": {
+                "type": "string"
+              },
+              "frame": {
+                "enum": [
+                  "timber",
+                  "stone"
+                ],
+                "description": "樓上立面做法：木構或石構"
+              }
+            },
+            "required": [
+              "ground",
+              "upper",
+              "frame",
+              "roof"
+            ],
+            "additionalProperties": false,
+            "description": "材質代號：內建 setts ashlar rubble plaster timber planks scale grass cloth paper gloss metal brass，或頂層 materials 自訂的代號"
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "wall": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "ground": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "roof": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "door": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "shutter": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "interior": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "floor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "description": "乘在材質上的色調"
+          },
+          "pattern": {
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "description": "木構斜撐樣式"
+          },
+          "roof": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "gable",
+                  "eaves",
+                  "stepped"
+                ]
+              },
+              "pitch": {
+                "type": "number",
+                "minimum": 15,
+                "maximum": 65
+              },
+              "dormers": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "door": {
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "number",
+                "description": "離正面中心，公尺"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.9
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "shopWindows": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "一樓臨街窗的中心位置，寬 1.7"
+          },
+          "backWindows": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "enterable": {
+            "type": "boolean"
+          },
+          "furniture": {
+            "type": "string",
+            "description": "furnitureSets 的鍵"
+          },
+          "sign": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "icon": {
+                "enum": [
+                  "lamp",
+                  "bread",
+                  "anvil",
+                  "leaf",
+                  "compass",
+                  "mug",
+                  "pack",
+                  "needle",
+                  "book",
+                  "scroll"
+                ]
+              },
+              "offset": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "awning": {
+            "type": "object",
+            "properties": {
+              "offset": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "required": [
+              "offset",
+              "width",
+              "color"
+            ],
+            "additionalProperties": false
+          },
+          "note": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "label": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "description": "互動文字；at 為室內比例座標 -1~1"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "position",
+          "size",
+          "storeys",
+          "storeyHeight",
+          "materials",
+          "roof"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "table",
+              "bench",
+              "stool",
+              "chair",
+              "counter",
+              "shelf",
+              "barrel",
+              "crate",
+              "sack",
+              "basket",
+              "bed",
+              "rug",
+              "hearth",
+              "oven",
+              "forge",
+              "anvil",
+              "toolrack",
+              "desk",
+              "mapwall",
+              "herbs",
+              "cauldron",
+              "mannequin",
+              "bolts",
+              "lectern",
+              "noticeboard",
+              "chandelier",
+              "lantern",
+              "post",
+              "streetlamp",
+              "stall",
+              "planter",
+              "cart",
+              "well",
+              "bell"
+            ]
+          },
+          "yaw": {
+            "type": "number",
+            "description": "度"
+          },
+          "w": {
+            "type": "number"
+          },
+          "d": {
+            "type": "number"
+          },
+          "h": {
+            "type": "number"
+          },
+          "s": {
+            "type": "number"
+          },
+          "rows": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "number"
+          },
+          "goods": {
+            "enum": [
+              "books",
+              "cloth",
+              "bread"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "back": {},
+          "set": {
+            "type": "boolean"
+          },
+          "tree": {
+            "type": "integer"
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "type",
+          "position"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bunting": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "bell": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "furnitureSets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "table",
+                    "bench",
+                    "stool",
+                    "chair",
+                    "counter",
+                    "shelf",
+                    "barrel",
+                    "crate",
+                    "sack",
+                    "basket",
+                    "bed",
+                    "rug",
+                    "hearth",
+                    "oven",
+                    "forge",
+                    "anvil",
+                    "toolrack",
+                    "desk",
+                    "mapwall",
+                    "herbs",
+                    "cauldron",
+                    "mannequin",
+                    "bolts",
+                    "lectern",
+                    "noticeboard",
+                    "chandelier",
+                    "lantern",
+                    "post",
+                    "streetlamp",
+                    "stall",
+                    "planter",
+                    "cart",
+                    "well",
+                    "bell"
+                  ]
+                },
+                "yaw": {
+                  "type": "number",
+                  "description": "度"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "d": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                },
+                "s": {
+                  "type": "number"
+                },
+                "rows": {
+                  "type": "integer"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "goods": {
+                  "enum": [
+                    "books",
+                    "cloth",
+                    "bread"
+                  ]
+                },
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "back": {},
+                "set": {
+                  "type": "boolean"
+                },
+                "tree": {
+                  "type": "integer"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "室內比例座標：-1~1，z=1 是臨街面"
+                },
+                "dx": {
+                  "type": "number"
+                },
+                "dz": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "type",
+                "at"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "unit",
+    "spawn",
+    "street",
+    "buildings"
+  ],
+  "additionalProperties": false
+}

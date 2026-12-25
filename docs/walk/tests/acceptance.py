@@ -1,0 +1,58 @@
+"""驗收測試：python3 docs/walk/tests/acceptance.py（需要 playwright 與 Chrome／Chromium）"""
+import functools, http.server, json, os, pathlib, shutil, threading
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=str(ROOT)))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+URL = f'http://127.0.0.1:{srv.server_port}/?test=1'
+fails = []
+def check(name, ok, info=''):
+    print(('PASS ' if ok else 'FAIL ') + name, info); fails.extend([] if ok else [name])
+def ready(page, url=URL):
+    page.goto(url); page.wait_for_function("window.__walk||!document.getElementById('error').hidden", timeout=240000)
+
+DOORS = """()=>{const {P,W,I,L,step}=__walk,out=[];I.poll=()=>{};
+for(const b of L.buildings){const a=b.rotation*Math.PI/180,s=Math.sin(a),c=Math.cos(a),o=b.door.offset,at=(x,z)=>({x:b.position[0]+x*c+z*s,z:b.position[1]-x*s+z*c}),d=b.size[1]/2;
+ const door=W.doors.find(q=>Math.hypot(q.x-at(o,d).x,q.z-at(o,d).z)<.5);
+ P.p=at(o,d+4);P.v={x:0,z:0};I.mx=I.mz=0;for(let i=0;i<60;i++)step(1/30);const shut=door.open;
+ P.yaw=a;I.mz=-1;let peak=0;for(let i=0;i<50;i++){step(1/30);peak=Math.max(peak,door.open)}const inside=W.roomAt(P.p.x,P.p.z)?.id===b.id;
+ I.mz=1;for(let i=0;i<70;i++)step(1/30);const outside=!W.roomAt(P.p.x,P.p.z);out.push({id:b.id,ok:shut<.05&&peak>.9&&inside&&outside,shut,peak,inside,outside})}I.mz=0;return out}"""
+WALLS = """()=>{const {P,W,I,step}=__walk,bad=[];let rnd=7;const r=()=>(rnd=(rnd*16807)%2147483647)/2147483647;I.poll=()=>{};I.sprint=true;P.view='third';let n=0,cam=0;const C=__walk.cam.position;
+const inside=(c,x,y,z,m)=>{const dx=x-c.x,dz=z-c.z;return c.on&&y>c.y0+m&&y<c.y1-m&&Math.abs(dx*c.cos-dz*c.sin)<c.hx-m&&Math.abs(dx*c.sin+dz*c.cos)<c.hz-m};
+const cs=W.colliders.list;for(let t=0;t<14000;t++){if(t%45===0){P.yaw=r()*6.283;P.pitch=r()*1.6-1.1;I.mz=-1;I.mx=r()*2-1;P.dist=2+r()*5}if(t%700===0){const b=__walk.L.buildings[(r()*__walk.L.buildings.length)|0];const a=b.rotation*Math.PI/180;P.p={x:b.position[0]+Math.sin(a)*(b.size[1]/2+2),z:b.position[1]+Math.cos(a)*(b.size[1]/2+2)};W.colliders.resolve(P.p,.3,.3,1.7)}
+step(1/30);n++;for(const c of cs){if(W.doors.some(d=>d.col===c))continue;if(inside(c,P.p.x,P.y+1,P.p.z,.02))bad.push(['body',t,P.p.x,P.p.z]);if(!c.noCam&&inside(c,C.x,C.y,C.z,.0))cam++}}
+I.sprint=false;I.mx=I.mz=0;return{n,body:bad.length,cam,first:bad[0]}}"""
+SPEED = """()=>{const {P,I,step}=__walk;I.poll=()=>{};const o={};for(const [k,run,sp] of [['walk',0,0],['run',1,0],['sprint',0,1]]){P.p={x:0,z:-4};P.v={x:0,z:0};P.yaw=0;I.mz=-1;I.mx=0;I.run=!!run;I.sprint=!!sp;for(let i=0;i<60;i++)step(1/60);o[k]=+P.speed.toFixed(2)}I.mz=0;I.run=I.sprint=false;return o}"""
+
+exe = next((p for p in map(shutil.which, ['google-chrome', 'chromium', 'chromium-browser']) if p), None)
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=exe, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    g = b.new_page(viewport={'width': 640, 'height': 360}); errs = []
+    g.on('pageerror', lambda e: errs.append(str(e))); g.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    ready(g); check('頁面載入無錯誤', not errs, errs or '')
+    r = g.evaluate(SPEED); check('速度 4／7／10 m/s', r == {'walk': 4, 'run': 7, 'sprint': 10}, r)
+    r = g.evaluate(DOORS); check(f'{len(r)} 棟都能進出、門自動開關', all(x['ok'] for x in r), [x for x in r if not x['ok']] or '')
+    r = g.evaluate(WALLS); check('衝刺亂走不穿牆', r['body'] == 0, r); check('第三人稱相機不穿牆', r['cam'] == 0, r['cam'])
+    r = g.evaluate("""()=>{const {P,step,I}=__walk;I.poll=()=>{};P.p={x:0,z:-60};P.yaw=0;P.pitch=0;P.view='first';P.dist=3.6;for(let i=0;i<60;i++)step(1/60);const a=P.boom;I.toggle=true;let prev=a,jump=0;for(let i=0;i<90;i++){step(1/60);jump=Math.max(jump,Math.abs(P.boom-prev));prev=P.boom}return{first:a,third:P.boom,jump}}""")
+    check('人稱切換連續不跳動', r['first'] < .02 and r['third'] > 3.3 and r['jump'] < .5, r)
+
+    # 只改資料：把一棟往街外移 1.5 m，外觀與碰撞都要跟著動
+    src = json.loads((ROOT / 'layouts/dawnbell-row.json').read_text('utf-8')); old = src['buildings'][0]['position'][0]; src['buildings'][0]['position'][0] = old - 1.5
+    g.route('**/layouts/dawnbell-row.json', lambda rt: rt.fulfill(body=json.dumps(src), content_type='application/json')); ready(g)
+    r = g.evaluate("()=>{const f=__walk.W.roomAt(%f,-16);const d=__walk.W.doors[0];return{door:d.x,room:!!f}}" % (old - 1.5)); check('改 JSON 的建築位置會生效', abs(r['door'] - (old - 1.5 + src['buildings'][0]['size'][1] / 2 - .13)) < .01 and r['room'], r)
+    src['buildings'][0]['position'] = src['buildings'][1]['position']; ready(g); check('重疊的資料會擋下並指名', '重疊' in g.inner_text('#errorText'), g.inner_text('#errorText')[:60]); g.close()
+    g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=_template'); check('空白範本可載入', g.evaluate('!!window.__walk'), g.inner_text('#errorText')); g.close()
+
+    # 手機：真的送觸控事件
+    c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, device_scale_factor=1); g = c.new_page(); ready(g); g.tap('#go')
+    cdp = c.new_cdp_session(g); T = lambda t, pts: (cdp.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [{'x': x, 'y': y, 'id': i} for i, (x, y) in enumerate(pts)]}), g.wait_for_timeout(200))  # 觸控移動要等下一格才派送
+    q = g.evaluate("(()=>{const r=stick.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]})()"); st = "(()=>{const {I,P,step}=__walk;for(let i=0;i<30;i++)step(1/60);return{mz:I.mz,run:I.run,sprint:I.sprint,yaw:P.yaw,z:P.p.z,view:P.view,speed:P.speed}})()"
+    T('touchStart', [q]); T('touchMove', [(q[0], q[1] - 28)]); a = g.evaluate(st); T('touchMove', [(q[0], q[1] - 70)]); f = g.evaluate(st); check('搖桿走路、推滿奔跑', a['mz'] < -.3 and not a['run'] and f['run'] and f['speed'] > 6.5, [a['speed'], f['speed']])
+    T('touchStart', [(q[0], q[1] - 70), (300, 300)]); T('touchMove', [(q[0], q[1] - 70), (240, 300)]); m = g.evaluate(st); check('邊走邊滑動轉視角', abs(m['yaw'] - f['yaw']) > .2 and m['speed'] > 1, m['yaw']); T('touchEnd', [])
+    r = g.evaluate(st); check('放開搖桿會停', r['mz'] == 0 and r['speed'] < .1, r['speed']); g.tap('#bView'); r = g.evaluate(st); check('按鈕切換人稱', r['view'] == 'third'); g.tap('#bSprint'); check('按鈕衝刺', g.evaluate(st)['sprint'])
+    r = g.evaluate("['bView','bUse','bSprint','stick'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return r.x>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&r.width>=44&&r.height>=44})"); check('按鈕都在畫面內且夠大', all(r), r)
+    b.close()
+print('\n全部通過' if not fails else '\n未通過：' + '、'.join(fails)); raise SystemExit(bool(fails))

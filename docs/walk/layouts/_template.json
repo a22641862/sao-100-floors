@@ -1,0 +1,39 @@
+{
+  "$schema": "../layout.schema.json",
+  "schema": 1,
+  "id": "_template",
+  "name": "空白範本",
+  "unit": "metre",
+  "spawn": { "position": [0, -2], "yaw": 0 },
+  "street": { "centre": [0, -20], "length": 44, "road": 9, "sidewalk": 2.2, "zone": 44 },
+  "perimeter": { "height": 4.6, "x": 21.5 },
+  "terrace": { "centre": [0, -47], "size": [44, 11] },
+  "materials": {
+    "my-wall": { "base": "plaster", "color": "#d8d2c4", "metres": 3 }
+  },
+  "buildings": [
+    {
+      "id": "house-01",
+      "name": "範例屋",
+      "position": [-12, -16],
+      "rotation": 90,
+      "size": [12, 10],
+      "storeys": 2,
+      "storeyHeight": 3.3,
+      "materials": { "ground": "rubble", "upper": "my-wall", "frame": "timber", "roof": "scale" },
+      "roof": { "type": "gable", "pitch": 46 },
+      "door": { "offset": 0, "width": 1.4 },
+      "shopWindows": [-3.5, 3.5],
+      "enterable": true,
+      "furniture": "basic"
+    }
+  ],
+  "furnitureSets": {
+    "basic": { "items": [
+      { "type": "table", "at": [0, -0.2] },
+      { "type": "shelf", "at": [0, -1], "dz": 0.22 },
+      { "type": "chandelier", "at": [0, 0] }
+    ] }
+  },
+  "props": [ { "type": "streetlamp", "position": [-4.75, -8] } ]
+}

@@ -1,0 +1,113 @@
+// layout JSON → 可走的世界。這裡不認得任何一棟特定建築，全部由資料決定。
+import * as THREE from '../vendor/three.module.min.js';
+import { Batch } from './batch.js';
+import { Colliders } from './collision.js';
+import { buildBuilding, hashId } from './building.js';
+import { PIECES, DK, IRON } from './furniture.js';
+import { makeTextures, canvasTexture, rng } from './textures.js';
+import { footprint } from './layout.js';
+
+export const FLOOR_Y = .14;
+const TILE = { setts: 2.2, ashlar: 2.4, rubble: 2.2, plaster: 3.2, timber: 1.2, planks: 1.6, scale: 2.2, grass: 3, cloth: .8, paper: 1, gloss: 1, metal: 1, brass: 1, dark: 1, ember: 1, flame: 1, glow: 1, glass: .5, pane: .5, paneLit: .5, leaf: 1, sign: 1 };
+
+function makeMaterials(custom, mobile, base) {
+  const T = makeTextures(mobile ? 512 : 1024), std = o => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, ...o });
+  const m = {}, rough = { setts: .8, scale: .62, timber: .85, planks: .72 };
+  for (const [k, t] of Object.entries(T)) m[k] = std({ ...t, roughness: rough[k] || .94 });
+  const lattice = lit => canvasTexture(128, 128, (g, w) => { g.fillStyle = lit ? '#e6a758' : '#4d6570'; g.fillRect(0, 0, w, w); for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(255,255,255,${.04 + (i * 37 % 10) / 90})`; g.fillRect((i % 3) * 43, (i / 3 | 0) * 43, 42, 42); } g.strokeStyle = '#23292c'; g.lineWidth = 5; for (let i = -1; i < 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64 + 128, 128); g.moveTo(i * 64 + 128, 0); g.lineTo(i * 64, 128); g.stroke(); } });
+  const a = lattice(false), b = lattice(true); for (const t of [a, b]) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  Object.assign(m, {
+    pane: std({ map: a, roughness: .18, metalness: .35 }), paneLit: std({ map: b, roughness: .3, emissive: 0xffa550, emissiveMap: b, emissiveIntensity: .9 }),
+    glass: std({ color: 0xbfd6d8, roughness: .08, metalness: .1, transparent: true, opacity: .2, depthWrite: false }),
+    paper: std({ color: 0xf0e4c8 }), gloss: std({ roughness: .42 }), metal: std({ roughness: .5, metalness: .65 }), brass: std({ color: 0xc99a4a, roughness: .32, metalness: .85, side: THREE.DoubleSide }), dark: std({ color: 0x120d0a }),
+    ember: std({ color: 0x3a1408, emissive: 0xff4a12, emissiveIntensity: 2.2 }), flame: std({ color: 0xffa040, emissive: 0xff8a2a, emissiveIntensity: 3 }), glow: std({ color: 0xffe2ac, emissive: 0xffbe6a, emissiveIntensity: 2.6 }),
+    leaf: std({ side: THREE.DoubleSide, alphaTest: .5, map: canvasTexture(128, 128, g => { const r = rng(5); for (let i = 0; i < 26; i++) { g.save(); g.translate(18 + r() * 92, 18 + r() * 92); g.rotate(r() * 6.28); const s = 150 + r() * 105 | 0; g.fillStyle = `rgb(${s},${s},${s})`; g.beginPath(); g.ellipse(0, 0, 6, 15, 0, 0, 7); g.fill(); g.restore(); } }) })
+  });
+  m.cloth.side = THREE.DoubleSide;
+  // layout.materials：自訂材質代號，可指向自己的貼圖。
+  const tl = new THREE.TextureLoader(), tile = { ...TILE };
+  for (const [code, d] of Object.entries(custom || {})) {
+    const from = m[d.base || 'plaster']; if (!from) throw new Error(`材質 ${code}：沒有內建材質 ${d.base}`);
+    const n = from.clone(); if (d.color) n.color.set(d.color); if (d.roughness != null) n.roughness = d.roughness; if (d.metalness != null) n.metalness = d.metalness;
+    for (const k of ['map', 'normalMap']) if (d[k]) { const t = tl.load(new URL(d[k], base).href); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (k === 'map') { t.colorSpace = THREE.SRGBColorSpace; if (!d.normalMap) n.normalMap = null; } n[k] = t; }
+    m[code] = n; tile[code] = d.metres || TILE[d.base || 'plaster'];
+  }
+  return { m, tile };
+}
+
+const ICON = {
+  lamp: g => { g.fillRect(-14, -30, 28, 6); g.strokeRect(-18, -22, 36, 44); g.beginPath(); g.ellipse(0, 4, 7, 13, 0, 0, 7); g.fill(); },
+  bread: g => { g.beginPath(); g.ellipse(0, 4, 34, 20, 0, 0, 7); g.stroke(); for (const x of [-14, 0, 14]) { g.beginPath(); g.moveTo(x - 5, 12); g.lineTo(x + 5, -6); g.stroke(); } },
+  anvil: g => { g.beginPath(); g.moveTo(-36, -16); g.lineTo(26, -16); g.lineTo(26, -2); g.lineTo(8, 4); g.lineTo(10, 16); g.lineTo(20, 26); g.lineTo(-20, 26); g.lineTo(-10, 16); g.lineTo(-8, 4); g.closePath(); g.fill(); },
+  leaf: g => { g.beginPath(); g.moveTo(0, 30); g.quadraticCurveTo(-32, 0, 0, -32); g.quadraticCurveTo(32, 0, 0, 30); g.stroke(); g.beginPath(); g.moveTo(0, 34); g.lineTo(0, -16); g.stroke(); },
+  compass: g => { g.beginPath(); g.arc(0, 0, 30, 0, 7); g.stroke(); g.beginPath(); g.moveTo(0, -24); g.lineTo(8, 0); g.lineTo(0, 24); g.lineTo(-8, 0); g.fill(); },
+  mug: g => { g.strokeRect(-22, -22, 32, 46); g.beginPath(); g.arc(12, 0, 13, -1.5, 1.5); g.stroke(); g.fillRect(-22, -22, 32, 12); },
+  pack: g => { g.strokeRect(-24, -12, 48, 38); g.beginPath(); g.arc(0, -12, 18, 3.14, 0); g.stroke(); g.fillRect(-7, 2, 14, 12); },
+  needle: g => { g.beginPath(); g.moveTo(-24, 28); g.lineTo(22, -26); g.stroke(); g.beginPath(); g.moveTo(22, -26); g.quadraticCurveTo(-20, -34, -14, -4); g.quadraticCurveTo(-4, 24, 28, 18); g.stroke(); },
+  book: g => { g.beginPath(); g.moveTo(0, 22); g.lineTo(-34, 14); g.lineTo(-34, -22); g.lineTo(0, -14); g.lineTo(34, -22); g.lineTo(34, 14); g.closePath(); g.moveTo(0, -14); g.lineTo(0, 22); g.stroke(); },
+  scroll: g => { g.strokeRect(-20, -26, 40, 52); for (const y of [-12, 0, 12]) g.fillRect(-12, y - 2, 24, 4); }
+};
+
+export function buildWorld(L, { mobile, base }) {
+  const group = new THREE.Group(), { m: mats, tile } = makeMaterials(L.materials, mobile, base), b = new Batch(tile), colliders = new Colliders(), lights = [], interact = [], signs = [], doors = [];
+  const v = new THREE.Vector3();
+  const leaves = (x, y, z, rad, n, flat, color, colors) => { const r = rng(hashId([x, y, z, n].join())); for (let i = 0; i < n; i++) { const a = r() * 6.283, e = Math.acos(2 * r() - 1), q = rad * (.55 + .45 * r()), nx = Math.sin(e) * Math.cos(a), ny = Math.cos(e), nz = Math.sin(e) * Math.sin(a), s = flat ? .24 : .3 + rad * .2; const px = x + nx * q, py = y + ny * (flat || q), pz = z + nz * (flat || q), c = color && r() < .4 ? color : colors[r() * colors.length | 0]; b.at(px, py, pz, r() * 6.28, r() * 2 - 1, 0, () => b.poly('leaf', [[-s / 2, -s / 2, 0], [s / 2, -s / 2, 0], [s / 2, s / 2, 0], [-s / 2, s / 2, 0]], c, [[0, 0], [1, 0], [1, 1], [0, 1]])); } };
+  const GREEN = [0x6f8a44, 0x86984e, 0x587542];
+  const kit = (B, solid, world, yaw, R, room) => {
+    const K = { b: B, r: R, bush: (x, y, z, r, n, flat, col) => leaves(x, y, z, r, n, flat, col, GREEN),
+      at: (x, z, a) => Object.assign(Object.create(K), {
+        solid: (w, h, d) => solid(x, z, w, d, FLOOR_Y, FLOOR_Y + h, a).noCam = h < 2.4,
+        solidAt: (lx, lz, w, h, d) => solid(x + lx * Math.cos(a) + lz * Math.sin(a), z - lx * Math.sin(a) + lz * Math.cos(a), w, d, FLOOR_Y, FLOOR_Y + h, a) }),
+      light: (x, y, z, color, power, fire) => { v.set(x, y, z).applyMatrix4(B.m); lights.push({ x: v.x, y: v.y, z: v.z, color, power, fire, room }); },
+      lamp: (x, y, z) => { B.box('metal', x, y + .2, z, .24, .04, .24, IRON); B.lathe('metal', x, y + .22, z, [[.15, 0], [.03, .13], [0, .13]], 4, IRON); B.box('metal', x, y - .19, z, .22, .04, .22, IRON); B.lathe('glow', x, y - .16, z, [[0, 0], [.055, .04], [.05, .17], [0, .24]], 8); for (const p of [-.1, .1]) for (const q of [-.1, .1]) B.box('metal', x + p, y, z + q, .018, .38, .018, IRON); B.box('glass', x, y, z, .2, .36, .2); },
+      tree: s => { const r = rng(s * 99), h = 2.3 + r() * .6, A = [[0xd99a3e, 0xc9803a, 0xe0b04e], [0x86984e, 0x9aa858, 0x6f8a44], [0xb8623e, 0xd08a48, 0xa8503c]][s % 3]; B.lathe('timber', 0, .55, 0, [[.17, 0], [.12, .5], [.09, h], [.03, h + .9]], 8, DK); for (let i = 0; i < 5; i++) { const a = i * 1.257 + r(), q = .75 + r() * .35, x = Math.cos(a) * q, z = Math.sin(a) * q, y = h + .4 + r() * .8; B.at(Math.cos(a) * q / 2, (h + y) / 2 + .1, Math.sin(a) * q / 2, -a, 0, Math.atan2(y - h + .4, q) - Math.PI / 2, () => B.cyl('timber', 0, -.6, 0, .04, 1.1, 5, DK)); leaves(x, y, z, .95, mobile ? 80 : 130, 0, 0, A); } leaves(0, h + 1.5, 0, 1.05, mobile ? 90 : 150, 0, 0, A); }
+    }; return K;
+  };
+  const ctx = { b, kit, colliders, doors, signs, interact, floorY: FLOOR_Y };
+  for (const d of L.buildings) buildBuilding(ctx, d, L.furnitureSets?.[d.furniture]);
+
+  // ---- 地面 ----
+  const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk;
+  b.box('setts', sx, -.1, sz, S.road, .2, S.length); b.box('rubble', sx, -15.3, sz, S.zone, 30, S.length, 0xb0a8a4);
+  for (const q of [-1, 1]) { b.box('ashlar', sx + q * (hr + .13), .02, sz, .26, .26, S.length, 0xd8cec8); b.box('ashlar', sx + q * (hr + .26 + (S.sidewalk - .26) / 2), .01, sz, S.sidewalk - .26, .25, S.length, 0xb9b0ac); b.box('grass', sx + q * (e + (hz - e) / 2), .0, sz, hz - e, .26, S.length); }
+  const block = (x, z, w, h, d, y = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: 0, y0: y, y1: y + h });
+  if (L.perimeter) { const h = L.perimeter.height, px = L.perimeter.x; for (const q of [-1, 1]) { const x = sx + q * px; b.box('rubble', x, h / 2, sz, .9, h, S.length, 0xe6dcd6, .6); b.box('ashlar', x, h + .08, sz, 1.15, .18, S.length); for (let z = z0 + 1; z < z1; z += 2.2) b.box('ashlar', x, h + .55, z, .8, .8, 1.2, 0xeee2dc); block(x, sz, .9, h + 1, S.length); }
+    // 南門：圓拱、封閉的木門
+    const G = z1 + .6, r = 2.5, sp = 2.6, top = 8; for (const q of [-1, 1]) { b.box('rubble', sx + q * (r + (hz - r) / 2), h / 2, G, hz - r, h, 1.4, 0xe6dcd6, .6); b.box('ashlar', sx + q * (r + 1), top / 2, G, 2, top, 2, W0, .65); b.lathe('scale', sx + q * (r + 1), top, G, [[1.75, 0], [.9, 1.1], [0, 3.2]], 4); }
+    for (let i = 0; i < 20; i++) { const x0 = -r + i * r / 10, y = sp + Math.sqrt(Math.max(0, r * r - (x0 + r / 20) ** 2)); b.box('ashlar', sx + x0 + r / 20, (y + top - .8) / 2, G, r / 10, top - .8 - y, 1.3); } for (let i = 0; i < 15; i++) { const a = (i - 7) * .21; b.at(sx + Math.sin(a) * (r + .2), sp + Math.cos(a) * (r + .2), G - .66, 0, 0, -a, () => b.box('ashlar', 0, 0, 0, .5, .5, .2, i % 2 ? 0xffeedd : 0xdccfca)); }
+    b.box('planks', sx, 2.6, G + .1, r * 2, 5.2, .2, 0x8a7a68); for (const y of [.7, 2.2, 3.7]) b.box('metal', sx, y, G - .03, r * 2, .16, .06, IRON); for (let x = -2; x <= 2; x++) for (const y of [.7, 2.2, 3.7]) b.lathe('metal', sx + x, y, G - .1, [[0, -.05], [.06, 0], [0, .05]], 6, IRON); block(sx, G, S.zone, 8, 1.4); }
+  let tz0 = z0; if (L.terrace) { const [tx, tz] = L.terrace.centre, [tw, td] = L.terrace.size; tz0 = tz - td / 2; b.box('ashlar', tx, .0, tz, tw, .28, td, 0xd0c6c0); b.box('rubble', tx, -15.2, tz, tw, 30, td, 0xb0a8a4);
+    const rail = (x, z, w, d) => { const along = w > d, len = along ? w : d, n = Math.round(len / .55); b.box('ashlar', x, .25, z, w, .24, d, 0xffffff, .7); b.box('ashlar', x, 1.08, z, w + .1, .14, d + .1); for (let i = 0; i <= n; i++) { const t = -len / 2 + i * len / n, X = along ? x + t : x, Z = along ? z : z + t; if (i % 8 === 0) b.box('ashlar', X, .72, Z, .46, 1.16, .46, 0xfff4ea); else b.lathe('ashlar', X, .37, Z, [[.1, 0], [.055, .12], [.11, .34], [.06, .54], [.1, .64]], 7); } block(x, z, w, 1.2, d); colliders.list.at(-1).noCam = true; };
+    rail(tx, tz0 + .3, tw, .32); for (const q of [-1, 1]) rail(tx + q * (tw / 2 - .2), tz, .32, td); }
+  const K0 = r => kit(b, (x, z, w, d, y0, y1, a = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: a, y0, y1 }), (x, z) => [x, z], 0, r, 'street');
+  const onRoad = (x, z) => Math.abs(x - sx) < hr && z > z0 && z < z1, terr = L.terrace, heightAt = (x, z) => onRoad(x, z) && !(terr && z < terr.centre[1] + terr.size[1] / 2) ? 0 : FLOOR_Y;
+  for (const p of L.props || []) { if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z))); b.at(x, heightAt(x, z), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
+  for (const [z, y] of L.bunting || []) { const n = 22, X = i => sx - e + i * 2 * e / n, Y = i => y - 1.1 * (1 - ((i / n) * 2 - 1) ** 2); for (let i = 0; i < n; i++) { const dx = X(i + 1) - X(i), dy = Y(i + 1) - Y(i); b.at((X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2, z, 0, 0, Math.atan2(dy, dx), () => { b.box('cloth', 0, 0, 0, Math.hypot(dx, dy), .02, .02, 0xd8c8a0); b.poly('cloth', [[-.2, -.01, 0], [0, -.42, 0], [.2, -.01, 0]], [0x3f7a78, 0xe9dfc8, 0xb8573f, 0xc9a55a][i % 4]); }); } }
+
+  // ---- 招牌圖集 ----
+  const rows = Math.max(1, Math.ceil(signs.length / 2));
+  mats.sign = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, map: canvasTexture(1024, rows * 256, g => signs.forEach((s, i) => { const x = (i % 2) * 512, y = (i / 2 | 0) * 256; g.fillStyle = '#33524e'; g.fillRect(x, y, 512, 256); g.strokeStyle = '#d8b46a'; g.lineWidth = 8; g.strokeRect(x + 14, y + 14, 484, 228); g.save(); g.translate(x + 256, y + 88); g.scale(1.55, 1.55); g.fillStyle = g.strokeStyle = '#f0ddb0'; g.lineWidth = 5; g.lineCap = g.lineJoin = 'round'; ICON[s.d.sign.icon]?.(g); g.restore(); g.fillStyle = '#f0ddb0'; g.font = '600 56px "Noto Serif TC","Songti TC","Noto Serif CJK TC","PMingLiU",serif'; g.textAlign = 'center'; g.fillText(s.d.sign.text, x + 256, y + 212, 450); })) });
+  signs.forEach((s, i) => { const u = (i % 2) * .5, w = 1 - ((i / 2 | 0) + 1) / rows, h = 1 / rows; for (const q of [-1, 1]) { const p = s.at(q); b.at(p[0], p[1], p[2], s.yaw + q * Math.PI / 2, 0, 0, () => b.poly('sign', [[-.52, -.29, 0], [.52, -.29, 0], [.52, .29, 0], [-.52, .29, 0]], 0xffffff, [[u, w], [u + .5, w], [u + .5, w + h], [u, w + h]])); } });
+  b.build(mats, group);
+
+  // ---- 自動門：雙扇、向內開 ----
+  for (const d of doors) {
+    d.leaves = []; const lw = d.w / 2 - .035;
+    for (const q of [-1, 1]) { const D = new Batch(tile), g = new THREE.Group(), c = Math.cos(d.yaw), s = Math.sin(d.yaw), ox = q * (d.w / 2 - .03), off = -q * lw / 2; D.box('planks', off, d.h / 2, 0, lw, d.h - .03, .06, d.color); for (const y of [.4, 1.65]) D.box('metal', off - q * -.04, y, .035, lw * .8, .07, .02, IRON); for (const y of [.12, 1.05, 2]) D.box('timber', off, y, .035, lw, .12, .025, d.color); D.lathe('brass', off * 1.75, 1.02, .07, [[0, -.035], [.035, 0], [0, .035]], 8); D.build(mats, g); g.position.set(d.x + ox * c, d.y, d.z - ox * s); g.rotation.y = d.yaw; group.add(g); d.leaves.push([g, -q]); }
+    d.col = colliders.add({ x: d.x, z: d.z, hx: d.w / 2, hz: .06, yaw: d.yaw, y0: d.y, y1: d.y + d.h });
+  }
+  if (L.bell) interact.push({ p: L.bell.position, text: L.bell.text, label: '敲鐘', bell: true });
+  const prints = L.buildings.map(d => ({ id: d.id, name: d.name, f: footprint(d) }));
+  const roomAt = (x, z) => prints.find(({ f }) => { const dx = x - f.x, dz = z - f.z, c = Math.cos(f.yaw), s = Math.sin(f.yaw); return Math.abs(dx * c - dz * s) < f.hx && Math.abs(dx * s + dz * c) < f.hz; });
+  // 世界邊界，任何資料漏洞都不會讓人掉出去
+  const bounds = { x0: sx - hz + .5, x1: sx + hz - .5, z0: tz0 + .5, z1: z1 };
+  return { group, colliders, doors, lights, interact, heightAt, roomAt, bounds };
+}
+const W0 = 0xffffff;
+
+export function updateDoors(doors, p, dt, cfg) {
+  for (const d of doors) {
+    const near = Math.hypot(p.x - d.x, p.z - d.z) < cfg.trigger; d.open += ((near ? 1 : 0) - d.open) * (1 - Math.exp(-cfg.speed * dt)); if (Math.abs((near ? 1 : 0) - d.open) < .002) d.open = near ? 1 : 0;
+    d.col.on = d.open < .55; for (const [g, s] of d.leaves) g.rotation.y = d.yaw + s * d.open * cfg.angle;
+  }
+}
