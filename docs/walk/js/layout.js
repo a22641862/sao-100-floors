@@ -1,3 +1,4 @@
+import { rect, hits, footRect } from './ground.js';
 // layout JSON 的讀取與檢查。資料有錯就明講是哪一棟、哪個欄位。
 export function footprint(b) { return { x: b.position[0], z: b.position[1], hx: b.size[0] / 2, hz: b.size[1] / 2, yaw: (b.rotation || 0) * Math.PI / 180 }; }
 function corners(f) { const c = Math.cos(f.yaw), s = Math.sin(f.yaw); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * f.hx, z = b * f.hz; return [f.x + x * c + z * s, f.z - x * s + z * c]; }); }
@@ -38,6 +39,13 @@ export function validate(L) {
     if (b.enterable && !b.door) err.push(`${n}：可進入的建築要有 door`);
   }
   for (const [i, p] of (L.props || []).entries()) { const n = `街道物件第 ${i + 1} 個`; if (!num(p.position, 2)) err.push(`${n}：position 要是 [x, z]`); if (!p.type === !p.model) err.push(`${n}：type 與 model 要擇一`); if (p.model) { modelErrors(p.model, n, err); if (p.model.collision === 'boxes') err.push(`${n}：街道物件不支援 boxes，請用 footprint、nodes 或 none`); } }
+  for (const [i, p] of (L.plazas || []).entries()) {
+    const n = `plazas 第 ${i + 1} 座`, pos = (v, m) => num(v, 2) && v.every(q => q > m); if (!num(p.centre, 2) || !pos(p.size, 0)) { err.push(`${n}：要有 centre [x, z] 與 size [寬, 深]`); continue; }
+    if (typeof p.material !== 'string') err.push(`${n}：缺 material（材質代號）`); const r = rect(p.centre, p.size);
+    for (const b of L.buildings || []) if (num(b.position, 2) && num(b.size, 2) && hits(r, footRect(b), .02)) err.push(`${n}：與建築 ${b.id} 重疊，建築要放在廣場外緣`);
+    if (L.terrace && hits(r, rect(L.terrace.centre, L.terrace.size), 1)) err.push(`${n}：與 terrace 重疊，請移動 terrace 或縮小廣場`);
+    if (p.water) { if (!num(p.water.centre, 2) || !pos(p.water.size, 1.5)) { err.push(`${n}：water 要有 centre 與 size，每邊大於 1.5 m`); continue; } const w = rect(p.water.centre, p.water.size); if (w.x0 < r.x0 || w.x1 > r.x1 || w.z0 < r.z0 || w.z1 > r.z1) err.push(`${n}：water 超出廣場範圍`); }
+  }
   if (err.length) return err;
   const F = L.buildings.map(footprint);
   for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) if (overlaps(F[i], F[j])) err.push(`建築 ${L.buildings[i].id} 與 ${L.buildings[j].id} 重疊`);

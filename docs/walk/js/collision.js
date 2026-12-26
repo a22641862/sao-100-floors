@@ -2,8 +2,9 @@
 export class Colliders {
   constructor() { this.list = []; }
   add(c) {
-    c.cos = Math.cos(c.yaw || 0); c.sin = Math.sin(c.yaw || 0);
-    c.r = Math.hypot(c.hx, c.hz); c.on = true;
+    if (c.circle) { c.hx = c.hz = c.r * Math.SQRT1_2; c.noCam = true; } // 圓形：只擋人，hx／hz 是內接方塊
+    const R = c.r; c.cos = Math.cos(c.yaw || 0); c.sin = Math.sin(c.yaw || 0);
+    c.r = c.circle ? R : Math.hypot(c.hx, c.hz); c.on = true;
     this.list.push(c); return c;
   }
   // 把半徑 r 的圓推出所有方塊。
@@ -15,6 +16,7 @@ export class Colliders {
         const dx = p.x - c.x, dz = p.z - c.z;
         const reach = c.r + r;
         if (dx * dx + dz * dz > reach * reach) continue;
+        if (c.circle) { const d = Math.hypot(dx, dz) || 1e-6, ux = d > 1e-5 ? dx / d : 1, uz = d > 1e-5 ? dz / d : 0; if (reach - d < 1e-9) continue; p.x = c.x + ux * reach; p.z = c.z + uz * reach; hit = true; continue; }
         const lx = dx * c.cos - dz * c.sin, lz = dx * c.sin + dz * c.cos;
         const qx = Math.max(-c.hx, Math.min(c.hx, lx)), qz = Math.max(-c.hz, Math.min(c.hz, lz));
         let ex = lx - qx, ez = lz - qz, nx = lx, nz = lz;

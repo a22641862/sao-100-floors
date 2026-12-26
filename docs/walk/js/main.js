@@ -44,7 +44,7 @@ async function boot() {
   const texel = 2 * SR / SM, q = new THREE.Vector3(), basis = new THREE.Matrix4().lookAt(SUN, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), inv = basis.clone().invert();
   let time = 0, frame = 0;
   function step(dt) {
-    time += dt; updateDoors(W.doors, P.p, dt, CONFIG.door); P.update(I, dt, cam); lamps(dt, time); interact(dt); sky.tick(time); sky.group.position.set(cam.position.x, 0, cam.position.z);
+    time += dt; updateDoors(W.doors, P.p, dt, CONFIG.door); P.update(I, dt, cam); lamps(dt, time); interact(dt); sky.tick(time); W.tick(time); sky.group.position.set(cam.position.x, 0, cam.position.z);
     q.set(P.p.x - Math.sin(P.yaw) * 18, 0, P.p.z - Math.cos(P.yaw) * 18).applyMatrix4(inv); q.x = Math.round(q.x / texel) * texel; q.y = Math.round(q.y / texel) * texel; q.applyMatrix4(basis); sun.target.position.copy(q); sun.position.copy(q).addScaledVector(SUN, 80);
   }
   const draw = () => { if (!mobile || frame++ % 2 === 0) renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); };

@@ -31,6 +31,11 @@ let r=go(-6,-16,Math.PI/2,45);o.door=r.m;o.inside=W.roomAt(r.x,r.z)?.id==='gate-
 r=go(4,-16,-Math.PI/2,90);o.solid=W.roomAt(r.x,r.z)?.id!=='gate-solid';r=go(4,-44,-Math.PI/2,90);o.missing=W.roomAt(r.x,r.z)?.id!=='gate-missing'&&r.x>7;
 let q=7;const R=()=>(q=(q*16807)%2147483647)/2147483647,C=__walk.cam.position,ins=(c,x,y,z,m)=>{const dx=x-c.x,dz=z-c.z;return c.on&&y>c.y0+m&&y<c.y1-m&&Math.abs(dx*c.cos-dz*c.sin)<c.hx-m&&Math.abs(dx*c.sin+dz*c.cos)<c.hz-m};
 P.view='third';I.sprint=true;o.body=o.cam=0;for(let t=0;t<6000;t++){if(t%40===0){P.yaw=R()*6.283;P.pitch=R()*1.6-1.1;I.mz=-1;I.mx=R()*2-1}if(t%500===0){P.p={x:0,z:-22}}step(1/30);for(const c of W.colliders.list){if(W.doors.some(d=>d.col===c))continue;if(ins(c,P.p.x,P.y+1,P.p.z,.02))o.body++;if(!c.noCam&&ins(c,C.x,C.y,C.z,0))o.cam++}}I.sprint=false;I.mz=I.mx=0;return o}"""
+PLAZA = """()=>{const {P,W,I,L,step}=__walk;I.poll=()=>{};I.mx=0;I.run=I.sprint=false;P.view='first';const go=(x,z,yaw,n,sp)=>{P.p={x,z};P.v={x:0,z:0};P.yaw=yaw;I.mz=-1;I.sprint=!!sp;for(let i=0;i<n;i++)step(1/30);I.mz=0;I.sprint=false;return{...P.p,y:P.y}},o={},H=Math.PI/2;
+o.enter=go(-8,-30,0,200);o.water=go(5,-60,-H,120,1);o.waterN=go(17,-80,Math.PI,120,1);let m=9;for(let k=0;k<24;k++){const a=k*Math.PI/12,r=go(Math.sin(a)*4.6,-60+Math.cos(a)*4.6,a,50,1);m=Math.min(m,Math.hypot(r.x,r.z+60))}o.fountain=m;
+P.p={x:0,z:-56.6};P.v={x:0,z:0};let far=0,near=9,sum=0,pa=0;for(let i=0;i<420;i++){const a=Math.atan2(P.p.x,P.p.z+60);P.yaw=a+H+.12+Math.PI;I.mz=-1;step(1/30);const b=Math.atan2(P.p.x,P.p.z+60);sum+=Math.atan2(Math.sin(b-a),Math.cos(b-a));near=Math.min(near,Math.hypot(P.p.x,P.p.z+60))}I.mz=0;o.lap=Math.abs(sum)/6.283;o.lapNear=near;
+o.west=go(-20,-60,H,200,1).x;o.corner=go(-26,-45,Math.PI,200,1).z;o.house=go(20,-49,-H,1,0)&&W.heightAt(0,-60);o.terrace=go(-10,-75,0,200,1).z;o.nw=go(-26,-76,0,120,1).z;
+let q=7,body=0,cam=0,out=0;const R=()=>(q=(q*16807)%2147483647)/2147483647,C=__walk.cam.position,ins=(c,x,y,z,e)=>{const dx=x-c.x,dz=z-c.z;return c.on&&y>c.y0+e&&y<c.y1-e&&Math.abs(dx*c.cos-dz*c.sin)<c.hx-e&&Math.abs(dx*c.sin+dz*c.cos)<c.hz-e};P.view='third';for(let t=0;t<9000;t++){if(t%40===0){P.yaw=R()*6.283;P.pitch=R()*1.6-1.1;I.mz=-1;I.mx=R()*2-1;I.sprint=true}if(t%600===0)P.p={x:-10,z:-60};step(1/30);if(P.p.x<-31.5||P.p.x>45||P.p.z>1||P.p.z<-93||(P.p.z>-37&&Math.abs(P.p.x)>21.1))out++;for(const c of W.colliders.list){if(W.doors.some(d=>d.col===c))continue;if(ins(c,P.p.x,P.y+.6,P.p.z,.02))body++;if(!c.noCam&&ins(c,C.x,C.y,C.z,0))cam++}}I.sprint=false;I.mz=I.mx=0;o.body=body;o.cam=cam;o.out=out;return o}"""
 SPEED = """()=>{const {P,I,step}=__walk;I.poll=()=>{};const o={};for(const [k,run,sp] of [['walk',0,0],['run',1,0],['sprint',0,1]]){P.p={x:0,z:-4};P.v={x:0,z:0};P.yaw=0;I.mz=-1;I.mx=0;I.run=!!run;I.sprint=!!sp;for(let i=0;i<60;i++)step(1/60);o[k]=+P.speed.toFixed(2)}I.mz=0;I.run=I.sprint=false;return o}"""
 
 exe = next((p for p in map(shutil.which, ['google-chrome', 'chromium', 'chromium-browser']) if p), None)
@@ -57,6 +62,14 @@ with sync_playwright() as p:
     g = b.new_page(viewport={'width': 640, 'height': 360}); g.route('**/layouts/dawnbell-row.json', lambda rt: rt.fulfill(body=json.dumps(src), content_type='application/json')); ready(g)
     names = "window.__walk&&__walk.W.group.children.map(m=>m.name)"; r = g.evaluate(names); check('street.materials 換路面會生效', bool(r) and 't-road' in r and 'setts' not in r, g.inner_text('#errorText'))
     src['street']['materials'] = {'road': 'nope'}; ready(g); check('街道材質代號打錯會指名', 'street.materials.road' in g.inner_text('#errorText'), g.inner_text('#errorText')); g.close()
+
+    # 廣場、水池、噴泉
+    g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=_plaza-test'); check('廣場測試載入', g.evaluate('!!window.__walk'), g.inner_text('#errorText')); r = g.evaluate(PLAZA)
+    check('可從人行道走上廣場、與路面同高', r['enter']['z'] < -50 and abs(r['enter']['y']) < .01 and r['house'] == 0, r['enter']); check('水池走不進去', r['water']['x'] < 10.75 and r['waterN']['z'] < -68.25, [r['water'], r['waterN']])
+    check('噴泉穿不過，可繞一圈', r['fountain'] > 3.29 and r['lapNear'] > 3.29 and r['lap'] > .95, [r['fountain'], r['lapNear'], r['lap']]); check('廣場外框封閉，平台仍可走到', r['out'] == 0 and r['body'] == 0 and r['west'] > -31.1 and r['corner'] < -37 and r['nw'] > -85.3 and r['terrace'] < -90, r)
+    check('廣場第三人稱相機不穿牆', r['cam'] == 0, r['cam'])
+    src = json.loads((ROOT / 'layouts/_plaza-test.json').read_text('utf-8')); g.route('**/layouts/_plaza-test.json', lambda rt: rt.fulfill(body=json.dumps(src), content_type='application/json'))
+    src['plazas'][0]['water']['centre'] = [27, -60]; ready(g, URL + '&layout=_plaza-test'); check('水池超出廣場會報錯', 'water 超出' in g.inner_text('#errorText')); g.close()
 
     # glTF 模型
     g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=_model-test'); rep = g.evaluate('window.__walk&&__walk.report')

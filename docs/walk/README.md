@@ -58,6 +58,23 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 `ground` 是人行道外側的整片地面，包含房屋之間的小巷；目前不能只換單一條小巷。
 
+### 廣場與水池
+
+```json
+"plazas": [
+  { "centre": [0, -220], "size": [60, 50], "material": "soda-cobble",
+    "water": { "centre": [0, -205], "size": [14, 10] } }
+]
+```
+
+- 廣場與路面齊平，比人行道和建築地板低 0.14 m。壓到街道時，該段路面和人行道會換成廣場鋪面。
+- `water` 是石框水池，`size` 是**含石框**的外緣，必須在廣場內。人走不進去。
+- 草地和圍牆會自動沿「街道＋廣場」的外框延伸，廣場外多留 3 m 草地；緊鄰廣場的建築也會一起圈進來。
+- 建築不能壓在廣場上，要放在外緣。廣場蓋到 `terrace` 時要先移動平台，否則會報錯。沒有平台的那一側會由圍牆封住。
+- `props` 的 `fountain` 是直徑 6 m 的圓形噴泉，可放在廣場上。
+
+範例：`/walk/?layout=_plaza-test`
+
 ### 地標用 glTF 模型
 
 建築加上 `model` 就改用模型，不再需要 `storeys`、`materials`、`roof`，但要有 `height`：

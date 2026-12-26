@@ -45,5 +45,6 @@ export async function loadModels(L, W, base, progress = () => {}) {
 // ?debug=1：把所有碰撞方塊畫成線框
 export function debugColliders(W) {
   const g = new THREE.Group(), e = new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), a = new THREE.LineBasicMaterial({ color: 0xff5a3c }), b = new THREE.LineBasicMaterial({ color: 0x3cc8ff });
-  for (const c of W.colliders.list) { const l = new THREE.LineSegments(e, W.doors.some(d => d.col === c) ? b : a); l.position.set(c.x, (c.y0 + c.y1) / 2, c.z); l.scale.set(c.hx * 2, c.y1 - c.y0, c.hz * 2); l.rotation.y = c.yaw; g.add(l); } return g;
+  const o = new THREE.EdgesGeometry(new THREE.CylinderGeometry(.5, .5, 1, 28), 5);
+  for (const c of W.colliders.list) { const l = new THREE.LineSegments(c.circle ? o : e, W.doors.some(d => d.col === c) ? b : a); l.position.set(c.x, (c.y0 + c.y1) / 2, c.z); l.scale.set(c.circle ? c.r * 2 : c.hx * 2, c.y1 - c.y0, c.circle ? c.r * 2 : c.hz * 2); l.rotation.y = c.yaw; g.add(l); } return g;
 }

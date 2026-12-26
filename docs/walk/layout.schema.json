@@ -526,7 +526,8 @@
               "planter",
               "cart",
               "well",
-              "bell"
+              "bell",
+              "fountain"
             ]
           },
           "yaw": {
@@ -687,7 +688,8 @@
                     "planter",
                     "cart",
                     "well",
-                    "bell"
+                    "bell",
+                    "fountain"
                   ]
                 },
                 "yaw": {
@@ -758,6 +760,70 @@
           "items"
         ],
         "additionalProperties": false
+      }
+    },
+    "plazas": {
+      "type": "array",
+      "description": "廣場：與路面齊平、可走的鋪面",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "centre",
+          "size",
+          "material"
+        ],
+        "properties": {
+          "centre": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[寬, 深]，公尺"
+          },
+          "material": {
+            "type": "string",
+            "description": "材質代號，內建或自訂"
+          },
+          "water": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "centre",
+              "size"
+            ],
+            "description": "水池，必須在廣場內",
+            "properties": {
+              "centre": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "size": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "含石框的外緣尺寸，每邊大於 1.5"
+              }
+            }
+          }
+        }
       }
     }
   },

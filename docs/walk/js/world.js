@@ -6,9 +6,10 @@ import { buildBuilding, hashId } from './building.js';
 import { PIECES, DK, IRON } from './furniture.js';
 import { makeTextures, canvasTexture, rng } from './textures.js';
 import { footprint } from './layout.js';
+import { groundPlan, rect, inRect, minus } from './ground.js';
 
 export const FLOOR_Y = .14;
-const TILE = { setts: 2.2, ashlar: 2.4, rubble: 2.2, plaster: 3.2, timber: 1.2, planks: 1.6, scale: 2.2, grass: 3, cloth: .8, paper: 1, gloss: 1, metal: 1, brass: 1, dark: 1, ember: 1, flame: 1, glow: 1, glass: .5, pane: .5, paneLit: .5, leaf: 1, sign: 1 };
+const TILE = { setts: 2.2, ashlar: 2.4, rubble: 2.2, plaster: 3.2, timber: 1.2, planks: 1.6, scale: 2.2, grass: 3, cloth: .8, paper: 1, gloss: 1, metal: 1, brass: 1, dark: 1, ember: 1, flame: 1, glow: 1, glass: .5, pane: .5, paneLit: .5, leaf: 1, sign: 1, water: 1, spray: 1 };
 
 function makeMaterials(custom, mobile, base) {
   const T = makeTextures(mobile ? 512 : 1024), std = o => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, ...o });
@@ -19,6 +20,7 @@ function makeMaterials(custom, mobile, base) {
   Object.assign(m, {
     pane: std({ map: a, roughness: .18, metalness: .35 }), paneLit: std({ map: b, roughness: .3, emissive: 0xffa550, emissiveMap: b, emissiveIntensity: .9 }),
     glass: std({ color: 0xbfd6d8, roughness: .08, metalness: .1, transparent: true, opacity: .2, depthWrite: false }),
+    water: std({ color: 0x3f8fb5, roughness: .07, metalness: .1, transparent: true, opacity: .74, depthWrite: false, normalMap: T.ripple.normalMap }), spray: std({ color: 0xcfe9f2, roughness: .2, transparent: true, opacity: .34, depthWrite: false, side: THREE.DoubleSide }),
     paper: std({ color: 0xf0e4c8 }), gloss: std({ roughness: .42 }), metal: std({ roughness: .5, metalness: .65 }), brass: std({ color: 0xc99a4a, roughness: .32, metalness: .85, side: THREE.DoubleSide }), dark: std({ color: 0x120d0a }),
     ember: std({ color: 0x3a1408, emissive: 0xff4a12, emissiveIntensity: 2.2 }), flame: std({ color: 0xffa040, emissive: 0xff8a2a, emissiveIntensity: 3 }), glow: std({ color: 0xffe2ac, emissive: 0xffbe6a, emissiveIntensity: 2.6 }),
     leaf: std({ side: THREE.DoubleSide, alphaTest: .5, map: canvasTexture(128, 128, g => { const r = rng(5); for (let i = 0; i < 26; i++) { g.save(); g.translate(18 + r() * 92, 18 + r() * 92); g.rotate(r() * 6.28); const s = 150 + r() * 105 | 0; g.fillStyle = `rgb(${s},${s},${s})`; g.beginPath(); g.ellipse(0, 0, 6, 15, 0, 0, 7); g.fill(); g.restore(); } }) })
@@ -57,6 +59,7 @@ export function buildWorld(L, { mobile, base }) {
     const K = { b: B, r: R, bush: (x, y, z, r, n, flat, col) => leaves(x, y, z, r, n, flat, col, GREEN),
       at: (x, z, a) => Object.assign(Object.create(K), {
         solid: (w, h, d) => solid(x, z, w, d, FLOOR_Y, FLOOR_Y + h, a).noCam = h < 2.4,
+        round: (r, h) => colliders.add({ circle: true, x: world(x, z)[0], z: world(x, z)[1], r, y0: 0, y1: FLOOR_Y + h }),
         solidAt: (lx, lz, w, h, d) => solid(x + lx * Math.cos(a) + lz * Math.sin(a), z - lx * Math.sin(a) + lz * Math.cos(a), w, d, FLOOR_Y, FLOOR_Y + h, a) }),
       light: (x, y, z, color, power, fire) => { v.set(x, y, z).applyMatrix4(B.m); lights.push({ x: v.x, y: v.y, z: v.z, color, power, fire, room }); },
       lamp: (x, y, z) => { B.box('metal', x, y + .2, z, .24, .04, .24, IRON); B.lathe('metal', x, y + .22, z, [[.15, 0], [.03, .13], [0, .13]], 4, IRON); B.box('metal', x, y - .19, z, .22, .04, .22, IRON); B.lathe('glow', x, y - .16, z, [[0, 0], [.055, .04], [.05, .17], [0, .24]], 8); for (const p of [-.1, .1]) for (const q of [-.1, .1]) B.box('metal', x + p, y, z + q, .018, .38, .018, IRON); B.box('glass', x, y, z, .2, .36, .2); },
@@ -69,19 +72,46 @@ export function buildWorld(L, { mobile, base }) {
   // ---- 地面 ----
   const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk, SM = { road: 'setts', sidewalk: 'ashlar', ground: 'grass', ...S.materials };
   for (const [k, code] of Object.entries(SM)) if (!mats[code]) throw new Error(`street.materials.${k}：沒有材質 ${code}`);
-  b.box(SM.road, sx, -.1, sz, S.road, .2, S.length); b.box('rubble', sx, -15.3, sz, S.zone, 30, S.length, 0xb0a8a4);
-  for (const q of [-1, 1]) { b.box('ashlar', sx + q * (hr + .13), .02, sz, .26, .26, S.length, 0xd8cec8); b.box(SM.sidewalk, sx + q * (hr + .26 + (S.sidewalk - .26) / 2), .01, sz, S.sidewalk - .26, .25, S.length, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac); b.box(SM.ground, sx + q * (e + (hz - e) / 2), .0, sz, hz - e, .26, S.length); }
+  const G0 = groundPlan(L), P = G0.plazas, box = (mat, r, y, h, tint, ao) => b.box(mat, (r.x0 + r.x1) / 2, y, (r.z0 + r.z1) / 2, r.x1 - r.x0, h, r.z1 - r.z0, tint, ao), lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
+  for (const r of lane(sx - hr, sx + hr)) box(SM.road, r, -.1, .2);
+  for (const r of G0.regions) box('rubble', r, -15.3, 30, 0xb0a8a4);
+  for (const q of [-1, 1]) { const span = (u, v) => q < 0 ? lane(sx - v, sx - u) : lane(sx + u, sx + v); for (const r of span(hr, hr + .26)) box('ashlar', r, .02, .26, 0xd8cec8); for (const r of span(hr + .26, e)) box(SM.sidewalk, r, .01, .25, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac); }
+  G0.regions.forEach((g, i) => { for (const r of minus(g, [G0.strip, ...P, ...G0.regions.slice(0, i)])) box(SM.ground, r, .0, .26); });
+  // ---- 廣場：與路面同高；沒有接到街道的邊補路緣石 ----
+  (L.plazas || []).forEach((d, i) => {
+    const p = P[i], k = .26; if (!mats[d.material]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${d.material}`);
+    for (const r of minus(p, P.slice(0, i))) box(d.material, r, -.1, .2);
+    for (const c of [{ x0: p.x0 - k, x1: p.x1 + k, z0: p.z0 - k, z1: p.z0 }, { x0: p.x0 - k, x1: p.x1 + k, z0: p.z1, z1: p.z1 + k }, { x0: p.x0 - k, x1: p.x0, z0: p.z0, z1: p.z1 }, { x0: p.x1, x1: p.x1 + k, z0: p.z0, z1: p.z1 }]) for (const r of minus(c, [G0.strip, ...P, ...(G0.terrace ? [G0.terrace] : [])])) box('ashlar', r, .02, .26, 0xd8cec8);
+    if (d.water) { // 水池：size 是含石框的外緣；水面比框頂低 0.18 m
+      const o = rect(d.water.centre, d.water.size), t = .5, n = { x0: o.x0 + t, x1: o.x1 - t, z0: o.z0 + t, z1: o.z1 - t }; box('ashlar', n, .03, .06, 0x6f8f98);
+      for (const r of minus(o, [n])) { box('ashlar', r, .23, .46, 0xe6dad4, .7); }
+      const c = { x0: o.x0 - .06, x1: o.x1 + .06, z0: o.z0 - .06, z1: o.z1 + .06 }; for (const r of minus(c, [{ x0: n.x0 + .04, x1: n.x1 - .04, z0: n.z0 + .04, z1: n.z1 - .04 }])) box('ashlar', r, .52, .12, 0xfff4ea);
+      b.poly('water', [[n.x0, .4, n.z1], [n.x1, .4, n.z1], [n.x1, .4, n.z0], [n.x0, .4, n.z0]], 0xffffff, [[n.x0 / 3, n.z1 / 3], [n.x1 / 3, n.z1 / 3], [n.x1 / 3, n.z0 / 3], [n.x0 / 3, n.z0 / 3]]);
+      colliders.add({ x: (o.x0 + o.x1) / 2, z: (o.z0 + o.z1) / 2, hx: (o.x1 - o.x0) / 2, hz: (o.z1 - o.z0) / 2, yaw: 0, y0: 0, y1: 1 }).noCam = true;
+    }
+  });
   const block = (x, z, w, h, d, y = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: 0, y0: y, y1: y + h });
-  if (L.perimeter) { const h = L.perimeter.height, px = L.perimeter.x; for (const q of [-1, 1]) { const x = sx + q * px; b.box('rubble', x, h / 2, sz, .9, h, S.length, 0xe6dcd6, .6); b.box('ashlar', x, h + .08, sz, 1.15, .18, S.length); for (let z = z0 + 1; z < z1; z += 2.2) b.box('ashlar', x, h + .55, z, .8, .8, 1.2, 0xeee2dc); block(x, sz, .9, h + 1, S.length); }
+  // ---- 外框：有 perimeter 蓋圍牆，沒有就放看不見的邊界 ----
+  for (const g of G0.edges) {
+    if (G0.gate && g.axis === 'x' && g.side === 1 && Math.abs(g.at - z1) < 1e-6) { // 南門自己有牆；超出街區寬度的部分才補
+      for (const r of minus({ x0: g.a, x1: g.b, z0: 0, z1: 1 }, [{ x0: G0.zone.x0, x1: G0.zone.x1, z0: 0, z1: 1 }])) fence({ ...g, a: r.x0, b: r.x1, xa: 0, xb: 0 });
+    } else fence(g);
+  }
+  function fence(g) {
+    const len = g.b - g.a + g.xa + g.xb, mid = (g.a - g.xa + g.b + g.xb) / 2, along = g.axis === 'z', wallOn = L.perimeter && g.k === 'G', c = g.at - g.side * (wallOn ? G0.inset : .1), at = (t, y, th, h, l, mat, tint, ao) => along ? b.box(mat, c, y, t, th, h, l, tint, ao) : b.box(mat, t, y, c, l, h, th, tint, ao);
+    if (!wallOn) { along ? block(c, mid, .2, 3, len) : block(mid, c, len, 3, .2); colliders.list.at(-1).noCam = true; return; }
+    const h = L.perimeter.height; at(mid, h / 2, .9, h, len, 'rubble', 0xe6dcd6, .6); at(mid, h + .08, 1.15, .18, len, 'ashlar'); for (let t = g.a + 1; t < g.b; t += 2.2) at(t, h + .55, .8, .8, 1.2, 'ashlar', 0xeee2dc); along ? block(c, mid, .9, h + 1, len) : block(mid, c, len, h + 1, .9);
+  }
+  if (G0.gate) { const h = L.perimeter.height;
     // 南門：圓拱、封閉的木門
     const G = z1 + .6, r = 2.5, sp = 2.6, top = 8; for (const q of [-1, 1]) { b.box('rubble', sx + q * (r + (hz - r) / 2), h / 2, G, hz - r, h, 1.4, 0xe6dcd6, .6); b.box('ashlar', sx + q * (r + 1), top / 2, G, 2, top, 2, W0, .65); b.lathe('scale', sx + q * (r + 1), top, G, [[1.75, 0], [.9, 1.1], [0, 3.2]], 4); }
     for (let i = 0; i < 20; i++) { const x0 = -r + i * r / 10, y = sp + Math.sqrt(Math.max(0, r * r - (x0 + r / 20) ** 2)); b.box('ashlar', sx + x0 + r / 20, (y + top - .8) / 2, G, r / 10, top - .8 - y, 1.3); } for (let i = 0; i < 15; i++) { const a = (i - 7) * .21; b.at(sx + Math.sin(a) * (r + .2), sp + Math.cos(a) * (r + .2), G - .66, 0, 0, -a, () => b.box('ashlar', 0, 0, 0, .5, .5, .2, i % 2 ? 0xffeedd : 0xdccfca)); }
     b.box('planks', sx, 2.6, G + .1, r * 2, 5.2, .2, 0x8a7a68); for (const y of [.7, 2.2, 3.7]) b.box('metal', sx, y, G - .03, r * 2, .16, .06, IRON); for (let x = -2; x <= 2; x++) for (const y of [.7, 2.2, 3.7]) b.lathe('metal', sx + x, y, G - .1, [[0, -.05], [.06, 0], [0, .05]], 6, IRON); block(sx, G, S.zone, 8, 1.4); }
-  let tz0 = z0; if (L.terrace) { const [tx, tz] = L.terrace.centre, [tw, td] = L.terrace.size; tz0 = tz - td / 2; b.box('ashlar', tx, .0, tz, tw, .28, td, 0xd0c6c0); b.box('rubble', tx, -15.2, tz, tw, 30, td, 0xb0a8a4);
+  if (L.terrace) { const [tx, tz] = L.terrace.centre, [tw, td] = L.terrace.size; const tz0 = tz - td / 2; b.box('ashlar', tx, .0, tz, tw, .28, td, 0xd0c6c0); b.box('rubble', tx, -15.2, tz, tw, 30, td, 0xb0a8a4);
     const rail = (x, z, w, d) => { const along = w > d, len = along ? w : d, n = Math.round(len / .55); b.box('ashlar', x, .25, z, w, .24, d, 0xffffff, .7); b.box('ashlar', x, 1.08, z, w + .1, .14, d + .1); for (let i = 0; i <= n; i++) { const t = -len / 2 + i * len / n, X = along ? x + t : x, Z = along ? z : z + t; if (i % 8 === 0) b.box('ashlar', X, .72, Z, .46, 1.16, .46, 0xfff4ea); else b.lathe('ashlar', X, .37, Z, [[.1, 0], [.055, .12], [.11, .34], [.06, .54], [.1, .64]], 7); } block(x, z, w, 1.2, d); colliders.list.at(-1).noCam = true; };
     rail(tx, tz0 + .3, tw, .32); for (const q of [-1, 1]) rail(tx + q * (tw / 2 - .2), tz, .32, td); }
   const K0 = r => kit(b, (x, z, w, d, y0, y1, a = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: a, y0, y1 }), (x, z) => [x, z], 0, r, 'street');
-  const onRoad = (x, z) => Math.abs(x - sx) < hr && z > z0 && z < z1, terr = L.terrace, heightAt = (x, z) => onRoad(x, z) && !(terr && z < terr.centre[1] + terr.size[1] / 2) ? 0 : FLOOR_Y;
+  const terr = G0.terrace, heightAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : P.some(p => inRect(p, x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
   for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z))); b.at(x, heightAt(x, z), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
   for (const [z, y] of L.bunting || []) { const n = 22, X = i => sx - e + i * 2 * e / n, Y = i => y - 1.1 * (1 - ((i / n) * 2 - 1) ** 2); for (let i = 0; i < n; i++) { const dx = X(i + 1) - X(i), dy = Y(i + 1) - Y(i); b.at((X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2, z, 0, 0, Math.atan2(dy, dx), () => { b.box('cloth', 0, 0, 0, Math.hypot(dx, dy), .02, .02, 0xd8c8a0); b.poly('cloth', [[-.2, -.01, 0], [0, -.42, 0], [.2, -.01, 0]], [0x3f7a78, 0xe9dfc8, 0xb8573f, 0xc9a55a][i % 4]); }); } }
 
@@ -101,8 +131,9 @@ export function buildWorld(L, { mobile, base }) {
   const prints = L.buildings.map(d => ({ id: d.id, name: d.name, f: footprint(d) }));
   const roomAt = (x, z) => prints.find(({ f }) => { const dx = x - f.x, dz = z - f.z, c = Math.cos(f.yaw), s = Math.sin(f.yaw); return Math.abs(dx * c - dz * s) < f.hx && Math.abs(dx * s + dz * c) < f.hz; });
   // 世界邊界，任何資料漏洞都不會讓人掉出去
-  const bounds = { x0: sx - hz + .5, x1: sx + hz - .5, z0: tz0 + .5, z1: z1 };
-  return { group, colliders, doors, lights, interact, heightAt, roomAt, bounds };
+  const B0 = G0.bounds, bounds = { x0: B0.x0 + .5, x1: B0.x1 - .5, z0: B0.z0 + .5, z1: B0.z1 };
+  const tick = t => { mats.water.normalMap.offset.set(t * .035, t * .022); };
+  return { group, tick, colliders, doors, lights, interact, heightAt, roomAt, bounds };
 }
 const W0 = 0xffffff;
 

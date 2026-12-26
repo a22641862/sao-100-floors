@@ -91,6 +91,7 @@ export function makeTextures(size) {
   });
   t.grass = bake(size, 4, (u, v, o) => { const g = fbm(u, v, 48, 48, 101, 3), f = fbm(u, v, 6, 6, 105, 4); put(o, mix([.34, .40, .19], [.50, .46, .28], smooth(.4, .65, f)), .55 + g * .9, g); });
   t.cloth = bake(256, 2, (u, v, o) => { const w = .5 + .25 * Math.sin(u * 402.12) + .25 * Math.sin(v * 402.12), g = fbm(u, v, 6, 6, 110, 3); put(o, [1, 1, 1], .74 + .1 * w + g * .22, w * .4 + g); });
+  t.ripple = bake(256, 5, (u, v, o) => { put(o, [1, 1, 1], 1, fbm(u, v, 5, 5, 121, 3)); });
   return t;
 }
 
