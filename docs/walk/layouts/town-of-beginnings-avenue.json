@@ -1,5 +1,5 @@
 {
-  "$comment": "街區：第 1 層起始之鎮・中央大道（南門往中央廣場方向，南段＋北段延伸至水池公園前）。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：本段的店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false，待日後有出處再逐項調整。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。",
+  "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 為 P2 廣場規格，待 Claude 引擎支援後生效。",
   "$schema": "../layout.schema.json",
   "buildings": [
     {
@@ -729,6 +729,292 @@
       ],
       "storeyHeight": 3.2,
       "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "inn",
+      "id": "tob-plaza-inn",
+      "jetty": 0.45,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall"
+      },
+      "name": "廣場旅館",
+      "position": [
+        -29,
+        -264
+      ],
+      "roof": {
+        "dormers": [
+          -4,
+          0,
+          4
+        ],
+        "pitch": 50,
+        "type": "eaves"
+      },
+      "rotation": 90,
+      "shopWindows": [
+        -4,
+        4
+      ],
+      "sign": {
+        "icon": "lamp",
+        "text": "廣場旅館"
+      },
+      "size": [
+        13,
+        10
+      ],
+      "storeyHeight": 3.4,
+      "storeys": 3
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "weapons",
+      "id": "tob-plaza-gear",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall"
+      },
+      "name": "中央裝備店",
+      "position": [
+        29,
+        -264
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": -90,
+      "shopWindows": [
+        -4,
+        4
+      ],
+      "sign": {
+        "icon": "compass",
+        "text": "中央裝備店"
+      },
+      "size": [
+        12,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "library",
+      "id": "tob-guild-hall",
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall"
+      },
+      "name": "中央公會館",
+      "note": {
+        "at": [
+          0.5,
+          0.0
+        ],
+        "label": "看公會告示",
+        "text": "告示寫著：迷宮塔攻略會議，每晚在廣場噴泉前集合。遲到的人請自己帶藥水。"
+      },
+      "position": [
+        -20.5,
+        -284.5
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": 45,
+      "shopWindows": [
+        -4,
+        4
+      ],
+      "sign": {
+        "icon": "scroll",
+        "text": "中央公會館"
+      },
+      "size": [
+        13,
+        10
+      ],
+      "storeyHeight": 3.4,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "shop",
+      "id": "tob-north-shop",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall-cream"
+      },
+      "name": "北側道具店",
+      "position": [
+        20.5,
+        -284.5
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": -45,
+      "shopWindows": [
+        -4,
+        4
+      ],
+      "sign": {
+        "icon": "pack",
+        "text": "北側道具店"
+      },
+      "size": [
+        13,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "awning": {
+        "color": "#b8573f",
+        "offset": 2.5,
+        "width": 6.4
+      },
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": -3,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "eatery",
+      "id": "tob-plaza-restaurant",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall-cream"
+      },
+      "name": "中央餐廳",
+      "position": [
+        -20.5,
+        -243.5
+      ],
+      "roof": {
+        "pitch": 48,
+        "type": "eaves"
+      },
+      "rotation": 135,
+      "shopWindows": [
+        1.2,
+        4.4
+      ],
+      "sign": {
+        "icon": "mug",
+        "text": "中央餐廳"
+      },
+      "size": [
+        12,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "awning": {
+        "color": "#6d7f4e",
+        "offset": 0,
+        "width": 7
+      },
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "cafe",
+      "id": "tob-plaza-cafe",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall"
+      },
+      "name": "廣場茶屋",
+      "position": [
+        20.5,
+        -243.5
+      ],
+      "roof": {
+        "pitch": 48,
+        "type": "eaves"
+      },
+      "rotation": -135,
+      "shopWindows": [
+        -4,
+        4
+      ],
+      "sign": {
+        "icon": "leaf",
+        "text": "廣場茶屋"
+      },
+      "size": [
+        12,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
     }
   ],
   "canon": false,
@@ -1423,6 +1709,49 @@
     "height": 4.6,
     "x": 21.5
   },
+  "plazas": [
+    {
+      "centre": [
+        0,
+        -211.75
+      ],
+      "material": "soda-cobble",
+      "size": [
+        44,
+        39.5
+      ],
+      "water": {
+        "centre": [
+          0,
+          -217
+        ],
+        "size": [
+          18,
+          10
+        ]
+      }
+    },
+    {
+      "centre": [
+        0,
+        -238.75
+      ],
+      "material": "soda-stone",
+      "size": [
+        16,
+        14.5
+      ]
+    },
+    {
+      "centre": [
+        0,
+        -264
+      ],
+      "material": "soda-stone",
+      "radius": 20,
+      "shape": "circle"
+    }
+  ],
   "props": [
     {
       "position": [
@@ -1626,6 +1955,181 @@
         -190
       ],
       "type": "planter"
+    },
+    {
+      "position": [
+        -10,
+        -206
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        10,
+        -206
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -10,
+        -228
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        10,
+        -228
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -11.5,
+        -210
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        11.5,
+        -210
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        -11.5,
+        -224
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        11.5,
+        -224
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        -13,
+        -208
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        13,
+        -208
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        -13,
+        -226
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        13,
+        -226
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        0,
+        -264
+      ],
+      "type": "fountain"
+    },
+    {
+      "position": [
+        8,
+        -264
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        -8,
+        -264
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        0,
+        -256
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        0,
+        -272
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        10,
+        -254
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -10,
+        -254
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        10,
+        -274
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -10,
+        -274
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        7,
+        -234
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        -7,
+        -234
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        11,
+        -250
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        -11,
+        -250
+      ],
+      "type": "planter"
     }
   ],
   "schema": 1,
@@ -1645,16 +2149,6 @@
     "road": 11,
     "sidewalk": 3,
     "zone": 44
-  },
-  "terrace": {
-    "centre": [
-      0,
-      -197
-    ],
-    "size": [
-      44,
-      11
-    ]
   },
   "unit": "metre"
 }
