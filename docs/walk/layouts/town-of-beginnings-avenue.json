@@ -498,6 +498,13 @@
             -0.05
           ],
           "type": "table"
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0
+          ]
         }
       ]
     },
@@ -551,6 +558,13 @@
             -0.85
           ],
           "type": "shelf"
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0
+          ]
         }
       ]
     },
@@ -763,6 +777,13 @@
             -0.2
           ],
           "type": "table"
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0
+          ]
         }
       ]
     },
@@ -857,6 +878,13 @@
           ],
           "type": "toolrack",
           "dz": 0.06
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0
+          ]
         }
       ]
     }
