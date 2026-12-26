@@ -1,5 +1,5 @@
 {
-  "$comment": "街區：第 1 層起始之鎮・中央大道南段（南門往中央廣場方向）。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：本段的店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false，待日後有出處再逐項調整。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。",
+  "$comment": "街區：第 1 層起始之鎮・中央大道（南門往中央廣場方向，南段＋北段延伸至水池公園前）。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：本段的店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false，待日後有出處再逐項調整。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。",
   "$schema": "../layout.schema.json",
   "buildings": [
     {
@@ -51,8 +51,8 @@
         6
       ],
       "sign": {
-        "text": "起始之宿",
-        "icon": "lamp"
+        "icon": "lamp",
+        "text": "起始之宿"
       },
       "size": [
         16,
@@ -100,8 +100,8 @@
         4.4
       ],
       "sign": {
-        "text": "旅人道具店",
-        "icon": "pack"
+        "icon": "pack",
+        "text": "旅人道具店"
       },
       "size": [
         13,
@@ -144,8 +144,8 @@
         4
       ],
       "sign": {
-        "text": "鐵風武器店",
-        "icon": "compass"
+        "icon": "compass",
+        "text": "鐵風武器店"
       },
       "size": [
         13,
@@ -186,8 +186,8 @@
         -3.5
       ],
       "sign": {
-        "text": "南門鍛冶屋",
-        "icon": "anvil"
+        "icon": "anvil",
+        "text": "南門鍛冶屋"
       },
       "size": [
         13,
@@ -311,8 +311,8 @@
         4.4
       ],
       "sign": {
-        "text": "南門食堂",
-        "icon": "mug"
+        "icon": "mug",
+        "text": "南門食堂"
       },
       "size": [
         14,
@@ -360,8 +360,8 @@
         4
       ],
       "sign": {
-        "text": "大道茶館",
-        "icon": "leaf"
+        "icon": "leaf",
+        "text": "大道茶館"
       },
       "size": [
         12,
@@ -442,14 +442,294 @@
         -1
       ],
       "sign": {
-        "text": "皮革防具店",
-        "icon": "needle"
+        "icon": "needle",
+        "text": "皮革防具店"
       },
       "size": [
         12,
         10
       ],
       "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "bakery",
+      "id": "tob-bakery",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall-cream"
+      },
+      "name": "麵包坊",
+      "note": {
+        "at": [
+          0.5,
+          0.0
+        ],
+        "label": "看今日麵包",
+        "text": "木牌上寫著：今日特價——黑麵包，回復一點點飢餓，也回復一點點心情。"
+      },
+      "position": [
+        -14,
+        -128
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": 90,
+      "shopWindows": [
+        -3.5,
+        3.5
+      ],
+      "sign": {
+        "icon": "bread",
+        "text": "麵包坊"
+      },
+      "size": [
+        13,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "awning": {
+        "color": "#7a4a3a",
+        "offset": 2.5,
+        "width": 6.4
+      },
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": -3,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "tavern",
+      "id": "tob-tavern",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall"
+      },
+      "name": "大道酒館",
+      "position": [
+        14,
+        -132
+      ],
+      "roof": {
+        "pitch": 48,
+        "type": "eaves"
+      },
+      "rotation": -90,
+      "shopWindows": [
+        1.2,
+        4.4
+      ],
+      "sign": {
+        "icon": "mug",
+        "text": "大道酒館"
+      },
+      "size": [
+        13,
+        10.5
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.2
+      },
+      "enterable": true,
+      "furniture": "house",
+      "id": "tob-house-west-3",
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-wall",
+        "roof": "soda-roof-slate",
+        "upper": "soda-wall-cream"
+      },
+      "name": "大道西側民家・三",
+      "position": [
+        -14,
+        -150
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "stepped"
+      },
+      "rotation": 90,
+      "sign": {
+        "text": "民家"
+      },
+      "size": [
+        11,
+        9
+      ],
+      "storeyHeight": 3.2,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "mapshop",
+      "id": "tob-map-shop",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall-cream"
+      },
+      "name": "地圖情報屋",
+      "note": {
+        "at": [
+          0.5,
+          0.0
+        ],
+        "label": "看牆上的地圖",
+        "text": "牆上釘著第 1 層的地圖，迷宮塔的位置被紅筆圈了起來，旁邊寫著：未攻略。"
+      },
+      "position": [
+        14,
+        -156
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": -90,
+      "shopWindows": [
+        -3.5
+      ],
+      "sign": {
+        "icon": "scroll",
+        "text": "地圖情報屋"
+      },
+      "size": [
+        12,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "enterable": true,
+      "furniture": "library",
+      "id": "tob-bookstore",
+      "jetty": 0.4,
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-stone",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall"
+      },
+      "name": "書店",
+      "note": {
+        "at": [
+          0.5,
+          0.0
+        ],
+        "label": "翻開架上的書",
+        "text": "《艾恩葛朗特導覽・第 1 層》——出版日期停在遊戲開始的那一天，之後就沒有新版了。"
+      },
+      "position": [
+        -14,
+        -172
+      ],
+      "roof": {
+        "pitch": 46,
+        "type": "gable"
+      },
+      "rotation": 90,
+      "shopWindows": [
+        -3.5,
+        3.5
+      ],
+      "sign": {
+        "icon": "book",
+        "text": "書店"
+      },
+      "size": [
+        12,
+        10
+      ],
+      "storeyHeight": 3.3,
+      "storeys": 2
+    },
+    {
+      "backWindows": [
+        0
+      ],
+      "door": {
+        "offset": 0,
+        "width": 1.2
+      },
+      "enterable": true,
+      "furniture": "house",
+      "id": "tob-house-east-2",
+      "materials": {
+        "floor": "planks",
+        "frame": "timber",
+        "ground": "soda-wall",
+        "roof": "soda-roof-terra",
+        "upper": "soda-wall-cream"
+      },
+      "name": "大道東側民家・二",
+      "position": [
+        14,
+        -178
+      ],
+      "roof": {
+        "pitch": 48,
+        "type": "gable"
+      },
+      "rotation": -90,
+      "sign": {
+        "text": "民家"
+      },
+      "size": [
+        11,
+        9
+      ],
+      "storeyHeight": 3.2,
       "storeys": 2
     }
   ],
@@ -500,11 +780,64 @@
           "type": "table"
         },
         {
-          "type": "chandelier",
           "at": [
             0,
             0
-          ]
+          ],
+          "type": "chandelier"
+        }
+      ]
+    },
+    "bakery": {
+      "items": [
+        {
+          "at": [
+            0,
+            -0.75
+          ],
+          "type": "oven"
+        },
+        {
+          "at": [
+            0,
+            0.5
+          ],
+          "type": "counter"
+        },
+        {
+          "at": [
+            -0.7,
+            -0.8
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0.7,
+            -0.8
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0,
+            -0.1
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            0.55,
+            0.25
+          ],
+          "type": "basket"
+        },
+        {
+          "at": [
+            0,
+            0
+          ],
+          "type": "chandelier"
         }
       ]
     },
@@ -560,11 +893,11 @@
           "type": "shelf"
         },
         {
-          "type": "chandelier",
           "at": [
             0,
             0
-          ]
+          ],
+          "type": "chandelier"
         }
       ]
     },
@@ -727,6 +1060,105 @@
         }
       ]
     },
+    "library": {
+      "items": [
+        {
+          "at": [
+            -0.8,
+            -0.5
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0.8,
+            -0.5
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0,
+            -0.85
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            0,
+            0.35
+          ],
+          "type": "desk"
+        },
+        {
+          "at": [
+            -0.4,
+            -0.1
+          ],
+          "type": "lectern"
+        },
+        {
+          "at": [
+            0.45,
+            -0.15
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            0,
+            0
+          ],
+          "type": "chandelier"
+        }
+      ]
+    },
+    "mapshop": {
+      "items": [
+        {
+          "at": [
+            0,
+            -0.9
+          ],
+          "type": "mapwall"
+        },
+        {
+          "at": [
+            0,
+            0.25
+          ],
+          "type": "desk"
+        },
+        {
+          "at": [
+            0.55,
+            -0.3
+          ],
+          "type": "lectern"
+        },
+        {
+          "at": [
+            -0.75,
+            -0.6
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            -0.3,
+            -0.2
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            0,
+            0
+          ],
+          "type": "chandelier"
+        }
+      ]
+    },
     "shop": {
       "items": [
         {
@@ -779,11 +1211,11 @@
           "type": "table"
         },
         {
-          "type": "chandelier",
           "at": [
             0,
             0
-          ]
+          ],
+          "type": "chandelier"
         }
       ]
     },
@@ -808,8 +1240,8 @@
             -0.8,
             -1
           ],
-          "type": "toolrack",
-          "dz": 0.06
+          "dz": 0.06,
+          "type": "toolrack"
         },
         {
           "at": [
@@ -831,6 +1263,66 @@
             0.3
           ],
           "type": "table"
+        }
+      ]
+    },
+    "tavern": {
+      "items": [
+        {
+          "at": [
+            -0.45,
+            -0.3
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            -0.45,
+            -0.6
+          ],
+          "type": "bench"
+        },
+        {
+          "at": [
+            0.45,
+            -0.3
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            0.45,
+            -0.6
+          ],
+          "type": "bench"
+        },
+        {
+          "at": [
+            0,
+            0.65
+          ],
+          "type": "counter"
+        },
+        {
+          "at": [
+            -0.75,
+            0.55
+          ],
+          "type": "barrel"
+        },
+        {
+          "at": [
+            0.78,
+            0.3
+          ],
+          "type": "barrel"
+        },
+        {
+          "at": [
+            0,
+            0
+          ],
+          "type": "chandelier"
         }
       ]
     },
@@ -876,15 +1368,15 @@
             -0.8,
             -1
           ],
-          "type": "toolrack",
-          "dz": 0.06
+          "dz": 0.06,
+          "type": "toolrack"
         },
         {
-          "type": "chandelier",
           "at": [
             0,
             0
-          ]
+          ],
+          "type": "chandelier"
         }
       ]
     }
@@ -1046,6 +1538,90 @@
         -124
       ],
       "type": "planter"
+    },
+    {
+      "position": [
+        7,
+        -122
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -7,
+        -134
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        7,
+        -146
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -7,
+        -158
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        7,
+        -170
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -7,
+        -182
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -7.2,
+        -140
+      ],
+      "type": "stall"
+    },
+    {
+      "position": [
+        7.4,
+        -164
+      ],
+      "type": "cart"
+    },
+    {
+      "position": [
+        -6.8,
+        -186
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        6.8,
+        -186
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        -6.8,
+        -190
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        6.8,
+        -190
+      ],
+      "type": "planter"
     }
   ],
   "schema": 1,
@@ -1059,9 +1635,9 @@
   "street": {
     "centre": [
       0,
-      -64
+      -96
     ],
-    "length": 128,
+    "length": 192,
     "road": 11,
     "sidewalk": 3,
     "zone": 44
@@ -1069,7 +1645,7 @@
   "terrace": {
     "centre": [
       0,
-      -133
+      -197
     ],
     "size": [
       44,
