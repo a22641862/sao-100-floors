@@ -16,11 +16,12 @@ kbd{font:600 13px/1 ui-monospace,monospace;border:1px solid #d8b46a;border-radiu
 button{font:600 15px/1 inherit;font-family:inherit;color:#f3e9d4;background:#1d2b2eb8;border:1px solid #f3e9d466;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:none}
 button:focus-visible{outline:3px solid #e9b75c;outline-offset:2px}
 button:disabled{opacity:.45}
-#bUse,#bSprint{display:none}
+#bUse,#bSprint,#bJump{display:none}
 [aria-pressed=true]{background:#d79a3c;color:#1d2b2e}
-.touch #stickZone,.touch #bUse,.touch #bSprint{display:block}
-.touch #bUse,.touch #bSprint{position:fixed;width:74px;height:74px;border-radius:50%;padding:0}
+.touch #stickZone,.touch #bJump,.touch #bUse,.touch #bSprint,.touch #bJump{display:block}
+.touch #bUse,.touch #bSprint,.touch #bJump{position:fixed;width:74px;height:74px;border-radius:50%;padding:0}
 .touch #bSprint{right:calc(22px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom))}
+.touch #bJump{right:calc(40px + env(safe-area-inset-right));bottom:calc(126px + env(safe-area-inset-bottom))}
 .touch #bUse{right:calc(108px + env(safe-area-inset-right));bottom:calc(66px + env(safe-area-inset-bottom))}
 .touch kbd,.touch #dot,.touch .desk,body:not(.touch) .hand{display:none}
 #start{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 calc(7vw + env(safe-area-inset-left)) calc(9vh + env(safe-area-inset-bottom));background:linear-gradient(#1d2b2e00 25%,#1d2b2eee 80%);z-index:5}

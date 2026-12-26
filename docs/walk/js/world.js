@@ -119,8 +119,8 @@ export function buildWorld(L, { mobile, base }) {
         const a = Math.atan2(rise, l); for (const q of [-1, 1]) b.at(q * (r.hx - .08), (y0 + y1) / 2, 0, 0, a, 0, () => b.box(trim, 0, .01, 0, .2, .08, L0, 0xfff4ea)); }
     });
     // 碰撞：平台一整塊；斜面切成短段，頂面取該段低的一端，正面走得上去、側面高處擋得住
-    if (r.kind === 'platform') colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: 0, y1: r.to });
-    else { const n = Math.ceil(l / .25), t = l / n; for (let i = 0; i < n; i++) { const z = r.hz - (i + .5) * t, y1 = slopeAt(r, z + t / 2); if (y1 < .05) continue; colliders.add({ x: r.x + z * r.s, z: r.z + z * r.c, hx: r.hx, hz: t / 2, yaw: r.yaw, y0: 0, y1 }); } }
+    if (r.kind === 'platform') colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: 0, y1: r.to, raised: true });
+    else { const n = Math.ceil(l / .25), t = l / n; for (let i = 0; i < n; i++) { const z = r.hz - (i + .5) * t, y1 = slopeAt(r, z + t / 2); if (y1 < .05) continue; colliders.add({ x: r.x + z * r.s, z: r.z + z * r.c, hx: r.hx, hz: t / 2, yaw: r.yaw, y0: 0, y1, raised: true }); } }
   }
   const sky = c => { if (RAISED.length) colliders.add({ ...c, y0: 0, y1: 80 }).noCam = true; }; // 有高度區時，外框往上延伸，高處也掉不出去
   // ---- 外框：有 perimeter 蓋圍牆，沒有就放看不見的邊界 ----

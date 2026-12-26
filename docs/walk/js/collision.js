@@ -8,11 +8,12 @@ export class Colliders {
     this.list.push(c); return c;
   }
   // 把半徑 r 的圓推出所有方塊。
-  resolve(p, r, y0, y1) {
+  // low：一般障礙物用的腳底高度（腳下地面，跳起來也不變）；y0：平台與斜面用的實際腳底高度。
+  resolve(p, r, y0, y1, low = y0) {
     for (let pass = 0; pass < 3; pass++) {
       let hit = false;
       for (const c of this.list) {
-        if (!c.on || c.y1 <= y0 || c.y0 >= y1) continue;
+        if (!c.on || c.y1 <= (c.raised ? y0 : low) || c.y0 >= y1) continue;
         const dx = p.x - c.x, dz = p.z - c.z;
         const reach = c.r + r;
         if (dx * dx + dz * dz > reach * reach) continue;
@@ -34,6 +35,15 @@ export class Colliders {
       if (!hit) break;
     }
     return p;
+  }
+  // 頭頂上方最低的障礙物底面
+  ceiling(p, r, head) {
+    let y = Infinity;
+    for (const c of this.list) {
+      if (!c.on || c.circle || c.y0 < head || c.y0 >= y) continue; const dx = p.x - c.x, dz = p.z - c.z;
+      if (Math.abs(dx * c.cos - dz * c.sin) < c.hx + r && Math.abs(dx * c.sin + dz * c.cos) < c.hz + r) y = c.y0;
+    }
+    return y;
   }
   // 射線對外擴 skin 的方塊，回傳可走的最遠距離。第三人稱相機用。
   cast(o, d, max, skin) {

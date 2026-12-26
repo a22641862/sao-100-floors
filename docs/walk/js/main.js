@@ -25,7 +25,7 @@ async function boot() {
   const report = await loadModels(L, W, url, (i, n) => { $('loading').textContent = `正在載入模型 ${i}／${n}…`; }), DEBUG = Q.has('debug');
   if (DEBUG) scene.add(debugColliders(W));
   const lines = [...report.missing.map(x => `缺模型（先用佔位方塊）　${x}`), ...(DEBUG ? report.notes : [])]; if (lines.length) { $('report').textContent = lines.join('\n'); $('report').hidden = false; }
-  const ui = { stick: $('stick'), knob: $('knob'), stickZone: $('stickZone'), view: $('bView'), sprint: $('bSprint'), use: $('bUse') }, I = createInput(canvas, ui, CONFIG), P = new Player(CONFIG, W, L.spawn); scene.add(P.body.g);
+  const ui = { stick: $('stick'), knob: $('knob'), stickZone: $('stickZone'), view: $('bView'), sprint: $('bSprint'), use: $('bUse'), jump: $('bJump') }, I = createInput(canvas, ui, CONFIG), P = new Player(CONFIG, W, L.spawn); scene.add(P.body.g);
 
   // 固定數量的點光源，永遠分配給最近的燈；換燈時先淡出再淡入，不會閃。
   const pool = Array.from({ length: mobile ? 3 : 5 }, () => { const l = new THREE.PointLight(0xffc27a, 0, 11, 1.8); scene.add(l); return { l, t: null, k: 0 }; });

@@ -8,7 +8,7 @@ function dummy() {
   return { g, J };
 }
 export class Player {
-  constructor(cfg, world, spawn) { this.cfg = cfg; this.world = world; this.p = { x: spawn.position[0], z: spawn.position[1] }; this.yaw = (spawn.yaw || 0) * Math.PI / 180; this.pitch = 0; this.v = { x: 0, z: 0 }; this.y = world.heightAt(this.p.x, this.p.z); this.fall = 0; this.view = cfg.startView; this.dist = cfg.third.distance; this.boom = 0; this.blend = this.view === 'third' ? 1 : 0; this.face = this.yaw; this.phase = 0; this.body = dummy(); }
+  constructor(cfg, world, spawn) { this.cfg = cfg; this.world = world; this.p = { x: spawn.position[0], z: spawn.position[1] }; this.yaw = (spawn.yaw || 0) * Math.PI / 180; this.pitch = 0; this.v = { x: 0, z: 0 }; this.y = world.heightAt(this.p.x, this.p.z); this.vy = 0; this.air = false; this.want = 0; this.view = cfg.startView; this.dist = cfg.third.distance; this.boom = 0; this.blend = this.view === 'third' ? 1 : 0; this.face = this.yaw; this.phase = 0; this.body = dummy(); }
   update(I, dt, cam) {
     const c = this.cfg, W = this.world; I.poll();
     this.yaw -= I.lookX; this.pitch = Math.max(-c.look.maxPitch, Math.min(c.look.maxPitch, this.pitch - I.lookY)); I.lookX = I.lookY = 0;
@@ -16,17 +16,27 @@ export class Player {
     const s = Math.sin(this.yaw), k = Math.cos(this.yaw), mag = Math.min(1, Math.hypot(I.mx, I.mz)), sp = I.sprint ? c.speed.sprint : I.run ? c.speed.run : c.speed.walk, full = I.sprint || I.run ? 1 / (mag || 1) : 1;
     const tx = (I.mx * k + I.mz * s) * sp * full, tz = (-I.mx * s + I.mz * k) * sp * full, a = 1 - Math.exp(-c.accel * dt); this.v.x += (tx - this.v.x) * a; this.v.z += (tz - this.v.z) * a;
     const px = this.p.x, pz = this.p.z, n = Math.max(1, Math.ceil(Math.hypot(this.v.x, this.v.z) * dt / .12)); // 分段推進，衝刺也不穿牆
-    for (let i = 0; i < n; i++) { this.p.x += this.v.x * dt / n; this.p.z += this.v.z * dt / n; const feet = Math.max(this.y, W.heightAt(this.p.x, this.p.z)); W.colliders.resolve(this.p, c.player.radius, feet + c.player.step, feet + c.player.height); }
+    for (let i = 0; i < n; i++) { this.p.x += this.v.x * dt / n; this.p.z += this.v.z * dt / n; const g = W.heightAt(this.p.x, this.p.z), feet = Math.max(this.y, g); W.colliders.resolve(this.p, c.player.radius, feet + c.player.step, feet + c.player.height, g + c.player.step); }
     const B = W.bounds; this.p.x = Math.max(B.x0, Math.min(B.x1, this.p.x)); this.p.z = Math.max(B.z0, Math.min(B.z1, this.p.z));
-    const floor = W.heightAt(this.p.x, this.p.z), gap = this.y - floor; // 走台階用平滑跟隨；踩空超過 0.7 m 才算掉落
-    if (this.fall > 0 || gap > .7) { this.fall += 20 * dt; this.y -= this.fall * dt; if (this.y <= floor) { this.y = floor; this.fall = 0; } } else this.y -= gap * (1 - Math.exp(-16 * dt));
-    this.speed = dt ? Math.hypot(this.p.x - px, this.p.z - pz) / dt : 0;
+    this.vertical(I, dt, W, c); this.speed = dt ? Math.hypot(this.p.x - px, this.p.z - pz) / dt : 0;
     this.animate(dt); this.camera(cam, dt);
+  }
+  // 垂直運動：站著時平滑跟隨地面（台階不會一格一格跳）；跳起或踩空超過 0.7 m 就交給重力。
+  vertical(I, dt, W, c) {
+    const floor = W.heightAt(this.p.x, this.p.z), G = c.jump.gravity, follow = 1 - Math.exp(-16 * dt); if (I.jump) { this.want = .12; I.jump = false; }
+    if (!this.air) { if (this.want > 0) { this.air = true; this.vy = c.jump.velocity; this.want = 0; } else if (this.y - floor > .7) { this.air = true; this.vy = 0; } }
+    if (this.air) {
+      const from = this.y, head = c.player.height; let y = from + this.vy * dt - G * dt * dt / 2; this.vy -= G * dt;
+      if (y > from) { const top = W.colliders.ceiling(this.p, c.player.radius, from + head - .02) - head - .01; if (y > top) { y = Math.max(from, top); this.vy = Math.min(0, this.vy); } }
+      if (y <= floor) { if (from >= floor) y = floor; else y = Math.max(y, from) + (floor - Math.max(y, from)) * follow; if (this.vy <= 0) { this.air = false; this.vy = 0; } }
+      this.y = y;
+    } else this.y += (floor - this.y) * follow;
+    this.want = Math.max(0, this.want - dt);
   }
   animate(dt) {
     const v = this.speed, { g, J } = this.body; if (v > .3) { const t = Math.atan2(-this.v.x, -this.v.z); let d = ((t - this.face + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; this.face += d * (1 - Math.exp(-12 * dt)); }
     this.phase += dt * (v < .3 ? 0 : 4.2 + v * .95); const A = Math.min(1, v / 7) * .75 + (v > .3 ? .18 : 0); g.position.set(this.p.x, this.y + Math.abs(Math.sin(this.phase)) * A * .05, this.p.z); g.rotation.set(-A * .12, this.face, 0, 'YXZ');
-    for (const s of [-1, 1]) { const w = Math.sin(this.phase) * s; J[s].hip.rotation.x = w * A; J[s].knee.rotation.x = -Math.max(0, Math.cos(this.phase) * s) * A * 1.5; J[s].sh.rotation.x = -w * A * .9; J[s].sh.rotation.z = s * .08; J[s].el.rotation.x = .15 + A * 1.1; }
+    for (const s of [-1, 1]) { const w = Math.sin(this.phase) * s; J[s].hip.rotation.x = w * A; J[s].knee.rotation.x = -Math.max(0, Math.cos(this.phase) * s) * A * 1.5; J[s].sh.rotation.x = -w * A * .9; J[s].sh.rotation.z = s * .08; J[s].el.rotation.x = .15 + A * 1.1; if (this.air) { J[s].hip.rotation.x = s > 0 ? .7 : .15; J[s].knee.rotation.x = s > 0 ? -1.1 : -.6; J[s].sh.rotation.z = s * .5; } }
   }
   camera(cam, dt) {
     const c = this.cfg, cp = Math.cos(this.pitch), f = { x: -Math.sin(this.yaw) * cp, y: Math.sin(this.pitch), z: -Math.cos(this.yaw) * cp }, back = { x: -f.x, y: -f.y, z: -f.z };
