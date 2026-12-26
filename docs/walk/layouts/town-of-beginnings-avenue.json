@@ -1,5 +1,5 @@
 {
-  "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 為 P2 廣場規格，待 Claude 引擎支援後生效。",
+  "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。",
   "$schema": "../layout.schema.json",
   "buildings": [
     {
@@ -2063,15 +2063,15 @@
     },
     {
       "position": [
-        0,
-        -256
+        5.7,
+        -258.3
       ],
       "type": "bench"
     },
     {
       "position": [
-        0,
-        -272
+        -5.7,
+        -269.7
       ],
       "type": "bench"
     },
