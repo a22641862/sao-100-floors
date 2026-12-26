@@ -1,5 +1,5 @@
 // 地面範圍的純計算（不依賴 three.js）：矩形一律是 {x0, x1, z0, z1}。
-import { raisedList, boxOf } from './height.js';
+import { raisedList, deckList, boxOf } from './height.js';
 const EPS = 1e-6;
 export const rect = (c, s) => ({ x0: c[0] - s[0] / 2, x1: c[0] + s[0] / 2, z0: c[1] - s[1] / 2, z1: c[1] + s[1] / 2 });
 export const inRect = (r, x, z) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1;
@@ -40,7 +40,7 @@ export function footRect(b) { const a = (b.rotation || 0) * Math.PI / 180, c = M
 export function groundPlan(L) {
   const S = L.street, [sx] = S.centre, hz = S.zone / 2, inset = L.perimeter ? Math.max(.5, hz - L.perimeter.x) : .5;
   const zone = rect(S.centre, [S.zone, S.length]), strip = rect(S.centre, [S.road + 2 * S.sidewalk, S.length]), shapes = (L.plazas || []).map(plazaShape), plazas = shapes.map(s => s.box), terrace = L.terrace ? rect(L.terrace.centre, L.terrace.size) : null;
-  const raised = raisedList(L).map(boxOf);
+  const raised = [...raisedList(L), ...deckList(L)].map(boxOf);
   let rest = [...L.buildings.map(b => grow(footRect(b), inset + 1)), ...raised.map(r => grow(r, inset + 3))].filter(f => !holds(zone, f));
   // 每座廣場往外留 3 m 草地，並把緊鄰的建築一起圈進來
   const areas = plazas.map(p => { let r = grow(p, inset + 3), more = true; while (more) { more = false; rest = rest.filter(f => { if (!hits(grow(r, 4), f)) return true; if (!holds(r, f)) { r = join(r, f); more = true; } return false; }); } return r; });

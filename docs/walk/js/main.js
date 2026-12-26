@@ -30,7 +30,7 @@ async function boot() {
   // 固定數量的點光源，永遠分配給最近的燈；換燈時先淡出再淡入，不會閃。
   const pool = Array.from({ length: mobile ? 3 : 5 }, () => { const l = new THREE.PointLight(0xffc27a, 0, 11, 1.8); scene.add(l); return { l, t: null, k: 0 }; });
   function lamps(dt, t) {
-    const room = W.roomAt(P.p.x, P.p.z)?.id || 'street', best = W.lights.map(s => [s, Math.hypot(s.x - P.p.x, s.z - P.p.z) + (s.room === room ? 0 : 9)]).sort((a, b) => a[1] - b[1]).slice(0, pool.length).map(x => x[0]), free = best.filter(s => !pool.some(p => p.t === s));
+    const room = W.roomAt(P.p.x, P.p.z)?.id || 'street', best = W.lights.map(s => [s, Math.hypot(s.x - P.p.x, s.z - P.p.z) + (s.room === room ? 0 : 9) + Math.max(0, Math.abs(s.y - P.y - 1.5) - 1.5) * 4]).sort((a, b) => a[1] - b[1]).slice(0, pool.length).map(x => x[0]), free = best.filter(s => !pool.some(p => p.t === s));
     for (const p of pool) { const keep = p.t && best.includes(p.t); p.k = Math.max(0, Math.min(1, p.k + (keep ? 1 : -1) * dt * 4)); if (!keep && p.k <= 0) { p.t = free.shift() || null; if (p.t) { p.l.position.set(p.t.x, p.t.y, p.t.z); p.l.color.set(p.t.color); } } p.l.intensity = p.t ? p.t.power * 2.2 * p.k * (p.t.fire ? .88 + .12 * Math.sin(t * 11 + p.t.x) * Math.sin(t * 7.3) : 1) : 0; }
     const g = room === 'street' ? 1 : .85; hemi.intensity += (.75 * g - hemi.intensity) * Math.min(1, dt * 3); scene.environmentIntensity += (.42 * g - scene.environmentIntensity) * Math.min(1, dt * 3);
   }
@@ -38,14 +38,14 @@ async function boot() {
   let near = null, toastT = 0, place = null;
   function interact(dt) {
     if (P.fell) { P.fell = false; $('toast').textContent = '掉進雲海了，回到起點。'; $('toast').hidden = false; toastT = 4; }
-    near = null; let bd = CONFIG.interactRange; for (const i of W.interact) { const d = Math.hypot(i.p[0] - P.p.x, i.p[1] - P.p.z); if (d < bd) { bd = d; near = i; } }
+    near = null; let bd = CONFIG.interactRange; for (const i of W.interact) { const d = Math.hypot(i.p[0] - P.p.x, i.p[1] - P.p.z) + (i.y !== undefined && Math.abs(i.y - P.y) > 2 ? 99 : 0); if (d < bd) { bd = d; near = i; } }
     ui.use.disabled = !near; $('prompt').hidden = !near; if (near) $('promptText').textContent = near.label; if (I.use) { I.use = false; if (near) { $('toast').textContent = near.text; $('toast').hidden = false; toastT = 5; if (near.bell) ring(); } } if (toastT > 0 && (toastT -= dt) <= 0) $('toast').hidden = true;
     const r = W.roomAt(P.p.x, P.p.z)?.name || L.name; if (r !== place) $('place').textContent = place = r; $('bView').textContent = P.view === 'first' ? '第一人稱' : '第三人稱';
   }
   const texel = 2 * SR / SM, q = new THREE.Vector3(), basis = new THREE.Matrix4().lookAt(SUN, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), inv = basis.clone().invert();
   let time = 0, frame = 0;
   function step(dt) {
-    time += dt; updateDoors(W.doors, P.p, dt, CONFIG.door); P.update(I, dt, cam); lamps(dt, time); interact(dt); sky.tick(time); W.tick(time); sky.group.position.set(cam.position.x, 0, cam.position.z);
+    time += dt; updateDoors(W.doors, P.p, dt, CONFIG.door, P.y); P.update(I, dt, cam); lamps(dt, time); interact(dt); sky.tick(time); W.tick(time); sky.group.position.set(cam.position.x, 0, cam.position.z);
     q.set(P.p.x - Math.sin(P.yaw) * 18, 0, P.p.z - Math.cos(P.yaw) * 18).applyMatrix4(inv); q.x = Math.round(q.x / texel) * texel; q.y = Math.round(q.y / texel) * texel; q.applyMatrix4(basis); sun.target.position.copy(q); sun.position.copy(q).addScaledVector(SUN, 80);
   }
   const draw = () => { if (!mobile || frame++ % 2 === 0) renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); };

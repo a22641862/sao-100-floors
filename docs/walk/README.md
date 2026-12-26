@@ -109,9 +109,57 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - **放東西**：建築、模型、`props` 會自動站到平台頂面。建築要整棟在平台上，不能只壓到一部分。
 - **邊緣**：平台沒有欄杆，走出去或跳出去會落到下面，不會受傷。
 - **跳躍**：可以直接跳上約 1.2 m 以下的平台或台階側面。更高的要走台階或坡道。
-- **限制**：同一個位置只有一個高度，所以橋下、平台下方和樓上不能走。模型內部的台階也要另外填 `stairs`。
+- **平台是實心的**，底下不能走。要能從下方通過，用下一節的 `decks`。
+- 模型內部的台階要另外填 `stairs`。
 
 範例：`/walk/?layout=_height-test`
+
+### 多層高度：樓板與二樓
+
+同一個位置可以有好幾層地面。角色會記住自己在哪一層，掉落時落在腳下最近的一層。
+
+**懸空樓板 `decks`**：橋、空中走道、夾層用，上下都能走。
+
+```json
+"decks": [
+  { "centre": [0, -44], "size": [16, 3], "rotation": 0, "height": 3.1, "thickness": 0.4,
+    "material": "setts", "trim": "ashlar", "rails": ["front", "back"] }
+]
+```
+
+| 欄位 | 說明 |
+| :--- | :--- |
+| `centre`、`size`、`rotation` | 中心 [x, z]、[寬, 深]、旋轉角度，和平台相同 |
+| `height` | 頂面高度，從路面算起，0.4～60 |
+| `thickness` | 厚度，往下算，0.1～1，預設 0.3 |
+| `material`、`trim` | 踩踏面、側面與底面的材質代號；`trim` 預設 `ashlar` |
+| `rails` | 選填，哪幾邊有護欄：`front`（南）、`back`（北）、`left`（西）、`right`（東），隨 `rotation` 一起轉。頂高 1.05 m，跳不過 |
+
+**打開二樓 `upstairs`**：寫在 `buildings` 的建築裡，室內樓梯、樓板開口、護欄都自動產生。
+
+```json
+"storeys": 2, "storeyHeight": 3.2, "enterable": true,
+"upstairs": { "side": "right", "furniture": "loft", "balcony": { "offset": 0, "width": 3.4, "depth": 1.7 } }
+```
+
+| 欄位 | 說明 |
+| :--- | :--- |
+| `side` | 樓梯沿後牆往哪一側上去：`left` 或 `right`（預設）。以 `rotation` 0、正面朝南為準，`right` 是東側 |
+| `furniture` | 選填，二樓的傢俱組，格式和一樓相同 |
+| `rail` | 樓梯口護欄，預設 `true` |
+| `balcony` | 選填，正面陽台與自動門。`offset` 左右位移（預設 0）、`width` 寬（預設 3.2）、`depth` 深（預設 1.6） |
+
+**`props` 的 `level`**：選填，指定東西放在哪一層，填那一層的高度。不填就放最上層。橋下的木桶要寫 `"level": 0`。
+
+- **淨空**：樓板底面離下方地面至少要 1.8 m 才走得進去，也就是 `height` − `thickness` − 下方地面高度 ≥ 1.8。人行道、草地和室內地面高 0.14 m，要算進去。
+- **上橋**：`stairs`、`ramps` 的頂端可以接 `decks`，高度差不可超過 0.3 m。
+- **橋墩**：用 `platforms` 做，高度填到樓板底面。
+- **建築**：`decks` 不能壓到建築，要貼在牆外。室內二樓請用 `upstairs`。
+- **二樓的尺寸**：`storeys` 至少 2、`enterable` 為 `true`，面寬至少 `storeyHeight` ÷ 0.72 ＋ 2.9 m（層高 3.2 m 時是 7.4 m），進深至少 4.7 m。不夠會報錯。
+- **樓梯佔位**：樓梯沿後牆，擋到樓梯的傢俱會自動略過，一樓和二樓都是。陽台門前的二樓傢俱也會略過。
+- **只開第二層**：三樓以上仍是外觀。`model` 建築不支援 `upstairs`。
+
+範例：`/walk/?layout=_level-test`
 
 ### 地標用 glTF 模型
 
@@ -178,8 +226,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 ## 目前限制
 
-- 只有一樓可進入，樓上是外觀（P2）。
-- 室內沒有樓梯，地面高度只有路面和人行道兩種。
+- 沒填 `upstairs` 的建築只有一樓可進入；三樓以上都是外觀。
 - 街道是一條南北向直街（P2 再擴充 `street` 格式）。
 - 模型裡的台階和坡道不會讓人走高，要另外填 `stairs`／`ramps`。
 - 模型不播動畫，也不支援 Draco 壓縮（Meshopt 可以）。

@@ -1,6 +1,7 @@
 // 依 layout 的一筆建築資料長出整棟房子。局部座標：地面中心為原點，+Z 是臨街正面。
 import { PIECES, IRON, BRASS, DK } from './furniture.js';
 import { rng } from './textures.js';
+import { minus } from './ground.js';
 const T = .26, IN = .08, DOOR_H = 2.1;
 
 export function hashId(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; }
@@ -24,11 +25,15 @@ function windowUnit(b, x, y, w, h, frame, o = {}) {
   if (o.shutter) for (const s of [-1, 1]) { const sw = w / 2; b.at(x + s * (w / 2 + f + sw / 2 + .02), y + h / 2, .06, s * -.14, 0, 0, () => { b.box('planks', 0, 0, 0, sw, h, .04, o.shutter); for (const q of [-.3, .3]) b.box('planks', 0, q * h, .03, sw, .08, .03, o.shutter); }); }
 }
 
-export function buildBuilding(ctx, d, set) {
+// 室內樓梯沿後牆往側邊上去；hole 是二樓樓板的開口（局部座標）
+export const STAIR = { slope: .72, width: 1.15, landing: 1.2 };
+export function stairwell(d) { const T0 = .34, ihw = d.size[0] / 2 - T0, ihd = d.size[1] / 2 - T0, run = d.storeyHeight / STAIR.slope, s = d.upstairs.side === 'left' ? -1 : 1, top = s * (ihw - STAIR.landing), foot = top - s * run; return { s, run, top, foot, fits: run + STAIR.landing + 1 <= 2 * ihw && ihd >= 2, hole: { x0: Math.min(top, foot), x1: Math.max(top, foot), z0: -ihd, z1: -ihd + STAIR.width } }; }
+export function buildBuilding(ctx, d, set, set2) {
   const { b, kit, colliders } = ctx, yaw = (d.rotation || 0) * Math.PI / 180, R = rng(hashId(d.id)), [w, dp] = d.size, H = d.storeyHeight, n = d.storeys, M = d.materials, hw = w / 2, hd = dp / 2, C = d.colors || {}, wallC = C.wall, shut = C.shutter || 0x3f6d68, F0 = ctx.floorY;
   const c = Math.cos(yaw), s = Math.sin(yaw), world = (x, z) => [d.position[0] + x * c + z * s, d.position[1] - x * s + z * c];
   const solid = (x, z, sx, sz, y0, y1, ry = 0) => { const [X, Z] = world(x, z); return colliders.add({ x: X, z: Z, hx: sx / 2, hz: sz / 2, yaw: yaw + ry, y0, y1 }); };
   const K = kit(b, solid, world, yaw, R, d.id, F0);
+  const up = d.upstairs && n > 1 ? stairwell(d) : null, clear = (x, z, m) => !up || x < up.hole.x0 - m || x > up.hole.x1 + m || z > up.hole.z1 + m;
   b.push(d.position[0], F0, d.position[1], yaw);
 
   // ---- 一樓：真的有厚度的牆，內外材質不同 ----
@@ -45,15 +50,15 @@ export function buildBuilding(ctx, d, set) {
   // 腰板、地板、天花與樑
   for (const q of [-1, 1]) { b.box('planks', q * (hw - T - IN - .02), .5, 0, .04, 1, dp - 2 * T - .2, DK); b.box('timber', q * (hw - T - IN - .03), 1.03, 0, .07, .07, dp - 2 * T - .2, DK); }
   b.box('planks', 0, .5, -hd + T + IN + .02, w - 2 * T - .2, 1, .04, DK); b.box('timber', 0, 1.03, -hd + T + IN + .03, w - 2 * T - .2, .07, .07, DK);
-  b.box(M.floor || 'planks', 0, -.05, 0, w - .1, .1, dp - .1, C.floor || 0xd8c4a8); b.box('planks', 0, H - .06, 0, w - .1, .12, dp - .1, 0x9a8468);
-  const nb = Math.round(w / 1.9); for (let i = 1; i < nb; i++) b.box('timber', -hw + i * w / nb, H - .24, 0, .2, .26, dp - 2 * T - .05, 0x8f7a66); b.box('timber', 0, H - .4, 0, w - 2 * T - .05, .3, .26, 0x8f7a66);
+  b.box(M.floor || 'planks', 0, -.05, 0, w - .1, .1, dp - .1, C.floor || 0xd8c4a8); for (const q of minus({ x0: -hw + .05, x1: hw - .05, z0: -hd + .05, z1: hd - .05 }, up ? [up.hole] : [])) b.box('planks', (q.x0 + q.x1) / 2, H - .06, (q.z0 + q.z1) / 2, q.x1 - q.x0, .12, q.z1 - q.z0, 0x9a8468);
+  const nb = Math.round(w / 1.9); for (let i = 1; i < nb; i++) { const x = -hw + i * w / nb, z0 = -hd + T + .025 + (clear(x, -hd, .12) ? 0 : STAIR.width + IN), z1 = hd - T - .025; b.box('timber', x, H - .24, (z0 + z1) / 2, .2, .26, z1 - z0, 0x8f7a66); } b.box('timber', 0, H - .4, 0, w - 2 * T - .05, .3, .26, 0x8f7a66);
   // 碰撞：窗戶算實心，門洞留空，門楣以上擋相機
   const wallH = F0 + H;
   if (door && d.enterable) { const L = dx - dw / 2 + hw, Rr = hw - dx - dw / 2; solid(-hw + L / 2, hd - T / 2 - IN / 2, L, T + IN, 0, wallH); solid(hw - Rr / 2, hd - T / 2 - IN / 2, Rr, T + IN, 0, wallH); solid(dx, hd - T / 2, dw, T, F0 + DOOR_H, wallH); } else solid(0, hd - T / 2, w, T, 0, wallH);
   solid(0, -hd + T / 2 + IN / 2, w, T + IN, 0, wallH); for (const q of [-1, 1]) solid(q * (hw - T / 2 - IN / 2), 0, T + IN, dp, 0, wallH);
 
   // 轉角石與基座
-  for (const q of [-1, 1]) for (const zz of [-1, 1]) for (let y = 0, i = 0; y < H - .1; y += .42, i++) { const L = i % 2 ? .62 : .4, D = i % 2 ? .4 : .62; b.box('ashlar', q * (hw - L / 2 + .035), y + .2, zz * (hd - D / 2 + .035), L, .385, D, i % 2 ? 0xfff6ee : 0xe9dedb, y ? 1 : .6); }
+  for (const q of [-1, 1]) for (const zz of [-1, 1]) for (let y = 0, i = 0; y < H - .1; y += .42, i++) { const L = i % 2 ? .62 : .4, D = i % 2 ? .4 : .62; const qh = up ? Math.min(.385, H - .02 - y - .0075) : .385; b.box('ashlar', q * (hw - L / 2 + .035), y + .0075 + qh / 2, zz * (hd - D / 2 + .035), L, qh, D, i % 2 ? 0xfff6ee : 0xe9dedb, y ? 1 : .6); }
   const plinth = (a, e) => { if (e - a > .05) b.box('ashlar', (a + e) / 2, .2, hd + .04, e - a, .4, .12, 0xd6cbc6, .6); }; if (door) { plinth(-hw, dx - dw / 2 - .22); plinth(dx + dw / 2 + .22, hw); } else plinth(-hw, hw); b.box('ashlar', 0, .2, -hd - .04, w, .4, .12, 0xd6cbc6, .6); for (const q of [-1, 1]) b.box('ashlar', q * (hw + .04), .2, 0, .12, .4, dp, 0xd6cbc6, .6);
 
   // 臨街窗與門框
@@ -67,14 +72,16 @@ export function buildBuilding(ctx, d, set) {
   });
   if (door && d.enterable) ctx.doors.push({ x: world(dx, hd - T / 2)[0], z: world(dx, hd - T / 2)[1], yaw, w: dw, h: DOOR_H, y: F0, color: C.door || 0x5a7a74, open: 0 });
 
+  const furnish2 = [];
   // ---- 二樓以上：外挑木構 ----
   const jet = d.jetty ?? .45; let y = H, fz = hd;
   for (let f = 1; f < n; f++) {
-    const j = f === 1 ? jet : jet * .5; if (j > 0) { for (let i = 0; i <= Math.round(w / 1.3); i++) { const x = -hw + .15 + i * (w - .3) / Math.round(w / 1.3); b.box('timber', x, y - .05, fz + j / 2, .17, .2, j + .2, DK); b.at(x, y - .32, fz + j * .32, 0, .8, 0, () => b.box('timber', 0, 0, 0, .13, .13, j * 1.25 + .1, DK)); } }
+    const j = f === 1 ? jet : jet * .5; if (j > 0) { for (let i = 0; i <= Math.round(w / 1.3); i++) { const x = -hw + .15 + i * (w - .3) / Math.round(w / 1.3); b.box('timber', x, y - (up && f === 1 ? .12 : .05), fz + j / 2, .17, .2, j + .2, DK); b.at(x, y - .32, fz + j * .32, 0, .8, 0, () => b.box('timber', 0, 0, 0, .13, .13, j * 1.25 + .1, DK)); } }
     fz += j; const depth = fz + hd, zc = (fz - hd) / 2, h = d.upperHeight || 3;
-    b.box(M.upper, 0, y + h / 2, zc, w, h, depth, wallC); solid(0, zc, w, depth, F0 + y, F0 + y + h);
+    if (up && f === 1) loft(y, h, depth, zc, fz); else { b.box(M.upper, 0, y + h / 2, zc, w, h, depth, wallC); solid(0, zc, w, depth, F0 + y, F0 + y + h); }
+    const bal = f === 1 && up && d.upstairs.balcony;
     const faces = [[0, fz, 0, w, true], [0, -hd, Math.PI, w, true], [hw, zc, Math.PI / 2, depth, false], [-hw, zc, -Math.PI / 2, depth, false]];
-    for (const [x, z, ry, len, win] of faces) b.at(x, y, z, ry, 0, 0, () => facade(K, b, len, h, M.frame, shut, win, R, d.pattern || 0, z === fz && f === 1));
+    for (const [x, z, ry, len, win] of faces) b.at(x, y, z, ry, 0, 0, () => facade(K, b, len, h, M.frame, shut, win, R, d.pattern || 0, z === fz && f === 1, bal && z === fz ? [(bal.offset || 0) - .8, (bal.offset || 0) + .8] : null));
     y += h;
   }
   roof(K, b, d, y, w, fz + hd, (fz - hd) / 2, M, C, R, solid, F0, wallC);
@@ -85,18 +92,45 @@ export function buildBuilding(ctx, d, set) {
   if (d.awning) { const { offset, width, color } = d.awning; b.at(offset, 2.72, hd + .02, 0, .42, 0, () => { const k = Math.round(width / .36); for (let i = 0; i < k; i++) { const x = -width / 2 + (i + .5) * width / k, t = i % 2 ? 0xeee4cd : parseInt(color.slice(1), 16); b.box('cloth', x, 0, .62, width / k, .03, 1.25, t); b.box('cloth', x, -.1, 1.24, width / k - .03, .22, .02, t); } }); }
 
   // ---- 室內 ----
-  if (d.enterable) for (const it of set.items) { const def = PIECES[it.type]; if (!def) throw new Error(`傢俱組 ${d.furniture}：沒有 ${it.type}`); const [u, v] = it.at, a = (it.yaw || 0) * Math.PI / 180, ihw = hw - T - IN, ihd = hd - T - IN, x = u * ihw + (it.dx || 0), z = v * ihd + (it.dz || 0); if (Math.abs(x - dx) < dw / 2 + .5 && z > ihd - 1.6 && !['rug', 'chandelier', 'lantern'].includes(it.type)) continue; b.at(x, 0, z, a, 0, 0, () => def(K.at(x, z, a), it)); }
-  if (d.note) ctx.interact.push({ p: world(...(d.note.at ? [d.note.at[0] * (hw - .6), d.note.at[1] * (hd - .6)] : [0, 0])), text: d.note.text, label: d.note.label || '查看', name: d.name });
+  const furnish = (items, k, y0, zc, half, blocked) => { for (const it of items) { const def = PIECES[it.type]; if (!def) throw new Error(`傢俱組 ${d.furniture}：沒有 ${it.type}`); const [u, v] = it.at, a = (it.yaw || 0) * Math.PI / 180, ihw = hw - T - IN, x = u * ihw + (it.dx || 0), z = zc + v * half + (it.dz || 0); if (blocked(x, z, it)) continue; b.at(x, y0, z, a, 0, 0, () => def(k.at(x, z, a), it)); } }, hang = ['rug', 'chandelier', 'lantern'];
+  if (d.enterable) furnish(set.items, K, 0, 0, hd - T - IN, (x, z, it) => (Math.abs(x - dx) < dw / 2 + .5 && z > hd - T - IN - 1.6 && !hang.includes(it.type)) || !clear(x, z, .55));
+  furnish2.forEach(f => f());
+  if (d.note) ctx.interact.push({ p: world(...(d.note.at ? [d.note.at[0] * (hw - .6), d.note.at[1] * (hd - .6)] : [0, 0])), text: d.note.text, label: d.note.label || '查看', name: d.name, y: F0 });
   b.pop();
+
+  // 打開的二樓：四面有厚度的牆、有開口的樓板、室內樓梯、護欄，選配陽台
+  function loft(y, h, depth, zc, fz) {
+    const Y = F0 + y, bal = d.upstairs.balcony, bx = bal ? bal.offset || 0 : 0, bw = 1.4, holes = bal ? [{ a: bx - bw / 2, b: bx + bw / 2, y0: y, y1: y + DOOR_H }] : [], iz0 = -hd + T, iz1 = fz - T, inner = C.interior || 0xe8dcc6, top = y + h - .12;
+    wall(b, M.upper, 'x', fz - T / 2, -hw, hw, y, y + h, T, holes, wallC); wall(b, M.upper, 'x', -hd + T / 2, -hw, hw, y, y + h, T, [], wallC); for (const q of [-1, 1]) wall(b, M.upper, 'z', q * (hw - T / 2), iz0, iz1, y, y + h, T, [], wallC);
+    wall(b, 'plaster', 'x', iz1 - IN / 2, -hw + T, hw - T, y, top, IN, holes, inner); wall(b, 'plaster', 'x', iz0 + IN / 2, -hw + T, hw - T, y, top, IN, [], inner); for (const q of [-1, 1]) wall(b, 'plaster', 'z', q * (hw - T - IN / 2), iz0, iz1, y, top, IN, [], inner);
+    // 外挑那條樓板高 1.2 cm，蓋住一樓前牆的牆頂
+    if (fz > hd) b.box('planks', 0, y - .05, (hd - .4 + fz - .05) / 2, w - .1, .124, fz - hd + .35, 0x9a8468); b.box('planks', 0, top + .06, zc, w - .1, .12, depth - .1, 0x9a8468);
+    const nb = Math.round(w / 2.4); for (let i = 1; i < nb; i++) b.box('timber', -hw + i * w / nb, top - .1, zc, .16, .2, depth - 2 * T - .05, 0x8f7a66);
+    // 內側窗：和外牆的窗對齊
+    const bays = Math.max(2, Math.round(w / 2.1)), bay = w / bays; for (let i = 0; i < bays; i++) { if (!(bays < 5 || i % 2 === (bays % 2 ? 0 : (i < bays / 2 ? 0 : 1)))) continue; const x = -hw + (i + .5) * bay, ww = Math.min(1.05, bay - .75); if (!bal || Math.abs(x - bx) > .8 + ww / 2) b.at(0, y, iz1 - IN, Math.PI, 0, 0, () => windowUnit(b, -x, h * .36 + .1, ww, 1.25, 'timber')); b.at(0, y, iz0 + IN, 0, 0, 0, () => windowUnit(b, -x, h * .36 + .1, ww, 1.25, 'timber')); }
+    // 牆與天花的碰撞
+    const e = T + IN; if (bal) { const L = bx - bw / 2 + hw, Q = hw - bx - bw / 2; solid(-hw + L / 2, fz - e / 2, L, e, Y, Y + h); solid(hw - Q / 2, fz - e / 2, Q, e, Y, Y + h); solid(bx, fz - T / 2, bw, T, Y + DOOR_H, Y + h); } else solid(0, fz - e / 2, w, e, Y, Y + h);
+    solid(0, -hd + e / 2, w, e, Y, Y + h); for (const q of [-1, 1]) solid(q * (hw - e / 2), zc, e, depth, Y, Y + h); solid(0, zc, w, depth, F0 + top, Y + h);
+    // 樓板分層，留出樓梯口
+    for (const q of minus({ x0: -hw, x1: hw, z0: -hd, z1: fz }, [up.hole])) { const [x, z] = world((q.x0 + q.x1) / 2, (q.z0 + q.z1) / 2); ctx.decks.push({ kind: 'deck', quiet: true, thick: .12, x, z, hx: (q.x1 - q.x0) / 2, hz: (q.z1 - q.z0) / 2, yaw, c, s, to: Y }); }
+    const o = up.hole, sy = yaw - up.s * Math.PI / 2, [sx, sz] = world((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2), st = { kind: 'stairs', d: { material: 'planks', trim: 'timber' }, x: sx, z: sz, hx: STAIR.width / 2, hz: up.run / 2, yaw: sy, c: Math.cos(sy), s: Math.sin(sy), from: F0, to: Y }; ctx.inner.push(st); ctx.float.push(st);
+    if (d.upstairs.rail !== false) { const len = o.x1 - o.x0, foot = up.foot; b.at((o.x0 + o.x1) / 2, y, o.z1 + .05, 0, 0, 0, () => ctx.railing(b, len, 'timber')); solid((o.x0 + o.x1) / 2, o.z1 + .05, len, .1, Y, Y + 1.05).noCam = true; b.at(foot - up.s * .05, y, (o.z0 + o.z1) / 2, Math.PI / 2, 0, 0, () => ctx.railing(b, STAIR.width, 'timber')); solid(foot - up.s * .05, (o.z0 + o.z1) / 2, .1, STAIR.width, Y, Y + 1.05).noCam = true; }
+    if (bal) { const wd = bal.width || 3.2, dp2 = bal.depth || 1.6, [px, pz] = world(bx, fz + dp2 / 2), [ox, oz] = world(bx, fz - T / 2); ctx.doors.push({ x: ox, z: oz, yaw, w: bw, h: DOOR_H, y: Y, color: C.door || 0x5a7a74, open: 0 });
+      for (const q of [-1, 1]) b.box('timber', bx + q * (bw / 2 + .06), y + DOOR_H / 2, fz + .02, .14, DOOR_H + .1, .2, DK); b.box('timber', bx, y + DOOR_H + .08, fz + .02, bw + .4, .16, .22, DK); for (const q of [-1, 1]) b.at(bx + q * (wd / 2 - .25), y - .55, fz + dp2 * .3, 0, .8, 0, () => b.box('timber', 0, 0, 0, .14, .14, dp2 * .95, DK));
+      ctx.decks.push({ kind: 'deck', d: { material: 'planks', trim: 'timber', thickness: .2, rails: ['front', 'left', 'right'] }, x: px, z: pz, hx: wd / 2, hz: dp2 / 2, yaw, c, s, to: Y }); }
+    const K2 = kit(b, solid, world, yaw, R, d.id, Y); if (set2) furnish2.push(() => furnish(set2.items, K2, y, zc, depth / 2 - T - IN, (x, z, it) => !clear(x, z, .55) || (bal && Math.abs(x - bx) < 1.2 && z > fz - 2 && !hang.includes(it.type))));
+  }
 }
 
 function flowerBox(K, b, x, y, z, w, R) { b.box('planks', x, y, z, w, .2, .22, 0x7f9a90); K.bush(x, y + .13, z, w / 2, 26, .13, [0xc4566a, 0xe0b04e, 0xd9d5e8][R() * 3 | 0]); }
 
-function facade(K, b, len, h, frame, shut, win, R, pattern, main) {
+function facade(K, b, len, h, frame, shut, win, R, pattern, main, skip) {
+  const bar = (y, hh, z, dd, c, over) => { for (const q of skip ? minus({ x0: -len / 2 - over / 2, x1: len / 2 + over / 2, z0: 0, z1: 1 }, [{ x0: skip[0], x1: skip[1], z0: 0, z1: 1 }]) : [{ x0: -len / 2 - over / 2, x1: len / 2 + over / 2 }]) b.box(frame === 'stone' ? 'ashlar' : 'timber', (q.x0 + q.x1) / 2, y, z, q.x1 - q.x0, hh, dd, c); };
   const t = 'timber', col = 0x8a7462, d = .1, bays = Math.max(2, Math.round(len / 2.1)), bw = len / bays;
-  if (frame === 'stone') { b.box('ashlar', 0, .1, .03, len + .06, .22, .16); b.box('ashlar', 0, h - .1, .05, len + .1, .2, .22); for (let i = 0; i <= bays; i += bays) for (let y = .2, k = 0; y < h - .3; y += .4, k++) b.box('ashlar', -len / 2 + i * bw + (i ? -1 : 1) * (k % 2 ? .26 : .17), y + .19, .02, k % 2 ? .52 : .34, .37, .1, 0xf6ebe5); }
-  else { b.box(t, 0, .12, .02, len + .08, .24, d + .08, col); b.box(t, 0, h - .1, .02, len + .08, .2, d + .06, col); b.box(t, 0, h * .36, 0, len, .13, d, col); for (let i = 0; i <= bays; i++) b.box(t, -len / 2 + i * bw + (i === 0 ? .1 : i === bays ? -.1 : 0), h / 2, .01, .2, h, d + .02, col); }
+  if (frame === 'stone') { bar(.1, .22, .03, .16, undefined, .06); b.box('ashlar', 0, h - .1, .05, len + .1, .2, .22); for (let i = 0; i <= bays; i += bays) for (let y = .2, k = 0; y < h - .3; y += .4, k++) b.box('ashlar', -len / 2 + i * bw + (i ? -1 : 1) * (k % 2 ? .26 : .17), y + .19, .02, k % 2 ? .52 : .34, .37, .1, 0xf6ebe5); }
+  else { bar(.12, .24, .02, d + .08, col, .08); b.box(t, 0, h - .1, .02, len + .08, .2, d + .06, col); bar(h * .36, .13, 0, d, col, 0); for (let i = 0; i <= bays; i++) if (!skip || -len / 2 + i * bw < skip[0] - .1 || -len / 2 + i * bw > skip[1] + .1) b.box(t, -len / 2 + i * bw + (i === 0 ? .1 : i === bays ? -.1 : 0), h / 2, .01, .2, h, d + .02, col); }
   for (let i = 0; i < bays; i++) {
+    if (skip && -len / 2 + i * bw < skip[1] && -len / 2 + (i + 1) * bw > skip[0]) continue;
     const x = -len / 2 + (i + .5) * bw, hasWin = win && (bays < 5 || i % 2 === (bays % 2 ? 0 : (i < bays / 2 ? 0 : 1)));
     if (hasWin) { const ww = Math.min(1.05, bw - .75); windowUnit(b, x, h * .36 + .1, ww, 1.25, frame === 'stone' ? 'ashlar' : 'timber', { shutter: frame === 'stone' ? shut : 0, glass: R() < .4 ? 'paneLit' : 'pane' }); if (main && R() < .75) flowerBox(K, b, x, h * .36 - .06, .2, ww, R); }
     if (frame !== 'stone') {

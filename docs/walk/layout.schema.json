@@ -457,6 +457,40 @@
             "type": "number",
             "exclusiveMinimum": 0,
             "description": "模型建築的總高，公尺；佔位與碰撞用"
+          },
+          "upstairs": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "打開二樓，自動產生室內樓梯",
+            "properties": {
+              "side": {
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              },
+              "furniture": {
+                "type": "string"
+              },
+              "rail": {
+                "type": "boolean"
+              },
+              "balcony": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "offset": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "depth": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
           }
         },
         "required": [
@@ -591,6 +625,10 @@
           },
           "height": {
             "type": "number"
+          },
+          "level": {
+            "type": "number",
+            "description": "放在哪一層（該層高度）；不填就放最上層"
           }
         },
         "required": [
@@ -1019,6 +1057,76 @@
           "centre",
           "size",
           "to",
+          "material"
+        ]
+      }
+    },
+    "decks": {
+      "type": "array",
+      "description": "懸空的樓板：橋、陽台、夾層，上下都能走",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "centre": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "中心 [x, z]，公尺"
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[寬, 深]"
+          },
+          "rotation": {
+            "type": "number",
+            "description": "度；台階與坡道 0 是腳朝南、往北走上去"
+          },
+          "material": {
+            "type": "string",
+            "description": "踩踏面材質代號"
+          },
+          "trim": {
+            "type": "string",
+            "description": "側面與收邊的材質代號，預設 ashlar"
+          },
+          "height": {
+            "type": "number",
+            "minimum": 0.4,
+            "maximum": 60,
+            "description": "頂面高度，從路面算起"
+          },
+          "thickness": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1,
+            "description": "厚度，預設 0.3，往下算"
+          },
+          "rails": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "front",
+                "back",
+                "left",
+                "right"
+              ]
+            },
+            "description": "護欄，頂高 1.05 m"
+          }
+        },
+        "required": [
+          "centre",
+          "size",
+          "height",
           "material"
         ]
       }

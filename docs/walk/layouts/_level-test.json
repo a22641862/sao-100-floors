@@ -1,0 +1,279 @@
+{
+  "$schema": "../layout.schema.json",
+  "$comment": "多層高度測試：原創的橋頭小屋（一樓、二樓、陽台）與跨街石橋。非正典。",
+  "schema": 1,
+  "id": "_level-test",
+  "name": "多層測試",
+  "canon": false,
+  "unit": "metre",
+  "spawn": {
+    "position": [
+      0,
+      -2
+    ],
+    "yaw": 0
+  },
+  "street": {
+    "centre": [
+      0,
+      -32
+    ],
+    "length": 64,
+    "road": 9,
+    "sidewalk": 2.2,
+    "zone": 44
+  },
+  "perimeter": {
+    "height": 4.6,
+    "x": 21.5
+  },
+  "platforms": [
+    {
+      "centre": [
+        -5.6,
+        -44
+      ],
+      "size": [
+        1,
+        3
+      ],
+      "height": 2.7,
+      "material": "rubble",
+      "trim": "rubble"
+    },
+    {
+      "centre": [
+        5.6,
+        -44
+      ],
+      "size": [
+        1,
+        3
+      ],
+      "height": 2.7,
+      "material": "rubble",
+      "trim": "rubble"
+    }
+  ],
+  "decks": [
+    {
+      "centre": [
+        0,
+        -44
+      ],
+      "size": [
+        16,
+        3
+      ],
+      "height": 3.1,
+      "thickness": 0.4,
+      "material": "setts",
+      "rails": [
+        "front",
+        "back"
+      ]
+    },
+    {
+      "centre": [
+        12,
+        -24
+      ],
+      "size": [
+        5,
+        5
+      ],
+      "height": 1.9,
+      "thickness": 0.2,
+      "material": "planks",
+      "trim": "timber"
+    },
+    {
+      "centre": [
+        12,
+        -14
+      ],
+      "size": [
+        6,
+        5
+      ],
+      "height": 3,
+      "thickness": 0.2,
+      "material": "planks",
+      "trim": "timber"
+    }
+  ],
+  "stairs": [
+    {
+      "centre": [
+        -10.5,
+        -44
+      ],
+      "size": [
+        3,
+        5
+      ],
+      "rotation": -90,
+      "to": 3.1,
+      "material": "ashlar"
+    },
+    {
+      "centre": [
+        10.5,
+        -44
+      ],
+      "size": [
+        3,
+        5
+      ],
+      "rotation": 90,
+      "to": 3.1,
+      "material": "ashlar"
+    }
+  ],
+  "materials": {
+    "my-wall": {
+      "base": "plaster",
+      "color": "#d8d2c4",
+      "metres": 3
+    }
+  },
+  "buildings": [
+    {
+      "id": "bridge-house",
+      "name": "橋頭小屋",
+      "position": [
+        -13,
+        -20
+      ],
+      "rotation": 90,
+      "size": [
+        11,
+        9
+      ],
+      "storeys": 2,
+      "storeyHeight": 3.2,
+      "materials": {
+        "ground": "rubble",
+        "upper": "my-wall",
+        "frame": "timber",
+        "roof": "scale"
+      },
+      "roof": {
+        "type": "gable",
+        "pitch": 46
+      },
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "shopWindows": [
+        -3.5,
+        3.5
+      ],
+      "enterable": true,
+      "furniture": "basic",
+      "upstairs": {
+        "side": "right",
+        "furniture": "loft",
+        "balcony": {
+          "offset": 0,
+          "width": 3.4,
+          "depth": 1.7
+        }
+      }
+    }
+  ],
+  "furnitureSets": {
+    "basic": {
+      "items": [
+        {
+          "type": "table",
+          "at": [
+            0,
+            -0.2
+          ]
+        },
+        {
+          "type": "shelf",
+          "at": [
+            0,
+            -1
+          ],
+          "dz": 0.22
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "loft": {
+      "items": [
+        {
+          "type": "bed",
+          "at": [
+            -0.75,
+            0.3
+          ]
+        },
+        {
+          "type": "rug",
+          "at": [
+            0.2,
+            0.3
+          ]
+        },
+        {
+          "type": "desk",
+          "at": [
+            0.8,
+            0.35
+          ],
+          "yaw": -90
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0.2
+          ]
+        }
+      ]
+    }
+  },
+  "props": [
+    {
+      "type": "streetlamp",
+      "position": [
+        -6,
+        -36
+      ]
+    },
+    {
+      "type": "streetlamp",
+      "position": [
+        2,
+        -44
+      ]
+    },
+    {
+      "type": "barrel",
+      "position": [
+        -3,
+        -44.6
+      ],
+      "level": 0
+    },
+    {
+      "type": "bench",
+      "position": [
+        5.5,
+        -30
+      ],
+      "yaw": -90
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import { buildBuilding, hashId } from './building.js';
 import { PIECES, DK, IRON } from './furniture.js';
 import { makeTextures, canvasTexture, rng } from './textures.js';
 import { footprint } from './layout.js';
-import { raisedList, raisedAt, toLocal, slopeAt, stepCount } from './height.js';
+import { raisedList, deckList, deckThickness, covers, raisedAt, toLocal, toWorld, slopeAt, stepCount } from './height.js';
 import { groundPlan, rect, inRect, minus, hits, carve, corners } from './ground.js';
 
 export const FLOOR_Y = .14;
@@ -58,9 +58,13 @@ export function buildWorld(L, { mobile, base }) {
   const GREEN = [0x6f8a44, 0x86984e, 0x587542];
   const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk, SM = { road: 'setts', sidewalk: 'ashlar', ground: 'grass', ...S.materials };
   const G0 = groundPlan(L), P = G0.shapes.filter(p => !p.circle).map(p => p.box), discs = G0.shapes.filter(p => p.circle), terr = G0.terrace;
-  const RAISED = raisedList(L), onTop = [], basins = []; // basins：水池與噴泉內部的淺水地面
+  // 分層：SOLID 底下是實心的（平台、從地面起的台階）；FLOAT 與 DECKS 底下還可以有別的地面。
+  const RAISED = raisedList(L), SOLID = RAISED.filter(r => r.from <= 0), FLOAT = RAISED.filter(r => r.from > 0), DECKS = deckList(L), INNER = [], onTop = [], basins = []; // basins：水池與噴泉內部的淺水地面
   const flatAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : G0.shapes.some(p => p.has(x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
-  const heightAt = (x, z) => { const h = raisedAt(RAISED, x, z); if (h === null) return flatAt(x, z); for (const t of onTop) { const [a, c] = toLocal(t, x, z); if (Math.abs(a) < t.hx && Math.abs(c) < t.hz) return t.y; } return Math.max(h, flatAt(x, z)); };
+  const solidAt = (x, z) => { const h = raisedAt(SOLID, x, z); if (h === null) return flatAt(x, z); for (const t of onTop) { const [a, c] = toLocal(t, x, z); if (Math.abs(a) < t.hx && Math.abs(c) < t.hz) return t.y; } return Math.max(h, flatAt(x, z)); };
+  // 不高於 ref 的最高一層；不給 ref 就是最上層
+  const layerOver = (base, x, z, ref) => { let y = base; for (const r of FLOAT) if (covers(r, x, z)) { const h = slopeAt(r, toLocal(r, x, z)[1]); if (h > y && h <= ref) y = h; } for (const r of DECKS) if (r.to > y && r.to <= ref && covers(r, x, z)) y = r.to; return y; };
+  const heightAt = (x, z, ref = Infinity) => layerOver(solidAt(x, z), x, z, ref);
   const kit = (B, solid, world, yaw, R, room, Y = FLOOR_Y) => {
     const K = { b: B, r: R, bush: (x, y, z, r, n, flat, col) => leaves(x, y, z, r, n, flat, col, GREEN),
       at: (x, z, a) => Object.assign(Object.create(K), {
@@ -75,18 +79,18 @@ export function buildWorld(L, { mobile, base }) {
       tree: s => { const r = rng(s * 99), h = 2.3 + r() * .6, A = [[0xd99a3e, 0xc9803a, 0xe0b04e], [0x86984e, 0x9aa858, 0x6f8a44], [0xb8623e, 0xd08a48, 0xa8503c]][s % 3]; B.lathe('timber', 0, .55, 0, [[.17, 0], [.12, .5], [.09, h], [.03, h + .9]], 8, DK); for (let i = 0; i < 5; i++) { const a = i * 1.257 + r(), q = .75 + r() * .35, x = Math.cos(a) * q, z = Math.sin(a) * q, y = h + .4 + r() * .8; B.at(Math.cos(a) * q / 2, (h + y) / 2 + .1, Math.sin(a) * q / 2, -a, 0, Math.atan2(y - h + .4, q) - Math.PI / 2, () => B.cyl('timber', 0, -.6, 0, .04, 1.1, 5, DK)); leaves(x, y, z, .95, mobile ? 80 : 130, 0, 0, A); } leaves(0, h + 1.5, 0, 1.05, mobile ? 90 : 150, 0, 0, A); }
     }; return K;
   };
-  const ctx = { b, kit, colliders, doors, signs, interact, floorY: FLOOR_Y };
+  const ctx = { inner: INNER, float: FLOAT, decks: DECKS, railing, b, kit, colliders, doors, signs, interact, floorY: FLOOR_Y };
   for (const d of L.buildings) {
-    const h = raisedAt(RAISED, ...d.position); if (d.model) { modelParts(ctx, d, lights, heightAt(...d.position)); continue; }
+    const h = raisedAt(SOLID, ...d.position); if (d.model) { modelParts(ctx, d, lights, solidAt(...d.position)); continue; }
     ctx.floorY = h === null ? FLOOR_Y : h + FLOOR_Y; // 平台上的建築：底下墊一層石基
     if (h !== null) { const f = footprint(d); onTop.push({ x: f.x, z: f.z, hx: f.hx, hz: f.hz, c: Math.cos(f.yaw), s: Math.sin(f.yaw), y: ctx.floorY }); b.at(f.x, h, f.z, f.yaw, 0, 0, () => b.box('ashlar', 0, FLOOR_Y / 2, 0, f.hx * 2 + .16, FLOOR_Y, f.hz * 2 + .16, 0xd6cbc6)); }
-    buildBuilding(ctx, d, L.furnitureSets?.[d.furniture]);
+    buildBuilding(ctx, d, L.furnitureSets?.[d.furniture], L.furnitureSets?.[d.upstairs?.furniture]);
   }
 
   // ---- 地面 ----
   for (const [k, code] of Object.entries(SM)) if (!mats[code]) throw new Error(`street.materials.${k}：沒有材質 ${code}`);
   // 多邊形地面：旁邊比較低的邊補上立面，才不會露出縫
-  const slab = (mat, polys, top, tint) => { for (const p of polys) { b.flat(mat, p, top, tint); if (top < .05) continue; const A = p.reduce((s, v, i) => { const q = p[(i + 1) % p.length]; return s + v[0] * q[1] - q[0] * v[1]; }, 0), pts = A > 0 ? p : [...p].reverse(); pts.forEach((v, i) => { const q = pts[(i + 1) % pts.length], dx = q[0] - v[0], dz = q[1] - v[1], l = Math.hypot(dx, dz); if (l < .01 || heightAt((v[0] + q[0]) / 2 + dz / l * .02, (v[1] + q[1]) / 2 - dx / l * .02) > .05) return; b.poly(mat, [[q[0], -.05, q[1]], [v[0], -.05, v[1]], [v[0], top, v[1]], [q[0], top, q[1]]], tint); }); } };
+  const slab = (mat, polys, top, tint) => { for (const p of polys) { b.flat(mat, p, top, tint); if (top < .05) continue; const A = p.reduce((s, v, i) => { const q = p[(i + 1) % p.length]; return s + v[0] * q[1] - q[0] * v[1]; }, 0), pts = A > 0 ? p : [...p].reverse(); pts.forEach((v, i) => { const q = pts[(i + 1) % pts.length], dx = q[0] - v[0], dz = q[1] - v[1], l = Math.hypot(dx, dz); if (l < .01 || solidAt((v[0] + q[0]) / 2 + dz / l * .02, (v[1] + q[1]) / 2 - dx / l * .02) > .05) return; b.poly(mat, [[q[0], -.05, q[1]], [v[0], -.05, v[1]], [v[0], top, v[1]], [q[0], top, q[1]]], tint); }); } };
   const box = (mat, r, y, h, tint, ao, cut = discs) => { let rest = [r]; const near = cut.filter(d => hits(r, d.box)); if (near.length) { rest = minus(r, near.map(d => d.box)); const inner = minus(r, rest); for (const q of inner) slab(mat, near.reduce((ps, d) => carve(ps, d.poly), [corners(q)]), y + h / 2, tint); }
     for (const q of rest) b.box(mat, (q.x0 + q.x1) / 2, y, (q.z0 + q.z1) / 2, q.x1 - q.x0, h, q.z1 - q.z0, tint, ao); };
   const lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
@@ -113,7 +117,7 @@ export function buildWorld(L, { mobile, base }) {
   });
   const block = (x, z, w, h, d, y = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: 0, y0: y, y1: y + h });
   // ---- 高度區 ----
-  for (const r of RAISED) {
+  for (const r of [...RAISED, ...INNER]) {
     const m = r.d.material, w = r.hx * 2, l = r.hz * 2, rise = r.to - r.from, low = r.from > 0 ? r.from - .05 : -.05; if (!mats[m]) throw new Error(`${r.kind}：沒有材質 ${m}`); const trim = r.d.trim || 'ashlar'; if (!mats[trim]) throw new Error(`${r.kind}：沒有材質 ${trim}`);
     b.at(r.x, 0, r.z, r.yaw, 0, 0, () => {
       if (r.kind === 'platform') { b.box(trim, 0, (r.to - .1) / 2 - .025, 0, w, r.to - .05, l, 0xe0d5cf, .65); b.box(m, 0, r.to - .05, 0, w - .5, .1, l - .5); for (const q of [-1, 1]) { b.box(trim, 0, r.to - .07, q * (r.hz - .1), w + .1, .14, .3, 0xfff4ea); b.box(trim, q * (r.hx - .1), r.to - .07, 0, .3, .14, l - .5, 0xfff4ea); } }
@@ -124,7 +128,19 @@ export function buildWorld(L, { mobile, base }) {
     });
     // 碰撞：平台一整塊；斜面切成短段，頂面取該段低的一端，正面走得上去、側面高處擋得住
     if (r.kind === 'platform') colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: 0, y1: r.to, raised: true });
-    else { const n = Math.ceil(l / .25), t = l / n; for (let i = 0; i < n; i++) { const z = r.hz - (i + .5) * t, y1 = slopeAt(r, z + t / 2); if (y1 < .05) continue; colliders.add({ x: r.x + z * r.s, z: r.z + z * r.c, hx: r.hx, hz: t / 2, yaw: r.yaw, y0: 0, y1, raised: true }); } }
+    else { const n = Math.ceil(l / .25), t = l / n; for (let i = 0; i < n; i++) { const z = r.hz - (i + .5) * t, y1 = slopeAt(r, z + t / 2); if (y1 < .05) continue; colliders.add({ x: r.x + z * r.s, z: r.z + z * r.c, hx: r.hx, hz: t / 2, yaw: r.yaw, y0: r.from > 0 ? r.from - .05 : 0, y1, raised: true }); } }
+  }
+  // ---- 懸空樓板 ----
+  for (const r of DECKS) {
+    if (r.quiet) { colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: r.to - r.thick, y1: r.to, raised: true }); continue; } // 室內樓板已由建築畫好
+    const d = r.d, th = deckThickness(d), trim = d.trim || 'ashlar', w = r.hx * 2, l = r.hz * 2; for (const m of [d.material, trim]) if (!mats[m]) throw new Error(`decks：沒有材質 ${m}`);
+    colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: r.to - th, y1: r.to, raised: true });
+    b.at(r.x, 0, r.z, r.yaw, 0, 0, () => { b.box(trim, 0, r.to - .05 - (th - .05) / 2, 0, w, th - .05, l, 0xe0d5cf); b.box(d.material, 0, r.to - .025, 0, w, .05, l); });
+    for (const side of d.rails || []) { // 護欄頂 1.05 m：平地跳不上去
+      const alongX = side === 'front' || side === 'back', q = side === 'front' || side === 'right' ? 1 : -1, len = alongX ? w : l, lx = alongX ? 0 : q * (r.hx - .08), lz = alongX ? q * (r.hz - .08) : 0, [x, z] = toWorld(r, lx, lz);
+      colliders.add({ x, z, hx: alongX ? len / 2 : .06, hz: alongX ? .06 : len / 2, yaw: r.yaw, y0: r.to, y1: r.to + 1.05 }).noCam = true;
+      b.at(x, r.to, z, r.yaw + (alongX ? 0 : Math.PI / 2), 0, 0, () => railing(b, len, trim === 'ashlar' ? 'timber' : trim));
+    }
   }
   // ---- 外框：有 perimeter 蓋圍牆，沒有就放看不見的邊界 ----
   for (const g of G0.edges) {
@@ -145,8 +161,9 @@ export function buildWorld(L, { mobile, base }) {
   if (L.terrace) { const [tx, tz] = L.terrace.centre, [tw, td] = L.terrace.size; const tz0 = tz - td / 2; b.box('ashlar', tx, .0, tz, tw, .28, td, 0xd0c6c0); b.box('rubble', tx, -15.2, tz, tw, 30, td, 0xb0a8a4);
     const rail = (x, z, w, d) => { const along = w > d, len = along ? w : d, n = Math.round(len / .55); b.box('ashlar', x, .25, z, w, .24, d, 0xffffff, .7); b.box('ashlar', x, 1.08, z, w + .1, .14, d + .1); for (let i = 0; i <= n; i++) { const t = -len / 2 + i * len / n, X = along ? x + t : x, Z = along ? z : z + t; if (i % 8 === 0) b.box('ashlar', X, .72, Z, .46, 1.16, .46, 0xfff4ea); else b.lathe('ashlar', X, .37, Z, [[.1, 0], [.055, .12], [.11, .34], [.06, .54], [.1, .64]], 7); } block(x, z, w, 1.29, d); colliders.list.at(-1).noCam = true; };
     rail(tx, tz0 + .3, tw, .32); for (const q of [-1, 1]) rail(tx + q * (tw / 2 - .2), tz, .32, td); }
+  const propAt = p => heightAt(...p.position, p.level == null ? Infinity : p.level + .3); // level：指定放在哪一層
   const K0 = (r, y) => kit(b, (x, z, w, d, y0, y1, a = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: a, y0, y1 }), (x, z) => [x, z], 0, r, 'street', y);
-  for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z)), heightAt(x, z)); b.at(x, heightAt(x, z), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
+  for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z)), propAt(p)); b.at(x, propAt(p), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
   for (const [z, y] of L.bunting || []) { const n = 22, X = i => sx - e + i * 2 * e / n, Y = i => y - 1.1 * (1 - ((i / n) * 2 - 1) ** 2); for (let i = 0; i < n; i++) { const dx = X(i + 1) - X(i), dy = Y(i + 1) - Y(i); b.at((X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2, z, 0, 0, Math.atan2(dy, dx), () => { b.box('cloth', 0, 0, 0, Math.hypot(dx, dy), .02, .02, 0xd8c8a0); b.poly('cloth', [[-.2, -.01, 0], [0, -.42, 0], [.2, -.01, 0]], [0x3f7a78, 0xe9dfc8, 0xb8573f, 0xc9a55a][i % 4]); }); } }
 
   // ---- 招牌圖集 ----
@@ -169,10 +186,11 @@ export function buildWorld(L, { mobile, base }) {
   const tick = t => { mats.water.normalMap.offset.set(t * .035, t * .022); };
   // 世界以外是空的：越過外牆真的會掉下去
   const e9 = 1e-6, within = (r, x, z) => x >= r.x0 - e9 && x <= r.x1 + e9 && z >= r.z0 - e9 && z <= r.z1 + e9;
-  const groundAt = (x, z) => { if (!G0.regions.some(r => within(r, x, z)) && !(terr && within(terr, x, z))) return -60; for (const q of basins) if (q.has(x, z)) return q.y; return heightAt(x, z); };
-  return { group, tick, colliders, doors, lights, interact, baseAt: heightAt, heightAt: groundAt, roomAt, bounds };
+  const groundAt = (x, z, ref = Infinity) => { if (!G0.regions.some(r => within(r, x, z)) && !(terr && within(terr, x, z))) return -60; let base = solidAt(x, z); for (const q of basins) if (q.has(x, z) && (q.y <= ref || base > ref)) { base = q.y; break; } return layerOver(base, x, z, ref); };
+  return { group, tick, colliders, doors, lights, interact, baseAt: solidAt, propAt, heightAt: groundAt, roomAt, bounds };
 }
 const W0 = 0xffffff;
+export function railing(b, len, mat) { b.box(mat, 0, 1.01, 0, len, .08, .1, 0xc8b49c); b.box(mat, 0, .12, 0, len, .06, .07, 0xc8b49c); const n = Math.max(2, Math.round(len / .3)); for (let i = 0; i <= n; i++) { const e = i === 0 || i === n; b.box(mat, -len / 2 + .05 + i * (len - .1) / n, .5, 0, e ? .1 : .045, 1, e ? .1 : .045, 0xb8a48c); } }
 
 // 模型建築裡由資料決定的部分：門、燈、碰撞方塊、互動文字。外觀由 models.js 載入。
 function modelParts({ doors, colliders, interact }, d, lights, Y) {
@@ -183,9 +201,9 @@ function modelParts({ doors, colliders, interact }, d, lights, Y) {
   if (d.note) interact.push({ p: at(...(d.note.at ? [d.note.at[0] * d.size[0] / 2, d.note.at[1] * d.size[1] / 2] : [0, d.size[1] / 2 + 1])), text: d.note.text, label: d.note.label || '查看', name: d.name });
 }
 
-export function updateDoors(doors, p, dt, cfg) {
+export function updateDoors(doors, p, dt, cfg, y) {
   for (const d of doors) {
-    const near = Math.hypot(p.x - d.x, p.z - d.z) < Math.max(cfg.trigger, d.w); d.open += ((near ? 1 : 0) - d.open) * (1 - Math.exp(-cfg.speed * dt)); if (Math.abs((near ? 1 : 0) - d.open) < .002) d.open = near ? 1 : 0;
+    const near = Math.hypot(p.x - d.x, p.z - d.z) < Math.max(cfg.trigger, d.w) && (y === undefined || Math.abs(y - d.y) < 2); d.open += ((near ? 1 : 0) - d.open) * (1 - Math.exp(-cfg.speed * dt)); if (Math.abs((near ? 1 : 0) - d.open) < .002) d.open = near ? 1 : 0;
     d.col.on = d.open < .55; for (const [g, s] of d.leaves) g.rotation.y = d.yaw + s * d.open * cfg.angle;
   }
 }

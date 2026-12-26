@@ -1,4 +1,5 @@
 import { heightErrors } from './height.js';
+import { stairwell } from './building.js';
 import { rect, hits, plazaShape } from './ground.js';
 // layout JSON 的讀取與檢查。資料有錯就明講是哪一棟、哪個欄位。
 export function footprint(b) { return { x: b.position[0], z: b.position[1], hx: b.size[0] / 2, hz: b.size[1] / 2, yaw: (b.rotation || 0) * Math.PI / 180 }; }
@@ -39,6 +40,12 @@ export function validate(L) {
     if (!(b.storeyHeight >= 3)) err.push(`${n}：storeyHeight 至少 3 m`);
     for (const k of ['ground', 'upper', 'roof', 'frame']) if (!b.materials || !b.materials[k]) err.push(`${n}：缺 materials.${k}`);
     if (b.enterable && !(L.furnitureSets || {})[b.furniture]) err.push(`${n}：找不到傢俱組 ${b.furniture}`);
+    if (b.upstairs) {
+      const u = b.upstairs; if (!(b.storeys >= 2)) err.push(`${n}：upstairs 需要 storeys 至少 2`); if (!b.enterable) err.push(`${n}：upstairs 需要 enterable: true`); if (u.side && !['left', 'right'].includes(u.side)) err.push(`${n}：upstairs.side 只能是 left 或 right`);
+      if (u.furniture && !(L.furnitureSets || {})[u.furniture]) err.push(`${n}：找不到傢俱組 ${u.furniture}`);
+      if (num(b.size, 2) && b.storeyHeight >= 3 && !stairwell(b).fits) err.push(`${n}：放不下室內樓梯，面寬至少 ${(b.storeyHeight / .72 + 2.9).toFixed(1)} m、進深至少 4.7 m`);
+      if (u.balcony && num(b.size, 2) && Math.abs(u.balcony.offset || 0) + (u.balcony.width || 3.2) / 2 > b.size[0] / 2) err.push(`${n}：陽台超出面寬`);
+    }
     if (b.enterable && !b.door) err.push(`${n}：可進入的建築要有 door`);
   }
   for (const [i, p] of (L.props || []).entries()) { const n = `街道物件第 ${i + 1} 個`; if (!num(p.position, 2)) err.push(`${n}：position 要是 [x, z]`); if (!p.type === !p.model) err.push(`${n}：type 與 model 要擇一`); if (p.model) { modelErrors(p.model, n, err); if (p.model.collision === 'boxes') err.push(`${n}：街道物件不支援 boxes，請用 footprint、nodes 或 none`); } }
