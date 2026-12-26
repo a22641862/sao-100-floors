@@ -58,7 +58,7 @@ export function buildBuilding(ctx, d, set, set2) {
   solid(0, -hd + T / 2 + IN / 2, w, T + IN, 0, wallH); for (const q of [-1, 1]) solid(q * (hw - T / 2 - IN / 2), 0, T + IN, dp, 0, wallH);
 
   // 轉角石與基座
-  for (const q of [-1, 1]) for (const zz of [-1, 1]) for (let y = 0, i = 0; y < H - .1; y += .42, i++) { const L = i % 2 ? .62 : .4, D = i % 2 ? .4 : .62; const qh = up ? Math.min(.385, H - .02 - y - .0075) : .385; b.box('ashlar', q * (hw - L / 2 + .035), y + .0075 + qh / 2, zz * (hd - D / 2 + .035), L, qh, D, i % 2 ? 0xfff6ee : 0xe9dedb, y ? 1 : .6); }
+  for (const q of [-1, 1]) for (const zz of [-1, 1]) for (let y = 0, i = 0; y < H - .1; y += .42, i++) { const L = i % 2 ? .62 : .4, D = i % 2 ? .4 : .62; const qh = up ? Math.min(.385, H - .02 - y - .0075) : .385; const TH = .2, tc = i % 2 ? 0xfff6ee : 0xe9dedb, yy = y + .0075 + qh / 2; b.box('ashlar', q * (hw - L / 2 + .035), yy, zz * (hd - TH / 2 + .035), L, qh, TH, tc, y ? 1 : .6); b.box('ashlar', q * (hw - TH / 2 + .035), yy, zz * (hd - TH - (D - TH) / 2 + .035), TH, qh, D - TH, tc, y ? 1 : .6); }
   const plinth = (a, e) => { if (e - a > .05) b.box('ashlar', (a + e) / 2, .2, hd + .04, e - a, .4, .12, 0xd6cbc6, .6); }; if (door) { plinth(-hw, dx - dw / 2 - .22); plinth(dx + dw / 2 + .22, hw); } else plinth(-hw, hw); b.box('ashlar', 0, .2, -hd - .04, w, .4, .12, 0xd6cbc6, .6); for (const q of [-1, 1]) b.box('ashlar', q * (hw + .04), .2, 0, .12, .4, dp, 0xd6cbc6, .6);
 
   // 臨街窗與門框
