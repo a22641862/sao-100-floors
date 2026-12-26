@@ -592,9 +592,7 @@
       "storeys": 2
     },
     {
-      "backWindows": [
-        0
-      ],
+      "backWindows": [],
       "door": {
         "offset": 0,
         "width": 1.4
@@ -809,6 +807,7 @@
             -0.7,
             -0.8
           ],
+          "goods": "bread",
           "type": "shelf"
         },
         {
@@ -816,6 +815,7 @@
             0.7,
             -0.8
           ],
+          "goods": "bread",
           "type": "shelf"
         },
         {
@@ -1067,6 +1067,7 @@
             -0.8,
             -0.5
           ],
+          "goods": "books",
           "type": "shelf"
         },
         {
@@ -1074,6 +1075,7 @@
             0.8,
             -0.5
           ],
+          "goods": "books",
           "type": "shelf"
         },
         {
@@ -1081,6 +1083,7 @@
             0,
             -0.85
           ],
+          "goods": "books",
           "type": "shelf"
         },
         {
@@ -1118,8 +1121,9 @@
         {
           "at": [
             0,
-            -0.9
+            -1
           ],
+          "dz": 0.04,
           "type": "mapwall"
         },
         {
