@@ -23,7 +23,7 @@ export async function loadModels(L, W, base, progress = () => {}) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = new Map(); let done = 0;
   const get = src => { const u = new URL(src, base).href; if (!cache.has(u)) cache.set(u, loader.loadAsync(u)); return cache.get(u); };
   await Promise.all(items.map(async it => {
-    const { d, yaw, size, height } = it, m = d.model, [x, z] = d.position, y = W.heightAt(x, z), root = new THREE.Group(); root.name = it.label; root.position.set(x, y, z); root.rotation.y = yaw; W.group.add(root);
+    const { d, yaw, size, height } = it, m = d.model, [x, z] = d.position, y = W.baseAt(x, z), root = new THREE.Group(); root.name = it.label; root.position.set(x, y, z); root.rotation.y = yaw; W.group.add(root);
     let mode = m.collision || it.solid; const foot = () => W.colliders.add({ x, z, hx: size[0] / 2, hz: size[1] / 2, yaw, y0: y, y1: y + height });
     try {
       const o = (await get(m.src)).scene.clone(true), s = m.scale ?? 1, [ox, oy, oz] = m.offset || [0, 0, 0];

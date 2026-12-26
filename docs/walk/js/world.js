@@ -58,14 +58,17 @@ export function buildWorld(L, { mobile, base }) {
   const GREEN = [0x6f8a44, 0x86984e, 0x587542];
   const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk, SM = { road: 'setts', sidewalk: 'ashlar', ground: 'grass', ...S.materials };
   const G0 = groundPlan(L), P = G0.shapes.filter(p => !p.circle).map(p => p.box), discs = G0.shapes.filter(p => p.circle), terr = G0.terrace;
-  const RAISED = raisedList(L), onTop = [];
+  const RAISED = raisedList(L), onTop = [], basins = []; // basins：水池與噴泉內部的淺水地面
   const flatAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : G0.shapes.some(p => p.has(x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
   const heightAt = (x, z) => { const h = raisedAt(RAISED, x, z); if (h === null) return flatAt(x, z); for (const t of onTop) { const [a, c] = toLocal(t, x, z); if (Math.abs(a) < t.hx && Math.abs(c) < t.hz) return t.y; } return Math.max(h, flatAt(x, z)); };
   const kit = (B, solid, world, yaw, R, room, Y = FLOOR_Y) => {
     const K = { b: B, r: R, bush: (x, y, z, r, n, flat, col) => leaves(x, y, z, r, n, flat, col, GREEN),
       at: (x, z, a) => Object.assign(Object.create(K), {
         solid: (w, h, d) => solid(x, z, w, d, Y, Y + h, a).noCam = h < 2.4,
-        round: (r, h) => colliders.add({ circle: true, x: world(x, z)[0], z: world(x, z)[1], r, y0: Y - FLOOR_Y, y1: Y + h }),
+        round: (r, h) => colliders.add({ circle: true, x: world(x, z)[0], z: world(x, z)[1], r, y0: Y, y1: Y + h }),
+        ring: (r, inner, h) => colliders.add({ circle: true, x: world(x, z)[0], z: world(x, z)[1], r, inner, y0: Y, y1: Y + h }),
+        disc: (r, lo, h) => colliders.add({ circle: true, x: world(x, z)[0], z: world(x, z)[1], r, y0: Y + lo, y1: Y + h }),
+        basin: (r, h) => basins.push({ has: (u, v) => Math.hypot(u - world(x, z)[0], v - world(x, z)[1]) < r, y: Y + h }),
         solidAt: (lx, lz, w, h, d) => solid(x + lx * Math.cos(a) + lz * Math.sin(a), z - lx * Math.sin(a) + lz * Math.cos(a), w, d, Y, Y + h, a) }),
       light: (x, y, z, color, power, fire) => { v.set(x, y, z).applyMatrix4(B.m); lights.push({ x: v.x, y: v.y, z: v.z, color, power, fire, room }); },
       lamp: (x, y, z) => { B.box('metal', x, y + .2, z, .24, .04, .24, IRON); B.lathe('metal', x, y + .22, z, [[.15, 0], [.03, .13], [0, .13]], 4, IRON); B.box('metal', x, y - .19, z, .22, .04, .22, IRON); B.lathe('glow', x, y - .16, z, [[0, 0], [.055, .04], [.05, .17], [0, .24]], 8); for (const p of [-.1, .1]) for (const q of [-.1, .1]) B.box('metal', x + p, y, z + q, .018, .38, .018, IRON); B.box('glass', x, y, z, .2, .36, .2); },
@@ -104,7 +107,8 @@ export function buildWorld(L, { mobile, base }) {
       for (const r of minus(o, [n])) { box('ashlar', r, .23, .46, 0xe6dad4, .7); }
       const c = { x0: o.x0 - .06, x1: o.x1 + .06, z0: o.z0 - .06, z1: o.z1 + .06 }; for (const r of minus(c, [{ x0: n.x0 + .04, x1: n.x1 - .04, z0: n.z0 + .04, z1: n.z1 - .04 }])) box('ashlar', r, .52, .12, 0xfff4ea);
       b.poly('water', [[n.x0, .4, n.z1], [n.x1, .4, n.z1], [n.x1, .4, n.z0], [n.x0, .4, n.z0]], 0xffffff, [[n.x0 / 3, n.z1 / 3], [n.x1 / 3, n.z1 / 3], [n.x1 / 3, n.z0 / 3], [n.x0 / 3, n.z0 / 3]]);
-      colliders.add({ x: (o.x0 + o.x1) / 2, z: (o.z0 + o.z1) / 2, hx: (o.x1 - o.x0) / 2, hz: (o.z1 - o.z0) / 2, yaw: 0, y0: 0, y1: 1 }).noCam = true;
+      for (const r of minus(o, [n])) colliders.add({ x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2, hx: (r.x1 - r.x0) / 2, hz: (r.z1 - r.z0) / 2, yaw: 0, y0: 0, y1: .58 }).noCam = true;
+      basins.push({ has: (x, z) => inRect(n, x, z), y: .06 });
     }
   });
   const block = (x, z, w, h, d, y = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: 0, y0: y, y1: y + h });
@@ -113,7 +117,7 @@ export function buildWorld(L, { mobile, base }) {
     const m = r.d.material, w = r.hx * 2, l = r.hz * 2, rise = r.to - r.from, low = r.from > 0 ? r.from - .05 : -.05; if (!mats[m]) throw new Error(`${r.kind}：沒有材質 ${m}`); const trim = r.d.trim || 'ashlar'; if (!mats[trim]) throw new Error(`${r.kind}：沒有材質 ${trim}`);
     b.at(r.x, 0, r.z, r.yaw, 0, 0, () => {
       if (r.kind === 'platform') { b.box(trim, 0, (r.to - .1) / 2 - .025, 0, w, r.to - .05, l, 0xe0d5cf, .65); b.box(m, 0, r.to - .05, 0, w - .5, .1, l - .5); for (const q of [-1, 1]) { b.box(trim, 0, r.to - .07, q * (r.hz - .1), w + .1, .14, .3, 0xfff4ea); b.box(trim, q * (r.hx - .1), r.to - .07, 0, .3, .14, l - .5, 0xfff4ea); } }
-      else if (r.kind === 'stairs') { const n = stepCount(r), t = l / n, h = rise / n; for (let i = 0; i < n; i++) { const top = r.from + (i + 1) * h, z = r.hz - (i + .5) * t; b.box(trim, 0, (top - .05 + low) / 2, z, w - .04, top - .05 - low, t, 0xd6cbc6, .7); b.box(m, 0, top - .025, z + .015, w, .05, t + .03); } }
+      else if (r.kind === 'stairs') { const n = stepCount(r), t = l / n, h = rise / n; for (let i = 0; i < n; i++) { const top = r.from + (i + 1) * h, z = r.hz - (i + .5) * t; b.box(trim, 0, (top - .05 + low) / 2, z + .008, w - .04, top - .05 - low, t + .016, 0xd6cbc6, .7); b.box(m, 0, top - .025, z + .015, w, .05, t + .03); } }
       else { const y0 = r.from, y1 = r.to, k = 1 / (tile[m] || 1), L0 = Math.hypot(l, rise); b.poly(m, [[-r.hx, y0, r.hz], [r.hx, y0, r.hz], [r.hx, y1, -r.hz], [-r.hx, y1, -r.hz]], 0xffffff, [[-r.hx * k, 0], [r.hx * k, 0], [r.hx * k, L0 * k], [-r.hx * k, L0 * k]]);
         b.poly(trim, [[r.hx, low, r.hz], [r.hx, low, -r.hz], [r.hx, y1, -r.hz], [r.hx, y0, r.hz]], 0xe0d5cf); b.poly(trim, [[-r.hx, low, -r.hz], [-r.hx, low, r.hz], [-r.hx, y0, r.hz], [-r.hx, y1, -r.hz]], 0xe0d5cf); b.poly(trim, [[r.hx, low, -r.hz], [-r.hx, low, -r.hz], [-r.hx, y1, -r.hz], [r.hx, y1, -r.hz]], 0xe0d5cf);
         const a = Math.atan2(rise, l); for (const q of [-1, 1]) b.at(q * (r.hx - .08), (y0 + y1) / 2, 0, 0, a, 0, () => b.box(trim, 0, .01, 0, .2, .08, L0, 0xfff4ea)); }
@@ -122,7 +126,6 @@ export function buildWorld(L, { mobile, base }) {
     if (r.kind === 'platform') colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: 0, y1: r.to, raised: true });
     else { const n = Math.ceil(l / .25), t = l / n; for (let i = 0; i < n; i++) { const z = r.hz - (i + .5) * t, y1 = slopeAt(r, z + t / 2); if (y1 < .05) continue; colliders.add({ x: r.x + z * r.s, z: r.z + z * r.c, hx: r.hx, hz: t / 2, yaw: r.yaw, y0: 0, y1, raised: true }); } }
   }
-  const sky = c => { if (RAISED.length) colliders.add({ ...c, y0: 0, y1: 80 }).noCam = true; }; // 有高度區時，外框往上延伸，高處也掉不出去
   // ---- 外框：有 perimeter 蓋圍牆，沒有就放看不見的邊界 ----
   for (const g of G0.edges) {
     if (G0.gate && g.axis === 'x' && g.side === 1 && Math.abs(g.at - z1) < 1e-6) { // 南門自己有牆；超出街區寬度的部分才補
@@ -130,20 +133,19 @@ export function buildWorld(L, { mobile, base }) {
     } else fence(g);
   }
   function fence(g) {
-    { const l = (g.b - g.a) / 2, m = (g.a + g.b) / 2, c = g.at - g.side * .1; sky(g.axis === 'z' ? { x: c, z: m, hx: .1, hz: l, yaw: 0 } : { x: m, z: c, hx: l, hz: .1, yaw: 0 }); }
     const len = g.b - g.a + g.xa + g.xb, mid = (g.a - g.xa + g.b + g.xb) / 2, along = g.axis === 'z', wallOn = L.perimeter && g.k === 'G', c = g.at - g.side * (wallOn ? G0.inset : .1), at = (t, y, th, h, l, mat, tint, ao) => along ? b.box(mat, c, y, t, th, h, l, tint, ao) : b.box(mat, t, y, c, l, h, th, tint, ao);
-    if (!wallOn) { along ? block(c, mid, .2, 3, len) : block(mid, c, len, 3, .2); colliders.list.at(-1).noCam = true; return; }
-    const h = L.perimeter.height; at(mid, h / 2, .9, h, len, 'rubble', 0xe6dcd6, .6); at(mid, h + .08, 1.15, .18, len, 'ashlar'); for (let t = g.a + 1; t < g.b; t += 2.2) at(t, h + .55, .8, .8, 1.2, 'ashlar', 0xeee2dc); along ? block(c, mid, .9, h + 1, len) : block(mid, c, len, h + 1, .9);
+    if (!wallOn) { along ? block(c, mid, .2, 3, len) : block(mid, c, len, 3, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); return; }
+    const h = L.perimeter.height; at(mid, (h - .18) / 2, .9, h - .18, len, 'rubble', 0xe6dcd6, .6); at(mid, h - .09, 1.15, .18, len, 'ashlar'); for (let t = g.a + 1; t < g.b; t += 2.2) at(t, h + .4, .8, .8, 1.2, 'ashlar', 0xeee2dc); along ? block(c, mid, .9, h, len) : block(mid, c, len, h, .9);
   }
   if (G0.gate) { const h = L.perimeter.height;
     // 南門：圓拱、封閉的木門
     const G = z1 + .6, r = 2.5, sp = 2.6, top = 8; for (const q of [-1, 1]) { b.box('rubble', sx + q * (r + (hz - r) / 2), h / 2, G, hz - r, h, 1.4, 0xe6dcd6, .6); b.box('ashlar', sx + q * (r + 1), top / 2, G, 2, top, 2, W0, .65); b.lathe('scale', sx + q * (r + 1), top, G, [[1.75, 0], [.9, 1.1], [0, 3.2]], 4); }
     for (let i = 0; i < 20; i++) { const x0 = -r + i * r / 10, y = sp + Math.sqrt(Math.max(0, r * r - (x0 + r / 20) ** 2)); b.box('ashlar', sx + x0 + r / 20, (y + top - .8) / 2, G, r / 10, top - .8 - y, 1.3); } for (let i = 0; i < 15; i++) { const a = (i - 7) * .21; b.at(sx + Math.sin(a) * (r + .2), sp + Math.cos(a) * (r + .2), G - .66, 0, 0, -a, () => b.box('ashlar', 0, 0, 0, .5, .5, .2, i % 2 ? 0xffeedd : 0xdccfca)); }
-    b.box('planks', sx, 2.6, G + .1, r * 2, 5.2, .2, 0x8a7a68); for (const y of [.7, 2.2, 3.7]) b.box('metal', sx, y, G - .03, r * 2, .16, .06, IRON); for (let x = -2; x <= 2; x++) for (const y of [.7, 2.2, 3.7]) b.lathe('metal', sx + x, y, G - .1, [[0, -.05], [.06, 0], [0, .05]], 6, IRON); block(sx, G, S.zone, 8, 1.4); }
+    b.box('planks', sx, 2.6, G + .1, r * 2, 5.2, .2, 0x8a7a68); for (const y of [.7, 2.2, 3.7]) b.box('metal', sx, y, G - .03, r * 2, .16, .06, IRON); for (let x = -2; x <= 2; x++) for (const y of [.7, 2.2, 3.7]) b.lathe('metal', sx + x, y, G - .1, [[0, -.05], [.06, 0], [0, .05]], 6, IRON); block(sx, G, 9, 8, 1.4); for (const q of [-1, 1]) block(sx + q * (4.5 + (hz - 4.5) / 2), G, hz - 4.5, h, 1.4); }
   if (L.terrace) { const [tx, tz] = L.terrace.centre, [tw, td] = L.terrace.size; const tz0 = tz - td / 2; b.box('ashlar', tx, .0, tz, tw, .28, td, 0xd0c6c0); b.box('rubble', tx, -15.2, tz, tw, 30, td, 0xb0a8a4);
-    const rail = (x, z, w, d) => { const along = w > d, len = along ? w : d, n = Math.round(len / .55); b.box('ashlar', x, .25, z, w, .24, d, 0xffffff, .7); b.box('ashlar', x, 1.08, z, w + .1, .14, d + .1); for (let i = 0; i <= n; i++) { const t = -len / 2 + i * len / n, X = along ? x + t : x, Z = along ? z : z + t; if (i % 8 === 0) b.box('ashlar', X, .72, Z, .46, 1.16, .46, 0xfff4ea); else b.lathe('ashlar', X, .37, Z, [[.1, 0], [.055, .12], [.11, .34], [.06, .54], [.1, .64]], 7); } block(x, z, w, 1.2, d); colliders.list.at(-1).noCam = true; };
+    const rail = (x, z, w, d) => { const along = w > d, len = along ? w : d, n = Math.round(len / .55); b.box('ashlar', x, .25, z, w, .24, d, 0xffffff, .7); b.box('ashlar', x, 1.08, z, w + .1, .14, d + .1); for (let i = 0; i <= n; i++) { const t = -len / 2 + i * len / n, X = along ? x + t : x, Z = along ? z : z + t; if (i % 8 === 0) b.box('ashlar', X, .72, Z, .46, 1.16, .46, 0xfff4ea); else b.lathe('ashlar', X, .37, Z, [[.1, 0], [.055, .12], [.11, .34], [.06, .54], [.1, .64]], 7); } block(x, z, w, 1.29, d); colliders.list.at(-1).noCam = true; };
     rail(tx, tz0 + .3, tw, .32); for (const q of [-1, 1]) rail(tx + q * (tw / 2 - .2), tz, .32, td); }
-  const K0 = (r, y) => kit(b, (x, z, w, d, y0, y1, a = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: a, y0, y1 }), (x, z) => [x, z], 0, r, 'street', Math.max(FLOOR_Y, y));
+  const K0 = (r, y) => kit(b, (x, z, w, d, y0, y1, a = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: a, y0, y1 }), (x, z) => [x, z], 0, r, 'street', y);
   for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z)), heightAt(x, z)); b.at(x, heightAt(x, z), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
   for (const [z, y] of L.bunting || []) { const n = 22, X = i => sx - e + i * 2 * e / n, Y = i => y - 1.1 * (1 - ((i / n) * 2 - 1) ** 2); for (let i = 0; i < n; i++) { const dx = X(i + 1) - X(i), dy = Y(i + 1) - Y(i); b.at((X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2, z, 0, 0, Math.atan2(dy, dx), () => { b.box('cloth', 0, 0, 0, Math.hypot(dx, dy), .02, .02, 0xd8c8a0); b.poly('cloth', [[-.2, -.01, 0], [0, -.42, 0], [.2, -.01, 0]], [0x3f7a78, 0xe9dfc8, 0xb8573f, 0xc9a55a][i % 4]); }); } }
 
@@ -165,7 +167,10 @@ export function buildWorld(L, { mobile, base }) {
   // 世界邊界，任何資料漏洞都不會讓人掉出去
   const B0 = G0.bounds, bounds = { x0: B0.x0 + .5, x1: B0.x1 - .5, z0: B0.z0 + .5, z1: B0.z1 };
   const tick = t => { mats.water.normalMap.offset.set(t * .035, t * .022); };
-  return { group, tick, colliders, doors, lights, interact, heightAt, roomAt, bounds };
+  // 世界以外是空的：越過外牆真的會掉下去
+  const e9 = 1e-6, within = (r, x, z) => x >= r.x0 - e9 && x <= r.x1 + e9 && z >= r.z0 - e9 && z <= r.z1 + e9;
+  const groundAt = (x, z) => { if (!G0.regions.some(r => within(r, x, z)) && !(terr && within(terr, x, z))) return -60; for (const q of basins) if (q.has(x, z)) return q.y; return heightAt(x, z); };
+  return { group, tick, colliders, doors, lights, interact, baseAt: heightAt, heightAt: groundAt, roomAt, bounds };
 }
 const W0 = 0xffffff;
 

@@ -2,13 +2,13 @@
 export class Colliders {
   constructor() { this.list = []; }
   add(c) {
-    if (c.circle) { c.hx = c.hz = c.r * Math.SQRT1_2; c.noCam = true; } // 圓形：只擋人，hx／hz 是內接方塊
+    if (c.circle) { c.hx = c.hz = 0; c.noCam = true; } // 圓形：只擋人；有 inner 就是圓環，中間可以站
     const R = c.r; c.cos = Math.cos(c.yaw || 0); c.sin = Math.sin(c.yaw || 0);
     c.r = c.circle ? R : Math.hypot(c.hx, c.hz); c.on = true;
     this.list.push(c); return c;
   }
   // 把半徑 r 的圓推出所有方塊。
-  // low：一般障礙物用的腳底高度（腳下地面，跳起來也不變）；y0：平台與斜面用的實際腳底高度。
+  // 頂面不高於 low 的障礙物不擋（可越過、可站上去）；平台與斜面用 y0；y1 是頭頂。
   resolve(p, r, y0, y1, low = y0) {
     for (let pass = 0; pass < 3; pass++) {
       let hit = false;
@@ -17,7 +17,11 @@ export class Colliders {
         const dx = p.x - c.x, dz = p.z - c.z;
         const reach = c.r + r;
         if (dx * dx + dz * dz > reach * reach) continue;
-        if (c.circle) { const d = Math.hypot(dx, dz) || 1e-6, ux = d > 1e-5 ? dx / d : 1, uz = d > 1e-5 ? dz / d : 0; if (reach - d < 1e-9) continue; p.x = c.x + ux * reach; p.z = c.z + uz * reach; hit = true; continue; }
+        if (c.circle) {
+          const d = Math.hypot(dx, dz), ux = d > 1e-5 ? dx / d : 1, uz = d > 1e-5 ? dz / d : 0; let to = reach;
+          if (c.inner && d < (c.inner + c.r) / 2) { to = c.inner - r; if (d - to < 1e-9) continue; } else if (reach - d < 1e-9) continue;
+          p.x = c.x + ux * to; p.z = c.z + uz * to; hit = true; continue;
+        }
         const lx = dx * c.cos - dz * c.sin, lz = dx * c.sin + dz * c.cos;
         const qx = Math.max(-c.hx, Math.min(c.hx, lx)), qz = Math.max(-c.hz, Math.min(c.hz, lz));
         let ex = lx - qx, ez = lz - qz, nx = lx, nz = lz;
@@ -36,15 +40,16 @@ export class Colliders {
     }
     return p;
   }
-  // 頭頂上方最低的障礙物底面
-  ceiling(p, r, head) {
-    let y = Infinity;
-    for (const c of this.list) {
-      if (!c.on || c.circle || c.y0 < head || c.y0 >= y) continue; const dx = p.x - c.x, dz = p.z - c.z;
-      if (Math.abs(dx * c.cos - dz * c.sin) < c.hx + r && Math.abs(dx * c.sin + dz * c.cos) < c.hz + r) y = c.y0;
-    }
-    return y;
+  // 半徑 r 的圓有沒有踩到／碰到這個碰撞體的平面範圍
+  touches(c, p, r) {
+    const dx = p.x - c.x, dz = p.z - c.z, d2 = dx * dx + dz * dz; if (d2 > (c.r + r) * (c.r + r)) return false;
+    if (c.circle) return !c.inner || Math.sqrt(d2) > c.inner - r;
+    const ex = Math.max(0, Math.abs(dx * c.cos - dz * c.sin) - c.hx), ez = Math.max(0, Math.abs(dx * c.sin + dz * c.cos) - c.hz); return ex * ex + ez * ez < r * r;
   }
+  // 腳下最高、且不超過 max 的障礙物頂面；沒有就回傳 -Infinity
+  support(p, r, max) { let y = -Infinity; for (const c of this.list) if (c.on && !c.raised && !c.ghost && c.y1 > y && c.y1 <= max && this.touches(c, p, r)) y = c.y1; return y; }
+  // 頭頂上方最低的障礙物底面
+  ceiling(p, r, head) { let y = Infinity; for (const c of this.list) if (c.on && c.y0 >= head && c.y0 < y && this.touches(c, p, r)) y = c.y0; return y; }
   // 射線對外擴 skin 的方塊，回傳可走的最遠距離。第三人稱相機用。
   cast(o, d, max, skin) {
     let best = max;

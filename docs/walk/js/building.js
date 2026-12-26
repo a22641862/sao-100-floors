@@ -28,7 +28,7 @@ export function buildBuilding(ctx, d, set) {
   const { b, kit, colliders } = ctx, yaw = (d.rotation || 0) * Math.PI / 180, R = rng(hashId(d.id)), [w, dp] = d.size, H = d.storeyHeight, n = d.storeys, M = d.materials, hw = w / 2, hd = dp / 2, C = d.colors || {}, wallC = C.wall, shut = C.shutter || 0x3f6d68, F0 = ctx.floorY;
   const c = Math.cos(yaw), s = Math.sin(yaw), world = (x, z) => [d.position[0] + x * c + z * s, d.position[1] - x * s + z * c];
   const solid = (x, z, sx, sz, y0, y1, ry = 0) => { const [X, Z] = world(x, z); return colliders.add({ x: X, z: Z, hx: sx / 2, hz: sz / 2, yaw: yaw + ry, y0, y1 }); };
-  const K = kit(b, solid, world, yaw, R, d.id);
+  const K = kit(b, solid, world, yaw, R, d.id, F0);
   b.push(d.position[0], F0, d.position[1], yaw);
 
   // ---- 一樓：真的有厚度的牆，內外材質不同 ----

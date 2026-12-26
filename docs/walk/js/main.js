@@ -37,6 +37,7 @@ async function boot() {
   let ac; function ring() { try { ac ||= new (window.AudioContext || webkitAudioContext)(); ac.resume?.(); const t = ac.currentTime; for (const [m, g, d] of [[.5, .22, 6], [1, .3, 4.5], [1.19, .16, 3.4], [1.5, .12, 2.6], [2.02, .14, 2], [2.74, .07, 1.2]]) { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.value = 294 * m; a.gain.setValueAtTime(g * .5, t); a.gain.exponentialRampToValueAtTime(1e-4, t + d); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d); } } catch {} }
   let near = null, toastT = 0, place = null;
   function interact(dt) {
+    if (P.fell) { P.fell = false; $('toast').textContent = '掉進雲海了，回到起點。'; $('toast').hidden = false; toastT = 4; }
     near = null; let bd = CONFIG.interactRange; for (const i of W.interact) { const d = Math.hypot(i.p[0] - P.p.x, i.p[1] - P.p.z); if (d < bd) { bd = d; near = i; } }
     ui.use.disabled = !near; $('prompt').hidden = !near; if (near) $('promptText').textContent = near.label; if (I.use) { I.use = false; if (near) { $('toast').textContent = near.text; $('toast').hidden = false; toastT = 5; if (near.bell) ring(); } } if (toastT > 0 && (toastT -= dt) <= 0) $('toast').hidden = true;
     const r = W.roomAt(P.p.x, P.p.z)?.name || L.name; if (r !== place) $('place').textContent = place = r; $('bView').textContent = P.view === 'first' ? '第一人稱' : '第三人稱';

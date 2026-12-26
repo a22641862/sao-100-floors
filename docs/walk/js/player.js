@@ -8,22 +8,21 @@ function dummy() {
   return { g, J };
 }
 export class Player {
-  constructor(cfg, world, spawn) { this.cfg = cfg; this.world = world; this.p = { x: spawn.position[0], z: spawn.position[1] }; this.yaw = (spawn.yaw || 0) * Math.PI / 180; this.pitch = 0; this.v = { x: 0, z: 0 }; this.y = world.heightAt(this.p.x, this.p.z); this.vy = 0; this.air = false; this.want = 0; this.view = cfg.startView; this.dist = cfg.third.distance; this.boom = 0; this.blend = this.view === 'third' ? 1 : 0; this.face = this.yaw; this.phase = 0; this.body = dummy(); }
+  constructor(cfg, world, spawn) { this.cfg = cfg; this.world = world; this.p = { x: spawn.position[0], z: spawn.position[1] }; this.yaw = (spawn.yaw || 0) * Math.PI / 180; this.pitch = 0; this.v = { x: 0, z: 0 }; this.y = world.heightAt(this.p.x, this.p.z); this.vy = 0; this.air = false; this.want = 0; this.home = spawn.position; this.fell = false; this.view = cfg.startView; this.dist = cfg.third.distance; this.boom = 0; this.blend = this.view === 'third' ? 1 : 0; this.face = this.yaw; this.phase = 0; this.body = dummy(); }
   update(I, dt, cam) {
     const c = this.cfg, W = this.world; I.poll();
     this.yaw -= I.lookX; this.pitch = Math.max(-c.look.maxPitch, Math.min(c.look.maxPitch, this.pitch - I.lookY)); I.lookX = I.lookY = 0;
     if (I.toggle) { this.view = this.view === 'first' ? 'third' : 'first'; I.toggle = false; } this.dist = Math.max(c.third.min, Math.min(c.third.max, this.dist + I.zoom)); I.zoom = 0;
     const s = Math.sin(this.yaw), k = Math.cos(this.yaw), mag = Math.min(1, Math.hypot(I.mx, I.mz)), sp = I.sprint ? c.speed.sprint : I.run ? c.speed.run : c.speed.walk, full = I.sprint || I.run ? 1 / (mag || 1) : 1;
     const tx = (I.mx * k + I.mz * s) * sp * full, tz = (-I.mx * s + I.mz * k) * sp * full, a = 1 - Math.exp(-c.accel * dt); this.v.x += (tx - this.v.x) * a; this.v.z += (tz - this.v.z) * a;
-    const px = this.p.x, pz = this.p.z, n = Math.max(1, Math.ceil(Math.hypot(this.v.x, this.v.z) * dt / .12)); // 分段推進，衝刺也不穿牆
-    for (let i = 0; i < n; i++) { this.p.x += this.v.x * dt / n; this.p.z += this.v.z * dt / n; const g = W.heightAt(this.p.x, this.p.z), feet = Math.max(this.y, g); W.colliders.resolve(this.p, c.player.radius, feet + c.player.step, feet + c.player.height, g + c.player.step); }
-    const B = W.bounds; this.p.x = Math.max(B.x0, Math.min(B.x1, this.p.x)); this.p.z = Math.max(B.z0, Math.min(B.z1, this.p.z));
+    const tol = this.air ? .02 : c.player.step, px = this.p.x, pz = this.p.z, n = Math.max(1, Math.ceil(Math.hypot(this.v.x, this.v.z) * dt / .12)); // 分段推進，衝刺也不穿牆
+    for (let i = 0; i < n; i++) { const ox = this.p.x, oz = this.p.z; this.p.x += this.v.x * dt / n; this.p.z += this.v.z * dt / n; const feet = Math.max(this.y, W.heightAt(this.p.x, this.p.z)); W.colliders.resolve(this.p, c.player.radius, feet + c.player.step, feet + c.player.height, feet + tol); if (W.heightAt(this.p.x, this.p.z) - this.y > 3) { this.p.x = ox; this.p.z = oz; break; } }
     this.vertical(I, dt, W, c); this.speed = dt ? Math.hypot(this.p.x - px, this.p.z - pz) / dt : 0;
     this.animate(dt); this.camera(cam, dt);
   }
   // 垂直運動：站著時平滑跟隨地面（台階不會一格一格跳）；跳起或踩空超過 0.7 m 就交給重力。
   vertical(I, dt, W, c) {
-    const floor = W.heightAt(this.p.x, this.p.z), G = c.jump.gravity, follow = 1 - Math.exp(-16 * dt); if (I.jump) { this.want = .12; I.jump = false; }
+    const r = c.player.radius - .02, floor = Math.max(W.heightAt(this.p.x, this.p.z), W.colliders.support(this.p, r, this.y + (this.air ? .02 : c.player.step))), G = c.jump.gravity, follow = 1 - Math.exp(-16 * dt); if (I.jump) { this.want = .12; I.jump = false; }
     if (!this.air) { if (this.want > 0) { this.air = true; this.vy = c.jump.velocity; this.want = 0; } else if (this.y - floor > .7) { this.air = true; this.vy = 0; } }
     if (this.air) {
       const from = this.y, head = c.player.height; let y = from + this.vy * dt - G * dt * dt / 2; this.vy -= G * dt;
@@ -32,6 +31,7 @@ export class Player {
       this.y = y;
     } else this.y += (floor - this.y) * follow;
     this.want = Math.max(0, this.want - dt);
+    if (this.y < -40) { this.p = { x: this.home[0], z: this.home[1] }; this.v = { x: 0, z: 0 }; this.y = W.heightAt(...this.home); this.air = false; this.vy = 0; this.fell = true; } // 掉出世界：回到起點
   }
   animate(dt) {
     const v = this.speed, { g, J } = this.body; if (v > .3) { const t = Math.atan2(-this.v.x, -this.v.z); let d = ((t - this.face + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; this.face += d * (1 - Math.exp(-12 * dt)); }

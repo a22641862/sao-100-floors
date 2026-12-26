@@ -1750,6 +1750,17 @@
       "material": "soda-stone",
       "radius": 20,
       "shape": "circle"
+    },
+    {
+      "centre": [
+        0,
+        -284.5
+      ],
+      "size": [
+        18,
+        3
+      ],
+      "material": "soda-stone"
     }
   ],
   "props": [
