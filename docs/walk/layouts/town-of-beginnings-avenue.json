@@ -59,7 +59,11 @@
         11
       ],
       "storeyHeight": 3.4,
-      "storeys": 3
+      "storeys": 3,
+      "upstairs": {
+        "side": "right",
+        "furniture": "loft"
+      }
     },
     {
       "awning": {
@@ -777,7 +781,16 @@
         10
       ],
       "storeyHeight": 3.4,
-      "storeys": 3
+      "storeys": 3,
+      "upstairs": {
+        "side": "left",
+        "furniture": "loft",
+        "balcony": {
+          "offset": -2.0,
+          "width": 3.4,
+          "depth": 1.7
+        }
+      }
     },
     {
       "backWindows": [
@@ -872,7 +885,11 @@
         10
       ],
       "storeyHeight": 3.4,
-      "storeys": 2
+      "storeys": 2,
+      "upstairs": {
+        "side": "right",
+        "furniture": "loft"
+      }
     },
     {
       "backWindows": [
@@ -1667,6 +1684,66 @@
             0
           ],
           "type": "chandelier"
+        }
+      ]
+    },
+    "loft": {
+      "items": [
+        {
+          "at": [
+            0.65,
+            -0.6
+          ],
+          "type": "bed"
+        },
+        {
+          "at": [
+            -0.65,
+            -0.6
+          ],
+          "type": "desk"
+        },
+        {
+          "at": [
+            0,
+            -0.85
+          ],
+          "type": "shelf"
+        },
+        {
+          "at": [
+            -0.55,
+            0.5
+          ],
+          "type": "table"
+        },
+        {
+          "at": [
+            -0.55,
+            0.18
+          ],
+          "type": "bench"
+        },
+        {
+          "at": [
+            0,
+            0.05
+          ],
+          "type": "rug"
+        },
+        {
+          "at": [
+            0,
+            0
+          ],
+          "type": "chandelier"
+        },
+        {
+          "at": [
+            0.8,
+            0.75
+          ],
+          "type": "lantern"
         }
       ]
     }
