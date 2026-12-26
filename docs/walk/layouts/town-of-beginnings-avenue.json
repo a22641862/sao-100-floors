@@ -1,5 +1,5 @@
 {
-  "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。",
+  "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場＋黑鐵宮台階平台。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。 黑鐵宮台階平台：platforms／stairs 為 P2 高度規格（2026-12-26 Claude 引擎支援），平台為黑鐵宮本體（glTF 地標，Soda 後續製作）的前庭，先行落位。",
   "$schema": "../layout.schema.json",
   "buildings": [
     {
@@ -1704,7 +1704,7 @@
       "metres": 3
     }
   },
-  "name": "起始之鎮・中央大道",
+  "name": "起始之鎮・中央大道＋黑鐵宮台階平台",
   "perimeter": {
     "height": 4.6,
     "x": 21.5
@@ -2130,6 +2130,62 @@
         -250
       ],
       "type": "planter"
+    },
+    {
+      "position": [
+        17,
+        -300
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -17,
+        -300
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        17,
+        -316
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        -17,
+        -316
+      ],
+      "type": "streetlamp"
+    },
+    {
+      "position": [
+        12,
+        -302
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        -12,
+        -302
+      ],
+      "type": "bench"
+    },
+    {
+      "position": [
+        12,
+        -320
+      ],
+      "type": "planter"
+    },
+    {
+      "position": [
+        -12,
+        -320
+      ],
+      "type": "planter"
     }
   ],
   "schema": 1,
@@ -2150,5 +2206,37 @@
     "sidewalk": 3,
     "zone": 44
   },
-  "unit": "metre"
+  "unit": "metre",
+  "platforms": [
+    {
+      "centre": [
+        0,
+        -308
+      ],
+      "size": [
+        40,
+        28
+      ],
+      "height": 3.0,
+      "material": "soda-stone",
+      "trim": "rubble"
+    }
+  ],
+  "stairs": [
+    {
+      "centre": [
+        0,
+        -290
+      ],
+      "size": [
+        18,
+        8
+      ],
+      "rotation": 0,
+      "from": 0,
+      "to": 3.0,
+      "steps": 15,
+      "material": "soda-stone"
+    }
+  ]
 }
