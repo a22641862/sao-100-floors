@@ -770,10 +770,16 @@
         "additionalProperties": false,
         "required": [
           "centre",
-          "size",
           "material"
         ],
         "properties": {
+          "shape": {
+            "enum": [
+              "rect",
+              "circle"
+            ],
+            "description": "預設 rect；circle 用 centre＋radius"
+          },
           "centre": {
             "type": "array",
             "items": {
@@ -822,7 +828,32 @@
                 "description": "含石框的外緣尺寸，每邊大於 1.5"
               }
             }
+          },
+          "radius": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "圓形半徑，公尺"
           }
+        },
+        "if": {
+          "properties": {
+            "shape": {
+              "const": "circle"
+            }
+          },
+          "required": [
+            "shape"
+          ]
+        },
+        "then": {
+          "required": [
+            "radius"
+          ]
+        },
+        "else": {
+          "required": [
+            "size"
+          ]
         }
       }
     }

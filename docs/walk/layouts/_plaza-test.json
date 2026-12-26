@@ -1,6 +1,6 @@
 {
   "$schema": "../layout.schema.json",
-  "$comment": "廣場功能測試：比街道寬的廣場、水池、噴泉、廣場旁的建築。原創測試資料，非正典。",
+  "$comment": "廣場功能測試：比街道寬的矩形廣場、與它相接的圓形廣場、水池、噴泉、廣場旁的建築。原創測試資料，非正典。",
   "schema": 1,
   "id": "_plaza-test",
   "name": "廣場測試",
@@ -58,6 +58,15 @@
           16
         ]
       }
+    },
+    {
+      "shape": "circle",
+      "centre": [
+        -41,
+        -61
+      ],
+      "radius": 14,
+      "material": "setts"
     }
   ],
   "materials": {

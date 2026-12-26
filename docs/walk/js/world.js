@@ -6,7 +6,7 @@ import { buildBuilding, hashId } from './building.js';
 import { PIECES, DK, IRON } from './furniture.js';
 import { makeTextures, canvasTexture, rng } from './textures.js';
 import { footprint } from './layout.js';
-import { groundPlan, rect, inRect, minus } from './ground.js';
+import { groundPlan, rect, inRect, minus, hits, carve, corners } from './ground.js';
 
 export const FLOOR_Y = .14;
 const TILE = { setts: 2.2, ashlar: 2.4, rubble: 2.2, plaster: 3.2, timber: 1.2, planks: 1.6, scale: 2.2, grass: 3, cloth: .8, paper: 1, gloss: 1, metal: 1, brass: 1, dark: 1, ember: 1, flame: 1, glow: 1, glass: .5, pane: .5, paneLit: .5, leaf: 1, sign: 1, water: 1, spray: 1 };
@@ -72,16 +72,25 @@ export function buildWorld(L, { mobile, base }) {
   // ---- 地面 ----
   const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk, SM = { road: 'setts', sidewalk: 'ashlar', ground: 'grass', ...S.materials };
   for (const [k, code] of Object.entries(SM)) if (!mats[code]) throw new Error(`street.materials.${k}：沒有材質 ${code}`);
-  const G0 = groundPlan(L), P = G0.plazas, box = (mat, r, y, h, tint, ao) => b.box(mat, (r.x0 + r.x1) / 2, y, (r.z0 + r.z1) / 2, r.x1 - r.x0, h, r.z1 - r.z0, tint, ao), lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
+  const G0 = groundPlan(L), P = G0.shapes.filter(p => !p.circle).map(p => p.box), discs = G0.shapes.filter(p => p.circle), terr = G0.terrace;
+  const heightAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : G0.shapes.some(p => p.has(x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
+  // 多邊形地面：旁邊比較低的邊補上立面，才不會露出縫
+  const slab = (mat, polys, top, tint) => { for (const p of polys) { b.flat(mat, p, top, tint); if (top < .05) continue; const A = p.reduce((s, v, i) => { const q = p[(i + 1) % p.length]; return s + v[0] * q[1] - q[0] * v[1]; }, 0), pts = A > 0 ? p : [...p].reverse(); pts.forEach((v, i) => { const q = pts[(i + 1) % pts.length], dx = q[0] - v[0], dz = q[1] - v[1], l = Math.hypot(dx, dz); if (l < .01 || heightAt((v[0] + q[0]) / 2 + dz / l * .02, (v[1] + q[1]) / 2 - dx / l * .02) > .05) return; b.poly(mat, [[q[0], -.05, q[1]], [v[0], -.05, v[1]], [v[0], top, v[1]], [q[0], top, q[1]]], tint); }); } };
+  const box = (mat, r, y, h, tint, ao, cut = discs) => { let rest = [r]; const near = cut.filter(d => hits(r, d.box)); if (near.length) { rest = minus(r, near.map(d => d.box)); const inner = minus(r, rest); for (const q of inner) slab(mat, near.reduce((ps, d) => carve(ps, d.poly), [corners(q)]), y + h / 2, tint); }
+    for (const q of rest) b.box(mat, (q.x0 + q.x1) / 2, y, (q.z0 + q.z1) / 2, q.x1 - q.x0, h, q.z1 - q.z0, tint, ao); };
+  const lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
   for (const r of lane(sx - hr, sx + hr)) box(SM.road, r, -.1, .2);
-  for (const r of G0.regions) box('rubble', r, -15.3, 30, 0xb0a8a4);
+  for (const r of G0.regions) box('rubble', r, -15.3, 30, 0xb0a8a4, 1, []);
   for (const q of [-1, 1]) { const span = (u, v) => q < 0 ? lane(sx - v, sx - u) : lane(sx + u, sx + v); for (const r of span(hr, hr + .26)) box('ashlar', r, .02, .26, 0xd8cec8); for (const r of span(hr + .26, e)) box(SM.sidewalk, r, .01, .25, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac); }
   G0.regions.forEach((g, i) => { for (const r of minus(g, [G0.strip, ...P, ...G0.regions.slice(0, i)])) box(SM.ground, r, .0, .26); });
   // ---- 廣場：與路面同高；沒有接到街道的邊補路緣石 ----
   (L.plazas || []).forEach((d, i) => {
-    const p = P[i], k = .26; if (!mats[d.material]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${d.material}`);
-    for (const r of minus(p, P.slice(0, i))) box(d.material, r, -.1, .2);
-    for (const c of [{ x0: p.x0 - k, x1: p.x1 + k, z0: p.z0 - k, z1: p.z0 }, { x0: p.x0 - k, x1: p.x1 + k, z0: p.z1, z1: p.z1 + k }, { x0: p.x0 - k, x1: p.x0, z0: p.z0, z1: p.z1 }, { x0: p.x1, x1: p.x1 + k, z0: p.z0, z1: p.z1 }]) for (const r of minus(c, [G0.strip, ...P, ...(G0.terrace ? [G0.terrace] : [])])) box('ashlar', r, .02, .26, 0xd8cec8);
+    const s = G0.shapes[i], p = s.box, k = .26, before = G0.shapes.slice(0, i), others = G0.shapes.filter(q => q !== s); if (!mats[d.material]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${d.material}`);
+    if (s.circle) {
+      slab(d.material, before.reduce((ps, q) => carve(ps, q.poly), [s.poly]), 0); const R = s.r, n = 64;
+      for (let j = 0; j < n; j++) { const a = j * Math.PI * 2 / n, c = (j + 1) * Math.PI * 2 / n, at = (r, t) => [s.x + r * Math.cos(t), s.z + r * Math.sin(t)], seg = [at(R, a), at(R + k, a), at(R + k, c), at(R, c)]; slab('ashlar', [...others.map(q => q.poly), corners(G0.strip), ...(terr ? [corners(terr)] : [])].reduce((ps, q) => carve(ps, q), [seg]), .15, 0xd8cec8); }
+    } else for (const r of minus(p, before.filter(q => !q.circle).map(q => q.box))) box(d.material, r, -.1, .2, undefined, 1, before.filter(q => q.circle));
+    if (!s.circle) for (const c of [{ x0: p.x0 - k, x1: p.x1 + k, z0: p.z0 - k, z1: p.z0 }, { x0: p.x0 - k, x1: p.x1 + k, z0: p.z1, z1: p.z1 + k }, { x0: p.x0 - k, x1: p.x0, z0: p.z0, z1: p.z1 }, { x0: p.x1, x1: p.x1 + k, z0: p.z0, z1: p.z1 }]) for (const r of minus(c, [G0.strip, ...P, ...(G0.terrace ? [G0.terrace] : [])])) box('ashlar', r, .02, .26, 0xd8cec8);
     if (d.water) { // 水池：size 是含石框的外緣；水面比框頂低 0.18 m
       const o = rect(d.water.centre, d.water.size), t = .5, n = { x0: o.x0 + t, x1: o.x1 - t, z0: o.z0 + t, z1: o.z1 - t }; box('ashlar', n, .03, .06, 0x6f8f98);
       for (const r of minus(o, [n])) { box('ashlar', r, .23, .46, 0xe6dad4, .7); }
@@ -111,7 +120,6 @@ export function buildWorld(L, { mobile, base }) {
     const rail = (x, z, w, d) => { const along = w > d, len = along ? w : d, n = Math.round(len / .55); b.box('ashlar', x, .25, z, w, .24, d, 0xffffff, .7); b.box('ashlar', x, 1.08, z, w + .1, .14, d + .1); for (let i = 0; i <= n; i++) { const t = -len / 2 + i * len / n, X = along ? x + t : x, Z = along ? z : z + t; if (i % 8 === 0) b.box('ashlar', X, .72, Z, .46, 1.16, .46, 0xfff4ea); else b.lathe('ashlar', X, .37, Z, [[.1, 0], [.055, .12], [.11, .34], [.06, .54], [.1, .64]], 7); } block(x, z, w, 1.2, d); colliders.list.at(-1).noCam = true; };
     rail(tx, tz0 + .3, tw, .32); for (const q of [-1, 1]) rail(tx + q * (tw / 2 - .2), tz, .32, td); }
   const K0 = r => kit(b, (x, z, w, d, y0, y1, a = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: a, y0, y1 }), (x, z) => [x, z], 0, r, 'street');
-  const terr = G0.terrace, heightAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : P.some(p => inRect(p, x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
   for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z))); b.at(x, heightAt(x, z), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
   for (const [z, y] of L.bunting || []) { const n = 22, X = i => sx - e + i * 2 * e / n, Y = i => y - 1.1 * (1 - ((i / n) * 2 - 1) ** 2); for (let i = 0; i < n; i++) { const dx = X(i + 1) - X(i), dy = Y(i + 1) - Y(i); b.at((X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2, z, 0, 0, Math.atan2(dy, dx), () => { b.box('cloth', 0, 0, 0, Math.hypot(dx, dy), .02, .02, 0xd8c8a0); b.poly('cloth', [[-.2, -.01, 0], [0, -.42, 0], [.2, -.01, 0]], [0x3f7a78, 0xe9dfc8, 0xb8573f, 0xc9a55a][i % 4]); }); } }
 

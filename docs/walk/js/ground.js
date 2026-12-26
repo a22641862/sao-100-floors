@@ -15,11 +15,30 @@ export function minus(r, holes) {
   });
   return out;
 }
+// 廣場的形狀：box 是外接矩形，poly 是凸多邊形（圓用 64 邊形）
+export function plazaShape(p) {
+  if (p.shape !== 'circle') { const r = rect(p.centre, p.size); return { box: r, poly: corners(r), has: (x, z) => inRect(r, x, z) }; }
+  const [x, z] = p.centre, R = p.radius; return { circle: true, x, z, r: R, box: rect(p.centre, [2 * R, 2 * R]), poly: Array.from({ length: 64 }, (_, i) => [x + R * Math.cos(i * Math.PI / 32), z + R * Math.sin(i * Math.PI / 32)]), has: (a, b) => Math.hypot(a - x, b - z) < R };
+}
+export const corners = r => [[r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]];
+const area = P => P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+function half(P, a, b, sign) { // 保留邊 a→b 左側（sign = 1）或右側（-1）
+  const d = p => sign * ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])), out = [];
+  P.forEach((p, i) => { const q = P[(i + 1) % P.length], u = d(p), v = d(q); if (u >= 0) out.push(p); if ((u > 0 && v < 0) || (u < 0 && v > 0)) { const t = u / (u - v); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } }); return out;
+}
+// 凸多邊形們扣掉凸多邊形 Q，剩下的仍是凸多邊形
+export function carve(polys, Q) {
+  return polys.flatMap(P => {
+    const out = [], whole = P;
+    for (let i = 0; i < Q.length; i++) { const a = Q[i], b = Q[(i + 1) % Q.length], o = half(P, a, b, -1); if (o.length > 2 && Math.abs(area(o)) > 1e-6) out.push(o); P = half(P, a, b, 1); if (P.length < 3 || Math.abs(area(P)) < 1e-6) return [whole]; } // 沒有交集：原樣保留，不切碎
+    return out;
+  });
+}
 export function footRect(b) { const a = (b.rotation || 0) * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)), [w, d] = b.size; return rect(b.position, [w * c + d * s, w * s + d * c]); }
 
 export function groundPlan(L) {
   const S = L.street, [sx] = S.centre, hz = S.zone / 2, inset = L.perimeter ? Math.max(.5, hz - L.perimeter.x) : .5;
-  const zone = rect(S.centre, [S.zone, S.length]), strip = rect(S.centre, [S.road + 2 * S.sidewalk, S.length]), plazas = (L.plazas || []).map(p => rect(p.centre, p.size)), terrace = L.terrace ? rect(L.terrace.centre, L.terrace.size) : null;
+  const zone = rect(S.centre, [S.zone, S.length]), strip = rect(S.centre, [S.road + 2 * S.sidewalk, S.length]), shapes = (L.plazas || []).map(plazaShape), plazas = shapes.map(s => s.box), terrace = L.terrace ? rect(L.terrace.centre, L.terrace.size) : null;
   let rest = L.buildings.map(b => grow(footRect(b), inset + 1)).filter(f => !holds(zone, f));
   // 每座廣場往外留 3 m 草地，並把緊鄰的建築一起圈進來
   const areas = plazas.map(p => { let r = grow(p, inset + 3), more = true; while (more) { more = false; rest = rest.filter(f => { if (!hits(grow(r, 4), f)) return true; if (!holds(r, f)) { r = join(r, f); more = true; } return false; }); } return r; });
@@ -41,5 +60,5 @@ export function groundPlan(L) {
   const solid = (x, z) => (terrace && inRect(terrace, x, z)) || regions.some(r => inRect(r, x, z)), q = .01;
   for (const e of edges) for (const [end, dir] of [['a', -1], ['b', 1]]) { const t = e[end] + dir * q, out = e.at + e.side * q; e['x' + end] = (e.axis === 'z' ? solid(out, t) : solid(t, out)) ? inset + .45 : 0; }
   const gate = !!L.perimeter && edges.some(e => e.k === 'G' && e.axis === 'x' && e.side === 1 && Math.abs(e.at - zone.z1) < EPS && e.a <= zone.x0 + EPS && e.b >= zone.x1 - EPS);
-  return { inset, zone, strip, plazas, terrace, regions, edges, gate, bounds: [...regions, ...(terrace ? [terrace] : [])].reduce(join) };
+  return { inset, zone, strip, shapes, terrace, regions, edges, gate, bounds: [...regions, ...(terrace ? [terrace] : [])].reduce(join) };
 }

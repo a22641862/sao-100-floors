@@ -49,6 +49,13 @@ export class Batch {
     pts.forEach((q, i) => this.vert(P, ...q, ...n, uv ? uv[i][0] : (Math.abs(n[0]) > Math.abs(n[2]) ? q[2] : q[0]) * k, uv ? uv[i][1] : q[1] * k, c.r, c.g, c.b));
     for (let i = 1; i < pts.length - 1; i++) P.i.push(i0, i0 + i, i0 + i + 1);
   }
+  // 水平多邊形，正面朝上；UV 與方塊頂面相同，紋理會接續
+  flat(mat, pts, y, tint) {
+    const P = this.part(mat), k = 1 / (this.tile[mat] || 1), c = this.tint(tint), i0 = P.p.length / 3; this.nm = NM.getNormalMatrix(this.m);
+    let A = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; A += p[0] * q[1] - q[0] * p[1]; });
+    for (const [x, z] of pts) this.vert(P, x, y, z, 0, 1, 0, x * k, z * k, c.r, c.g, c.b);
+    for (let i = 1; i < pts.length - 1; i++) A > 0 ? P.i.push(i0, i0 + i + 1, i0 + i) : P.i.push(i0, i0 + i, i0 + i + 1);
+  }
   build(mats, group) {
     for (const [name, P] of Object.entries(this.parts)) {
       if (!mats[name]) throw new Error('沒有這種材質：' + name);
