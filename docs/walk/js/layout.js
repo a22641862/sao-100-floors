@@ -1,3 +1,4 @@
+import { heightErrors } from './height.js';
 import { rect, hits, plazaShape } from './ground.js';
 // layout JSON 的讀取與檢查。資料有錯就明講是哪一棟、哪個欄位。
 export function footprint(b) { return { x: b.position[0], z: b.position[1], hx: b.size[0] / 2, hz: b.size[1] / 2, yaw: (b.rotation || 0) * Math.PI / 180 }; }
@@ -51,6 +52,7 @@ export function validate(L) {
     if (p.water) { if (!num(p.water.centre, 2) || !pos(p.water.size, 1.5)) { err.push(`${n}：water 要有 centre 與 size，每邊大於 1.5 m`); continue; } const w = rect(p.water.centre, p.water.size); if (round ? [[w.x0, w.z0], [w.x1, w.z0], [w.x0, w.z1], [w.x1, w.z1]].some(q => Math.hypot(q[0] - s.x, q[1] - s.z) > s.r) : w.x0 < r.x0 || w.x1 > r.x1 || w.z0 < r.z0 || w.z1 > r.z1) err.push(`${n}：water 超出廣場範圍`); }
   }
   if (err.length) return err;
+  err.push(...heightErrors(L, overlaps, footprint)); if (err.length) return err;
   const F = L.buildings.map(footprint);
   for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) if (overlaps(F[i], F[j])) err.push(`建築 ${L.buildings[i].id} 與 ${L.buildings[j].id} 重疊`);
   return err;

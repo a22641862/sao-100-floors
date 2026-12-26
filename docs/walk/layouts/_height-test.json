@@ -1,0 +1,217 @@
+{
+  "$schema": "../layout.schema.json",
+  "$comment": "高度測試：原創的兩層觀景台，一段台階、一段坡道、第二層台階、平台上的小屋。非正典。",
+  "schema": 1,
+  "id": "_height-test",
+  "name": "高度測試",
+  "canon": false,
+  "unit": "metre",
+  "spawn": {
+    "position": [
+      0,
+      -2
+    ],
+    "yaw": 0
+  },
+  "street": {
+    "centre": [
+      0,
+      -20
+    ],
+    "length": 40,
+    "road": 9,
+    "sidewalk": 2.2,
+    "zone": 44
+  },
+  "perimeter": {
+    "height": 4.6,
+    "x": 21.5
+  },
+  "plazas": [
+    {
+      "centre": [
+        0,
+        -46
+      ],
+      "size": [
+        40,
+        12
+      ],
+      "material": "setts"
+    }
+  ],
+  "platforms": [
+    {
+      "centre": [
+        0,
+        -68
+      ],
+      "size": [
+        32,
+        24
+      ],
+      "height": 2.4,
+      "material": "ashlar",
+      "trim": "rubble"
+    },
+    {
+      "centre": [
+        0,
+        -73
+      ],
+      "size": [
+        18,
+        13
+      ],
+      "height": 4.2,
+      "material": "ashlar"
+    }
+  ],
+  "stairs": [
+    {
+      "centre": [
+        -6,
+        -53.5
+      ],
+      "size": [
+        8,
+        5
+      ],
+      "to": 2.4,
+      "material": "ashlar"
+    },
+    {
+      "centre": [
+        0,
+        -64.75
+      ],
+      "size": [
+        6,
+        3.5
+      ],
+      "from": 2.4,
+      "to": 4.2,
+      "steps": 10,
+      "material": "ashlar"
+    }
+  ],
+  "ramps": [
+    {
+      "centre": [
+        9,
+        -50
+      ],
+      "size": [
+        4,
+        12
+      ],
+      "to": 2.4,
+      "material": "setts"
+    }
+  ],
+  "materials": {
+    "my-wall": {
+      "base": "plaster",
+      "color": "#d8d2c4",
+      "metres": 3
+    }
+  },
+  "buildings": [
+    {
+      "id": "lookout",
+      "name": "觀景小屋",
+      "position": [
+        0,
+        -73
+      ],
+      "rotation": 0,
+      "size": [
+        10,
+        8
+      ],
+      "storeys": 2,
+      "storeyHeight": 3.3,
+      "materials": {
+        "ground": "rubble",
+        "upper": "my-wall",
+        "frame": "timber",
+        "roof": "scale"
+      },
+      "roof": {
+        "type": "gable",
+        "pitch": 46
+      },
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "shopWindows": [
+        -3.5,
+        3.5
+      ],
+      "enterable": true,
+      "furniture": "basic"
+    }
+  ],
+  "furnitureSets": {
+    "basic": {
+      "items": [
+        {
+          "type": "table",
+          "at": [
+            0,
+            -0.2
+          ]
+        },
+        {
+          "type": "shelf",
+          "at": [
+            0,
+            -1
+          ],
+          "dz": 0.22
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "props": [
+    {
+      "type": "streetlamp",
+      "position": [
+        -13,
+        -58
+      ]
+    },
+    {
+      "type": "streetlamp",
+      "position": [
+        13,
+        -58
+      ],
+      "yaw": 180
+    },
+    {
+      "type": "planter",
+      "position": [
+        -7,
+        -68
+      ],
+      "tree": 1
+    },
+    {
+      "type": "bench",
+      "position": [
+        12,
+        -70
+      ],
+      "yaw": -90
+    }
+  ]
+}

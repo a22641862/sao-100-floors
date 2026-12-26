@@ -856,6 +856,172 @@
           ]
         }
       }
+    },
+    "platforms": {
+      "type": "array",
+      "description": "高起的平台，高度從路面算起",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "centre": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "中心 [x, z]，公尺"
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[寬, 深]"
+          },
+          "rotation": {
+            "type": "number",
+            "description": "度；台階與坡道 0 是腳朝南、往北走上去"
+          },
+          "material": {
+            "type": "string",
+            "description": "踩踏面材質代號"
+          },
+          "trim": {
+            "type": "string",
+            "description": "側面與收邊的材質代號，預設 ashlar"
+          },
+          "height": {
+            "type": "number",
+            "minimum": 0.2,
+            "maximum": 40
+          }
+        },
+        "required": [
+          "centre",
+          "size",
+          "height",
+          "material"
+        ]
+      }
+    },
+    "stairs": {
+      "type": "array",
+      "description": "台階",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "centre": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "中心 [x, z]，公尺"
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[寬, 水平長度]"
+          },
+          "rotation": {
+            "type": "number",
+            "description": "度；台階與坡道 0 是腳朝南、往北走上去"
+          },
+          "material": {
+            "type": "string",
+            "description": "踩踏面材質代號"
+          },
+          "trim": {
+            "type": "string",
+            "description": "側面與收邊的材質代號，預設 ashlar"
+          },
+          "from": {
+            "type": "number",
+            "minimum": 0,
+            "description": "底端高度，預設 0（路面）"
+          },
+          "to": {
+            "type": "number",
+            "description": "頂端高度"
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "階數；不填時每階約 0.17 m"
+          }
+        },
+        "required": [
+          "centre",
+          "size",
+          "to",
+          "material"
+        ]
+      }
+    },
+    "ramps": {
+      "type": "array",
+      "description": "坡道",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "centre": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "中心 [x, z]，公尺"
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[寬, 水平長度]"
+          },
+          "rotation": {
+            "type": "number",
+            "description": "度；台階與坡道 0 是腳朝南、往北走上去"
+          },
+          "material": {
+            "type": "string",
+            "description": "踩踏面材質代號"
+          },
+          "trim": {
+            "type": "string",
+            "description": "側面與收邊的材質代號，預設 ashlar"
+          },
+          "from": {
+            "type": "number",
+            "minimum": 0,
+            "description": "底端高度，預設 0（路面）"
+          },
+          "to": {
+            "type": "number",
+            "description": "頂端高度"
+          }
+        },
+        "required": [
+          "centre",
+          "size",
+          "to",
+          "material"
+        ]
+      }
     }
   },
   "required": [
