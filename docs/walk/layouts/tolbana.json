@@ -1,0 +1,2323 @@
+{
+ "$comment": "街區：第 1 層托爾巴納（Tolbana）・溪谷之鎮，獨立分區 layout 正式版（2026-12-27 Soda 定稿）。與起始之鎮以傳送門連結（分區制，2026-12-27 使用者拍板）。傳送門已照 Claude 定版格式（傳送引擎 commit 6c9681d）補入 portals：門位於南門廣場中心 [0, 64]、互動鍵觸發，往起始之鎮落點 [0, -248]；spawn 設於 [0, 74]（南門內、面北）。正典依據：Progressive Vol.1〈Aria〉與 Floor Data、動畫 E2、劇場版 Aria——200m 級溪谷鎮、城牆、白牆風車塔、中央噴泉廣場、圓形劇場集會場、旅館 3 間、酒吧餐廳、農家二樓可租住。代表性編排（非正典）：店名、街道走向、建築配置、風車塔座數（定版 3 座）與民家數量，故 canon 標 false。風車塔先以 buildings 參數近似塔身（白牆、高塔），風車葉片與塔頂待 Soda glTF 地標模型（比照黑鐵宮路線）。城門：perimeter 現為封閉城牆，南北門開口待引擎支援，本版僅立南門雙塔。溪谷高低差：鎮內先平地，谷緣以 perimeter 城牆權充，地形支援後再修。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。materials 的 ../assets 路徑以本檔與起始之鎮 layout 同置於 docs/walk/layouts/ 為前提。",
+ "$schema": "../layout.schema.json",
+ "buildings": [
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "inn",
+   "jetty": 0.4,
+   "id": "tol-inn-fountain",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "溪谷旅館",
+   "position": [
+    -29,
+    -20
+   ],
+   "roof": {
+    "dormers": [
+     -4,
+     0,
+     4
+    ],
+    "pitch": 50,
+    "type": "eaves"
+   },
+   "rotation": 90,
+   "sign": {
+    "icon": "lamp",
+    "text": "溪谷旅館"
+   },
+   "size": [
+    14,
+    11
+   ],
+   "storeyHeight": 3.4,
+   "storeys": 3,
+   "shopWindows": [
+    -4,
+    4
+   ],
+   "note": {
+    "at": [
+     0.5,
+     0.0
+    ],
+    "label": "看住宿簿",
+    "text": "住宿簿寫著：攻略會議期間全館客滿，遲到的人睡大廳。"
+   }
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "weapons",
+   "jetty": 0.4,
+   "id": "tol-weapon-shop",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall-cream"
+   },
+   "name": "迷宮前武器店",
+   "position": [
+    29,
+    -20
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": -90,
+   "sign": {
+    "icon": "compass",
+    "text": "迷宮前武器店"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "shopWindows": [
+    -4,
+    4
+   ]
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "library",
+   "jetty": 0.4,
+   "id": "tol-meeting-hall",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall"
+   },
+   "name": "攻略會議所",
+   "position": [
+    -20.5,
+    -40.5
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": 45,
+   "sign": {
+    "icon": "scroll",
+    "text": "攻略會議所"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.4,
+   "storeys": 2,
+   "shopWindows": [
+    -4,
+    4
+   ],
+   "note": {
+    "at": [
+     0.5,
+     0.0
+    ],
+    "label": "看會議告示",
+    "text": "告示寫著：第一層 Boss 攻略會議，入夜後在圓形劇場集合。"
+   }
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "shop",
+   "jetty": 0.4,
+   "id": "tol-item-shop",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall-cream"
+   },
+   "name": "托爾巴納道具店",
+   "position": [
+    20.5,
+    -40.5
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": -45,
+   "sign": {
+    "icon": "pack",
+    "text": "道具店"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "shopWindows": [
+    -4,
+    4
+   ]
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": -3,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "eatery",
+   "jetty": 0.4,
+   "id": "tol-eatery",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall-cream"
+   },
+   "name": "溪谷食堂",
+   "position": [
+    -20.5,
+    0.5
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "eaves"
+   },
+   "rotation": 135,
+   "sign": {
+    "icon": "mug",
+    "text": "溪谷食堂"
+   },
+   "size": [
+    12,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "shopWindows": [
+    1.2,
+    4.4
+   ],
+   "awning": {
+    "color": "#b8573f",
+    "offset": 2.5,
+    "width": 6.4
+   }
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "cafe",
+   "jetty": 0.4,
+   "id": "tol-cafe",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "風車茶屋",
+   "position": [
+    20.5,
+    0.5
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "eaves"
+   },
+   "rotation": -135,
+   "sign": {
+    "icon": "leaf",
+    "text": "風車茶屋"
+   },
+   "size": [
+    12,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "shopWindows": [
+    -4,
+    4
+   ],
+   "awning": {
+    "color": "#6d7f4e",
+    "offset": 0,
+    "width": 7
+   }
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": -3,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "tavern",
+   "jetty": 0.4,
+   "id": "tol-tavern",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall"
+   },
+   "name": "溪谷酒吧",
+   "position": [
+    -14,
+    18
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "eaves"
+   },
+   "rotation": 90,
+   "sign": {
+    "icon": "mug",
+    "text": "溪谷酒吧"
+   },
+   "size": [
+    13,
+    10.5
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "shopWindows": [
+    1.2,
+    4.4
+   ],
+   "awning": {
+    "color": "#7a4a3a",
+    "offset": 2.5,
+    "width": 6.4
+   }
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "bakery",
+   "jetty": 0.4,
+   "id": "tol-bakery",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "溪谷麵包坊",
+   "position": [
+    14,
+    18
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": -90,
+   "sign": {
+    "icon": "bread",
+    "text": "麵包坊"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "shopWindows": [
+    -3.5,
+    3.5
+   ]
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "inn",
+   "jetty": 0.4,
+   "id": "tol-inn-windmill",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "風車旅館",
+   "position": [
+    -14,
+    42
+   ],
+   "roof": {
+    "dormers": [
+     -4,
+     0,
+     4
+    ],
+    "pitch": 50,
+    "type": "eaves"
+   },
+   "rotation": 90,
+   "sign": {
+    "icon": "lamp",
+    "text": "風車旅館"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.4,
+   "storeys": 3,
+   "shopWindows": [
+    -4,
+    4
+   ],
+   "upstairs": {
+    "side": "left",
+    "furniture": "loft-l"
+   }
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "smithy",
+   "jetty": 0.4,
+   "id": "tol-smithy",
+   "materials": {
+    "floor": "soda-cobble",
+    "frame": "stone",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall"
+   },
+   "name": "溪谷鍛冶屋",
+   "position": [
+    14,
+    42
+   ],
+   "roof": {
+    "pitch": 44,
+    "type": "gable"
+   },
+   "rotation": -90,
+   "sign": {
+    "icon": "anvil",
+    "text": "鍛冶屋"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.4,
+   "storeys": 2,
+   "shopWindows": [
+    -3.5
+   ]
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 3,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "armor",
+   "jetty": 0.4,
+   "id": "tol-armor-shop",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "防具工房",
+   "position": [
+    -20.5,
+    64
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": 90,
+   "sign": {
+    "icon": "needle",
+    "text": "防具工房"
+   },
+   "size": [
+    12,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "shopWindows": [
+    -4.2,
+    -1
+   ]
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "mapshop",
+   "jetty": 0.4,
+   "id": "tol-map-shop",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "地圖情報屋",
+   "position": [
+    20.5,
+    64
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": -90,
+   "sign": {
+    "icon": "scroll",
+    "text": "地圖情報屋"
+   },
+   "size": [
+    12,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "shopWindows": [
+    -3.5
+   ],
+   "note": {
+    "at": [
+     0.5,
+     0.0
+    ],
+    "label": "看牆上的地圖",
+    "text": "牆上釘著往迷宮塔的路線圖，溪谷出口被紅筆圈了起來。"
+   }
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tol-house-w1",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側民家・一",
+   "position": [
+    -38,
+    8
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 90,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tol-house-e1",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側民家・一",
+   "position": [
+    38,
+    8
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": -90,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tol-house-w2",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側民家・二",
+   "position": [
+    -38,
+    40.5
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 90,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tol-house-e2",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側民家・二",
+   "position": [
+    38,
+    40.5
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": -90,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tol-house-w3",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側民家・三",
+   "position": [
+    -38,
+    58
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 90,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tol-house-e3",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側民家・三",
+   "position": [
+    38,
+    58
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": -90,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tol-house-n1",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "北側民家・一",
+   "position": [
+    -40,
+    -80
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 90,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tol-house-n2",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "北側民家・二",
+   "position": [
+    40,
+    -80
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": -90,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "house",
+   "jetty": 0.4,
+   "id": "tol-farm-inn",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "農家民宿",
+   "position": [
+    18,
+    -86
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "sign": {
+    "text": "農家民宿"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2,
+   "upstairs": {
+    "side": "right",
+    "furniture": "loft"
+   },
+   "note": {
+    "at": [
+     0.5,
+     0.0
+    ],
+    "label": "看出租告示",
+    "text": "告示寫著：二樓出租，長住可談——有人一住就是十天。"
+   }
+  },
+  {
+   "enterable": false,
+   "id": "tol-windmill-1",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "風車塔・一",
+   "position": [
+    -70,
+    -55
+   ],
+   "roof": {
+    "pitch": 55,
+    "type": "gable"
+   },
+   "rotation": 90,
+   "size": [
+    11,
+    11
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 4
+  },
+  {
+   "enterable": false,
+   "id": "tol-windmill-2",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "風車塔・二",
+   "position": [
+    -70,
+    -5
+   ],
+   "roof": {
+    "pitch": 55,
+    "type": "gable"
+   },
+   "rotation": 90,
+   "size": [
+    11,
+    11
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 4
+  },
+  {
+   "enterable": false,
+   "id": "tol-windmill-3",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "風車塔・三",
+   "position": [
+    -70,
+    45
+   ],
+   "roof": {
+    "pitch": 55,
+    "type": "gable"
+   },
+   "rotation": 90,
+   "size": [
+    11,
+    11
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 4
+  },
+  {
+   "enterable": false,
+   "id": "tol-gate-tower-w",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall"
+   },
+   "name": "南門塔・西",
+   "position": [
+    -11,
+    77.5
+   ],
+   "roof": {
+    "pitch": 50,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "size": [
+    7,
+    7
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 3
+  },
+  {
+   "enterable": false,
+   "id": "tol-gate-tower-e",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall"
+   },
+   "name": "南門塔・東",
+   "position": [
+    11,
+    77.5
+   ],
+   "roof": {
+    "pitch": 50,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "size": [
+    7,
+    7
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 3
+  }
+ ],
+ "canon": false,
+ "furnitureSets": {
+  "armor": {
+   "items": [
+    {
+     "at": [
+      0,
+      0.4
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.55,
+      -0.35
+     ],
+     "type": "mannequin"
+    },
+    {
+     "at": [
+      0.55,
+      -0.35
+     ],
+     "type": "mannequin"
+    },
+    {
+     "at": [
+      0,
+      -0.85
+     ],
+     "type": "bolts"
+    },
+    {
+     "at": [
+      -0.75,
+      -0.7
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      -0.05
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "bakery": {
+   "items": [
+    {
+     "at": [
+      0,
+      -0.75
+     ],
+     "type": "oven"
+    },
+    {
+     "at": [
+      0,
+      0.5
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.7,
+      -0.8
+     ],
+     "goods": "bread",
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0.7,
+      -0.8
+     ],
+     "goods": "bread",
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      -0.1
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0.55,
+      0.25
+     ],
+     "type": "basket"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "cafe": {
+   "items": [
+    {
+     "at": [
+      -0.4,
+      -0.25
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.65,
+      -0.25
+     ],
+     "type": "chair"
+    },
+    {
+     "at": [
+      -0.15,
+      -0.25
+     ],
+     "type": "stool"
+    },
+    {
+     "at": [
+      0.45,
+      -0.35
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0.7,
+      -0.35
+     ],
+     "type": "chair"
+    },
+    {
+     "at": [
+      0,
+      0.6
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      0.6,
+      -0.85
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "eatery": {
+   "items": [
+    {
+     "at": [
+      -0.45,
+      -0.3
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.45,
+      -0.6
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      0.45,
+      -0.3
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0.45,
+      -0.6
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      -0.7,
+      0.6
+     ],
+     "type": "oven"
+    },
+    {
+     "at": [
+      0.2,
+      0.65
+     ],
+     "type": "cauldron"
+    },
+    {
+     "at": [
+      0.65,
+      0.55
+     ],
+     "type": "counter"
+    }
+   ]
+  },
+  "house": {
+   "items": [
+    {
+     "at": [
+      0,
+      -0.1
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.35,
+      -0.1
+     ],
+     "type": "chair"
+    },
+    {
+     "at": [
+      0.35,
+      -0.1
+     ],
+     "type": "chair"
+    },
+    {
+     "at": [
+      0,
+      -0.85
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      0.1
+     ],
+     "type": "rug"
+    },
+    {
+     "at": [
+      0.55,
+      -0.55
+     ],
+     "type": "bed"
+    },
+    {
+     "at": [
+      0,
+      0.2
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "inn": {
+   "items": [
+    {
+     "at": [
+      0,
+      0.55
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.45,
+      -0.25
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.45,
+      -0.55
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    },
+    {
+     "at": [
+      0,
+      0.05
+     ],
+     "type": "rug"
+    },
+    {
+     "at": [
+      0.6,
+      -0.6
+     ],
+     "type": "bed"
+    },
+    {
+     "at": [
+      0.75,
+      0.6
+     ],
+     "type": "lantern"
+    }
+   ]
+  },
+  "library": {
+   "items": [
+    {
+     "at": [
+      -0.8,
+      -0.5
+     ],
+     "goods": "books",
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0.8,
+      -0.5
+     ],
+     "goods": "books",
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      -0.85
+     ],
+     "goods": "books",
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      0.35
+     ],
+     "type": "desk"
+    },
+    {
+     "at": [
+      -0.4,
+      -0.1
+     ],
+     "type": "lectern"
+    },
+    {
+     "at": [
+      0.45,
+      -0.15
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "mapshop": {
+   "items": [
+    {
+     "at": [
+      0,
+      -1
+     ],
+     "dz": 0.04,
+     "type": "mapwall"
+    },
+    {
+     "at": [
+      0,
+      0.25
+     ],
+     "type": "desk"
+    },
+    {
+     "at": [
+      0.55,
+      -0.3
+     ],
+     "type": "lectern"
+    },
+    {
+     "at": [
+      -0.75,
+      -0.6
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      -0.3,
+      -0.2
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "shop": {
+   "items": [
+    {
+     "at": [
+      0,
+      0.4
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.7,
+      -0.8
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0.7,
+      -0.8
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      -0.75,
+      0.3
+     ],
+     "type": "crate"
+    },
+    {
+     "at": [
+      0.78,
+      0.35
+     ],
+     "type": "barrel"
+    },
+    {
+     "at": [
+      0,
+      -0.85
+     ],
+     "type": "herbs"
+    },
+    {
+     "at": [
+      0,
+      -0.2
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "smithy": {
+   "items": [
+    {
+     "at": [
+      0,
+      -0.75
+     ],
+     "type": "forge"
+    },
+    {
+     "at": [
+      0,
+      -0.25
+     ],
+     "type": "anvil"
+    },
+    {
+     "at": [
+      -0.8,
+      -1
+     ],
+     "dz": 0.06,
+     "type": "toolrack"
+    },
+    {
+     "at": [
+      0.75,
+      -0.5
+     ],
+     "type": "barrel"
+    },
+    {
+     "at": [
+      0.7,
+      0.4
+     ],
+     "type": "crate"
+    },
+    {
+     "at": [
+      -0.4,
+      0.3
+     ],
+     "type": "table"
+    }
+   ]
+  },
+  "tavern": {
+   "items": [
+    {
+     "at": [
+      -0.45,
+      -0.3
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.45,
+      -0.6
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      0.45,
+      -0.3
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0.45,
+      -0.6
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      0,
+      0.65
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.75,
+      0.55
+     ],
+     "type": "barrel"
+    },
+    {
+     "at": [
+      0.78,
+      0.3
+     ],
+     "type": "barrel"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "weapons": {
+   "items": [
+    {
+     "at": [
+      0,
+      0.4
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.6,
+      -0.3
+     ],
+     "type": "mannequin"
+    },
+    {
+     "at": [
+      0.6,
+      -0.3
+     ],
+     "type": "mannequin"
+    },
+    {
+     "at": [
+      0,
+      -0.85
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      -0.1
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.8,
+      -1
+     ],
+     "dz": 0.06,
+     "type": "toolrack"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "loft": {
+   "items": [
+    {
+     "at": [
+      0.65,
+      -0.6
+     ],
+     "type": "bed"
+    },
+    {
+     "at": [
+      -0.65,
+      -0.6
+     ],
+     "type": "desk"
+    },
+    {
+     "at": [
+      0,
+      -0.95
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      -0.55,
+      0.5
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.55,
+      0.18
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      0,
+      0.05
+     ],
+     "type": "rug"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    },
+    {
+     "at": [
+      0.8,
+      0.75
+     ],
+     "type": "lantern"
+    }
+   ]
+  },
+  "loft-l": {
+   "items": [
+    {
+     "at": [
+      0.65,
+      -0.6
+     ],
+     "type": "bed"
+    },
+    {
+     "at": [
+      -0.65,
+      -0.6
+     ],
+     "type": "desk"
+    },
+    {
+     "at": [
+      0.45,
+      -0.95
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      -0.55,
+      0.5
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.55,
+      0.18
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      0,
+      0.05
+     ],
+     "type": "rug"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    },
+    {
+     "at": [
+      0.8,
+      0.75
+     ],
+     "type": "lantern"
+    }
+   ]
+  },
+  "loft-r": {
+   "items": [
+    {
+     "at": [
+      0.65,
+      -0.6
+     ],
+     "type": "bed"
+    },
+    {
+     "at": [
+      -0.65,
+      -0.6
+     ],
+     "type": "desk"
+    },
+    {
+     "at": [
+      -0.45,
+      -0.95
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      -0.55,
+      0.5
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.55,
+      0.18
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      0,
+      0.05
+     ],
+     "type": "rug"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    },
+    {
+     "at": [
+      0.8,
+      0.75
+     ],
+     "type": "lantern"
+    }
+   ]
+  }
+ },
+ "id": "tolbana",
+ "materials": {
+  "soda-cobble": {
+   "base": "rubble",
+   "map": "../assets/cobble_gray.png",
+   "metres": 3
+  },
+  "soda-roof-slate": {
+   "base": "scale",
+   "color": "#7e8894",
+   "metres": 2
+  },
+  "soda-roof-terra": {
+   "base": "scale",
+   "map": "../assets/roof_terracotta.png",
+   "metres": 2
+  },
+  "soda-stone": {
+   "base": "ashlar",
+   "map": "../assets/wall_stone_pale.png",
+   "metres": 4
+  },
+  "soda-wall": {
+   "base": "plaster",
+   "map": "../assets/wall_stone_pale.png",
+   "metres": 3
+  },
+  "soda-wall-cream": {
+   "base": "plaster",
+   "color": "#f3e6cf",
+   "metres": 3
+  }
+ },
+ "name": "托爾巴納・溪谷之鎮",
+ "perimeter": {
+  "height": 5.2,
+  "x": 88
+ },
+ "plazas": [
+  {
+   "centre": [
+    0,
+    -20
+   ],
+   "material": "soda-stone",
+   "radius": 22,
+   "shape": "circle"
+  },
+  {
+   "centre": [
+    0,
+    64
+   ],
+   "material": "soda-stone",
+   "size": [
+    30,
+    16
+   ]
+  },
+  {
+   "centre": [
+    0,
+    30
+   ],
+   "material": "soda-stone",
+   "size": [
+    150,
+    9
+   ]
+  },
+  {
+   "centre": [
+    0,
+    -62
+   ],
+   "material": "soda-cobble",
+   "radius": 16,
+   "shape": "circle"
+  }
+ ],
+ "platforms": [
+  {
+   "centre": [
+    0,
+    -62
+   ],
+   "size": [
+    12,
+    7
+   ],
+   "height": 0.6,
+   "material": "soda-stone",
+   "trim": "rubble"
+  }
+ ],
+ "props": [
+  {
+   "position": [
+    0,
+    -20
+   ],
+   "type": "fountain"
+  },
+  {
+   "position": [
+    -7,
+    68
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -7,
+    44
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -7,
+    20
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -7,
+    -52
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -7,
+    -84
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    7,
+    68
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    7,
+    44
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    7,
+    20
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    7,
+    -52
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    7,
+    -84
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -17.8,
+    -34.2
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    17.8,
+    -34.2
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -17.8,
+    -5.8
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    17.8,
+    -5.8
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    10,
+    -28
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -10,
+    -28
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    10,
+    -12
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -10,
+    -12
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    11.5,
+    -62
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    8.1,
+    -53.9
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    0,
+    -50.5
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -8.1,
+    -53.9
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -11.5,
+    -62
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -8.1,
+    -70.1
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    0,
+    -73.5
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    8.1,
+    -70.1
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    7,
+    73
+   ],
+   "type": "noticeboard"
+  },
+  {
+   "position": [
+    -7,
+    -44
+   ],
+   "type": "noticeboard"
+  },
+  {
+   "position": [
+    22,
+    -14
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    -22,
+    -14
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    22,
+    -26
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    -22,
+    -26
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    -11,
+    4
+   ],
+   "type": "stall"
+  },
+  {
+   "position": [
+    11,
+    4
+   ],
+   "type": "stall"
+  },
+  {
+   "position": [
+    28,
+    -84
+   ],
+   "type": "cart"
+  },
+  {
+   "position": [
+    8,
+    -84
+   ],
+   "type": "cart"
+  }
+ ],
+ "schema": 1,
+ "spawn": {
+  "position": [
+   0,
+   74
+  ],
+  "yaw": 0
+ },
+ "stairs": [
+  {
+   "centre": [
+    0,
+    -57.5
+   ],
+   "size": [
+    6,
+    2
+   ],
+   "rotation": 0,
+   "from": 0,
+   "to": 0.6,
+   "steps": 3,
+   "material": "soda-stone"
+  }
+ ],
+ "street": {
+  "centre": [
+   0,
+   -5
+  ],
+  "length": 175,
+  "road": 11,
+  "sidewalk": 3,
+  "zone": 176
+ },
+ "unit": "metre",
+ "portals": [
+  {
+   "id": "tolbana-gate-tob",
+   "name": "轉移門（往起始之鎮）",
+   "position": [
+    0,
+    64
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "activate": "use",
+   "target": {
+    "layout": "town-of-beginnings-avenue",
+    "position": [
+     0,
+     -248
+    ],
+    "yaw": 0
+   }
+  }
+ ]
+}

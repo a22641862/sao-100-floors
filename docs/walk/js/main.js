@@ -33,7 +33,7 @@ async function boot() {
   const sky = makeSky(mobile), es = new THREE.Scene(); es.add(sky.dome); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, .03, 1, 5000).texture; scene.environmentIntensity = .42; sky.group.add(sky.dome); scene.add(sky.group);
   const hemi = new THREE.HemisphereLight(0xc4d6ee, 0x9a7d62, .75), sun = new THREE.DirectionalLight(0xffdcae, 3.7), SR = 42, SM = mobile ? 1536 : 2048; scene.add(hemi, sun, sun.target); sun.castShadow = true; sun.shadow.mapSize.set(SM, SM); Object.assign(sun.shadow.camera, { left: -SR, right: SR, top: SR, bottom: -SR, near: 1, far: 160 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035;
   const DEBUG = Q.has('debug');
-  async function make({ L, url }, progress) { const W = buildWorld(L, { mobile, base: url }); try { return { L, W, report: await loadModels(L, W, url, progress) }; } catch (e) { dispose(W.group); throw e; } }
+  async function make({ L, url }, progress) { const W = buildWorld(L, { mobile, base: url }); try { const report = await loadModels(L, W, url, progress); await W.ready; return { L, W, report }; } catch (e) { dispose(W.group); throw e; } }
   function adopt(n) { // 換上新場景，丟掉舊的
     if (W) dispose(W.group); if (marks) dispose(marks); marks = null; ({ L, W, report } = n); scene.add(W.group); if (DEBUG) scene.add(marks = debugColliders(W));
     const lines = [...report.missing.map(x => `缺模型（先用佔位方塊）　${x}`), ...(DEBUG ? report.notes : [])]; $('report').textContent = lines.join('\n'); $('report').hidden = !lines.length;

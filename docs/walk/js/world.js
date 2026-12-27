@@ -28,14 +28,14 @@ function makeMaterials(custom, mobile, base) {
   });
   m.cloth.side = THREE.DoubleSide;
   // layout.materials：自訂材質代號，可指向自己的貼圖。
-  const tl = new THREE.TextureLoader(), tile = { ...TILE };
+  const tl = new THREE.TextureLoader(), tile = { ...TILE }, waits = [];
   for (const [code, d] of Object.entries(custom || {})) {
     const from = m[d.base || 'plaster']; if (!from) throw new Error(`材質 ${code}：沒有內建材質 ${d.base}`);
     const n = from.clone(); if (d.color) n.color.set(d.color); if (d.roughness != null) n.roughness = d.roughness; if (d.metalness != null) n.metalness = d.metalness;
-    for (const k of ['map', 'normalMap']) if (d[k]) { const t = tl.load(new URL(d[k], base).href); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (k === 'map') { t.colorSpace = THREE.SRGBColorSpace; if (!d.normalMap) n.normalMap = null; } n[k] = t; }
+    for (const k of ['map', 'normalMap']) if (d[k]) { let done; waits.push(new Promise(r => { done = r; })); const t = tl.load(new URL(d[k], base).href, done, undefined, () => { console.warn(`貼圖載入失敗：${d[k]}`); n[k] = null; n.needsUpdate = true; done(); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (k === 'map') { t.colorSpace = THREE.SRGBColorSpace; if (!d.normalMap) n.normalMap = null; } n[k] = t; }
     m[code] = n; tile[code] = d.metres || TILE[d.base || 'plaster'];
   }
-  return { m, tile };
+  return { m, tile, ready: Promise.race([Promise.all(waits), new Promise(r => setTimeout(r, 15000))]) }; // 貼圖到齊才亮畫面；最多等 15 秒
 }
 
 const ICON = {
@@ -52,7 +52,7 @@ const ICON = {
 };
 
 export function buildWorld(L, { mobile, base }) {
-  const group = new THREE.Group(), { m: mats, tile } = makeMaterials(L.materials, mobile, base), b = new Batch(tile), colliders = new Colliders(), lights = [], interact = [], signs = [], doors = [];
+  const group = new THREE.Group(), { m: mats, tile, ready } = makeMaterials(L.materials, mobile, base), b = new Batch(tile), colliders = new Colliders(), lights = [], interact = [], signs = [], doors = [];
   const v = new THREE.Vector3();
   const leaves = (x, y, z, rad, n, flat, color, colors) => { const r = rng(hashId([x, y, z, n].join())); for (let i = 0; i < n; i++) { const a = r() * 6.283, e = Math.acos(2 * r() - 1), q = rad * (.55 + .45 * r()), nx = Math.sin(e) * Math.cos(a), ny = Math.cos(e), nz = Math.sin(e) * Math.sin(a), s = flat ? .24 : .3 + rad * .2; const px = x + nx * q, py = y + ny * (flat || q), pz = z + nz * (flat || q), c = color && r() < .4 ? color : colors[r() * colors.length | 0]; b.at(px, py, pz, r() * 6.28, r() * 2 - 1, 0, () => b.poly('leaf', [[-s / 2, -s / 2, 0], [s / 2, -s / 2, 0], [s / 2, s / 2, 0], [-s / 2, s / 2, 0]], c, [[0, 0], [1, 0], [1, 1], [0, 1]])); } };
   const GREEN = [0x6f8a44, 0x86984e, 0x587542];
@@ -187,7 +187,7 @@ export function buildWorld(L, { mobile, base }) {
   // 世界以外是空的：越過外牆真的會掉下去
   const e9 = 1e-6, within = (r, x, z) => x >= r.x0 - e9 && x <= r.x1 + e9 && z >= r.z0 - e9 && z <= r.z1 + e9;
   const groundAt = (x, z, ref = Infinity) => { if (!G0.regions.some(r => within(r, x, z)) && !(terr && within(terr, x, z))) return -60; let base = solidAt(x, z); for (const q of basins) if (q.has(x, z) && (q.y <= ref || base > ref)) { base = q.y; break; } return layerOver(base, x, z, ref); };
-  return { group, tick, colliders, doors, lights, interact, baseAt: solidAt, propAt, heightAt: groundAt, roomAt, bounds };
+  return { group, ready, tick, colliders, doors, lights, interact, baseAt: solidAt, propAt, heightAt: groundAt, roomAt, bounds };
 }
 const W0 = 0xffffff;
 export function railing(b, len, mat) { b.box(mat, 0, 1.01, 0, len, .08, .1, 0xc8b49c); b.box(mat, 0, .12, 0, len, .06, .07, 0xc8b49c); const n = Math.max(2, Math.round(len / .3)); for (let i = 0; i <= n; i++) { const e = i === 0 || i === n; b.box(mat, -len / 2 + .05 + i * (len - .1) / n, .5, 0, e ? .1 : .045, 1, e ? .1 : .045, 0xb8a48c); } }
