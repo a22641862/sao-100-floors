@@ -132,6 +132,13 @@ with sync_playwright() as p:
         r = g.evaluate(LEVELS, [{'n': 20000, 'starts': starts, 'runs': runs, 'box': [-35, 35, -325, 1]}]); bad = {k: r[k] for k in want if abs(r[k]['y'] - want[k]) > .05 or r[k]['air']}
         check(f'中央大道：{len(up)} 棟二樓上下樓、跳、陽台', not bad and all(math.hypot(r[k]['x'] - runs[k][0], r[k]['z'] - runs[k][1]) > 1.5 for k in want if '陽台' in k or '樓' == k[-1]), bad or {k: r[k]['y'] for k in want})
         check('中央大道：二樓建築上下層邊跳邊亂走 20,000 步，不穿層、不穿牆、不出界', r['cross'] == 0 and r['body'] == 0 and r['cam'] == 0 and r['out'] == 0 and min(r['seen'].values()) > 2000, [r[k] for k in ('cross', 'body', 'cam', 'out', 'seen', 'layers')]); g.close()
+    # 黑鐵宮：從前庭走進大廳到石碑前，柱、牆、石碑要擋，室內站在基座頂面
+    if any(d['id'] == 'black-iron-palace' for d in json.loads((ROOT / 'layouts/town-of-beginnings-avenue.json').read_text('utf-8'))['buildings']):
+        g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=town-of-beginnings-avenue'); F = 3.8
+        r = g.evaluate(LEVELS, [{'n': 14000, 'box': [-35, 35, -325, 1], 'starts': [[0, -311, F], [0, -297, 3], [6.6, -311, F], [-6.6, -305, F], [14, -297, 3], [0, -317, F]], 'runs': {'in': [0, -296, 3, 0, 420, [], ''], 'in3': [0, -296, 3, 0, 420, [], 'third'], 'leave': [0, -316, F, 3.14159, 420, [], ''], 'jump': [0, -311, F, 0, 30, [5], ''], 'front': [6.2, -296.5, 3, 0, 120, [], ''], 'wall': [6.6, -309, F, -H, 120, [], ''], 'back': [6, -317, F, 0, 120, [], ''], 'col': [0, -309, F, -H, 120, [], ''], 'col2': [0, -309, F, H, 120, [], '']}}])
+        check('黑鐵宮：正門走到石碑前、再走出來', all(abs(r[k]['y'] - F) < .02 and -317.8 < r[k]['z'] < -317.4 for k in ('in', 'in3')) and r['leave']['z'] > -297 and r['leave']['y'] < 3.02, [r['in'], r['in3'], r['leave']])
+        check('黑鐵宮：外牆、側牆、後牆、石柱會擋；大廳跳躍不受阻', r['front']['z'] > -300.4 and r['wall']['x'] < 7.45 and r['back']['z'] > -320 and abs(r['col']['x']) < 3.6 and abs(r['col2']['x']) < 3.6 and r['jump']['top'] > F + .95 and abs(r['jump']['y'] - F) < .02, [r[k] for k in ('front', 'wall', 'back', 'col', 'col2', 'jump')])
+        check('黑鐵宮：室內外邊跳邊亂走 14,000 步不穿牆、不出界', r['body'] == 0 and r['cam'] == 0 and r['out'] == 0 and r['cross'] == 0, [r[k] for k in ('body', 'cam', 'out', 'cross', 'seen')]); g.close()
     # 現實可達：用真實高度判定
     P0 = 3.14159; g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=town-of-beginnings-avenue')
     r = g.evaluate(REACH, [{'walk_pool': [0, -208, 0, 120, [], ''], 'in_pool': [0, -210, 0, 50, [14], ''], 'out_pool': [0, -214, P0, 60, [14], ''], 'walk_fountain': [0, -258, 0, 120, [], ''], 'in_fountain': [0, -259.4, 0, 42, [12], ''], 'out_fountain': [0, -262, P0, 60, [6], ''], 'column': [0, -262, 0, 90, [], ''],
