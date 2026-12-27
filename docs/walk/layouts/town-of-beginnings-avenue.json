@@ -1,5 +1,5 @@
 {
- "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場＋黑鐵宮台階平台。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。 黑鐵宮台階平台：platforms／stairs 為 P2 高度規格（2026-12-26 Claude 引擎支援），黑鐵宮本體（glTF 地標，Soda 製作）已於 2026-12-27 放置於 buildings 的 black-iron-palace（model 欄位、boxes 碰撞），平台為其前庭。",
+ "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場＋黑鐵宮台階平台。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。 黑鐵宮台階平台：platforms／stairs 為 P2 高度規格（2026-12-26 Claude 引擎支援），黑鐵宮本體（glTF 地標，Soda 製作）已於 2026-12-27 放置於 buildings 的 black-iron-palace（model 欄位、boxes 碰撞），平台為其前庭。 側街道（乙案，2026-12-27 定稿）：東西側街自水池公園層（z=-211.75）以 plazas 條帶向兩側延伸，各 8 棟（共 16 棟，沿用既有 furniture 組與材質、含 materials.frame）、街尾圓廣場（半徑 8）封閉收尾，東／西門本期不開口、僅預留門位；perimeter 維持 {height: 4.6, x: 21.5}，由引擎自動擴張包覆。側街店名與配置同屬代表性編排。",
  "$schema": "../layout.schema.json",
  "buildings": [
   {
@@ -1031,6 +1031,678 @@
     10
    ],
    "storeyHeight": 3.3,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tob-east-house-1",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-wall",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側街民家・一",
+   "position": [
+    32.5,
+    -223.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "awning": {
+    "color": "#4f7f86",
+    "offset": 2.8,
+    "width": 6
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": -3,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "shop",
+   "id": "tob-east-shop",
+   "jetty": 0.4,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側街雜貨店",
+   "position": [
+    46.5,
+    -223.25
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "shopWindows": [
+    1.2,
+    4.4
+   ],
+   "sign": {
+    "icon": "pack",
+    "text": "東側街雜貨店"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tob-east-house-2",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-wall",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側街民家・二",
+   "position": [
+    60.5,
+    -223.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "awning": {
+    "color": "#b8573f",
+    "offset": 2.5,
+    "width": 6.4
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": -3.5,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "eatery",
+   "id": "tob-east-eatery",
+   "jetty": 0.4,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側街食堂",
+   "position": [
+    74.5,
+    -223.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "eaves"
+   },
+   "rotation": 0,
+   "shopWindows": [
+    0.6,
+    4.4
+   ],
+   "sign": {
+    "icon": "mug",
+    "text": "東側街食堂"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tob-east-house-3",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-wall",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側街民家・三",
+   "position": [
+    32.5,
+    -200.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 180,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "bakery",
+   "id": "tob-east-bakery",
+   "jetty": 0.4,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側街麵包坊",
+   "position": [
+    46.5,
+    -200.25
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": 180,
+   "shopWindows": [
+    -3.5,
+    3.5
+   ],
+   "sign": {
+    "icon": "bread",
+    "text": "東側街麵包坊"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tob-east-house-4",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-wall",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "東側街民家・四",
+   "position": [
+    60.5,
+    -200.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 180,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 2.5,
+    "width": 1.6
+   },
+   "enterable": true,
+   "furniture": "smithy",
+   "id": "tob-east-smithy",
+   "materials": {
+    "floor": "soda-cobble",
+    "frame": "stone",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall"
+   },
+   "name": "東側街鍛冶屋",
+   "position": [
+    74.5,
+    -200.25
+   ],
+   "roof": {
+    "pitch": 44,
+    "type": "gable"
+   },
+   "rotation": 180,
+   "shopWindows": [
+    -3.5
+   ],
+   "sign": {
+    "icon": "anvil",
+    "text": "東側街鍛冶屋"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.4,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tob-west-house-1",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-wall",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側街民家・一",
+   "position": [
+    -32.5,
+    -223.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "awning": {
+    "color": "#4f7f86",
+    "offset": 2.8,
+    "width": 6
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": -3,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "shop",
+   "id": "tob-west-shop",
+   "jetty": 0.4,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側街雜貨店",
+   "position": [
+    -46.5,
+    -223.25
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "shopWindows": [
+    1.2,
+    4.4
+   ],
+   "sign": {
+    "icon": "pack",
+    "text": "西側街雜貨店"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tob-west-house-2",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-wall",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側街民家・二",
+   "position": [
+    -60.5,
+    -223.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 0,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "awning": {
+    "color": "#b8573f",
+    "offset": 2.5,
+    "width": 6.4
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": -3.5,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "eatery",
+   "id": "tob-west-eatery",
+   "jetty": 0.4,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側街食堂",
+   "position": [
+    -74.5,
+    -223.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "eaves"
+   },
+   "rotation": 0,
+   "shopWindows": [
+    0.6,
+    4.4
+   ],
+   "sign": {
+    "icon": "mug",
+    "text": "西側街食堂"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tob-west-house-3",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-wall",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側街民家・三",
+   "position": [
+    -32.5,
+    -200.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 180,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "enterable": true,
+   "furniture": "bakery",
+   "id": "tob-west-bakery",
+   "jetty": 0.4,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側街麵包坊",
+   "position": [
+    -46.5,
+    -200.25
+   ],
+   "roof": {
+    "pitch": 46,
+    "type": "gable"
+   },
+   "rotation": 180,
+   "shopWindows": [
+    -3.5,
+    3.5
+   ],
+   "sign": {
+    "icon": "bread",
+    "text": "西側街麵包坊"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.3,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "enterable": true,
+   "furniture": "house",
+   "id": "tob-west-house-4",
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-wall",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "name": "西側街民家・四",
+   "position": [
+    -60.5,
+    -200.25
+   ],
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "rotation": 180,
+   "sign": {
+    "text": "民家"
+   },
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2
+  },
+  {
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 2.5,
+    "width": 1.6
+   },
+   "enterable": true,
+   "furniture": "smithy",
+   "id": "tob-west-smithy",
+   "materials": {
+    "floor": "soda-cobble",
+    "frame": "stone",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall"
+   },
+   "name": "西側街鍛冶屋",
+   "position": [
+    -74.5,
+    -200.25
+   ],
+   "roof": {
+    "pitch": 44,
+    "type": "gable"
+   },
+   "rotation": 180,
+   "shopWindows": [
+    -3.5
+   ],
+   "sign": {
+    "icon": "anvil",
+    "text": "西側街鍛冶屋"
+   },
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.4,
    "storeys": 2
   },
   {
@@ -2518,6 +3190,46 @@
     4.5
    ],
    "material": "soda-stone"
+  },
+  {
+   "centre": [
+    51.5,
+    -211.75
+   ],
+   "material": "soda-stone",
+   "size": [
+    69,
+    13
+   ]
+  },
+  {
+   "centre": [
+    -51.5,
+    -211.75
+   ],
+   "material": "soda-stone",
+   "size": [
+    69,
+    13
+   ]
+  },
+  {
+   "centre": [
+    86,
+    -211.75
+   ],
+   "material": "soda-cobble",
+   "radius": 8,
+   "shape": "circle"
+  },
+  {
+   "centre": [
+    -86,
+    -211.75
+   ],
+   "material": "soda-cobble",
+   "radius": 8,
+   "shape": "circle"
   }
  ],
  "props": [
@@ -2911,7 +3623,8 @@
     -17,
     -300
    ],
-   "type": "streetlamp"
+   "type": "streetlamp",
+   "yaw": 180
   },
   {
    "position": [
@@ -2953,6 +3666,118 @@
    "position": [
     -15,
     -298
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    28,
+    -205.75
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    42,
+    -217.75
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    56,
+    -205.75
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    68,
+    -217.75
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    79,
+    -206.25
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    79,
+    -215.5
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    85,
+    -206.25
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    85,
+    -217.25
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    -28,
+    -205.75
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -42,
+    -217.75
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -56,
+    -205.75
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -68,
+    -217.75
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -79,
+    -206.25
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -79,
+    -215.5
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -85,
+    -206.25
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    -85,
+    -217.25
    ],
    "type": "planter"
   }

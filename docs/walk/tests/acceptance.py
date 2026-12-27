@@ -117,8 +117,10 @@ with sync_playwright() as p:
     check('跳得上 1 m 高的平台，不跳就上不去', abs(r['on']['y'] - 1) < .02 and r['no']['y'] < .2, [r['on'], r['no']]); g.close()
     if (ROOT / 'layouts/town-of-beginnings-avenue.json').exists():
         g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=town-of-beginnings-avenue')
-        r = g.evaluate(JUMP, [{'flat': [0, -30], 'n': 12000, 'starts': [[0, -30], [0, -200], [0, -228], [0, -250], [12, -264], [0, -280], [-14, -264]], 'block': {'gate': [0, -4, 3.14159], 'west': [-16, -200, H], 'north': [0, -280, 0], 'corner': [-30, -290, 0]}}])
-        common('中央大道', r); check('中央大道：對著四面圍牆連跳都出不去（跳高 1.0 m < 牆 4.6 m）', r['gate']['z'] < 0 and -34.5 < r['west']['x'] < -34 and r['north']['z'] > -324.5 and r['corner']['z'] > -324.5, {k: r[k] for k in ('gate', 'west', 'north', 'corner')}); g.close()
+        r = g.evaluate(JUMP, [{'flat': [0, -30], 'n': 12000, 'starts': [[0, -30], [0, -200], [0, -228], [0, -250], [12, -264], [0, -280], [-14, -264]], 'block': {'gate': [0, -4, 3.14159], 'west': [-88, -211.75, H], 'east': [88, -211.75, -H], 'north': [0, -280, 0], 'corner': [-30, -290, 0]}}])
+        common('中央大道', r); check('中央大道：對著四面圍牆連跳都出不去（跳高 1.0 m < 牆 4.6 m）', r['gate']['z'] < 0 and -96.5 < r['west']['x'] < -96 and 96 < r['east']['x'] < 96.5 and r['north']['z'] > -324.5 and r['corner']['z'] > -324.5, {k: r[k] for k in ('gate', 'west', 'east', 'north', 'corner')})
+        r = g.evaluate(LEVELS, [{'n': 14000, 'box': [-97, 97, -325, 1], 'starts': [[24, -211.75, 0], [-24, -211.75, 0], [60, -211.75, 0], [-60, -211.75, 0], [86, -211.75, 0], [-86, -211.75, 0]], 'runs': {'e': [20, -211.75, 0, -H, 1080, [], ''], 'w': [-20, -211.75, 0, H, 1080, [], 'third']}}])
+        check('側街：東西兩條都能走到街尾圓廣場', r['e']['x'] > 86 and r['w']['x'] < -86 and abs(r['e']['y']) < .2 and abs(r['w']['y']) < .2, [r['e'], r['w']]); check('側街：邊跳邊亂走 14,000 步不穿牆、不出界', r['body'] == 0 and r['cam'] == 0 and r['out'] == 0, [r[k] for k in ('body', 'cam', 'out')]); g.close()
     # 大道開二樓的建築：每棟的一樓、二樓、陽台都當起點
     up = [d for d in json.loads((ROOT / 'layouts/town-of-beginnings-avenue.json').read_text('utf-8'))['buildings'] if d.get('upstairs')]
     if up:
@@ -129,13 +131,13 @@ with sync_playwright() as p:
             runs[k + ' 上樓'] = [*at(foot - sd * .6, z), .14, face, 130, [], 'third']; want[k + ' 上樓'] = Y; runs[k + ' 下樓'] = [*at(top + sd * .6, z), Y, face + 3.14159, 130, [], '']; want[k + ' 下樓'] = .14; runs[k + ' 二樓跳'] = [*at(0, 1.5), Y, a, 30, [5], '']; want[k + ' 二樓跳'] = Y
             starts += [[*at(0, 1.5), .14], [*at(0, 1.5), Y], [*at(top + sd * .6, z), Y]]
             if bal: q = at(bal.get('offset', 0), hd + d.get('jetty', .45) - .8); runs[k + ' 陽台'] = [*q, Y, a + 3.14159, 90, [], '']; want[k + ' 陽台'] = Y; starts.append([*at(bal.get('offset', 0), hd + d.get('jetty', .45) + .8), Y])
-        r = g.evaluate(LEVELS, [{'n': 20000, 'starts': starts, 'runs': runs, 'box': [-35, 35, -325, 1]}]); bad = {k: r[k] for k in want if abs(r[k]['y'] - want[k]) > .05 or r[k]['air']}
+        r = g.evaluate(LEVELS, [{'n': 20000, 'starts': starts, 'runs': runs, 'box': [-97, 97, -325, 1]}]); bad = {k: r[k] for k in want if abs(r[k]['y'] - want[k]) > .05 or r[k]['air']}
         check(f'中央大道：{len(up)} 棟二樓上下樓、跳、陽台', not bad and all(math.hypot(r[k]['x'] - runs[k][0], r[k]['z'] - runs[k][1]) > 1.5 for k in want if '陽台' in k or '樓' == k[-1]), bad or {k: r[k]['y'] for k in want})
         check('中央大道：二樓建築上下層邊跳邊亂走 20,000 步，不穿層、不穿牆、不出界', r['cross'] == 0 and r['body'] == 0 and r['cam'] == 0 and r['out'] == 0 and min(r['seen'].values()) > 2000, [r[k] for k in ('cross', 'body', 'cam', 'out', 'seen', 'layers')]); g.close()
     # 黑鐵宮：從前庭走進大廳到石碑前，柱、牆、石碑要擋，室內站在基座頂面
     if any(d['id'] == 'black-iron-palace' for d in json.loads((ROOT / 'layouts/town-of-beginnings-avenue.json').read_text('utf-8'))['buildings']):
         g = b.new_page(viewport={'width': 640, 'height': 360}); ready(g, URL + '&layout=town-of-beginnings-avenue'); F = 3.8
-        r = g.evaluate(LEVELS, [{'n': 14000, 'box': [-35, 35, -325, 1], 'starts': [[0, -311, F], [0, -297, 3], [6.6, -311, F], [-6.6, -305, F], [14, -297, 3], [0, -317, F]], 'runs': {'in': [0, -296, 3, 0, 420, [], ''], 'in3': [0, -296, 3, 0, 420, [], 'third'], 'leave': [0, -316, F, 3.14159, 420, [], ''], 'jump': [0, -311, F, 0, 30, [5], ''], 'front': [6.2, -296.5, 3, 0, 120, [], ''], 'wall': [6.6, -309, F, -H, 120, [], ''], 'back': [6, -317, F, 0, 120, [], ''], 'col': [0, -309, F, -H, 120, [], ''], 'col2': [0, -309, F, H, 120, [], '']}}])
+        r = g.evaluate(LEVELS, [{'n': 14000, 'box': [-97, 97, -325, 1], 'starts': [[0, -311, F], [0, -297, 3], [6.6, -311, F], [-6.6, -305, F], [14, -297, 3], [0, -317, F]], 'runs': {'in': [0, -296, 3, 0, 420, [], ''], 'in3': [0, -296, 3, 0, 420, [], 'third'], 'leave': [0, -316, F, 3.14159, 420, [], ''], 'jump': [0, -311, F, 0, 30, [5], ''], 'front': [6.2, -296.5, 3, 0, 120, [], ''], 'wall': [6.6, -309, F, -H, 120, [], ''], 'back': [6, -317, F, 0, 120, [], ''], 'col': [0, -309, F, -H, 120, [], ''], 'col2': [0, -309, F, H, 120, [], '']}}])
         check('黑鐵宮：正門走到石碑前、再走出來', all(abs(r[k]['y'] - F) < .02 and -317.8 < r[k]['z'] < -317.4 for k in ('in', 'in3')) and r['leave']['z'] > -297 and r['leave']['y'] < 3.02, [r['in'], r['in3'], r['leave']])
         check('黑鐵宮：外牆、側牆、後牆、石柱會擋；大廳跳躍不受阻', r['front']['z'] > -300.4 and r['wall']['x'] < 7.45 and r['back']['z'] > -320 and abs(r['col']['x']) < 3.6 and abs(r['col2']['x']) < 3.6 and r['jump']['top'] > F + .95 and abs(r['jump']['y'] - F) < .02, [r[k] for k in ('front', 'wall', 'back', 'col', 'col2', 'jump')])
         check('黑鐵宮：室內外邊跳邊亂走 14,000 步不穿牆、不出界', r['body'] == 0 and r['cam'] == 0 and r['out'] == 0 and r['cross'] == 0, [r[k] for k in ('body', 'cam', 'out', 'cross', 'seen')]); g.close()
