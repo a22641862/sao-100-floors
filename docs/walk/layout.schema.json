@@ -901,6 +901,72 @@
               "stepMaterial": {
                 "type": "string",
                 "description": "立面與踏面收邊的材質，省略就和 material 相同"
+              },
+              "arc": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "description": "座席只佔一段弧。角度和 yaw 相同（0 北、90 西、180 南、270 東），由 from 往數字變大的方向到 to。例：南半圓是 from 90、to 270",
+                "properties": {
+                  "from": {
+                    "type": "number"
+                  },
+                  "to": {
+                    "type": "number",
+                    "description": "比 from 大 30～330"
+                  }
+                }
+              },
+              "floor": {
+                "type": "array",
+                "description": "底部平面的矩形，和中心圓盤同高；只能放在 arc 以外、radius 以內",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "centre",
+                    "size"
+                  ],
+                  "properties": {
+                    "centre": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "size": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 1
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                }
+              },
+              "aisles": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "放射狀通道的角度，慣例同 arc"
+              },
+              "aisleWidth": {
+                "type": "number",
+                "minimum": 0.6,
+                "maximum": 4,
+                "default": 1.2
+              },
+              "aisleMaterial": {
+                "type": "string",
+                "description": "通道材質，省略就和 stepMaterial 相同"
               }
             }
           }
@@ -1398,6 +1464,10 @@
         "onPlaza": {
           "type": "boolean",
           "description": "true：模型可以放在廣場上（例如門、雕像），只對 buildings 有效；不能放在 sunken 廣場。視為露天物件，不算室內"
+        },
+        "inSunken": {
+          "type": "boolean",
+          "description": "true：模型站在下沉廣場的底部，佔地必須完全落在底部平面；只對 buildings 有效"
         }
       },
       "required": [

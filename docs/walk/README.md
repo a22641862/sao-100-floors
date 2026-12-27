@@ -102,6 +102,34 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 範例：`/walk/?layout=_bowl-test`
 
+### 扇形下沉（`sunken.arc`）
+
+`sunken` 加上 `arc`，座席就只佔一段弧，例如半圓劇場。
+
+```json
+{ "shape": "circle", "centre": [0, -52], "radius": 15, "material": "setts",
+  "sunken": { "innerRadius": 4, "depth": 3, "steps": 12, "stepMaterial": "ashlar",
+    "arc": { "from": 90, "to": 270 },
+    "floor": [{ "centre": [0, -56], "size": [18, 8] }],
+    "aisles": [150, 210] } }
+```
+
+| 欄位 | 必填 | 說明 |
+|---|---|---|
+| `arc.from`、`arc.to` | 是 | 度。慣例和 `yaw` 相同：0 北、90 西、180 南、270 東。由 `from` 往數字變大的方向到 `to`，相差 30～330。南半圓是 90→270 |
+| `floor` | 否 | 底部平面的矩形（世界座標，邊與座標軸平行），和中心圓盤同高。要在 `arc` 以外、`radius` 以內 |
+| `aisles` | 否 | 放射狀通道的角度。通道和座席同高，只換材質 |
+| `aisleWidth`、`aisleMaterial` | 否 | 預設 1.2 m；材質省略就和 `stepMaterial` 相同 |
+
+- 底部 = 半徑 `innerRadius` 的整個圓盤 + `floor`，高度都是 `-depth`。
+- **沒挖的地方保持原本的地面**（草地、街道照舊），交界自動長出擋土牆與壓頂石。可以從上面跳下去，要從座席走上來。
+- 草地外框、圍牆、重疊檢查都只看**實際挖掉的範圍**，不看整個圓。
+- 街道帶會照常通過沒挖的部分。
+
+**站在底部的模型**：`buildings` 的模型加上 `"inSunken": true`，基座高度就是底部。佔地必須完全落在底部平面，否則載入時報錯。整圓的 `sunken` 也適用。
+
+範例：`/walk/?layout=_arc-test`
+
 ### 平台、台階、坡道
 
 高度一律從路面（0）算起，單位公尺：

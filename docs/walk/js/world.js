@@ -7,7 +7,7 @@ import { PIECES, DK, IRON } from './furniture.js';
 import { makeTextures, canvasTexture, rng } from './textures.js';
 import { footprint } from './layout.js';
 import { raisedList, deckList, deckThickness, covers, raisedAt, toLocal, toWorld, slopeAt, stepCount } from './height.js';
-import { groundPlan, rect, inRect, minus, hits, carve, corners } from './ground.js';
+import { groundPlan, rect, inRect, minus, hits, carve, clip, corners } from './ground.js';
 
 export const FLOOR_Y = .14;
 const TILE = { setts: 2.2, ashlar: 2.4, rubble: 2.2, plaster: 3.2, timber: 1.2, planks: 1.6, scale: 2.2, grass: 3, cloth: .8, paper: 1, gloss: 1, metal: 1, brass: 1, dark: 1, ember: 1, flame: 1, glow: 1, glass: .5, pane: .5, paneLit: .5, leaf: 1, sign: 1, water: 1, spray: 1 };
@@ -57,10 +57,10 @@ export function buildWorld(L, { mobile, base }) {
   const leaves = (x, y, z, rad, n, flat, color, colors) => { const r = rng(hashId([x, y, z, n].join())); for (let i = 0; i < n; i++) { const a = r() * 6.283, e = Math.acos(2 * r() - 1), q = rad * (.55 + .45 * r()), nx = Math.sin(e) * Math.cos(a), ny = Math.cos(e), nz = Math.sin(e) * Math.sin(a), s = flat ? .24 : .3 + rad * .2; const px = x + nx * q, py = y + ny * (flat || q), pz = z + nz * (flat || q), c = color && r() < .4 ? color : colors[r() * colors.length | 0]; b.at(px, py, pz, r() * 6.28, r() * 2 - 1, 0, () => b.poly('leaf', [[-s / 2, -s / 2, 0], [s / 2, -s / 2, 0], [s / 2, s / 2, 0], [-s / 2, s / 2, 0]], c, [[0, 0], [1, 0], [1, 1], [0, 1]])); } };
   const GREEN = [0x6f8a44, 0x86984e, 0x587542];
   const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk, SM = { road: 'setts', sidewalk: 'ashlar', ground: 'grass', ...S.materials };
-  const G0 = groundPlan(L), P = G0.shapes.filter(p => !p.circle).map(p => p.box), discs = G0.shapes.filter(p => p.circle), terr = G0.terrace, pits = discs.filter(p => p.bowl);
+  const G0 = groundPlan(L), P = G0.shapes.filter(p => !p.circle).map(p => p.box), discs = G0.shapes.filter(p => p.circle), terr = G0.terrace, pits = discs.filter(p => p.bowl), solidParts = l => l.flatMap(p => p.parts || [p]); // 扇形下沉由幾塊凸多邊形組成
   // 分層：SOLID 底下是實心的（平台、從地面起的台階）；FLOAT 與 DECKS 底下還可以有別的地面。
   const RAISED = raisedList(L), SOLID = RAISED.filter(r => r.from <= 0), FLOAT = RAISED.filter(r => r.from > 0), DECKS = deckList(L), INNER = [], onTop = [], basins = []; // basins：水池與噴泉內部的淺水地面
-  const flatAt = (x, z) => { for (const p of pits) { const d = Math.hypot(x - p.x, z - p.z); if (d < p.r) return p.bowl.at(d); } return levelAt(x, z); };
+  const flatAt = (x, z) => { for (const p of pits) { if (p.pit) { const h = p.bowl.height(x, z); if (h !== null) return h; continue; } const d = Math.hypot(x - p.x, z - p.z); if (d < p.r) return p.bowl.at(d); } return levelAt(x, z); };
   const levelAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : G0.shapes.some(p => p.has(x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
   const solidAt = (x, z) => { const h = raisedAt(SOLID, x, z); if (h === null) return flatAt(x, z); for (const t of onTop) { const [a, c] = toLocal(t, x, z); if (Math.abs(a) < t.hx && Math.abs(c) < t.hz) return t.y; } return Math.max(h, flatAt(x, z)); };
   // 不高於 ref 的最高一層；不給 ref 就是最上層
@@ -92,11 +92,12 @@ export function buildWorld(L, { mobile, base }) {
   for (const [k, code] of Object.entries(SM)) if (!mats[code]) throw new Error(`street.materials.${k}：沒有材質 ${code}`);
   // 多邊形地面：旁邊比較低的邊補上立面，才不會露出縫
   const slab = (mat, polys, top, tint) => { for (const p of polys) { b.flat(mat, p, top, tint); if (top < .05) continue; const A = p.reduce((s, v, i) => { const q = p[(i + 1) % p.length]; return s + v[0] * q[1] - q[0] * v[1]; }, 0), pts = A > 0 ? p : [...p].reverse(); pts.forEach((v, i) => { const q = pts[(i + 1) % pts.length], dx = q[0] - v[0], dz = q[1] - v[1], l = Math.hypot(dx, dz); if (l < .01 || solidAt((v[0] + q[0]) / 2 + dz / l * .02, (v[1] + q[1]) / 2 - dx / l * .02) > .05) return; b.poly(mat, [[q[0], -.05, q[1]], [v[0], -.05, v[1]], [v[0], top, v[1]], [q[0], top, q[1]]], tint); }); } };
-  const box = (mat, r, y, h, tint, ao, cut = discs) => { let rest = [r]; const near = cut.filter(d => hits(r, d.box)); if (near.length) { rest = minus(r, near.map(d => d.box)); const inner = minus(r, rest); for (const q of inner) slab(mat, near.reduce((ps, d) => carve(ps, d.poly), [corners(q)]), y + h / 2, tint); }
+  const box = (mat, r, y, h, tint, ao, cut = discs) => { let rest = [r]; const near = solidParts(cut).filter(d => hits(r, d.box)); if (near.length) { rest = minus(r, near.map(d => d.box)); const inner = minus(r, rest); for (const q of inner) slab(mat, near.reduce((ps, d) => carve(ps, d.poly), [corners(q)]), y + h / 2, tint); }
     for (const q of rest) b.box(mat, (q.x0 + q.x1) / 2, y, (q.z0 + q.z1) / 2, q.x1 - q.x0, h, q.z1 - q.z0, tint, ao); };
   const lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
   for (const r of lane(sx - hr, sx + hr)) box(SM.road, r, -.1, .2);
-  for (const r of G0.regions) box('rubble', r, -15.3, 30, 0xb0a8a4, 1, pits); // 下沉廣場要把地基挖空
+  const hollow = solidParts(pits).map(p => ({ poly: p.poly, box: { x0: p.box.x0 - .06, x1: p.box.x1 + .06, z0: p.box.z0 - .06, z1: p.box.z1 + .06 } })); // 地基側面退開一點，才不會和擋土牆疊在同一平面
+  for (const r of G0.regions) box('rubble', r, -15.3, 30, 0xb0a8a4, 1, hollow); // 下沉廣場要把地基挖空
   for (const q of [-1, 1]) { const span = (u, v) => q < 0 ? lane(sx - v, sx - u) : lane(sx + u, sx + v); for (const r of span(hr, hr + .26)) box('ashlar', r, .02, .26, 0xd8cec8); for (const r of span(hr + .26, e)) box(SM.sidewalk, r, .01, .25, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac); }
   G0.regions.forEach((g, i) => { for (const r of minus(g, [G0.strip, ...P, ...G0.regions.slice(0, i)])) box(SM.ground, r, .0, .26); });
   // ---- 下沉圓形：一圈圈踏面、立面、中心平台 ----
@@ -107,12 +108,38 @@ export function buildWorld(L, { mobile, base }) {
       colliders.add({ circle: true, x: w.x, z: w.z, r: out, inner: r, y0: -w.depth - .5, y1: y, raised: true }); out = r; });
     b.flat(d.material, Array.from({ length: n }, (_, j) => at(w.r, j)), -w.depth); colliders.bowls.push(w);
   };
+  // ---- 扇形下沉：座席只在 arc 裡；底部以外的邊用擋土牆收，牆頂加一道壓頂石 ----
+  const pit = (d, w, i, others) => {
+    const side = d.sunken.stepMaterial || d.material, path = d.sunken.aisleMaterial || side; for (const m of [side, path]) if (!mats[m]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${m}`);
+    const A = w.angles, H = (x, z) => w.height(x, z) ?? levelAt(x, z), k = 1 / (tile[side] || 1), D = .03;
+    const face = (a, c, lo, hi, tint) => { const l = Math.hypot(c[0] - a[0], c[1] - a[1]), u = (a[0] + a[1]) * k; b.poly(side, [[a[0], lo, a[1]], [c[0], lo, c[1]], [c[0], hi, c[1]], [a[0], hi, a[1]]], tint, [[u, lo * k], [u + l * k, lo * k], [u + l * k, hi * k], [u, hi * k]]); };
+    const tread = (mat, P, y, tint) => { for (const q of w.aisles.reduce((ps, s) => carve(ps, s), [P])) b.flat(mat, q, y, tint); for (const s of w.aisles) { const q = clip(P, s); if (q) b.flat(path, q, y, 0xeee0d6); } };
+    let out = w.R; w.cut.forEach((r, j) => { const y = -j * w.h, lip = Math.min(.32, w.tread * .3); for (let q = 0; q < A.length - 1; q++) { const a = A[q], c = A[q + 1]; tread(d.material, [w.at2(r + lip, a), w.at2(out, a), w.at2(out, c), w.at2(r + lip, c)], y); tread(side, [w.at2(r, a), w.at2(r + lip, a), w.at2(r + lip, c), w.at2(r, c)], y, 0xfff4ea); face(w.at2(r, a), w.at2(r, c), y - w.h, y, 0xd0c6c0); } out = r; });
+    b.flat(d.material, w.disc, -w.depth); w.floors.forEach((f, j) => { for (const q of [w.disc, ...w.floors.slice(0, j).map(corners)].reduce((ps, c) => carve(ps, c), [corners(f)])) b.flat(d.material, q, -w.depth); });
+    // 沿一條線找出兩側高度不同的區段：畫立面、放擋人的方塊；高的一側是一般地面時加壓頂石
+    const wall = (p, q, skipSeat) => {
+      const L0 = Math.hypot(q[0] - p[0], q[1] - p[1]), tx = (q[0] - p[0]) / L0, tz = (q[1] - p[1]) / L0, nx = -tz, nz = tx, pt = (t, o) => [p[0] + tx * t + nx * o, p[1] + tz * t + nz * o], pair = t => [H(...pt(t, D)), H(...pt(t, -D))], same = (a, c) => Math.abs(a[0] - c[0]) < 1e-6 && Math.abs(a[1] - c[1]) < 1e-6, N = Math.max(1, Math.ceil(L0 / .1)), cuts = [0]; let last = pair(.5 * L0 / N);
+      for (let j = 1; j < N; j++) { const t1 = (j + .5) * L0 / N, v1 = pair(t1); if (!same(last, v1)) { let lo = (j - .5) * L0 / N, hi = t1; for (let s = 0; s < 14; s++) { const m = (lo + hi) / 2; if (same(pair(m), last)) lo = m; else hi = m; } cuts.push((lo + hi) / 2); } last = v1; } cuts.push(L0);
+      for (let j = 0; j < cuts.length - 1; j++) {
+        const s = cuts[j], e2 = cuts[j + 1], m = (s + e2) / 2; if (e2 - s < .004) continue; const [f, g] = pair(m); if (Math.abs(f - g) < .01) continue; const o = f > g ? 1 : -1, hiP = pt(m, o * D), loP = pt(m, -o * D); if (skipSeat && (w.seat(...hiP) || w.seat(...loP))) continue;
+        const top = Math.max(f, g), low = Math.min(f, g), open = w.height(...hiP) === null, a = pt(s, 0), c = pt(e2, 0); o < 0 ? face(a, c, low, open ? .15 : top, 0xd0c6c0) : face(c, a, low, open ? .15 : top, 0xd0c6c0);
+        const [cx, cz] = pt(m, o * .2); colliders.add({ x: cx, z: cz, hx: (e2 - s) / 2, hz: .2, yaw: Math.atan2(-tz, tx), y0: low - .5, y1: top, raised: true }).noCam = true;
+        if (open) { const more = (t, u) => w.height(...pt(t + u * .15, o * .15)) === null ? u * .3 : 0, a0 = s + more(s, -1), c0 = e2 + more(e2, 1); slab('ashlar', [[pt(a0, 0), pt(c0, 0), pt(c0, o * .3), pt(a0, o * .3)]], .15, 0xd8cec8); }
+      }
+    };
+    for (const a of [w.arc.from, w.arc.to]) wall(w.at2(w.r, a), w.at2(w.R, a));
+    for (const f of w.floors) { const c = corners(f); c.forEach((p, j) => wall(p, c[(j + 1) % 4], true)); }
+    w.disc.forEach((p, j) => { const q = w.disc[(j + 1) % 64]; const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], g = [w.x + (m[0] - w.x) * 1.02, w.z + (m[1] - w.z) * 1.02]; if (!w.seat(...g)) wall(p, q, true); });
+    const cut = [...solidParts(others).map(q => q.poly), corners(G0.strip), ...(terr ? [corners(terr)] : [])]; for (let q = 0; q < A.length - 1; q++) slab('ashlar', cut.reduce((ps, c) => carve(ps, c), [[w.at2(w.R, A[q]), w.at2(w.R + .26, A[q]), w.at2(w.R + .26, A[q + 1]), w.at2(w.R, A[q + 1])]]), .15, 0xd8cec8);
+    colliders.bowls.push(w);
+  };
   // ---- 廣場：與路面同高；沒有接到街道的邊補路緣石 ----
   (L.plazas || []).forEach((d, i) => {
     const s = G0.shapes[i], p = s.box, k = .26, before = G0.shapes.slice(0, i), others = G0.shapes.filter(q => q !== s); if (!mats[d.material]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${d.material}`);
     if (s.circle) {
-      if (s.bowl) bowl(d, s.bowl, i); else slab(d.material, [...new Set([...before, ...pits])].reduce((ps, q) => carve(ps, q.poly), [s.poly]), 0); const R = s.r, n = 64;
-      for (let j = 0; j < n; j++) { const a = j * Math.PI * 2 / n, c = (j + 1) * Math.PI * 2 / n, at = (r, t) => [s.x + r * Math.cos(t), s.z + r * Math.sin(t)], seg = [at(R, a), at(R + k, a), at(R + k, c), at(R, c)]; slab('ashlar', [...others.map(q => q.poly), corners(G0.strip), ...(terr ? [corners(terr)] : [])].reduce((ps, q) => carve(ps, q), [seg]), .15, 0xd8cec8); }
+      if (s.pit) { pit(d, s.bowl, i, others); return; }
+      if (s.bowl) bowl(d, s.bowl, i); else slab(d.material, solidParts([...new Set([...before, ...pits])]).reduce((ps, q) => carve(ps, q.poly), [s.poly]), 0); const R = s.r, n = 64;
+      for (let j = 0; j < n; j++) { const a = j * Math.PI * 2 / n, c = (j + 1) * Math.PI * 2 / n, at = (r, t) => [s.x + r * Math.cos(t), s.z + r * Math.sin(t)], seg = [at(R, a), at(R + k, a), at(R + k, c), at(R, c)]; slab('ashlar', [...solidParts(others).map(q => q.poly), corners(G0.strip), ...(terr ? [corners(terr)] : [])].reduce((ps, q) => carve(ps, q), [seg]), .15, 0xd8cec8); }
     } else for (const r of minus(p, before.filter(q => !q.circle).map(q => q.box))) box(d.material, r, -.1, .2, undefined, 1, discs.filter(q => q.bowl || before.includes(q)));
     if (!s.circle) for (const c of [{ x0: p.x0 - k, x1: p.x1 + k, z0: p.z0 - k, z1: p.z0 }, { x0: p.x0 - k, x1: p.x1 + k, z0: p.z1, z1: p.z1 + k }, { x0: p.x0 - k, x1: p.x0, z0: p.z0, z1: p.z1 }, { x0: p.x1, x1: p.x1 + k, z0: p.z0, z1: p.z1 }]) for (const r of minus(c, [G0.strip, ...P, ...(G0.terrace ? [G0.terrace] : [])])) box('ashlar', r, .02, .26, 0xd8cec8);
     if (d.water) { // 水池：size 是含石框的外緣；水面比框頂低 0.18 m

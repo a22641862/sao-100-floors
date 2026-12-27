@@ -78,7 +78,7 @@ export class Colliders {
     }
     for (const w of this.bowls) { // 相機在碗裡往後拉時，不能鑽進外圈較高的階梯或碗外的地面
       if (Math.hypot(o.x - w.x, o.z - w.z) > w.R + .5) continue;
-      for (let t = 0; t < best; t += .05) { const r = Math.hypot(o.x + d.x * t - w.x, o.z + d.z * t - w.z); if (o.y + d.y * t < (r >= w.R ? .15 : w.at(r + skin)) + skin) { best = Math.max(0, t - .05); break; } }
+      for (let t = 0; t < best; t += .05) { const x = o.x + d.x * t, z = o.z + d.z * t, r = Math.hypot(x - w.x, z - w.z), lo = w.height ? Math.max(...[[0, 0], [skin, 0], [-skin, 0], [0, skin], [0, -skin]].map(([a, b]) => w.height(x + a, z + b) ?? .15)) : r >= w.R ? .15 : w.at(r + skin); if (o.y + d.y * t < lo + skin) { best = Math.max(0, t - .05); break; } }
     }
     return best;
   }

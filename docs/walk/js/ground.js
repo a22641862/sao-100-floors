@@ -19,12 +19,45 @@ export function minus(r, holes) {
 // 廣場的形狀：box 是外接矩形，poly 是凸多邊形（圓用 64 邊形）
 export function plazaShape(p) {
   if (p.shape !== 'circle') { const r = rect(p.centre, p.size); return { box: r, poly: corners(r), has: (x, z) => inRect(r, x, z) }; }
+  if (p.sunken?.arc) return pitShape(p);
   const [x, z] = p.centre, R = p.radius; return { bowl: p.sunken ? bowlShape(p) : null, circle: true, x, z, r: R, box: rect(p.centre, [2 * R, 2 * R]), poly: Array.from({ length: 64 }, (_, i) => [x + R * Math.cos(i * Math.PI / 32), z + R * Math.sin(i * Math.PI / 32)]), has: (a, b) => Math.hypot(a - x, b - z) < R };
 }
 // 下沉圓形：最外圈與地面齊平，往內每圈低一階，中心是平台。at(離圓心距離) 回傳高度（≤ 0）；cut[k] 是第 k 階立面的半徑
 export function bowlShape(p) {
   const { innerRadius: r, depth, steps } = p.sunken, R = p.radius, tread = (R - r) / steps, h = depth / steps;
   return { x: p.centre[0], z: p.centre[1], R, r, depth, steps, h, tread, cut: Array.from({ length: steps }, (_, k) => k === steps - 1 ? r : R - (k + 1) * tread), at: d => d >= R ? 0 : -h * (d < r ? steps : Math.min(steps - 1, Math.floor((R - d) / tread + 1e-9))) };
+}
+// 扇形下沉：座席只在 arc 裡，底部是中心圓盤加上 floor 矩形，其他地方保持原本的地面。角度和 yaw 相同（0 北、90 西、180 南、270 東）
+const mod = v => ((v % 360) + 360) % 360, RAD = Math.PI / 180;
+export function pitShape(p) {
+  const w = bowlShape(p), [x, z] = p.centre, { from, to } = p.sunken.arc, span = to - from, floors = (p.sunken.floor || []).map(f => rect(f.centre, f.size)), n = Math.max(4, Math.round(span / 5.625));
+  const at = (d, a) => [x - d * Math.sin(a * RAD), z - d * Math.cos(a * RAD)], angles = Array.from({ length: n + 1 }, (_, i) => to - span * i / n); // 由大到小：多邊形方向與整圓相同
+  const inArc = (px, pz) => mod(Math.atan2(x - px, z - pz) / RAD - from) <= span;
+  const height = (px, pz) => { const d = Math.hypot(px - x, pz - z); if (d < w.r || floors.some(f => px >= f.x0 && px <= f.x1 && pz >= f.z0 && pz <= f.z1)) return -w.depth; return d < w.R && inArc(px, pz) ? w.at(d) : null; };
+  const wrap = poly => ({ poly, box: { x0: Math.min(...poly.map(q => q[0])), x1: Math.max(...poly.map(q => q[0])), z0: Math.min(...poly.map(q => q[1])), z1: Math.max(...poly.map(q => q[1])) } });
+  const disc = Array.from({ length: 64 }, (_, i) => [x + w.r * Math.cos(i * Math.PI / 32), z + w.r * Math.sin(i * Math.PI / 32)]), parts = [wrap(disc), ...floors.map(f => wrap(corners(f)))], q = Math.ceil(n / 16);
+  for (let i = 0; i < n; i += q * 4) parts.push(wrap([[x, z], ...angles.slice(i, i + q * 4 + 1).map(a => at(w.R, a))]));
+  const seat = (px, pz) => { const d = Math.hypot(px - x, pz - z); return d >= w.r && d < w.R && inArc(px, pz) && !floors.some(f => inRect(f, px, pz)); };
+  Object.assign(w, { arc: { from, to, span }, floors, disc, angles, at2: at, height, seat, aisles: (p.sunken.aisles || []).map(a => { const h = (p.sunken.aisleWidth || 1.2) / 2, u = -Math.sin(a * RAD), v = -Math.cos(a * RAD), c = (d, o) => [x + u * d - v * o, z + v * d + u * o]; return [c(w.r - .5, -h), c(w.R + .5, -h), c(w.R + .5, h), c(w.r - .5, h)]; }) });
+  return { bowl: w, circle: true, pit: true, x, z, r: w.R, parts, box: parts.map(q => q.box).reduce(join), has: (a, b) => height(a, b) !== null };
+}
+// 佔地（可旋轉的矩形）有沒有碰到／完全落在底部
+export function pitProbe(w, f, m = .02) {
+  const c = Math.cos(f.yaw), s = Math.sin(f.yaw), nx = Math.ceil(f.hx * 2 / .25), nz = Math.ceil(f.hz * 2 / .25); let any = false, all = true;
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) { const a = (i / nx * 2 - 1) * (f.hx - m), b = (j / nz * 2 - 1) * (f.hz - m), x = f.x + a * c + b * s, z = f.z - a * s + b * c, d = Math.hypot(x - w.x, z - w.z), h = w.height ? w.height(x, z) : d < w.R ? w.at(d) : null; if (h !== null) any = true; if (h === null || h > -w.depth + 1e-6) all = false; }
+  return { any, all };
+}
+export const clip = (P, Q) => { if (area(Q) < 0) Q = [...Q].reverse(); for (let i = 0; i < Q.length && P.length > 2; i++) P = half(P, Q[i], Q[(i + 1) % Q.length], 1); return P.length > 2 && Math.abs(area(P)) > 1e-6 ? P : null; };
+function arcErrors(p, n) {
+  const q = p.sunken, err = [], num = (v, k) => Array.isArray(v) && v.length === k && v.every(Number.isFinite);
+  if (!q.arc) { for (const k of ['floor', 'aisles']) if (q[k] != null) err.push(`${n}：sunken.${k} 要搭配 arc 使用`); return err; }
+  const { from, to } = q.arc; if (!Number.isFinite(from) || !Number.isFinite(to) || !(to - from >= 30 && to - from <= 330)) return [`${n}：sunken.arc 要有 from 與 to（度），to 要比 from 大 30～330`];
+  for (const [i, f] of (q.floor || []).entries()) if (!num(f.centre, 2) || !num(f.size, 2) || !f.size.every(v => v >= 1)) err.push(`${n}：sunken.floor 第 ${i + 1} 塊要有 centre [x, z] 與 size [寬, 深]，每邊至少 1 m`);
+  if (q.aisles != null && !(Array.isArray(q.aisles) && q.aisles.every(Number.isFinite))) err.push(`${n}：sunken.aisles 要是角度清單`); if (q.aisleWidth != null && !(q.aisleWidth >= .6 && q.aisleWidth <= 4)) err.push(`${n}：sunken.aisleWidth 要在 0.6～4 m`); if (q.aisleMaterial != null && typeof q.aisleMaterial !== 'string') err.push(`${n}：sunken.aisleMaterial 要是材質代號`); if (err.length) return err;
+  const plain = pitShape({ ...p, sunken: { ...q, floor: [] } }).bowl;
+  for (const [i, f] of (q.floor || []).entries()) { const r = rect(f.centre, f.size); if (corners(r).some(c => Math.hypot(c[0] - plain.x, c[1] - plain.z) > plain.R + 1e-6)) err.push(`${n}：sunken.floor 第 ${i + 1} 塊超出 radius`); let bad = false; for (let x = r.x0 + .03; x < r.x1; x += .1) for (let z = r.z0 + .03; z < r.z1 - .02; z += .1) if (plain.seat(x, z)) bad = true; if (bad) err.push(`${n}：sunken.floor 第 ${i + 1} 塊壓到座席，請移到 arc 以外`); }
+  const half = Math.asin(Math.min(1, (q.aisleWidth || 1.2) / 2 / q.innerRadius)) / RAD, A = (q.aisles || []).map(a => mod(a - from)); A.forEach((a, i) => { if (a < half || a > to - from - half) err.push(`${n}：sunken.aisles 第 ${i + 1} 條（${q.aisles[i]}°）不在座席範圍內`); if (A.some((b, j) => j < i && Math.abs(a - b) < half * 2)) err.push(`${n}：sunken.aisles 第 ${i + 1} 條和前面的通道重疊`); });
+  return err;
 }
 export function bowlErrors(p, n) {
   const q = p.sunken, err = [], ok = v => Number.isFinite(v); if (p.shape !== 'circle') return [`${n}：sunken 只能用在 shape: "circle"`];
@@ -33,7 +66,7 @@ export function bowlErrors(p, n) {
   if (!Number.isInteger(q.steps) || q.steps < 1) err.push(`${n}：sunken.steps 要是正整數`); if (err.length) return err;
   if (q.depth / q.steps > .25 + 1e-9) err.push(`${n}：sunken 每階 ${+(q.depth / q.steps).toFixed(3)} m，不能高於 0.25 m，steps 至少 ${Math.ceil(q.depth / .25 - 1e-9)}`);
   if ((p.radius - q.innerRadius) / q.steps < .35 - 1e-9) err.push(`${n}：sunken 每圈只有 ${((p.radius - q.innerRadius) / q.steps).toFixed(2)} m 寬，至少要 0.35 m`);
-  if (q.stepMaterial != null && typeof q.stepMaterial !== 'string') err.push(`${n}：sunken.stepMaterial 要是材質代號`); if (p.water) err.push(`${n}：sunken 廣場不能同時有 water`); return err;
+  if (q.stepMaterial != null && typeof q.stepMaterial !== 'string') err.push(`${n}：sunken.stepMaterial 要是材質代號`); if (p.water) err.push(`${n}：sunken 廣場不能同時有 water`); if (!err.length) err.push(...arcErrors(p, n)); return err;
 }
 export const corners = r => [[r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]];
 const area = P => P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;

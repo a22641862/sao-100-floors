@@ -1,0 +1,197 @@
+{
+  "$schema": "../layout.schema.json",
+  "$comment": "扇形下沉測試：大的是南半圓座席＋底部平面＋兩條通道＋站在底部的模型；小的是斜向 240° 弧、沒有 floor。原創測試資料，非正典。",
+  "schema": 1,
+  "id": "_arc-test",
+  "name": "扇形下沉測試",
+  "canon": false,
+  "unit": "metre",
+  "spawn": {
+    "position": [
+      0,
+      -2
+    ],
+    "yaw": 0
+  },
+  "street": {
+    "centre": [
+      0,
+      -40
+    ],
+    "length": 80,
+    "road": 9,
+    "sidewalk": 2.2,
+    "zone": 44
+  },
+  "plazas": [
+    {
+      "shape": "circle",
+      "centre": [
+        0,
+        -52
+      ],
+      "radius": 15,
+      "material": "setts",
+      "sunken": {
+        "innerRadius": 4,
+        "depth": 3,
+        "steps": 12,
+        "stepMaterial": "ashlar",
+        "arc": {
+          "from": 90,
+          "to": 270
+        },
+        "floor": [
+          {
+            "centre": [
+              0,
+              -56
+            ],
+            "size": [
+              18,
+              8
+            ]
+          }
+        ],
+        "aisles": [
+          150,
+          210
+        ]
+      }
+    },
+    {
+      "shape": "circle",
+      "centre": [
+        36,
+        -52
+      ],
+      "radius": 7,
+      "material": "paving",
+      "sunken": {
+        "innerRadius": 2,
+        "depth": 2,
+        "steps": 8,
+        "arc": {
+          "from": -75,
+          "to": 165
+        }
+      }
+    }
+  ],
+  "materials": {
+    "my-wall": {
+      "base": "plaster",
+      "color": "#d8d2c4",
+      "metres": 3
+    },
+    "paving": {
+      "base": "ashlar",
+      "color": "#d8cdbf",
+      "metres": 3
+    }
+  },
+  "buildings": [
+    {
+      "id": "a",
+      "name": "測試屋 a",
+      "position": [
+        -13,
+        -18
+      ],
+      "rotation": 90,
+      "size": [
+        12,
+        10
+      ],
+      "storeys": 2,
+      "storeyHeight": 3.3,
+      "materials": {
+        "ground": "rubble",
+        "upper": "my-wall",
+        "frame": "timber",
+        "roof": "scale"
+      },
+      "roof": {
+        "type": "gable",
+        "pitch": 46
+      },
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "shopWindows": [
+        -3.5,
+        3.5
+      ],
+      "enterable": true,
+      "furniture": "basic"
+    },
+    {
+      "id": "pit-model",
+      "name": "坑底模型",
+      "position": [
+        0,
+        -57
+      ],
+      "rotation": 0,
+      "size": [
+        8,
+        4
+      ],
+      "height": 5,
+      "model": {
+        "src": "../models/_test-gate.glb",
+        "collision": "nodes",
+        "inSunken": true
+      }
+    }
+  ],
+  "furnitureSets": {
+    "basic": {
+      "items": [
+        {
+          "type": "table",
+          "at": [
+            0,
+            -0.2
+          ]
+        },
+        {
+          "type": "shelf",
+          "at": [
+            0,
+            -1
+          ],
+          "dz": 0.22
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "props": [
+    {
+      "type": "bench",
+      "position": [
+        -7,
+        -54
+      ]
+    },
+    {
+      "type": "streetlamp",
+      "position": [
+        12,
+        -62
+      ]
+    }
+  ],
+  "perimeter": {
+    "height": 4.6,
+    "x": 21.5
+  }
+}
