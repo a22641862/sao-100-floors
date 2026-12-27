@@ -1,5 +1,5 @@
 {
- "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場＋黑鐵宮台階平台。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。 黑鐵宮台階平台：platforms／stairs 為 P2 高度規格（2026-12-26 Claude 引擎支援），平台為黑鐵宮本體（glTF 地標，Soda 後續製作）的前庭，先行落位。",
+ "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場＋黑鐵宮台階平台。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。 黑鐵宮台階平台：platforms／stairs 為 P2 高度規格（2026-12-26 Claude 引擎支援），黑鐵宮本體（glTF 地標，Soda 製作）已於 2026-12-27 放置於 buildings 的 black-iron-palace（model 欄位、boxes 碰撞），平台為其前庭。",
  "$schema": "../layout.schema.json",
  "buildings": [
   {
@@ -2915,43 +2915,44 @@
   },
   {
    "position": [
-    17,
-    -316
+    18.5,
+    -311
    ],
    "type": "streetlamp"
   },
   {
    "position": [
-    -17,
-    -316
+    -18.5,
+    -311
    ],
-   "type": "streetlamp"
+   "type": "streetlamp",
+   "yaw": 180
   },
   {
    "position": [
-    12,
-    -302
-   ],
-   "type": "bench"
-  },
-  {
-   "position": [
-    -12,
-    -302
+    9,
+    -297.5
    ],
    "type": "bench"
   },
   {
    "position": [
-    12,
-    -320
+    -9,
+    -297.5
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    15,
+    -298
    ],
    "type": "planter"
   },
   {
    "position": [
-    -12,
-    -320
+    -15,
+    -298
    ],
    "type": "planter"
   }
