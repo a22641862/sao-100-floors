@@ -1130,6 +1130,89 @@
           "material"
         ]
       }
+    },
+    "portals": {
+      "type": "array",
+      "description": "傳送門：只管觸發與目標，不管外觀",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "position",
+          "trigger",
+          "target"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "同一份 layout 內不可重複"
+          },
+          "name": {
+            "type": "string",
+            "description": "提示文字與讀取畫面顯示的名稱"
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "門的中心 [x, z]"
+          },
+          "trigger": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "radius"
+            ],
+            "properties": {
+              "radius": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 10,
+                "description": "觸發半徑，公尺"
+              }
+            }
+          },
+          "activate": {
+            "enum": [
+              "use",
+              "step"
+            ],
+            "description": "use 按互動鍵（預設）；step 踏入就傳送"
+          },
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "layout",
+              "position"
+            ],
+            "properties": {
+              "layout": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "description": "目標 layout 的 id，等於檔名（不含 .json）"
+              },
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "落點 [x, z]"
+              },
+              "yaw": {
+                "type": "number",
+                "description": "到達時的面向，和 spawn 相同：度，0 看向 -z，90 看向 -x"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "required": [

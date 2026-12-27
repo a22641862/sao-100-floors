@@ -193,6 +193,38 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 `layouts/_model-test.json` 有每一種寫法的範例，開 `/walk/?layout=_model-test&debug=1` 可以看到。
 
+### 傳送門（`portals`）
+
+在兩份配置之間來回。同頁換場景，不重新整理。沒有 `portals` 的配置完全不受影響。
+
+```json
+"portals": [{
+  "id": "a-to-b", "name": "測試門（往乙地）",
+  "position": [0, -58], "trigger": { "radius": 2.5 }, "activate": "use",
+  "target": { "layout": "_portal-b", "position": [0, -70], "yaw": 180 }
+}]
+```
+
+| 欄位 | 必填 | 說明 |
+|---|---|---|
+| `id` | 是 | 同一份配置內不可重複；錯誤訊息用它指名 |
+| `name` | 是 | 提示和讀取畫面顯示的文字 |
+| `position` | 是 | 觸發範圍中心 `[x, z]` |
+| `trigger.radius` | 是 | 0.5～10 m；同時要求與門所在地面高差小於 1.5 m |
+| `activate` | 否 | `"use"`（預設）按互動鍵；`"step"` 踏入就傳 |
+| `target.layout` | 是 | 目標配置的 `id`，也就是 `layouts/<id>.json` 的檔名，兩者必須相同 |
+| `target.position` | 是 | 落點 `[x, z]`，高度取該處地面 |
+| `target.yaw` | 否 | 落地面向，度，規則同 `spawn.yaw`，預設 0 |
+
+- 傳送門只有觸發範圍，不畫任何東西；外觀由建築、物件或模型負責。
+- 按下後黑幕淡出，顯示門名和「讀取中…」，至少 0.8 秒，期間不能操作。
+- 先讀完、建好並檢查落點才換場景。任何一步失敗都留在原地，訊息指名門的 `id`、目標 `id` 和原因，可以再試。
+- 落點必須在地面上、不被碰撞體擋住、不在目標地圖任何傳送門的觸發範圍內。
+- 抵達後速度歸零、鏡頭歸位，保留第一／第三人稱。踏入式的門要先離開所有觸發範圍才會再次生效。
+- 網址的 `layout` 會跟著換；重新整理會從新地圖的 `spawn` 開始。
+
+測試場景：`_portal-a`、`_portal-b`（原創）。
+
 ## 手感參數
 
 速度、跳躍、相機、門、搖桿都在 `js/config.js`。

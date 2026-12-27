@@ -8,7 +8,9 @@ function dummy() {
   return { g, J };
 }
 export class Player {
-  constructor(cfg, world, spawn) { this.cfg = cfg; this.world = world; this.p = { x: spawn.position[0], z: spawn.position[1] }; this.yaw = (spawn.yaw || 0) * Math.PI / 180; this.pitch = 0; this.v = { x: 0, z: 0 }; this.y = world.heightAt(this.p.x, this.p.z); this.vy = 0; this.air = false; this.want = 0; this.home = spawn.position; this.fell = false; this.floor = this.y; this.last = { ...this.p }; this.view = cfg.startView; this.dist = cfg.third.distance; this.boom = 0; this.blend = this.view === 'third' ? 1 : 0; this.face = this.yaw; this.phase = 0; this.body = dummy(); }
+  constructor(cfg, world, spawn) { this.cfg = cfg; this.view = cfg.startView; this.dist = cfg.third.distance; this.body = dummy(); this.enter(world, spawn); }
+  // 進入一個場景：位置與面向照 spawn，速度、跳躍、相機全部歸零；人稱與鏡頭距離保留
+  enter(world, spawn) { this.world = world; this.p = { x: spawn.position[0], z: spawn.position[1] }; this.yaw = (spawn.yaw || 0) * Math.PI / 180; this.pitch = 0; this.v = { x: 0, z: 0 }; this.y = world.heightAt(this.p.x, this.p.z); this.vy = 0; this.air = false; this.want = 0; this.home = spawn.position; this.fell = false; this.floor = this.y; this.last = { ...this.p }; this.speed = 0; this.boom = 0; this.blend = this.view === 'third' ? 1 : 0; this.face = this.yaw; this.phase = 0; }
   update(I, dt, cam) {
     const c = this.cfg, W = this.world; I.poll();
     this.yaw -= I.lookX; this.pitch = Math.max(-c.look.maxPitch, Math.min(c.look.maxPitch, this.pitch - I.lookY)); I.lookX = I.lookY = 0;

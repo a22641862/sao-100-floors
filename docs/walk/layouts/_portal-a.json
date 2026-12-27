@@ -1,0 +1,207 @@
+{
+ "$schema": "../layout.schema.json",
+ "$comment": "傳送測試：原創的圓形小廣場，中央是要按互動鍵的門，東側是踏入就傳送的門。非正典。",
+ "schema": 1,
+ "id": "_portal-a",
+ "name": "傳送測試・甲",
+ "canon": false,
+ "unit": "metre",
+ "spawn": {
+  "position": [
+   0,
+   -4
+  ],
+  "yaw": 0
+ },
+ "street": {
+  "centre": [
+   0,
+   -20
+  ],
+  "length": 40,
+  "road": 8,
+  "sidewalk": 2,
+  "zone": 40
+ },
+ "perimeter": {
+  "height": 4.6,
+  "x": 19.5
+ },
+ "plazas": [
+  {
+   "shape": "circle",
+   "centre": [
+    0,
+    -58
+   ],
+   "radius": 2.5,
+   "material": "ashlar"
+  },
+  {
+   "shape": "circle",
+   "centre": [
+    9,
+    -58
+   ],
+   "radius": 1.5,
+   "material": "ashlar"
+  },
+  {
+   "shape": "circle",
+   "centre": [
+    0,
+    -58
+   ],
+   "radius": 16,
+   "material": "setts"
+  },
+  {
+   "centre": [
+    0,
+    -41
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "material": "setts"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "portal-a-house",
+   "name": "甲地小屋",
+   "position": [
+    -13,
+    -18
+   ],
+   "rotation": 90,
+   "size": [
+    12,
+    10
+   ],
+   "storeys": 2,
+   "storeyHeight": 3.3,
+   "materials": {
+    "ground": "rubble",
+    "upper": "my-wall",
+    "frame": "timber",
+    "roof": "scale"
+   },
+   "roof": {
+    "type": "gable",
+    "pitch": 46
+   },
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "shopWindows": [
+    -3.5,
+    3.5
+   ],
+   "enterable": true,
+   "furniture": "basic"
+  }
+ ],
+ "props": [
+  {
+   "type": "streetlamp",
+   "position": [
+    -3.4,
+    -58
+   ]
+  },
+  {
+   "type": "streetlamp",
+   "position": [
+    3.4,
+    -58
+   ]
+  },
+  {
+   "type": "bench",
+   "position": [
+    -9,
+    -58
+   ]
+  }
+ ],
+ "portals": [
+  {
+   "id": "a-to-b",
+   "name": "測試門（往乙地）",
+   "position": [
+    0,
+    -58
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "activate": "use",
+   "target": {
+    "layout": "_portal-b",
+    "position": [
+     0,
+     -70
+    ],
+    "yaw": 180
+   }
+  },
+  {
+   "id": "a-step-b",
+   "name": "踏入門（往乙地）",
+   "position": [
+    9,
+    -58
+   ],
+   "trigger": {
+    "radius": 1.5
+   },
+   "activate": "step",
+   "target": {
+    "layout": "_portal-b",
+    "position": [
+     0,
+     -70
+    ],
+    "yaw": 180
+   }
+  }
+ ],
+ "materials": {
+  "my-wall": {
+   "base": "plaster",
+   "color": "#d8d2c4",
+   "metres": 3
+  }
+ },
+ "furnitureSets": {
+  "basic": {
+   "items": [
+    {
+     "type": "table",
+     "at": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      0,
+      -1
+     ],
+     "dz": 0.22
+    },
+    {
+     "type": "chandelier",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

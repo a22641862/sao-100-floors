@@ -1,4 +1,5 @@
 import { heightErrors } from './height.js';
+import { portalErrors } from './portal.js';
 import { stairwell } from './building.js';
 import { rect, hits, plazaShape } from './ground.js';
 // layout JSON 的讀取與檢查。資料有錯就明講是哪一棟、哪個欄位。
@@ -23,6 +24,7 @@ export function validate(L) {
   const err = [], ids = new Set(), num = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
   if (L.unit !== 'metre') err.push('unit 必須是 "metre"');
   if (!L.spawn || !num(L.spawn.position, 2)) err.push('缺 spawn.position [x, z]');
+  err.push(...portalErrors(L));
   for (const b of L.buildings || []) {
     const n = `建築 ${b.id || '(無 id)'}`;
     if (!b.id || ids.has(b.id)) err.push(`${n}：id 缺少或重複`); ids.add(b.id);

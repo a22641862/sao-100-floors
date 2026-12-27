@@ -1,0 +1,187 @@
+{
+ "$schema": "../layout.schema.json",
+ "$comment": "傳送測試：原創的高台，門與落點都在 1.8 m 高的平台上。非正典。",
+ "schema": 1,
+ "id": "_portal-b",
+ "name": "傳送測試・乙",
+ "canon": false,
+ "unit": "metre",
+ "spawn": {
+  "position": [
+   0,
+   -4
+  ],
+  "yaw": 0
+ },
+ "street": {
+  "centre": [
+   0,
+   -22
+  ],
+  "length": 44,
+  "road": 9,
+  "sidewalk": 2.2,
+  "zone": 44
+ },
+ "perimeter": {
+  "height": 5.2,
+  "x": 21.5
+ },
+ "plazas": [
+  {
+   "centre": [
+    0,
+    -52
+   ],
+   "size": [
+    30,
+    16
+   ],
+   "material": "setts"
+  }
+ ],
+ "platforms": [
+  {
+   "centre": [
+    0,
+    -76
+   ],
+   "size": [
+    20,
+    24
+   ],
+   "height": 1.8,
+   "material": "ashlar"
+  }
+ ],
+ "stairs": [
+  {
+   "centre": [
+    0,
+    -62
+   ],
+   "size": [
+    8,
+    4
+   ],
+   "to": 1.8,
+   "material": "ashlar"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "portal-b-house",
+   "name": "乙地小屋",
+   "position": [
+    14,
+    -22
+   ],
+   "rotation": -90,
+   "size": [
+    12,
+    10
+   ],
+   "storeys": 2,
+   "storeyHeight": 3.3,
+   "materials": {
+    "ground": "rubble",
+    "upper": "my-wall",
+    "frame": "timber",
+    "roof": "scale"
+   },
+   "roof": {
+    "type": "gable",
+    "pitch": 46
+   },
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "shopWindows": [
+    -3.5,
+    3.5
+   ],
+   "enterable": true,
+   "furniture": "basic"
+  }
+ ],
+ "props": [
+  {
+   "type": "streetlamp",
+   "position": [
+    -3.4,
+    -80
+   ]
+  },
+  {
+   "type": "streetlamp",
+   "position": [
+    3.4,
+    -80
+   ]
+  },
+  {
+   "type": "planter",
+   "position": [
+    -7,
+    -70
+   ]
+  }
+ ],
+ "portals": [
+  {
+   "id": "b-to-a",
+   "name": "測試門（往甲地）",
+   "position": [
+    0,
+    -80
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "target": {
+    "layout": "_portal-a",
+    "position": [
+     0,
+     -48
+    ],
+    "yaw": 0
+   }
+  }
+ ],
+ "materials": {
+  "my-wall": {
+   "base": "plaster",
+   "color": "#d8d2c4",
+   "metres": 3
+  }
+ },
+ "furnitureSets": {
+  "basic": {
+   "items": [
+    {
+     "type": "table",
+     "at": [
+      0,
+      -0.2
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      0,
+      -1
+     ],
+     "dz": 0.22
+    },
+    {
+     "type": "chandelier",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}
