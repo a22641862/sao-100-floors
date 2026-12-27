@@ -19,7 +19,21 @@ export function minus(r, holes) {
 // 廣場的形狀：box 是外接矩形，poly 是凸多邊形（圓用 64 邊形）
 export function plazaShape(p) {
   if (p.shape !== 'circle') { const r = rect(p.centre, p.size); return { box: r, poly: corners(r), has: (x, z) => inRect(r, x, z) }; }
-  const [x, z] = p.centre, R = p.radius; return { circle: true, x, z, r: R, box: rect(p.centre, [2 * R, 2 * R]), poly: Array.from({ length: 64 }, (_, i) => [x + R * Math.cos(i * Math.PI / 32), z + R * Math.sin(i * Math.PI / 32)]), has: (a, b) => Math.hypot(a - x, b - z) < R };
+  const [x, z] = p.centre, R = p.radius; return { bowl: p.sunken ? bowlShape(p) : null, circle: true, x, z, r: R, box: rect(p.centre, [2 * R, 2 * R]), poly: Array.from({ length: 64 }, (_, i) => [x + R * Math.cos(i * Math.PI / 32), z + R * Math.sin(i * Math.PI / 32)]), has: (a, b) => Math.hypot(a - x, b - z) < R };
+}
+// 下沉圓形：最外圈與地面齊平，往內每圈低一階，中心是平台。at(離圓心距離) 回傳高度（≤ 0）；cut[k] 是第 k 階立面的半徑
+export function bowlShape(p) {
+  const { innerRadius: r, depth, steps } = p.sunken, R = p.radius, tread = (R - r) / steps, h = depth / steps;
+  return { x: p.centre[0], z: p.centre[1], R, r, depth, steps, h, tread, cut: Array.from({ length: steps }, (_, k) => k === steps - 1 ? r : R - (k + 1) * tread), at: d => d >= R ? 0 : -h * (d < r ? steps : Math.min(steps - 1, Math.floor((R - d) / tread + 1e-9))) };
+}
+export function bowlErrors(p, n) {
+  const q = p.sunken, err = [], ok = v => Number.isFinite(v); if (p.shape !== 'circle') return [`${n}：sunken 只能用在 shape: "circle"`];
+  if (!ok(q.innerRadius) || q.innerRadius < 1 || q.innerRadius >= p.radius) err.push(`${n}：sunken.innerRadius 要在 1 m 以上、小於 radius`);
+  if (!(ok(q.depth) && q.depth > 0 && q.depth <= 10)) err.push(`${n}：sunken.depth 要大於 0、不超過 10 m`);
+  if (!Number.isInteger(q.steps) || q.steps < 1) err.push(`${n}：sunken.steps 要是正整數`); if (err.length) return err;
+  if (q.depth / q.steps > .25 + 1e-9) err.push(`${n}：sunken 每階 ${+(q.depth / q.steps).toFixed(3)} m，不能高於 0.25 m，steps 至少 ${Math.ceil(q.depth / .25 - 1e-9)}`);
+  if ((p.radius - q.innerRadius) / q.steps < .35 - 1e-9) err.push(`${n}：sunken 每圈只有 ${((p.radius - q.innerRadius) / q.steps).toFixed(2)} m 寬，至少要 0.35 m`);
+  if (q.stepMaterial != null && typeof q.stepMaterial !== 'string') err.push(`${n}：sunken.stepMaterial 要是材質代號`); if (p.water) err.push(`${n}：sunken 廣場不能同時有 water`); return err;
 }
 export const corners = r => [[r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]];
 const area = P => P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;

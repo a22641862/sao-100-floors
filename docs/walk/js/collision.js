@@ -1,6 +1,6 @@
 // 碰撞體都是可繞 Y 軸旋轉的方塊：{x,z,hx,hz,yaw,y0,y1}。純數學，不依賴 three.js，方便測試。
 export class Colliders {
-  constructor() { this.list = []; }
+  constructor() { this.list = []; this.bowls = []; } // bowls：下沉圓形，只給相機避開地面用
   add(c) {
     if (c.circle) { c.hx = c.hz = 0; c.noCam = true; } // 圓形：只擋人；有 inner 就是圓環，中間可以站
     const R = c.r; c.cos = Math.cos(c.yaw || 0); c.sin = Math.sin(c.yaw || 0);
@@ -75,6 +75,10 @@ export class Colliders {
         t0 = 0;
       }
       if (t0 < best) best = t0;
+    }
+    for (const w of this.bowls) { // 相機在碗裡往後拉時，不能鑽進外圈較高的階梯或碗外的地面
+      if (Math.hypot(o.x - w.x, o.z - w.z) > w.R + .5) continue;
+      for (let t = 0; t < best; t += .05) { const r = Math.hypot(o.x + d.x * t - w.x, o.z + d.z * t - w.z); if (o.y + d.y * t < (r >= w.R ? .15 : w.at(r + skin)) + skin) { best = Math.max(0, t - .05); break; } }
     }
     return best;
   }

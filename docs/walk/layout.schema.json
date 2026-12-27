@@ -871,6 +871,38 @@
             "type": "number",
             "exclusiveMinimum": 0,
             "description": "圓形半徑，公尺"
+          },
+          "sunken": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "innerRadius",
+              "depth",
+              "steps"
+            ],
+            "description": "下沉式圓形階梯，只能用在 circle。最外圈與地面齊平，往內每圈低一階",
+            "properties": {
+              "innerRadius": {
+                "type": "number",
+                "minimum": 1,
+                "description": "中心平台半徑，小於 radius"
+              },
+              "depth": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10,
+                "description": "總下沉深度（正數），公尺"
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "階數；depth ÷ steps 不能大於 0.25"
+              },
+              "stepMaterial": {
+                "type": "string",
+                "description": "立面與踏面收邊的材質，省略就和 material 相同"
+              }
+            }
           }
         },
         "if": {
@@ -1362,6 +1394,10 @@
             ],
             "additionalProperties": false
           }
+        },
+        "onPlaza": {
+          "type": "boolean",
+          "description": "true：模型可以放在廣場上（例如門、雕像），只對 buildings 有效；不能放在 sunken 廣場。視為露天物件，不算室內"
         }
       },
       "required": [

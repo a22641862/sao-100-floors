@@ -1,7 +1,7 @@
 import { heightErrors } from './height.js';
 import { portalErrors } from './portal.js';
 import { stairwell } from './building.js';
-import { rect, hits, plazaShape } from './ground.js';
+import { rect, hits, plazaShape, bowlErrors } from './ground.js';
 // layout JSON 的讀取與檢查。資料有錯就明講是哪一棟、哪個欄位。
 export function footprint(b) { return { x: b.position[0], z: b.position[1], hx: b.size[0] / 2, hz: b.size[1] / 2, yaw: (b.rotation || 0) * Math.PI / 180 }; }
 function corners(f) { const c = Math.cos(f.yaw), s = Math.sin(f.yaw); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * f.hx, z = b * f.hz; return [f.x + x * c + z * s, f.z - x * s + z * c]; }); }
@@ -16,6 +16,7 @@ export function overlaps(a, b) {
 // 圓與旋轉矩形相交超過 tol 公尺
 function discHit(s, f, tol) { const c = Math.cos(f.yaw), n = Math.sin(f.yaw), dx = s.x - f.x, dz = s.z - f.z, x = dx * c - dz * n, z = dx * n + dz * c; return Math.hypot(Math.max(0, Math.abs(x) - f.hx), Math.max(0, Math.abs(z) - f.hz)) < s.r - tol; }
 function modelErrors(m, n, err) {
+  if (m.onPlaza != null && typeof m.onPlaza !== 'boolean') err.push(`${n}：model.onPlaza 只能是 true 或 false`);
   if (typeof m.src !== 'string' || !/\.(glb|gltf)$/i.test(m.src)) err.push(`${n}：model.src 要是 .glb 或 .gltf 路徑`);
   if (m.collision && !['footprint', 'nodes', 'boxes', 'none'].includes(m.collision)) err.push(`${n}：model.collision 只能是 footprint、nodes、boxes、none`);
   if (m.scale != null && !(m.scale > 0)) err.push(`${n}：model.scale 要大於 0`);
@@ -55,8 +56,13 @@ export function validate(L) {
     const n = `plazas 第 ${i + 1} 座`, pos = (v, m) => num(v, 2) && v.every(q => q > m); const round = p.shape === 'circle';
     if (p.shape != null && !round && p.shape !== 'rect') { err.push(`${n}：shape 只能是 rect 或 circle`); continue; }
     if (!num(p.centre, 2) || (round ? !(p.radius > 0) : !pos(p.size, 0))) { err.push(round ? `${n}：圓形要有 centre [x, z] 與 radius（公尺）` : `${n}：要有 centre [x, z] 與 size [寬, 深]`); continue; }
+    if (p.sunken) { const e = bowlErrors(p, n); if (e.length) { err.push(...e); continue; } }
     if (typeof p.material !== 'string') err.push(`${n}：缺 material（材質代號）`); const s = plazaShape(p), r = s.box;
-    for (const b of L.buildings || []) if (num(b.position, 2) && num(b.size, 2) && (round ? discHit(s, footprint(b), .02) : overlaps({ x: p.centre[0], z: p.centre[1], hx: p.size[0] / 2 - .02, hz: p.size[1] / 2 - .02, yaw: 0 }, footprint(b)))) err.push(`${n}：與建築 ${b.id} 重疊，建築要放在廣場外緣`);
+    if (p.sunken) { // 下沉範圍內不能有別的高度物件，否則會懸空或埋住
+      for (const k of ['platforms', 'stairs', 'ramps']) for (const [j, d] of (L[k] || []).entries()) if (num(d.centre, 2) && num(d.size, 2) && discHit(s, { x: d.centre[0], z: d.centre[1], hx: d.size[0] / 2, hz: d.size[1] / 2, yaw: (d.rotation || 0) * Math.PI / 180 }, .02)) err.push(`${n}：sunken 範圍壓到 ${k} 第 ${j + 1} 個，請移開或刪除`);
+      for (const [j, o] of L.plazas.entries()) { if (j === i || !num(o.centre, 2)) continue; if (o.sunken && j > i && o.radius > 0 && Math.hypot(o.centre[0] - s.x, o.centre[1] - s.z) < o.radius + s.r - .02) err.push(`${n}：和 plazas 第 ${j + 1} 座都是 sunken，不能重疊`); if (o.water && num(o.water.centre, 2) && num(o.water.size, 2) && discHit(s, { x: o.water.centre[0], z: o.water.centre[1], hx: o.water.size[0] / 2, hz: o.water.size[1] / 2, yaw: 0 }, .02)) err.push(`${n}：sunken 範圍壓到 plazas 第 ${j + 1} 座的 water`); }
+    }
+    for (const b of L.buildings || []) if ((p.sunken || !b.model?.onPlaza) && num(b.position, 2) && num(b.size, 2) && (round ? discHit(s, footprint(b), .02) : overlaps({ x: p.centre[0], z: p.centre[1], hx: p.size[0] / 2 - .02, hz: p.size[1] / 2 - .02, yaw: 0 }, footprint(b)))) err.push(`${n}：與建築 ${b.id} 重疊，建築要放在廣場外緣`);
     if (L.terrace && (round ? discHit(s, { x: L.terrace.centre[0], z: L.terrace.centre[1], hx: L.terrace.size[0] / 2, hz: L.terrace.size[1] / 2, yaw: 0 }, 1) : hits(r, rect(L.terrace.centre, L.terrace.size), 1))) err.push(`${n}：與 terrace 重疊，請移動 terrace 或縮小廣場`);
     if (p.water) { if (!num(p.water.centre, 2) || !pos(p.water.size, 1.5)) { err.push(`${n}：water 要有 centre 與 size，每邊大於 1.5 m`); continue; } const w = rect(p.water.centre, p.water.size); if (round ? [[w.x0, w.z0], [w.x1, w.z0], [w.x0, w.z1], [w.x1, w.z1]].some(q => Math.hypot(q[0] - s.x, q[1] - s.z) > s.r) : w.x0 < r.x0 || w.x1 > r.x1 || w.z0 < r.z0 || w.z1 > r.z1) err.push(`${n}：water 超出廣場範圍`); }
   }

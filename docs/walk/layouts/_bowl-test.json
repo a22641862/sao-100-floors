@@ -1,0 +1,200 @@
+{
+  "$schema": "../layout.schema.json",
+  "$comment": "下沉式圓形階梯測試：大碗壓到街道與矩形廣場、小碗階梯較窄且省略 stepMaterial。原創測試資料，非正典。",
+  "schema": 1,
+  "id": "_bowl-test",
+  "name": "下沉階梯測試",
+  "canon": false,
+  "unit": "metre",
+  "spawn": {
+    "position": [
+      0,
+      -2
+    ],
+    "yaw": 0
+  },
+  "street": {
+    "centre": [
+      0,
+      -26
+    ],
+    "length": 52,
+    "road": 9,
+    "sidewalk": 2.2,
+    "zone": 44
+  },
+  "plazas": [
+    {
+      "centre": [
+        21.5,
+        -62
+      ],
+      "size": [
+        23,
+        12
+      ],
+      "material": "paving"
+    },
+    {
+      "shape": "circle",
+      "centre": [
+        0,
+        -62
+      ],
+      "radius": 16,
+      "material": "setts",
+      "sunken": {
+        "innerRadius": 3,
+        "depth": 1.5,
+        "steps": 6,
+        "stepMaterial": "ashlar"
+      }
+    },
+    {
+      "shape": "circle",
+      "centre": [
+        39,
+        -62
+      ],
+      "radius": 7,
+      "material": "paving",
+      "sunken": {
+        "innerRadius": 2,
+        "depth": 2,
+        "steps": 8
+      }
+    }
+  ],
+  "materials": {
+    "my-wall": {
+      "base": "plaster",
+      "color": "#d8d2c4",
+      "metres": 3
+    },
+    "paving": {
+      "base": "ashlar",
+      "color": "#d8cdbf",
+      "metres": 3
+    }
+  },
+  "buildings": [
+    {
+      "id": "a",
+      "name": "測試屋 a",
+      "position": [
+        -13,
+        -18
+      ],
+      "rotation": 90,
+      "size": [
+        12,
+        10
+      ],
+      "storeys": 2,
+      "storeyHeight": 3.3,
+      "materials": {
+        "ground": "rubble",
+        "upper": "my-wall",
+        "frame": "timber",
+        "roof": "scale"
+      },
+      "roof": {
+        "type": "gable",
+        "pitch": 46
+      },
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "shopWindows": [
+        -3.5,
+        3.5
+      ],
+      "enterable": true,
+      "furniture": "basic"
+    },
+    {
+      "id": "b",
+      "name": "測試屋 b",
+      "position": [
+        26,
+        -84
+      ],
+      "rotation": 0,
+      "size": [
+        12,
+        10
+      ],
+      "storeys": 2,
+      "storeyHeight": 3.3,
+      "materials": {
+        "ground": "rubble",
+        "upper": "my-wall",
+        "frame": "timber",
+        "roof": "scale"
+      },
+      "roof": {
+        "type": "gable",
+        "pitch": 46
+      },
+      "door": {
+        "offset": 0,
+        "width": 1.4
+      },
+      "shopWindows": [
+        -3.5,
+        3.5
+      ],
+      "enterable": true,
+      "furniture": "basic"
+    }
+  ],
+  "furnitureSets": {
+    "basic": {
+      "items": [
+        {
+          "type": "table",
+          "at": [
+            0,
+            -0.2
+          ]
+        },
+        {
+          "type": "shelf",
+          "at": [
+            0,
+            -1
+          ],
+          "dz": 0.22
+        },
+        {
+          "type": "chandelier",
+          "at": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "props": [
+    {
+      "type": "streetlamp",
+      "position": [
+        -7.35,
+        -69.35
+      ]
+    },
+    {
+      "type": "streetlamp",
+      "position": [
+        18.5,
+        -50
+      ]
+    }
+  ],
+  "perimeter": {
+    "height": 4.6,
+    "x": 21.5
+  }
+}

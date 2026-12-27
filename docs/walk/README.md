@@ -77,6 +77,31 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 範例：`/walk/?layout=_plaza-test`
 
+### 下沉式圓形階梯（`plazas[].sunken`）
+
+圓形廣場加上 `sunken`，就會變成一圈圈往下的階梯，中心是平台。
+
+```json
+{ "shape": "circle", "centre": [0, -62], "radius": 16, "material": "setts",
+  "sunken": { "innerRadius": 3, "depth": 1.5, "steps": 6, "stepMaterial": "ashlar" } }
+```
+
+| 欄位 | 必填 | 說明 |
+|---|---|---|
+| `innerRadius` | 是 | 中心平台半徑，至少 1 m，小於 `radius` |
+| `depth` | 是 | 總下沉深度（正數），不超過 10 m |
+| `steps` | 是 | 階數，正整數；`depth ÷ steps` 不能大於 0.25 m |
+| `stepMaterial` | 否 | 立面與踏面收邊的材質，省略就和 `material` 相同 |
+
+- **最外圈與地面齊平（高度 0）**，往內每圈低一階：第 k 圈（從 0 起算）高度是 `-k × 每階高`，中心平台是 `-depth`。
+- 踏面寬 = `(radius − innerRadius) ÷ steps`，至少 0.35 m。
+- 整圈都能走、能站，不用跳。
+- 壓到街道、人行道、草地或其他廣場時，**圓內一律以階梯為準**，和 `plazas` 的順序無關；圓外不受影響。
+- 圓內不能有建築、`platforms`、`stairs`、`ramps`、水池或另一座 `sunken`，載入時會報錯。
+- 圓內的 `props` 會自動放在中心點所在那一階的高度。佔地超過一階的物件會有一側懸空，請避開。
+
+範例：`/walk/?layout=_bowl-test`
+
 ### 平台、台階、坡道
 
 高度一律從路面（0）算起，單位公尺：
@@ -187,6 +212,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 - **模型規格**：公尺制、Y 軸朝上、正面朝 +z、原點在佔地中心的地面。不合時用 `scale`、`yaw`、`offset` 修正。
 - **門**：`model.doors` 由引擎加上自動門，模型的門洞請留空。`doors`、`boxes`、`lights` 都用建築局部座標，單位公尺。
+- **放在廣場上**：建築預設不能壓到廣場。門、雕像這類露天模型加上 `"onPlaza": true` 就可以；不算室內，也不能放在 `sunken` 廣場裡。只對 `buildings` 有效。
 - **缺檔**：模型還沒做好也能先填，會顯示同尺寸的佔位方塊，並在左上角列出缺哪些檔。
 - **街道物件**：`props` 也能用 `model` 取代 `type`；有填 `size` 才會擋人。
 - **檢查**：網址加 `&debug=1` 會畫出所有碰撞方塊，並列出模型尺寸與資料不符的項目。

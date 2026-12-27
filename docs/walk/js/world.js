@@ -57,10 +57,11 @@ export function buildWorld(L, { mobile, base }) {
   const leaves = (x, y, z, rad, n, flat, color, colors) => { const r = rng(hashId([x, y, z, n].join())); for (let i = 0; i < n; i++) { const a = r() * 6.283, e = Math.acos(2 * r() - 1), q = rad * (.55 + .45 * r()), nx = Math.sin(e) * Math.cos(a), ny = Math.cos(e), nz = Math.sin(e) * Math.sin(a), s = flat ? .24 : .3 + rad * .2; const px = x + nx * q, py = y + ny * (flat || q), pz = z + nz * (flat || q), c = color && r() < .4 ? color : colors[r() * colors.length | 0]; b.at(px, py, pz, r() * 6.28, r() * 2 - 1, 0, () => b.poly('leaf', [[-s / 2, -s / 2, 0], [s / 2, -s / 2, 0], [s / 2, s / 2, 0], [-s / 2, s / 2, 0]], c, [[0, 0], [1, 0], [1, 1], [0, 1]])); } };
   const GREEN = [0x6f8a44, 0x86984e, 0x587542];
   const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk, SM = { road: 'setts', sidewalk: 'ashlar', ground: 'grass', ...S.materials };
-  const G0 = groundPlan(L), P = G0.shapes.filter(p => !p.circle).map(p => p.box), discs = G0.shapes.filter(p => p.circle), terr = G0.terrace;
+  const G0 = groundPlan(L), P = G0.shapes.filter(p => !p.circle).map(p => p.box), discs = G0.shapes.filter(p => p.circle), terr = G0.terrace, pits = discs.filter(p => p.bowl);
   // 分層：SOLID 底下是實心的（平台、從地面起的台階）；FLOAT 與 DECKS 底下還可以有別的地面。
   const RAISED = raisedList(L), SOLID = RAISED.filter(r => r.from <= 0), FLOAT = RAISED.filter(r => r.from > 0), DECKS = deckList(L), INNER = [], onTop = [], basins = []; // basins：水池與噴泉內部的淺水地面
-  const flatAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : G0.shapes.some(p => p.has(x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
+  const flatAt = (x, z) => { for (const p of pits) { const d = Math.hypot(x - p.x, z - p.z); if (d < p.r) return p.bowl.at(d); } return levelAt(x, z); };
+  const levelAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : G0.shapes.some(p => p.has(x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
   const solidAt = (x, z) => { const h = raisedAt(SOLID, x, z); if (h === null) return flatAt(x, z); for (const t of onTop) { const [a, c] = toLocal(t, x, z); if (Math.abs(a) < t.hx && Math.abs(c) < t.hz) return t.y; } return Math.max(h, flatAt(x, z)); };
   // 不高於 ref 的最高一層；不給 ref 就是最上層
   const layerOver = (base, x, z, ref) => { let y = base; for (const r of FLOAT) if (covers(r, x, z)) { const h = slopeAt(r, toLocal(r, x, z)[1]); if (h > y && h <= ref) y = h; } for (const r of DECKS) if (r.to > y && r.to <= ref && covers(r, x, z)) y = r.to; return y; };
@@ -95,16 +96,24 @@ export function buildWorld(L, { mobile, base }) {
     for (const q of rest) b.box(mat, (q.x0 + q.x1) / 2, y, (q.z0 + q.z1) / 2, q.x1 - q.x0, h, q.z1 - q.z0, tint, ao); };
   const lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
   for (const r of lane(sx - hr, sx + hr)) box(SM.road, r, -.1, .2);
-  for (const r of G0.regions) box('rubble', r, -15.3, 30, 0xb0a8a4, 1, []);
+  for (const r of G0.regions) box('rubble', r, -15.3, 30, 0xb0a8a4, 1, pits); // 下沉廣場要把地基挖空
   for (const q of [-1, 1]) { const span = (u, v) => q < 0 ? lane(sx - v, sx - u) : lane(sx + u, sx + v); for (const r of span(hr, hr + .26)) box('ashlar', r, .02, .26, 0xd8cec8); for (const r of span(hr + .26, e)) box(SM.sidewalk, r, .01, .25, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac); }
   G0.regions.forEach((g, i) => { for (const r of minus(g, [G0.strip, ...P, ...G0.regions.slice(0, i)])) box(SM.ground, r, .0, .26); });
+  // ---- 下沉圓形：一圈圈踏面、立面、中心平台 ----
+  const bowl = (d, w, i) => {
+    const side = d.sunken.stepMaterial || d.material, n = 64, at = (r, j) => [w.x + r * Math.cos(j * Math.PI * 2 / n), w.z + r * Math.sin(j * Math.PI * 2 / n)]; if (!mats[side]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${side}`);
+    let out = w.R; w.cut.forEach((r, k) => { const y = -k * w.h, lip = Math.min(.32, w.tread * .3); // lip：踏面前緣用立面材質收邊，階梯才看得清楚
+      for (let j = 0; j < n; j++) { const a = at(r, j), c = at(r, j + 1); b.flat(d.material, [at(r + lip, j), at(out, j), at(out, j + 1), at(r + lip, j + 1)], y); b.flat(side, [a, at(r + lip, j), at(r + lip, j + 1), c], y, 0xfff4ea); b.poly(side, [[a[0], y - w.h, a[1]], [c[0], y - w.h, c[1]], [c[0], y, c[1]], [a[0], y, a[1]]], 0xd0c6c0, [[j, y - w.h], [j + 1, y - w.h], [j + 1, y], [j, y]].map(([u, v]) => [u * r * Math.PI * 2 / n / (tile[side] || 1), v / (tile[side] || 1)])); }
+      colliders.add({ circle: true, x: w.x, z: w.z, r: out, inner: r, y0: -w.depth - .5, y1: y, raised: true }); out = r; });
+    b.flat(d.material, Array.from({ length: n }, (_, j) => at(w.r, j)), -w.depth); colliders.bowls.push(w);
+  };
   // ---- 廣場：與路面同高；沒有接到街道的邊補路緣石 ----
   (L.plazas || []).forEach((d, i) => {
     const s = G0.shapes[i], p = s.box, k = .26, before = G0.shapes.slice(0, i), others = G0.shapes.filter(q => q !== s); if (!mats[d.material]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${d.material}`);
     if (s.circle) {
-      slab(d.material, before.reduce((ps, q) => carve(ps, q.poly), [s.poly]), 0); const R = s.r, n = 64;
+      if (s.bowl) bowl(d, s.bowl, i); else slab(d.material, [...new Set([...before, ...pits])].reduce((ps, q) => carve(ps, q.poly), [s.poly]), 0); const R = s.r, n = 64;
       for (let j = 0; j < n; j++) { const a = j * Math.PI * 2 / n, c = (j + 1) * Math.PI * 2 / n, at = (r, t) => [s.x + r * Math.cos(t), s.z + r * Math.sin(t)], seg = [at(R, a), at(R + k, a), at(R + k, c), at(R, c)]; slab('ashlar', [...others.map(q => q.poly), corners(G0.strip), ...(terr ? [corners(terr)] : [])].reduce((ps, q) => carve(ps, q), [seg]), .15, 0xd8cec8); }
-    } else for (const r of minus(p, before.filter(q => !q.circle).map(q => q.box))) box(d.material, r, -.1, .2, undefined, 1, before.filter(q => q.circle));
+    } else for (const r of minus(p, before.filter(q => !q.circle).map(q => q.box))) box(d.material, r, -.1, .2, undefined, 1, discs.filter(q => q.bowl || before.includes(q)));
     if (!s.circle) for (const c of [{ x0: p.x0 - k, x1: p.x1 + k, z0: p.z0 - k, z1: p.z0 }, { x0: p.x0 - k, x1: p.x1 + k, z0: p.z1, z1: p.z1 + k }, { x0: p.x0 - k, x1: p.x0, z0: p.z0, z1: p.z1 }, { x0: p.x1, x1: p.x1 + k, z0: p.z0, z1: p.z1 }]) for (const r of minus(c, [G0.strip, ...P, ...(G0.terrace ? [G0.terrace] : [])])) box('ashlar', r, .02, .26, 0xd8cec8);
     if (d.water) { // 水池：size 是含石框的外緣；水面比框頂低 0.18 m
       const o = rect(d.water.centre, d.water.size), t = .5, n = { x0: o.x0 + t, x1: o.x1 - t, z0: o.z0 + t, z1: o.z1 - t }; box('ashlar', n, .03, .06, 0x6f8f98);
@@ -179,7 +188,7 @@ export function buildWorld(L, { mobile, base }) {
     d.col = colliders.add({ x: d.x, z: d.z, hx: d.w / 2, hz: .06, yaw: d.yaw, y0: d.y, y1: d.y + d.h });
   }
   if (L.bell) interact.push({ p: L.bell.position, text: L.bell.text, label: '敲鐘', bell: true });
-  const prints = L.buildings.map(d => ({ id: d.id, name: d.name, f: footprint(d) }));
+  const prints = L.buildings.filter(d => !d.model?.onPlaza).map(d => ({ id: d.id, name: d.name, f: footprint(d) }));
   const roomAt = (x, z) => prints.find(({ f }) => { const dx = x - f.x, dz = z - f.z, c = Math.cos(f.yaw), s = Math.sin(f.yaw); return Math.abs(dx * c - dz * s) < f.hx && Math.abs(dx * s + dz * c) < f.hz; });
   // 世界邊界，任何資料漏洞都不會讓人掉出去
   const B0 = G0.bounds, bounds = { x0: B0.x0 + .5, x1: B0.x1 - .5, z0: B0.z0 + .5, z1: B0.z1 };
