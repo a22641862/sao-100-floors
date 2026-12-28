@@ -28,6 +28,7 @@ export function validate(L) {
   if (!L.spawn || !num(L.spawn.position, 2)) err.push('缺 spawn.position [x, z]');
   err.push(...portalErrors(L));
   if (L.indoor != null && typeof L.indoor !== 'boolean') err.push('indoor 只能是 true 或 false');
+  if (L.lights != null) err.push('lights 要放在建築的 model.lights 裡，放在最外層不會亮');
   const W = L.perimeter; if (W?.gate != null && typeof W.gate !== 'boolean') err.push('perimeter.gate 只能是 true 或 false');
   if (W?.openings != null && !Array.isArray(W.openings)) err.push('perimeter.openings 要是陣列');
   else for (const [i, o] of (W?.openings || []).entries()) {
