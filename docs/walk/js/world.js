@@ -122,7 +122,7 @@ export function buildWorld(L, { mobile, base }) {
       for (let j = 1; j < N; j++) { const t1 = (j + .5) * L0 / N, v1 = pair(t1); if (!same(last, v1)) { let lo = (j - .5) * L0 / N, hi = t1; for (let s = 0; s < 14; s++) { const m = (lo + hi) / 2; if (same(pair(m), last)) lo = m; else hi = m; } cuts.push((lo + hi) / 2); } last = v1; } cuts.push(L0);
       for (let j = 0; j < cuts.length - 1; j++) {
         const s = cuts[j], e2 = cuts[j + 1], m = (s + e2) / 2; if (e2 - s < .004) continue; const [f, g] = pair(m); if (Math.abs(f - g) < .01) continue; const o = f > g ? 1 : -1, hiP = pt(m, o * D), loP = pt(m, -o * D); if (skipSeat && (w.seat(...hiP) || w.seat(...loP))) continue;
-        const top = Math.max(f, g), low = Math.min(f, g), open = w.height(...hiP) === null, a = pt(s, 0), c = pt(e2, 0); o < 0 ? face(a, c, low, open ? .15 : top, 0xd0c6c0) : face(c, a, low, open ? .15 : top, 0xd0c6c0);
+        const top = Math.max(f, g), low = Math.min(f, g), open = w.height(...hiP) === null, a = pt(s, 0), c = pt(e2, 0); o < 0 ? face(a, c, low, open ? -.05 : top, 0xd0c6c0) : face(c, a, low, open ? -.05 : top, 0xd0c6c0);
         const [cx, cz] = pt(m, o * .2); colliders.add({ x: cx, z: cz, hx: (e2 - s) / 2, hz: .2, yaw: Math.atan2(-tz, tx), y0: low - .5, y1: top, raised: true }).noCam = true;
         if (open) { const more = (t, u) => w.height(...pt(t + u * .15, o * .15)) === null ? u * .3 : 0, a0 = s + more(s, -1), c0 = e2 + more(e2, 1); slab('ashlar', [[pt(a0, 0), pt(c0, 0), pt(c0, o * .3), pt(a0, o * .3)]], .15, 0xd8cec8); }
       }
