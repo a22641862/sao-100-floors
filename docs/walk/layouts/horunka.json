@@ -1,0 +1,1086 @@
+{
+ "$comment": "街區：第 1 層霍魯卡（Horunka）・森林小村，獨立分區 layout 草案（2026-12-28 Soda 審核前草案，未定案）。正典骨架：霍魯卡位於起始之鎮西北方、森林中的小村，是任務「森の秘薬」的接取地與狩獵據點，村內有旅館、武器店、道具店（Progressive Vol.1〈Aria〉、本篇 Vol.1、動畫 E1、劇場版《Aria》、SAO Wiki 第 1 層／Horunka 條目；盤點見專案 files）。代表性編排（非正典）：村莊配置、店名、棟數與方位分區皆為編排——方位分區採二手整理（Namu，可信度中、未逐項回溯原文）：東牧場（牧舍）、南田地（南側留白草地）、北果園（北側小徑）、西森林（西側低密度、留給小豬牙草棲地）；「約十棟建築」為低可信度二手說法、未採用為定版，本草案 10 棟可進＋牧舍 1 棟純屬編排取值，故 canon 標 false。圍牆：perimeter 低牆 2.2m 權充圍籬（引擎材質仍為石牆，木柵欄待後續）。新材質代號 soda-roof-moss 為本草案新提議（苔綠屋頂）。傳送門：村口 [0, 46]、互動鍵觸發，往起始之鎮南門外空地 [0, 34]（連結主案，待 Soda 定案；起始之鎮側回程門需另出小包補上）。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。",
+ "$schema": "../layout.schema.json",
+ "schema": 1,
+ "id": "horunka",
+ "name": "霍魯卡・森林小村",
+ "canon": false,
+ "unit": "metre",
+ "materials": {
+  "soda-cobble": {
+   "base": "rubble",
+   "map": "../assets/cobble_gray.png",
+   "metres": 3
+  },
+  "soda-roof-slate": {
+   "base": "scale",
+   "color": "#7e8894",
+   "metres": 2
+  },
+  "soda-roof-terra": {
+   "base": "scale",
+   "map": "../assets/roof_terracotta.png",
+   "metres": 2
+  },
+  "soda-stone": {
+   "base": "ashlar",
+   "map": "../assets/wall_stone_pale.png",
+   "metres": 4
+  },
+  "soda-wall": {
+   "base": "plaster",
+   "map": "../assets/wall_stone_pale.png",
+   "metres": 3
+  },
+  "soda-wall-cream": {
+   "base": "plaster",
+   "color": "#f3e6cf",
+   "metres": 3
+  },
+  "soda-roof-moss": {
+   "base": "scale",
+   "color": "#5d6f52",
+   "metres": 2
+  }
+ },
+ "furnitureSets": {
+  "inn": {
+   "items": [
+    {
+     "at": [
+      0,
+      0.55
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.45,
+      -0.25
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.45,
+      -0.55
+     ],
+     "type": "bench"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    },
+    {
+     "at": [
+      0,
+      0.05
+     ],
+     "type": "rug"
+    },
+    {
+     "at": [
+      0.6,
+      -0.6
+     ],
+     "type": "bed"
+    },
+    {
+     "at": [
+      0.75,
+      0.6
+     ],
+     "type": "lantern"
+    }
+   ]
+  },
+  "shop": {
+   "items": [
+    {
+     "at": [
+      0,
+      0.4
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.7,
+      -0.8
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0.7,
+      -0.8
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      -0.75,
+      0.3
+     ],
+     "type": "crate"
+    },
+    {
+     "at": [
+      0.78,
+      0.35
+     ],
+     "type": "barrel"
+    },
+    {
+     "at": [
+      0,
+      -0.85
+     ],
+     "type": "herbs"
+    },
+    {
+     "at": [
+      0,
+      -0.2
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "weapons": {
+   "items": [
+    {
+     "at": [
+      0,
+      0.4
+     ],
+     "type": "counter"
+    },
+    {
+     "at": [
+      -0.6,
+      -0.3
+     ],
+     "type": "mannequin"
+    },
+    {
+     "at": [
+      0.6,
+      -0.3
+     ],
+     "type": "mannequin"
+    },
+    {
+     "at": [
+      0,
+      -0.85
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      -0.1
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.8,
+      -1
+     ],
+     "dz": 0.06,
+     "type": "toolrack"
+    },
+    {
+     "at": [
+      0,
+      0
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
+  "house": {
+   "items": [
+    {
+     "at": [
+      0,
+      -0.1
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.35,
+      -0.1
+     ],
+     "type": "chair"
+    },
+    {
+     "at": [
+      0.35,
+      -0.1
+     ],
+     "type": "chair"
+    },
+    {
+     "at": [
+      0,
+      -0.85
+     ],
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      0.1
+     ],
+     "type": "rug"
+    },
+    {
+     "at": [
+      0.55,
+      -0.55
+     ],
+     "type": "bed"
+    },
+    {
+     "at": [
+      0,
+      0.2
+     ],
+     "type": "chandelier"
+    }
+   ]
+  }
+ },
+ "street": {
+  "centre": [
+   0,
+   5
+  ],
+  "length": 100,
+  "road": 8,
+  "sidewalk": 2.5,
+  "zone": 116
+ },
+ "perimeter": {
+  "height": 2.2,
+  "x": 57.5
+ },
+ "spawn": {
+  "position": [
+   0,
+   52
+  ],
+  "yaw": 0
+ },
+ "plazas": [
+  {
+   "centre": [
+    0,
+    0
+   ],
+   "material": "soda-cobble",
+   "radius": 14,
+   "shape": "circle",
+   "water": {
+    "centre": [
+     0,
+     0
+    ],
+    "size": [
+     5,
+     5
+    ]
+   }
+  },
+  {
+   "centre": [
+    0,
+    0
+   ],
+   "material": "soda-stone",
+   "size": [
+    84,
+    7
+   ]
+  },
+  {
+   "centre": [
+    0,
+    -31
+   ],
+   "material": "soda-stone",
+   "size": [
+    8,
+    28
+   ]
+  },
+  {
+   "centre": [
+    0,
+    46
+   ],
+   "material": "soda-stone",
+   "size": [
+    16,
+    14
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "hor-inn",
+   "name": "森林宿屋",
+   "position": [
+    -20.5,
+    -12
+   ],
+   "rotation": 90,
+   "size": [
+    13,
+    10
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "eaves"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.4
+   },
+   "furniture": "inn",
+   "sign": {
+    "text": "森林宿屋",
+    "icon": "lamp"
+   }
+  },
+  {
+   "id": "hor-item-shop",
+   "name": "霍魯卡道具屋",
+   "position": [
+    19,
+    -11
+   ],
+   "rotation": -90,
+   "size": [
+    12,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "shop",
+   "sign": {
+    "text": "霍魯卡道具屋",
+    "icon": "pack"
+   },
+   "shopWindows": [
+    -3,
+    3
+   ]
+  },
+  {
+   "id": "hor-weapon-shop",
+   "name": "霍魯卡武器屋",
+   "position": [
+    18,
+    13
+   ],
+   "rotation": -90,
+   "size": [
+    12,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "weapons",
+   "sign": {
+    "text": "霍魯卡武器屋",
+    "icon": "compass"
+   },
+   "shopWindows": [
+    -3,
+    3
+   ]
+  },
+  {
+   "id": "hor-chief-house",
+   "name": "村長家",
+   "position": [
+    -15,
+    -27
+   ],
+   "rotation": 0,
+   "size": [
+    12,
+    10
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "house",
+   "sign": {
+    "text": "村長家"
+   },
+   "note": {
+    "at": [
+     0.5,
+     0.0
+    ],
+    "label": "看任務告示",
+    "text": "告示寫著：村西森林的小豬牙草（Little Nepenthes）棲地有「森の秘薬」要找的東西。出發前先備好回復藥。"
+   }
+  },
+  {
+   "id": "hor-house-north",
+   "name": "北側民家",
+   "position": [
+    15,
+    -27
+   ],
+   "rotation": 0,
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-moss",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "house",
+   "sign": {
+    "text": "民家"
+   }
+  },
+  {
+   "id": "hor-house-east",
+   "name": "東側民家",
+   "position": [
+    36,
+    -12
+   ],
+   "rotation": -90,
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-moss",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "house",
+   "sign": {
+    "text": "民家"
+   }
+  },
+  {
+   "id": "hor-house-west",
+   "name": "西南民家",
+   "position": [
+    -33,
+    18
+   ],
+   "rotation": 90,
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "house",
+   "sign": {
+    "text": "民家"
+   }
+  },
+  {
+   "id": "hor-house-south-1",
+   "name": "南側民家・一",
+   "position": [
+    -16,
+    30
+   ],
+   "rotation": 90,
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-moss",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "house",
+   "sign": {
+    "text": "民家"
+   }
+  },
+  {
+   "id": "hor-house-south-2",
+   "name": "南側民家・二",
+   "position": [
+    16,
+    30
+   ],
+   "rotation": -90,
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-terra",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "house",
+   "sign": {
+    "text": "民家"
+   }
+  },
+  {
+   "id": "hor-house-south-3",
+   "name": "村口民家",
+   "position": [
+    -16,
+    44
+   ],
+   "rotation": 90,
+   "size": [
+    11,
+    9
+   ],
+   "storeyHeight": 3.2,
+   "storeys": 2,
+   "jetty": 0.4,
+   "enterable": true,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall-cream"
+   },
+   "roof": {
+    "pitch": 48,
+    "type": "gable"
+   },
+   "backWindows": [
+    0
+   ],
+   "door": {
+    "offset": 0,
+    "width": 1.2
+   },
+   "furniture": "house",
+   "sign": {
+    "text": "民家"
+   }
+  },
+  {
+   "id": "hor-barn",
+   "name": "牧舍",
+   "position": [
+    38,
+    26
+   ],
+   "rotation": -90,
+   "size": [
+    12,
+    8
+   ],
+   "storeyHeight": 3.0,
+   "storeys": 1,
+   "jetty": 0.0,
+   "enterable": false,
+   "materials": {
+    "floor": "planks",
+    "frame": "timber",
+    "ground": "soda-stone",
+    "roof": "soda-roof-slate",
+    "upper": "soda-wall"
+   },
+   "roof": {
+    "pitch": 44,
+    "type": "gable"
+   },
+   "backWindows": []
+  },
+  {
+   "id": "hor-transfer-gate",
+   "name": "轉移門",
+   "position": [
+    0,
+    46
+   ],
+   "rotation": 0,
+   "size": [
+    5.4,
+    2.6
+   ],
+   "height": 5.6,
+   "model": {
+    "src": "../models/transfer-gate.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "boxes": [
+     {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       5.4,
+       0.12,
+       2.6
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.12,
+       0
+      ],
+      "size": [
+       5,
+       0.12,
+       2.2
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.24,
+       0
+      ],
+      "size": [
+       4.6,
+       0.12,
+       1.8
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       0,
+       4.35,
+       0
+      ],
+      "size": [
+       5.4,
+       0.6,
+       1.1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "props": [
+  {
+   "position": [
+    7,
+    7
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -7,
+    7
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    7,
+    -7
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -7,
+    -7
+   ],
+   "type": "bench"
+  },
+  {
+   "position": [
+    -5.8,
+    18
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    5.8,
+    18
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -5.8,
+    38
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    5.8,
+    38
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    -11,
+    -2
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    11,
+    -2
+   ],
+   "type": "streetlamp"
+  },
+  {
+   "position": [
+    6,
+    48
+   ],
+   "type": "noticeboard"
+  },
+  {
+   "position": [
+    24,
+    44
+   ],
+   "type": "cart"
+  },
+  {
+   "position": [
+    -8.5,
+    16
+   ],
+   "type": "stall"
+  },
+  {
+   "position": [
+    -13,
+    -19.5
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    13.5,
+    -19.5
+   ],
+   "type": "planter"
+  },
+  {
+   "position": [
+    -18.5,
+    -20.5
+   ],
+   "type": "planter"
+  }
+ ],
+ "platforms": [],
+ "stairs": [],
+ "portals": [
+  {
+   "id": "horunka-gate-tob",
+   "name": "轉移門（往起始之鎮）",
+   "position": [
+    0,
+    46
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "activate": "use",
+   "target": {
+    "layout": "town-of-beginnings-avenue",
+    "position": [
+     0,
+     28
+    ],
+    "yaw": 0
+   }
+  }
+ ]
+}

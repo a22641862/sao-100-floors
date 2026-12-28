@@ -1,5 +1,5 @@
 {
- "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場＋黑鐵宮台階平台。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。 黑鐵宮台階平台：platforms／stairs 為 P2 高度規格（2026-12-26 Claude 引擎支援），黑鐵宮本體（glTF 地標，Soda 製作）已於 2026-12-27 放置於 buildings 的 black-iron-palace（model 欄位、boxes 碰撞），平台為其前庭。 側街道（乙案，2026-12-27 定稿）：東西側街自水池公園層（z=-211.75）以 plazas 條帶向兩側延伸，各 8 棟（共 16 棟，沿用既有 furniture 組與材質、含 materials.frame）、街尾圓廣場（半徑 8）封閉收尾，東／西門本期不開口、僅預留門位；perimeter 維持 {height: 4.6, x: 21.5}，由引擎自動擴張包覆。側街店名與配置同屬代表性編排。 傳送門（2026-12-27 補）：portals 照 Claude 定版格式（傳送引擎 commit 6c9681d），門位圓形廣場噴泉南側主軸 [0, -254]、互動鍵觸發，往托爾巴納落點 [0, 74]。 南門（2026-12-28）：perimeter 加 gate:false 與 openings（south、at 0、width 17），內建假南門關閉，改立 Soda glTF 城門樓 tob-south-gate（south-gate.glb，雙圓塔＋陶紅錐頂＋圓拱門洞淨寬 6m，依動畫第 1 集全景幀；規格與對照在專案 files）；spawn 自 [0,-2] 移至 [0,-10]（原點落在門洞）；告示牌自 [7,-6] 移至 [10.5,-8] 避門樓正面。城外地面三塊 plazas 皆 wall:false（門前廣場、道路 margin 12、盡頭空地 margin 6），盡頭以推車與花壇收尾（編排），野外地形待後期。",
+ "$comment": "街區：第 1 層起始之鎮・中央大道＋水池公園＋圓形廣場＋黑鐵宮台階平台。正典依據：起始之鎮與中央軸線（南門→大道→水池公園→圓形廣場→黑鐵宮）出自動畫第 1 集全景、本篇小說 Vol.1、Progressive Vol.1 Floor Data。代表性編排（非正典）：店名、建築配置與室內陳設為依官方城鎮風格之編排，無逐項出處，故 canon 標 false。單位公尺；x 向東、z 向南；rotation 0 正面朝南。貼圖為 Soda 原創生成，非動畫截圖。註：plazas 與 fountain 已由 Claude 引擎支援並實跑通過（2026-12-26）。 黑鐵宮台階平台：platforms／stairs 為 P2 高度規格（2026-12-26 Claude 引擎支援），黑鐵宮本體（glTF 地標，Soda 製作）已於 2026-12-27 放置於 buildings 的 black-iron-palace（model 欄位、boxes 碰撞），平台為其前庭。 側街道（乙案，2026-12-27 定稿）：東西側街自水池公園層（z=-211.75）以 plazas 條帶向兩側延伸，各 8 棟（共 16 棟，沿用既有 furniture 組與材質、含 materials.frame）、街尾圓廣場（半徑 8）封閉收尾，東／西門本期不開口、僅預留門位；perimeter 維持 {height: 4.6, x: 21.5}，由引擎自動擴張包覆。側街店名與配置同屬代表性編排。 傳送門（2026-12-27 補）：portals 照 Claude 定版格式（傳送引擎 commit 6c9681d），門位圓形廣場噴泉南側主軸 [0, -254]、互動鍵觸發，往托爾巴納落點 [0, 74]。 南門（2026-12-28）：perimeter 加 gate:false 與 openings（south、at 0、width 17），內建假南門關閉，改立 Soda glTF 城門樓 tob-south-gate（south-gate.glb，雙圓塔＋陶紅錐頂＋圓拱門洞淨寬 6m，依動畫第 1 集全景幀；規格與對照在專案 files）；spawn 自 [0,-2] 移至 [0,-10]（原點落在門洞）；告示牌自 [7,-6] 移至 [10.5,-8] 避門樓正面。城外地面三塊 plazas 皆 wall:false（門前廣場、道路 margin 12、盡頭空地 margin 6），盡頭以推車與花壇收尾（編排），野外地形待後期。 霍魯卡連結（2026-12-28）：南門外盡頭空地 [0, 34] 立轉移門往霍魯卡（tob-transfer-gate-horunka＋portal tob-gate-horunka、互動鍵觸發、落點霍魯卡村口 [0, 46]），與道路盡頭收尾合併編排；霍魯卡為分區 layout、西北森林村落定位出自 Progressive，村內配置屬編排。",
  "$schema": "../layout.schema.json",
  "buildings": [
   {
@@ -2799,6 +2799,172 @@
      }
     ]
    }
+  },
+  {
+   "id": "tob-transfer-gate-horunka",
+   "name": "轉移門",
+   "position": [
+    0,
+    34
+   ],
+   "rotation": 0,
+   "size": [
+    5.4,
+    2.6
+   ],
+   "height": 5.6,
+   "wall": false,
+   "model": {
+    "src": "../models/transfer-gate.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "boxes": [
+     {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       5.4,
+       0.12,
+       2.6
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.12,
+       0
+      ],
+      "size": [
+       5,
+       0.12,
+       2.2
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.24,
+       0
+      ],
+      "size": [
+       4.6,
+       0.12,
+       1.8
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       0,
+       4.35,
+       0
+      ],
+      "size": [
+       5.4,
+       0.6,
+       1.1
+      ]
+     }
+    ]
+   }
   }
  ],
  "canon": false,
@@ -4475,6 +4641,26 @@
     "position": [
      0,
      74
+    ],
+    "yaw": 0
+   }
+  },
+  {
+   "id": "tob-gate-horunka",
+   "name": "轉移門（往霍魯卡）",
+   "position": [
+    0,
+    34
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "activate": "use",
+   "target": {
+    "layout": "horunka",
+    "position": [
+     0,
+     52
     ],
     "yaw": 0
    }
