@@ -86,21 +86,23 @@ export function footRect(b) { const a = (b.rotation || 0) * Math.PI / 180, c = M
 
 export function groundPlan(L) {
   const S = L.street, [sx] = S.centre, hz = S.zone / 2, inset = L.perimeter ? Math.max(.5, hz - L.perimeter.x) : .5;
-  const zone = rect(S.centre, [S.zone, S.length]), strip = rect(S.centre, [S.road + 2 * S.sidewalk, S.length]), shapes = (L.plazas || []).map(plazaShape), plazas = shapes.map(s => s.box), terrace = L.terrace ? rect(L.terrace.centre, L.terrace.size) : null;
+  const zone = rect(S.centre, [S.zone, S.length]), strip = rect(S.centre, [S.road + 2 * S.sidewalk, S.length]), shapes = (L.plazas || []).map(plazaShape), plazas = shapes.filter((s, i) => L.plazas[i].wall !== false).map(s => s.box), terrace = L.terrace ? rect(L.terrace.centre, L.terrace.size) : null;
   const raised = [...raisedList(L), ...deckList(L)].map(boxOf);
-  let rest = [...L.buildings.map(b => grow(footRect(b), inset + 1)), ...raised.map(r => grow(r, inset + 3))].filter(f => !holds(zone, f));
+  let rest = [...L.buildings.filter(b => b.wall !== false).map(b => grow(footRect(b), inset + 1)), ...raised.map(r => grow(r, inset + 3))].filter(f => !holds(zone, f));
   // 每座廣場往外留 3 m 草地，並把緊鄰的建築一起圈進來
   const areas = plazas.map(p => { let r = grow(p, inset + 3), more = true; while (more) { more = false; rest = rest.filter(f => { if (!hits(grow(r, 4), f)) return true; if (!holds(r, f)) { r = join(r, f); more = true; } return false; }); } return r; });
   for (let i = 0; i < rest.length; i++) for (let j = i + 1; j < rest.length; j++) if (hits(rest[i], rest[j])) { rest[i] = join(rest[i], rest[j]); rest.splice(j, 1); i = -1; break; }
   const regions = [zone, ...areas, ...(plazas.length || raised.length ? rest : [])];
+  // wall: false 的廣場只鋪地面，不影響圍牆：自己加上 margin（預設 3 m）草地，扣掉鎮內已有的地面
+  const outside = []; shapes.forEach((s, i) => { if (L.plazas[i].wall === false) outside.push(...minus(grow(s.box, L.plazas[i].margin ?? 3), [...regions, ...(terrace ? [terrace] : []), ...outside])); });
   // 用所有邊線切格，找出聯集的外框
-  const cuts = (a, b) => [...regions, ...(terrace ? [terrace] : [])].flatMap(r => [r[a], r[b]]).sort((p, q) => p - q).filter((v, i, A) => !i || v - A[i - 1] > EPS), xs = cuts('x0', 'x1'), zs = cuts('z0', 'z1');
-  const kind = (i, j) => { if (i < 0 || j < 0 || i >= xs.length - 1 || j >= zs.length - 1) return ''; const x = (xs[i] + xs[i + 1]) / 2, z = (zs[j] + zs[j + 1]) / 2; return terrace && inRect(terrace, x, z) ? 'T' : regions.some(r => inRect(r, x, z)) ? 'G' : ''; };
+  const cuts = (a, b) => [...regions, ...outside, ...(terrace ? [terrace] : [])].flatMap(r => [r[a], r[b]]).sort((p, q) => p - q).filter((v, i, A) => !i || v - A[i - 1] > EPS), xs = cuts('x0', 'x1'), zs = cuts('z0', 'z1');
+  const kind = (i, j) => { if (i < 0 || j < 0 || i >= xs.length - 1 || j >= zs.length - 1) return ''; const x = (xs[i] + xs[i + 1]) / 2, z = (zs[j] + zs[j + 1]) / 2; return terrace && inRect(terrace, x, z) ? 'T' : regions.some(r => inRect(r, x, z)) ? 'G' : outside.some(r => inRect(r, x, z)) ? 'O' : ''; };
   const raw = [];
   for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < zs.length - 1; j++) {
     const k = kind(i, j); if (!k) continue;
     for (const [axis, side, ni, nj] of [['z', -1, i - 1, j], ['z', 1, i + 1, j], ['x', -1, i, j - 1], ['x', 1, i, j + 1]]) {
-      if (kind(ni, nj)) continue; if (k === 'T' && !(axis === 'x' && side === 1)) continue; // 平台其他三面有欄杆
+      const near = kind(ni, nj); if (near && !(k === 'G' && near === 'O')) continue; if (k === 'T' && !(axis === 'x' && side === 1)) continue; // 平台其他三面有欄杆
       raw.push({ axis, side, k, at: axis === 'z' ? (side < 0 ? xs[i] : xs[i + 1]) : (side < 0 ? zs[j] : zs[j + 1]), a: axis === 'z' ? zs[j] : xs[i], b: axis === 'z' ? zs[j + 1] : xs[i + 1] });
     }
   }
@@ -108,7 +110,27 @@ export function groundPlan(L) {
   const edges = []; for (const e of raw) { const l = edges.at(-1); if (l && l.axis === e.axis && l.side === e.side && l.k === e.k && Math.abs(l.at - e.at) < EPS && Math.abs(l.b - e.a) < EPS) l.b = e.b; else edges.push({ ...e }); }
   // 內凹轉角兩段牆要各自延伸才會接上
   const solid = (x, z) => (terrace && inRect(terrace, x, z)) || regions.some(r => inRect(r, x, z)), q = .01;
-  for (const e of edges) for (const [end, dir] of [['a', -1], ['b', 1]]) { const t = e[end] + dir * q, out = e.at + e.side * q; e['x' + end] = (e.axis === 'z' ? solid(out, t) : solid(t, out)) ? inset + .45 : 0; }
-  const gate = !!L.perimeter && edges.some(e => e.k === 'G' && e.axis === 'x' && e.side === 1 && Math.abs(e.at - zone.z1) < EPS && e.a <= zone.x0 + EPS && e.b >= zone.x1 - EPS);
-  return { inset, zone, strip, shapes, terrace, regions, edges, gate, bounds: [...regions, ...(terrace ? [terrace] : [])].reduce(join) };
+  for (const e of edges) for (const [end, dir] of [['a', -1], ['b', 1]]) { if (e.k === 'O') { e['x' + end] = 0; continue; } const t = e[end] + dir * q, out = e.at + e.side * q; e['x' + end] = (e.axis === 'z' ? solid(out, t) : solid(t, out)) ? inset + .45 : 0; }
+  const gate = !!L.perimeter && L.perimeter.gate !== false && edges.some(e => e.k === 'G' && e.axis === 'x' && e.side === 1 && Math.abs(e.at - zone.z1) < EPS && e.a <= zone.x0 + EPS && e.b >= zone.x1 - EPS);
+  // 圍牆開口：同一側有好幾段牆時，取最外面、而且放得下整個開口的那段
+  const SIDE = { south: ['x', 1], north: ['x', -1], east: ['z', 1], west: ['z', -1] }, openings = (L.perimeter?.openings || []).map(o => {
+    const [axis, side] = SIDE[o.side] || [], lo = o.at - o.width / 2, hi = o.at + o.width / 2, all = edges.filter(e => e.k === 'G' && e.axis === axis && e.side === side), edge = all.filter(e => lo >= e.a + 1 && hi <= e.b - 1).sort((p, q) => side * (q.at - p.at))[0];
+    return { ...o, lo, hi, all, edge, open: edge ? minus({ x0: lo, x1: hi, z0: 0, z1: 1 }, outside.filter(r => axis === 'x' ? edge.at + side * .05 > r.z0 && edge.at + side * .05 < r.z1 : edge.at + side * .05 > r.x0 && edge.at + side * .05 < r.x1).map(r => ({ x0: axis === 'x' ? r.x0 : r.z0, x1: axis === 'x' ? r.x1 : r.z1, z0: -1, z1: 2 }))).map(r => [r.x0, r.x1]) : [] }; // open：外面沒有地面的部分
+  });
+  return { inset, zone, strip, shapes, terrace, regions, outside, openings, edges, gate, bounds: [...regions, ...outside, ...(terrace ? [terrace] : [])].reduce(join) };
+}
+
+// 圍牆開口與 wall: false 的檢查（其他檢查都過了才會跑）
+export function wallErrors(L) {
+  const err = [], P = L.perimeter, G = groundPlan(L), NAME = { south: '南', north: '北', east: '東', west: '西' }, n = v => +v.toFixed(2);
+  G.openings.forEach((o, i) => {
+    const m = `perimeter.openings 第 ${i + 1} 個（${NAME[o.side]}側 ${o.at}，寬 ${o.width}）`;
+    if (!o.edge) { err.push(`${m}：這一側沒有放得下的牆，兩端至少要離牆角 1 m。現有的牆段：${o.all.map(e => `${n(e.a)}～${n(e.b)}`).join('、') || '無'}`); return; }
+    if (G.gate && o.side === 'south' && Math.abs(o.edge.at - G.zone.z1) < EPS) err.push(`${m}：和內建城門在同一面牆，請加上 perimeter.gate: false`);
+    if (o.open.reduce((s, r) => s + r[1] - r[0], 0) > o.width - 1) err.push(`${m}：外面沒有地面，請用 wall: false 的廣場接上`);
+    if (G.openings.some((q, j) => j < i && q.edge === o.edge && q.lo < o.hi + 1 && q.hi > o.lo - 1)) err.push(`${m}：和前面的開口太近，中間至少留 1 m 的牆`);
+  });
+  for (const r of [...raisedList(L), ...deckList(L)]) if (!holds(G.zone, boxOf(r)) && G.shapes.some((s, i) => L.plazas[i].wall === false && hits(s.box, boxOf(r)))) err.push('platforms、stairs、ramps 不能放在 wall: false 的廣場上');
+  for (const b of L.buildings) if (b.wall === false) { const f = footRect(b); if (minus(f, [...G.regions, ...G.outside, ...(G.terrace ? [G.terrace] : [])]).length) err.push(`建築 ${b.id}：標了 wall: false，但佔地有一部分沒有地面，請用 wall: false 的廣場墊滿`); }
+  return err;
 }

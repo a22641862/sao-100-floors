@@ -133,6 +133,50 @@
         },
         "x": {
           "type": "number"
+        },
+        "gate": {
+          "type": "boolean",
+          "description": "false：不生成內建南門（圓拱、木門、兩座尖塔），南側改成一般圍牆。省略就是 true"
+        },
+        "openings": {
+          "type": "array",
+          "description": "圍牆開口",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "side",
+              "at",
+              "width"
+            ],
+            "properties": {
+              "side": {
+                "enum": [
+                  "south",
+                  "north",
+                  "east",
+                  "west"
+                ],
+                "description": "哪一側的牆；同一側有好幾段時取最外面、放得下的那段"
+              },
+              "at": {
+                "type": "number",
+                "description": "開口中心。南北牆填 x，東西牆填 z"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 2,
+                "description": "開口全寬，公尺。範圍內沒有牆、牆垛和碰撞"
+              },
+              "ends": {
+                "enum": [
+                  "plain",
+                  "pier"
+                ],
+                "description": "收邊：plain 切齊（預設）；pier 在開口外側各加一根 1.2 m 寬的方柱"
+              }
+            }
+          }
         }
       },
       "required": [
@@ -491,6 +535,10 @@
                 }
               }
             }
+          },
+          "wall": {
+            "type": "boolean",
+            "description": "false：不影響圍牆外框（跨在牆上的城門樓、牆外的建築）。省略就是 true"
           }
         },
         "required": [
@@ -969,6 +1017,16 @@
                 "description": "通道材質，省略就和 stepMaterial 相同"
               }
             }
+          },
+          "wall": {
+            "type": "boolean",
+            "description": "false：只鋪地面，不圈進圍牆（城門外的路和空地）。省略就是 true"
+          },
+          "margin": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40,
+            "description": "外圍草地寬度，只能搭配 wall: false。省略就是 3"
           }
         },
         "if": {

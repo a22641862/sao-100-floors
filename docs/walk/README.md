@@ -77,6 +77,41 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 範例：`/walk/?layout=_plaza-test`
 
+### 城門：圍牆開口與城外地面
+
+```json
+"perimeter": { "height": 4.6, "x": 21.5, "gate": false,
+  "openings": [ { "side": "south", "at": 0, "width": 17 } ] },
+"plazas": [
+  { "centre": [0, 5], "size": [24, 10], "material": "setts", "wall": false },
+  { "centre": [0, 19], "size": [9, 20], "material": "setts", "wall": false, "margin": 12 }
+],
+"buildings": [
+  { "id": "gatehouse", "name": "城門", "position": [0, -0.5], "rotation": 0, "size": [18, 9], "height": 11.25, "wall": false,
+    "model": { "src": "../models/gatehouse.glb", "onPlaza": true, "collision": "boxes", "boxes": [] } }
+]
+```
+
+| 欄位 | 說明 |
+|---|---|
+| `perimeter.gate` | `false` 不生成內建南門（圓拱、木門、兩座尖塔），南側改成一般圍牆。省略就是 `true` |
+| `perimeter.openings[].side` | `south`、`north`、`east`、`west`，哪一側的牆 |
+| `perimeter.openings[].at` | 開口中心。南北牆填 x，東西牆填 z |
+| `perimeter.openings[].width` | 開口全寬，至少 2 m。範圍內沒有牆、牆垛和碰撞 |
+| `perimeter.openings[].ends` | 收邊。`plain` 切齊（預設）；`pier` 在開口外側各加一根 1.2 m 寬、比牆高 0.9 m 的方柱 |
+| `plazas[].wall` | `false`：只鋪地面，不圈進圍牆 |
+| `plazas[].margin` | 外圍草地寬度，0～40 m，預設 3。只能搭配 `wall: false` |
+| `buildings[].wall` | `false`：不影響圍牆外框。跨在牆上的門樓、牆外的建築都要標 |
+
+- 牆的中心線在街區邊緣往內 `zone ÷ 2 − perimeter.x`，厚 0.9 m。門樓的 `position` 對準這條線最好看。
+- 門樓蓋住開口時，`width` 填**門樓寬度減 1 m**，兩端的牆各插進門樓 0.5 m，不會露縫。
+- 同一側有好幾段牆時，開口會開在最外面、放得下的那段；兩端離牆角、離另一個開口至少 1 m。
+- 開口外一定要接 `wall: false` 的廣場。標了 `wall: false` 的建築，佔地必須完全在地面上。
+- 城外地面的外緣是看不見的邊界，走到底會停住，不會掉下去。`platforms`、`stairs`、`ramps` 不能放在城外。
+- 有內建城門時不能在同一面牆開口，要先填 `gate: false`。
+
+範例：`/walk/?layout=_gate-test`
+
 ### 下沉式圓形階梯（`plazas[].sunken`）
 
 圓形廣場加上 `sunken`，就會變成一圈圈往下的階梯，中心是平台。

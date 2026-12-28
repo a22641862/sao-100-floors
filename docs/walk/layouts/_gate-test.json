@@ -1,0 +1,107 @@
+{
+  "$schema": "../layout.schema.json",
+  "$comment": "圍牆開口測試：關閉內建城門、門樓跨在牆上、城外地面不蓋牆。門樓是方塊組成的原創測試模型。",
+  "schema": 1,
+  "id": "_gate-test",
+  "name": "圍牆開口測試",
+  "canon": false,
+  "unit": "metre",
+  "spawn": {
+    "position": [0, -24],
+    "yaw": 180
+  },
+  "street": {
+    "centre": [0, -40],
+    "length": 80,
+    "road": 9,
+    "sidewalk": 2.2,
+    "zone": 44
+  },
+  "perimeter": {
+    "height": 4.6,
+    "x": 21.5,
+    "gate": false,
+    "openings": [
+      {
+        "side": "south",
+        "at": 0,
+        "width": 17
+      },
+      {
+        "side": "east",
+        "at": -50,
+        "width": 5,
+        "ends": "pier"
+      }
+    ]
+  },
+  "plazas": [
+    {
+      "centre": [0, 5],
+      "size": [24, 10],
+      "material": "setts",
+      "wall": false
+    },
+    {
+      "centre": [0, 19],
+      "size": [9, 20],
+      "material": "setts",
+      "wall": false,
+      "margin": 12
+    },
+    {
+      "centre": [0, 34],
+      "size": [24, 12],
+      "material": "setts",
+      "wall": false,
+      "margin": 6
+    },
+    {
+      "centre": [29, -50],
+      "size": [14.5, 8],
+      "material": "setts",
+      "wall": false
+    }
+  ],
+  "buildings": [
+    {
+      "id": "gatehouse",
+      "name": "測試門樓",
+      "position": [0, -0.5],
+      "rotation": 0,
+      "size": [18, 9],
+      "height": 11.25,
+      "wall": false,
+      "model": {
+        "src": "../models/_test-gate.glb",
+        "scale": 2.25,
+        "onPlaza": true,
+        "collision": "boxes",
+        "boxes": [
+          {
+            "at": [-6.75, 0, 0],
+            "size": [4.5, 11.25, 9]
+          },
+          {
+            "at": [6.75, 0, 0],
+            "size": [4.5, 11.25, 9]
+          },
+          {
+            "at": [0, 6.75, 0],
+            "size": [9, 4.5, 9]
+          }
+        ]
+      }
+    }
+  ],
+  "props": [
+    {
+      "type": "streetlamp",
+      "position": [-5.2, 20]
+    },
+    {
+      "type": "streetlamp",
+      "position": [5.2, 20]
+    }
+  ]
+}

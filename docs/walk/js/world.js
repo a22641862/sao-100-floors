@@ -97,9 +97,10 @@ export function buildWorld(L, { mobile, base }) {
   const lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
   for (const r of lane(sx - hr, sx + hr)) box(SM.road, r, -.1, .2);
   const hollow = solidParts(pits).map(p => ({ poly: p.poly, box: { x0: p.box.x0 - .06, x1: p.box.x1 + .06, z0: p.box.z0 - .06, z1: p.box.z1 + .06 } })); // 地基側面退開一點，才不會和擋土牆疊在同一平面
-  for (const r of G0.regions) box('rubble', r, -15.3, 30, 0xb0a8a4, 1, hollow); // 下沉廣場要把地基挖空
+  const lands = [...G0.regions, ...G0.outside];
+  for (const r of lands) box('rubble', r, -15.3, 30, 0xb0a8a4, 1, hollow); // 下沉廣場要把地基挖空
   for (const q of [-1, 1]) { const span = (u, v) => q < 0 ? lane(sx - v, sx - u) : lane(sx + u, sx + v); for (const r of span(hr, hr + .26)) box('ashlar', r, .02, .26, 0xd8cec8); for (const r of span(hr + .26, e)) box(SM.sidewalk, r, .01, .25, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac); }
-  G0.regions.forEach((g, i) => { for (const r of minus(g, [G0.strip, ...P, ...G0.regions.slice(0, i)])) box(SM.ground, r, .0, .26); });
+  lands.forEach((g, i) => { for (const r of minus(g, [G0.strip, ...P, ...lands.slice(0, i)])) box(SM.ground, r, .0, .26); });
   // ---- 下沉圓形：一圈圈踏面、立面、中心平台 ----
   const bowl = (d, w, i) => {
     const side = d.sunken.stepMaterial || d.material, n = 64, at = (r, j) => [w.x + r * Math.cos(j * Math.PI * 2 / n), w.z + r * Math.sin(j * Math.PI * 2 / n)]; if (!mats[side]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${side}`);
@@ -187,7 +188,13 @@ export function buildWorld(L, { mobile, base }) {
   function fence(g) {
     const len = g.b - g.a + g.xa + g.xb, mid = (g.a - g.xa + g.b + g.xb) / 2, along = g.axis === 'z', wallOn = L.perimeter && g.k === 'G', c = g.at - g.side * (wallOn ? G0.inset : .1), at = (t, y, th, h, l, mat, tint, ao) => along ? b.box(mat, c, y, t, th, h, l, tint, ao) : b.box(mat, t, y, c, l, h, th, tint, ao);
     if (!wallOn) { along ? block(c, mid, .2, 3, len) : block(mid, c, len, 3, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); return; }
-    const h = L.perimeter.height; at(mid, (h - .18) / 2, .9, h - .18, len, 'rubble', 0xe6dcd6, .6); at(mid, h - .09, 1.15, .18, len, 'ashlar'); for (let t = g.a + 1; t < g.b; t += 2.2) at(t, h + .4, .8, .8, 1.2, 'ashlar', 0xeee2dc); along ? block(c, mid, .9, h, len) : block(mid, c, len, h, .9);
+    const h = L.perimeter.height, holes = G0.openings.filter(o => o.edge === g), cut = holes.map(o => ({ x0: o.lo, x1: o.hi, z0: 0, z1: 1 }));
+    for (const r of minus({ x0: g.a - g.xa, x1: g.b + g.xb, z0: 0, z1: 1 }, cut)) { const len = r.x1 - r.x0, mid = (r.x0 + r.x1) / 2; at(mid, (h - .18) / 2, .9, h - .18, len, 'rubble', 0xe6dcd6, .6); at(mid, h - .09, 1.15, .18, len, 'ashlar'); along ? block(c, mid, .9, h, len) : block(mid, c, len, h, .9); }
+    for (let t = g.a + 1; t < g.b; t += 2.2) if (!holes.some(o => t > o.lo - (o.ends === 'pier' ? 1.8 : .6) && t < o.hi + (o.ends === 'pier' ? 1.8 : .6))) at(t, h + .4, .8, .8, 1.2, 'ashlar', 0xeee2dc);
+    for (const o of holes) { // 收邊：plain 切齊；pier 加方柱。外面沒有地面的部分用看不見的邊界擋住
+      if (o.ends === 'pier') for (const t of [o.lo - .6, o.hi + .6]) { at(t, (h + .7) / 2, 1.4, h + .7, 1.2, 'ashlar', 0xf4ebe6, .65); at(t, h + .8, 1.6, .2, 1.2, 'ashlar'); along ? block(c, t, 1.4, h + .9, 1.2) : block(t, c, 1.2, h + .9, 1.4); }
+      for (const [u, v] of o.open) { const m = (u + v) / 2, q = g.at - g.side * .1; along ? block(q, m, .2, 3, v - u) : block(m, q, v - u, 3, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); }
+    }
   }
   if (G0.gate) { const h = L.perimeter.height;
     // 南門：圓拱、封閉的木門
@@ -222,7 +229,7 @@ export function buildWorld(L, { mobile, base }) {
   const tick = t => { mats.water.normalMap.offset.set(t * .035, t * .022); };
   // 世界以外是空的：越過外牆真的會掉下去
   const e9 = 1e-6, within = (r, x, z) => x >= r.x0 - e9 && x <= r.x1 + e9 && z >= r.z0 - e9 && z <= r.z1 + e9;
-  const groundAt = (x, z, ref = Infinity) => { if (!G0.regions.some(r => within(r, x, z)) && !(terr && within(terr, x, z))) return -60; let base = solidAt(x, z); for (const q of basins) if (q.has(x, z) && (q.y <= ref || base > ref)) { base = q.y; break; } return layerOver(base, x, z, ref); };
+  const groundAt = (x, z, ref = Infinity) => { if (!lands.some(r => within(r, x, z)) && !(terr && within(terr, x, z))) return -60; let base = solidAt(x, z); for (const q of basins) if (q.has(x, z) && (q.y <= ref || base > ref)) { base = q.y; break; } return layerOver(base, x, z, ref); };
   return { group, ready, tick, colliders, doors, lights, interact, baseAt: solidAt, propAt, heightAt: groundAt, roomAt, bounds };
 }
 const W0 = 0xffffff;

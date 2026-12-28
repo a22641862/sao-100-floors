@@ -1,7 +1,7 @@
 import { heightErrors } from './height.js';
 import { portalErrors } from './portal.js';
 import { stairwell } from './building.js';
-import { rect, hits, plazaShape, bowlErrors, pitProbe } from './ground.js';
+import { rect, hits, plazaShape, bowlErrors, pitProbe, wallErrors } from './ground.js';
 // layout JSON 的讀取與檢查。資料有錯就明講是哪一棟、哪個欄位。
 export function footprint(b) { return { x: b.position[0], z: b.position[1], hx: b.size[0] / 2, hz: b.size[1] / 2, yaw: (b.rotation || 0) * Math.PI / 180 }; }
 function corners(f) { const c = Math.cos(f.yaw), s = Math.sin(f.yaw); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * f.hx, z = b * f.hz; return [f.x + x * c + z * s, f.z - x * s + z * c]; }); }
@@ -27,6 +27,17 @@ export function validate(L) {
   if (L.unit !== 'metre') err.push('unit 必須是 "metre"');
   if (!L.spawn || !num(L.spawn.position, 2)) err.push('缺 spawn.position [x, z]');
   err.push(...portalErrors(L));
+  const W = L.perimeter; if (W?.gate != null && typeof W.gate !== 'boolean') err.push('perimeter.gate 只能是 true 或 false');
+  if (W?.openings != null && !Array.isArray(W.openings)) err.push('perimeter.openings 要是陣列');
+  else for (const [i, o] of (W?.openings || []).entries()) {
+    const n = `perimeter.openings 第 ${i + 1} 個`;
+    if (!['south', 'north', 'east', 'west'].includes(o.side)) err.push(`${n}：side 只能是 south、north、east、west`);
+    if (!Number.isFinite(o.at)) err.push(`${n}：at 要是數字（南北牆填 x，東西牆填 z）`);
+    if (!(o.width >= 2)) err.push(`${n}：width 至少 2 m`);
+    if (o.ends != null && !['plain', 'pier'].includes(o.ends)) err.push(`${n}：ends 只能是 plain 或 pier`);
+  }
+  for (const [k, l] of [['plazas', L.plazas], ['buildings', L.buildings]]) for (const [i, q] of (l || []).entries()) if (q.wall != null && typeof q.wall !== 'boolean') err.push(`${k} 第 ${i + 1} 個：wall 只能是 true 或 false`);
+  for (const [i, p] of (L.plazas || []).entries()) if (p.margin != null && (p.wall !== false || !(p.margin >= 0 && p.margin <= 40))) err.push(`plazas 第 ${i + 1} 座：margin 只能搭配 wall: false，範圍 0～40 m`);
   for (const b of L.buildings || []) {
     const n = `建築 ${b.id || '(無 id)'}`;
     if (!b.id || ids.has(b.id)) err.push(`${n}：id 缺少或重複`); ids.add(b.id);
@@ -76,5 +87,6 @@ export function validate(L) {
   err.push(...heightErrors(L, overlaps, footprint)); if (err.length) return err;
   const F = L.buildings.map(footprint);
   for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) if (overlaps(F[i], F[j])) err.push(`建築 ${L.buildings[i].id} 與 ${L.buildings[j].id} 重疊`);
+  if (!err.length) err.push(...wallErrors(L));
   return err;
 }
