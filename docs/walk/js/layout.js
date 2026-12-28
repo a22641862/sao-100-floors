@@ -27,6 +27,7 @@ export function validate(L) {
   if (L.unit !== 'metre') err.push('unit 必須是 "metre"');
   if (!L.spawn || !num(L.spawn.position, 2)) err.push('缺 spawn.position [x, z]');
   err.push(...portalErrors(L));
+  if (L.indoor != null && typeof L.indoor !== 'boolean') err.push('indoor 只能是 true 或 false');
   const W = L.perimeter; if (W?.gate != null && typeof W.gate !== 'boolean') err.push('perimeter.gate 只能是 true 或 false');
   if (W?.openings != null && !Array.isArray(W.openings)) err.push('perimeter.openings 要是陣列');
   else for (const [i, o] of (W?.openings || []).entries()) {
@@ -48,7 +49,7 @@ export function validate(L) {
       if (b.model.collision === 'boxes' && !(b.model.boxes || []).length) err.push(`${n}：collision 是 boxes，但沒有 model.boxes`);
       for (const [i, q] of (b.model.boxes || []).entries()) if (!num(q.at, 3) || !num(q.size, 3)) err.push(`${n}：model.boxes 第 ${i + 1} 個要有 at [x, y, z] 與 size [寬, 高, 深]`);
       for (const [i, q] of (b.model.doors || []).entries()) if (!num(q.at, 2)) err.push(`${n}：model.doors 第 ${i + 1} 個要有 at [x, z]`);
-      for (const [i, q] of (b.model.lights || []).entries()) if (!num(q.at, 3)) err.push(`${n}：model.lights 第 ${i + 1} 個要有 at [x, y, z]`);
+      for (const [i, q] of (b.model.lights || []).entries()) { if (!num(q.at, 3)) err.push(`${n}：model.lights 第 ${i + 1} 個要有 at [x, y, z]`); if (q.range != null && !(q.range >= 1 && q.range <= 60)) err.push(`${n}：model.lights 第 ${i + 1} 個的 range 要在 1～60 m`); }
       continue;
     }
     if (!(b.storeys >= 1)) err.push(`${n}：storeys 至少 1`);

@@ -282,6 +282,34 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 `layouts/_model-test.json` 有每一種寫法的範例，開 `/walk/?layout=_model-test&debug=1` 可以看到。
 
+### 室內分區（`indoor`）
+
+整個分區都在室內時，在 layout 最外層加 `"indoor": true`：沒有日光、天空和陰影，環境光很暗，改由 `model.lights` 照明。
+
+```json
+"indoor": true,
+"buildings": [
+  { "id": "hall", "name": "大廳", "position": [0, 0], "rotation": 0, "size": [22, 102], "height": 16,
+    "model": { "src": "../models/hall.glb", "collision": "nodes",
+      "lights": [ { "at": [0, 5, 40], "color": "#ff9a4a", "power": 30, "flicker": true, "range": 28 } ] } }
+]
+```
+
+| 欄位 | 說明 |
+|---|---|
+| `indoor` | `true`：整區室內。省略就是 `false` |
+| `model.lights[].at` | 必填，建築局部座標 `[x, y, z]` |
+| `model.lights[].color` | 省略是 `#ffc27a` |
+| `model.lights[].power` | 亮度，省略是 10 |
+| `model.lights[].flicker` | `true` 像火光一樣晃動 |
+| `model.lights[].range` | 照射距離 1～60 m，省略是 11。戶外也能用 |
+
+- 燈的數量不限，但同時只亮離玩家最近的幾盞：桌機 5 盞、手機 3 盞。大廳請用少量、照得遠的燈；火炬的火焰用模型的自發光材質。
+- 燈光不會產生陰影，也會穿過牆。
+- 模型要自己封好牆和屋頂，開口外面是全黑的。
+
+範例：`/walk/?layout=_indoor-test`
+
 ### 傳送門（`portals`）
 
 在兩份配置之間來回。同頁換場景，不重新整理。沒有 `portals` 的配置完全不受影響。

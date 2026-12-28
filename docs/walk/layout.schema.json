@@ -1369,6 +1369,10 @@
           }
         }
       }
+    },
+    "indoor": {
+      "type": "boolean",
+      "description": "true：整個分區都在室內，沒有日光、天空和陰影，環境光很暗，靠 model.lights 照明。省略就是 false"
     }
   },
   "required": [
@@ -1511,6 +1515,12 @@
               },
               "flicker": {
                 "type": "boolean"
+              },
+              "range": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 60,
+                "description": "照射距離，公尺。省略就是 11"
               }
             },
             "required": [

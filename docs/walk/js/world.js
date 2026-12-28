@@ -240,7 +240,7 @@ function modelParts({ doors, colliders, interact }, d, lights, Y) {
   const a = (d.rotation || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), at = (x, z) => [d.position[0] + x * c + z * s, d.position[1] - x * s + z * c], m = d.model;
   for (const q of m.doors || []) { const [x, z] = at(...q.at); doors.push({ x, z, yaw: a + (q.yaw || 0) * Math.PI / 180, w: q.width || 1.4, h: q.height || 2.1, y: Y, color: q.color || 0x5a7a74, open: 0 }); }
   if (m.collision === 'boxes') for (const q of m.boxes) { const [x, z] = at(q.at[0], q.at[2]); colliders.add({ x, z, hx: q.size[0] / 2, hz: q.size[2] / 2, yaw: a + (q.yaw || 0) * Math.PI / 180, y0: Y + q.at[1], y1: Y + q.at[1] + q.size[1] }); }
-  for (const q of m.lights || []) { const [x, z] = at(q.at[0], q.at[2]); lights.push({ x, y: Y + q.at[1], z, color: q.color || 0xffc27a, power: q.power || 10, fire: q.flicker, room: d.id }); }
+  for (const q of m.lights || []) { const [x, z] = at(q.at[0], q.at[2]); lights.push({ x, y: Y + q.at[1], z, color: q.color || 0xffc27a, power: q.power || 10, range: q.range, fire: q.flicker, room: d.id }); }
   if (d.note) interact.push({ p: at(...(d.note.at ? [d.note.at[0] * d.size[0] / 2, d.note.at[1] * d.size[1] / 2] : [0, d.size[1] / 2 + 1])), text: d.note.text, label: d.note.label || '查看', name: d.name });
 }
 
