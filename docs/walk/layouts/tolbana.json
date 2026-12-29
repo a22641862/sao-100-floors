@@ -939,83 +939,59 @@
   {
    "enterable": false,
    "id": "tol-windmill-1",
-   "materials": {
-    "floor": "planks",
-    "frame": "timber",
-    "ground": "soda-stone",
-    "roof": "soda-roof-terra",
-    "upper": "soda-wall-cream"
-   },
    "name": "風車塔・一",
    "position": [
     -70,
     -55
    ],
-   "roof": {
-    "pitch": 55,
-    "type": "gable"
-   },
    "rotation": 90,
    "size": [
     11,
     11
    ],
-   "storeyHeight": 3.3,
-   "storeys": 4
+   "height": 17.25,
+   "model": {
+    "src": "../models/windmill.glb",
+    "collision": "nodes"
+   }
   },
   {
    "enterable": false,
    "id": "tol-windmill-2",
-   "materials": {
-    "floor": "planks",
-    "frame": "timber",
-    "ground": "soda-stone",
-    "roof": "soda-roof-terra",
-    "upper": "soda-wall-cream"
-   },
    "name": "風車塔・二",
    "position": [
     -70,
     -5
    ],
-   "roof": {
-    "pitch": 55,
-    "type": "gable"
-   },
    "rotation": 90,
    "size": [
     11,
     11
    ],
-   "storeyHeight": 3.3,
-   "storeys": 4
+   "height": 17.25,
+   "model": {
+    "src": "../models/windmill.glb",
+    "collision": "nodes"
+   }
   },
   {
    "enterable": false,
    "id": "tol-windmill-3",
-   "materials": {
-    "floor": "planks",
-    "frame": "timber",
-    "ground": "soda-stone",
-    "roof": "soda-roof-terra",
-    "upper": "soda-wall-cream"
-   },
    "name": "風車塔・三",
    "position": [
     -70,
     45
    ],
-   "roof": {
-    "pitch": 55,
-    "type": "gable"
-   },
    "rotation": 90,
    "size": [
     11,
     11
    ],
-   "storeyHeight": 3.3,
-   "storeys": 4
+   "height": 17.25,
+   "model": {
+    "src": "../models/windmill.glb",
+    "collision": "nodes"
+   }
   },
   {
    "enterable": false,
