@@ -1,0 +1,3984 @@
+{
+ "$schema": "../layout.schema.json",
+ "$comment": "第 1 層北部山地溪谷遺跡帶（方位＋地貌的工作名，原作無野外區名）。canon: false。正典（區域定性）：穿過森林或湖區之後是山地、溪谷、遺跡地帶，有強力怪物伏擊（Progressive Vol.1 Floor Data＋Aria Part 3）；托爾巴納位在往塔路線上的溪谷中，本區為同一山地帶的另一片切片。編排：溪谷走向與深度、地形高低差、路徑、植被與岩石擺位、全部遺跡形制（主遺跡殘破石殿、側台地小遺跡、谷內殘跡）、轉移門連結（沼澤北端門串連）。第 1 層野外無河流／橋／野外洞窟／野外安全圈：本區溪谷為乾谷（無 waters）、遺跡不挖地下層、不設休整設施。告示牌文字（props 無 note 欄位，記於此）：SB1『北部山地遺跡帶——溪谷深處有古代遺跡；山地帶有強力怪物伏擊，出自 Floor Data（區域定性）。地名為工作名、非原作地名。』SB2『西支谷——通側台地小遺跡。』（編排導覽）。建造前實算關卡（規格第八節 0）調整紀錄：pad 高度以 terrain.js 實算校正（門 -6.38／側台地 3.31／遺跡 1.17，取代規格估算 -6.6／3.2／0.7）；支谷 depth 4→3.5（容差內）；遺跡台地 pad 半徑 14→19（規格容差外——引擎 heightErrors 要求 onTerrain 平台佔地內地形最高點不得超過平台頂面，30×22 石板台四角距 pad 中心最遠 19.85 m，超出 r14 的整平圈 16.83 m 會撞上谷端壁（實算 peak 8.24 m），r19 為可通過的最小半徑；Soda 2026-12-29 裁定批准，定版）；支谷交會 sag 出口坡實算 54.8°＞40° 未過關卡——容差內手段（depth 3.5、起點位移 8 種變體最佳 47.0°）皆不足，成因是支谷橫切主谷 11 m 深岸壁的漸退帶（峰值坡 56°）；Soda 2026-12-29 裁定採候選修法並已施作：沿支谷加一條 path 特徵（起點自主 path 交會點 [-6,-56]、沿支谷至側台地 pad [-152,-28]，width 5、無 tint、排主 path 後／pads 前，支谷 depth 維持 3.5），重跑實算支谷步行線縱坡降至 36.3°（≤40°）過關、主 path 縱坡 20.6°（≤25°）過關。連帶效應（待 Soda 裁定、實裝暫停）：谷壁橫斷面 z=-56 西側最大值因 path 整平帶覆及交會口南岸降為 42.9°（仍＞40°、引擎坡度規則下不可攀登，僅交會口設計通道可通），與規格第八節 0(d)『三站 ≥50°』門檻衝突；其餘兩站與東側皆 ≥55° 不變。側台地斷柱『一倒』以 scale 0.8 的較矮斷柱柱身表示（引擎建築／道具僅支援 yaw 旋轉，無法傾倒既有模型）。斷柱建築的碰撞盒已按 model.scale 同步縮放（引擎 boxes 不隨 scale 變動）。 實裝驗收修正（2026-12-29，Soda 裁定）：遺跡北側夾縫岩石（原 [-11.13,-248.2]、與鄰岩表面淨距僅約 0.6 m）移至 [-5,-250]（與鄰岩淨距 ≥6.9 m、地形坡度 45.5°→16.0°、不進 path／谷線）；[5.56,-111.72] talus 岩石以 model.offset 下沉 0.15 m 消除陷地；祭壇石降高至 0.9 m（模型與 COL_ 同步，見 build_canyon_models.py）。",
+ "schema": 1,
+ "id": "north-canyon",
+ "name": "第 1 層・山地溪谷遺跡帶",
+ "canon": false,
+ "unit": "metre",
+ "street": {
+  "centre": [
+   0,
+   0
+  ],
+  "length": 20,
+  "road": 4,
+  "sidewalk": 0,
+  "zone": 20
+ },
+ "spawn": {
+  "position": [
+   0,
+   252
+  ],
+  "yaw": 0
+ },
+ "plazas": [
+  {
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    480,
+    640
+   ],
+   "material": "grass"
+  }
+ ],
+ "heightfields": [
+  {
+   "id": "north-canyon",
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    440,
+    600
+   ],
+   "cell": 2,
+   "material": "grass",
+   "base": 0.5,
+   "edge": {
+    "blend": 12
+   },
+   "noise": {
+    "seed": 20261229,
+    "amplitude": 0.25,
+    "wavelength": 36
+   },
+   "features": [
+    {
+     "type": "hill",
+     "centre": [
+      0,
+      150
+     ],
+     "radius": [
+      300,
+      220
+     ],
+     "height": 8
+    },
+    {
+     "type": "hill",
+     "centre": [
+      0,
+      -150
+     ],
+     "radius": [
+      330,
+      260
+     ],
+     "height": 12
+    },
+    {
+     "type": "hill",
+     "centre": [
+      -150,
+      -230
+     ],
+     "radius": [
+      190,
+      150
+     ],
+     "height": 5
+    },
+    {
+     "type": "hill",
+     "centre": [
+      160,
+      -210
+     ],
+     "radius": [
+      180,
+      150
+     ],
+     "height": 4.5
+    },
+    {
+     "type": "valley",
+     "points": [
+      [
+       0,
+       272
+      ],
+      [
+       4,
+       205
+      ],
+      [
+       -14,
+       128
+      ],
+      [
+       2,
+       20
+      ],
+      [
+       -6,
+       -56
+      ],
+      [
+       14,
+       -110
+      ],
+      [
+       2,
+       -175
+      ],
+      [
+       -4,
+       -208
+      ]
+     ],
+     "width": 10,
+     "bank": 11,
+     "depth": 11
+    },
+    {
+     "type": "valley",
+     "points": [
+      [
+       -12,
+       -54
+      ],
+      [
+       -80,
+       -40
+      ],
+      [
+       -132,
+       -30
+      ]
+     ],
+     "width": 8,
+     "bank": 20,
+     "depth": 3.5
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       0,
+       258
+      ],
+      [
+       4,
+       205
+      ],
+      [
+       -14,
+       128
+      ],
+      [
+       2,
+       20
+      ],
+      [
+       -6,
+       -56
+      ],
+      [
+       14,
+       -110
+      ],
+      [
+       2,
+       -175
+      ],
+      [
+       -4,
+       -215
+      ]
+     ],
+     "width": 5,
+     "tint": "#8a6f4d"
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       -6,
+       -56
+      ],
+      [
+       -12,
+       -54
+      ],
+      [
+       -80,
+       -40
+      ],
+      [
+       -132,
+       -30
+      ],
+      [
+       -152,
+       -28
+      ]
+     ],
+     "width": 5
+    },
+    {
+     "type": "pad",
+     "centre": [
+      0,
+      262
+     ],
+     "radius": 12,
+     "height": -6.38
+    },
+    {
+     "type": "pad",
+     "centre": [
+      -152,
+      -28
+     ],
+     "radius": 10,
+     "height": 3.31
+    },
+    {
+     "type": "pad",
+     "centre": [
+      -4,
+      -228
+     ],
+     "radius": 19,
+     "height": 1.17
+    }
+   ],
+   "waters": []
+  }
+ ],
+ "buildings": [
+  {
+   "id": "canyon-transfer-gate",
+   "name": "轉移門",
+   "position": [
+    0,
+    262
+   ],
+   "rotation": 0,
+   "size": [
+    5.4,
+    2.6
+   ],
+   "height": 5.6,
+   "model": {
+    "src": "../models/transfer-gate.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "boxes": [
+     {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       5.4,
+       0.12,
+       2.6
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.12,
+       0
+      ],
+      "size": [
+       5,
+       0.12,
+       2.2
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.24,
+       0
+      ],
+      "size": [
+       4.6,
+       0.12,
+       1.8
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       0,
+       4.35,
+       0
+      ],
+      "size": [
+       5.4,
+       0.6,
+       1.1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "canyon-ruins",
+   "name": "古代遺跡",
+   "position": [
+    -4,
+    -230
+   ],
+   "rotation": 0,
+   "size": [
+    26,
+    18
+   ],
+   "height": 10.4,
+   "model": {
+    "src": "../models/canyon-ruins.glb",
+    "collision": "nodes",
+    "onPlaza": true
+   }
+  },
+  {
+   "id": "canyon-side-column-a",
+   "name": "斷柱",
+   "position": [
+    -155,
+    -30
+   ],
+   "rotation": 15,
+   "size": [
+    1.2,
+    1.2
+   ],
+   "height": 3.5,
+   "model": {
+    "src": "../models/broken-column.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "scale": 1.0,
+    "boxes": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "size": [
+       1.0,
+       0.22,
+       1.0
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.22,
+       0.0
+      ],
+      "size": [
+       0.88,
+       0.26,
+       0.867
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.48,
+       0.0
+      ],
+      "size": [
+       0.731,
+       1.94,
+       0.731
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       2.42,
+       0.0
+      ],
+      "size": [
+       1.05,
+       0.53,
+       0.926
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       2.953,
+       0.0
+      ],
+      "size": [
+       1.24,
+       0.517,
+       1.094
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "canyon-side-column-b",
+   "name": "斷柱",
+   "position": [
+    -149.5,
+    -25.5
+   ],
+   "rotation": 140,
+   "size": [
+    1.2,
+    1.2
+   ],
+   "height": 2.8,
+   "model": {
+    "src": "../models/broken-column.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "scale": 0.8,
+    "boxes": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "size": [
+       0.8,
+       0.176,
+       0.8
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.176,
+       0.0
+      ],
+      "size": [
+       0.704,
+       0.208,
+       0.694
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.384,
+       0.0
+      ],
+      "size": [
+       0.585,
+       1.552,
+       0.585
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       1.936,
+       0.0
+      ],
+      "size": [
+       0.84,
+       0.424,
+       0.741
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       2.362,
+       0.0
+      ],
+      "size": [
+       0.992,
+       0.414,
+       0.875
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "canyon-scatter-column-1",
+   "name": "斷柱",
+   "position": [
+    -14.5,
+    95.5
+   ],
+   "rotation": 171.6,
+   "size": [
+    1.2,
+    1.2
+   ],
+   "height": 3.15,
+   "model": {
+    "src": "../models/broken-column.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "scale": 0.9,
+    "boxes": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "size": [
+       0.9,
+       0.198,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.198,
+       0.0
+      ],
+      "size": [
+       0.792,
+       0.234,
+       0.78
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.432,
+       0.0
+      ],
+      "size": [
+       0.658,
+       1.746,
+       0.658
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       2.178,
+       0.0
+      ],
+      "size": [
+       0.945,
+       0.477,
+       0.833
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       2.658,
+       0.0
+      ],
+      "size": [
+       1.116,
+       0.465,
+       0.985
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "canyon-scatter-column-2",
+   "name": "斷柱",
+   "position": [
+    3.0,
+    -25.0
+   ],
+   "rotation": -174.0,
+   "size": [
+    1.2,
+    1.2
+   ],
+   "height": 3.68,
+   "model": {
+    "src": "../models/broken-column.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "scale": 1.05,
+    "boxes": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "size": [
+       1.05,
+       0.231,
+       1.05
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.231,
+       0.0
+      ],
+      "size": [
+       0.924,
+       0.273,
+       0.91
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.504,
+       0.0
+      ],
+      "size": [
+       0.768,
+       2.037,
+       0.768
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       2.541,
+       0.0
+      ],
+      "size": [
+       1.103,
+       0.557,
+       0.972
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       3.101,
+       0.0
+      ],
+      "size": [
+       1.302,
+       0.543,
+       1.149
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "canyon-scatter-column-3",
+   "name": "斷柱",
+   "position": [
+    1.0,
+    -150.5
+   ],
+   "rotation": -169.5,
+   "size": [
+    1.2,
+    1.2
+   ],
+   "height": 4.2,
+   "model": {
+    "src": "../models/broken-column.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "scale": 1.2,
+    "boxes": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "size": [
+       1.2,
+       0.264,
+       1.2
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.264,
+       0.0
+      ],
+      "size": [
+       1.056,
+       0.312,
+       1.04
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       0.576,
+       0.0
+      ],
+      "size": [
+       0.877,
+       2.328,
+       0.877
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       2.904,
+       0.0
+      ],
+      "size": [
+       1.26,
+       0.636,
+       1.111
+      ]
+     },
+     {
+      "at": [
+       0.0,
+       3.544,
+       0.0
+      ],
+      "size": [
+       1.488,
+       0.62,
+       1.313
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "platforms": [
+  {
+   "centre": [
+    -4,
+    -230
+   ],
+   "size": [
+    30,
+    22
+   ],
+   "height": 0.25,
+   "material": "ashlar",
+   "onTerrain": true
+  },
+  {
+   "centre": [
+    -152,
+    -28
+   ],
+   "size": [
+    11,
+    9
+   ],
+   "height": 0.25,
+   "material": "ashlar",
+   "onTerrain": true
+  },
+  {
+   "centre": [
+    -144.8,
+    -28
+   ],
+   "size": [
+    2.2,
+    1.6
+   ],
+   "height": 0.5,
+   "material": "rubble",
+   "onTerrain": true
+  },
+  {
+   "centre": [
+    -152,
+    -21.8
+   ],
+   "size": [
+    2.2,
+    1.6
+   ],
+   "height": 0.5,
+   "material": "rubble",
+   "onTerrain": true
+  },
+  {
+   "centre": [
+    -14.5,
+    95.5
+   ],
+   "size": [
+    2.2,
+    1.8
+   ],
+   "height": 0.5,
+   "material": "rubble",
+   "onTerrain": true,
+   "rotation": 171.6
+  },
+  {
+   "centre": [
+    3.0,
+    -25.0
+   ],
+   "size": [
+    2.2,
+    1.8
+   ],
+   "height": 0.5,
+   "material": "rubble",
+   "onTerrain": true,
+   "rotation": -174.0
+  },
+  {
+   "centre": [
+    1.0,
+    -150.5
+   ],
+   "size": [
+    2.2,
+    1.8
+   ],
+   "height": 0.5,
+   "material": "rubble",
+   "onTerrain": true,
+   "rotation": -169.5
+  }
+ ],
+ "props": [
+  {
+   "position": [
+    180.1,
+    -83.07
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    194.62,
+    -276.0
+   ],
+   "yaw": 251,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -137.8,
+    -262.35
+   ],
+   "yaw": 38,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    208.11,
+    -76.66
+   ],
+   "yaw": 236,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    192.44,
+    -265.32
+   ],
+   "yaw": 319,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    154.14,
+    -274.33
+   ],
+   "yaw": 81,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -203.42,
+    -35.65
+   ],
+   "yaw": 83,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -210.05,
+    173.49
+   ],
+   "yaw": 168,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    205.98,
+    -245.33
+   ],
+   "yaw": 329,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    175.99,
+    105.95
+   ],
+   "yaw": 22,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -200.95,
+    -242.17
+   ],
+   "yaw": 53,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -188.73,
+    -218.17
+   ],
+   "yaw": 93,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -207.72,
+    -284.46
+   ],
+   "yaw": 254,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -206.06,
+    -218.46
+   ],
+   "yaw": 9,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -181.71,
+    223.22
+   ],
+   "yaw": 354,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    145.59,
+    -279.9
+   ],
+   "yaw": 36,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -102.83,
+    -268.56
+   ],
+   "yaw": 186,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.5,
+    -258.63
+   ],
+   "yaw": 213,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -175.22,
+    -283.28
+   ],
+   "yaw": 217,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    207.41,
+    140.26
+   ],
+   "yaw": 139,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    8.35,
+    -278.58
+   ],
+   "yaw": 82,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    57.44,
+    -263.31
+   ],
+   "yaw": 4,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -186.24,
+    160.49
+   ],
+   "yaw": 108,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -184.53,
+    98.52
+   ],
+   "yaw": 56,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -105.5,
+    -289.13
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    205.32,
+    -192.52
+   ],
+   "yaw": 85,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -207.58,
+    128.83
+   ],
+   "yaw": 198,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    207.36,
+    -88.45
+   ],
+   "yaw": 253,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    196.97,
+    -283.73
+   ],
+   "yaw": 18,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -186.72,
+    -246.32
+   ],
+   "yaw": 24,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -194.57,
+    115.9
+   ],
+   "yaw": 288,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -131.69,
+    -264.17
+   ],
+   "yaw": 358,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -81.12,
+    -90.88
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -85.71,
+    93.37
+   ],
+   "yaw": 56,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    13.28,
+    122.53
+   ],
+   "yaw": 8,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -133.27,
+    -92.56
+   ],
+   "yaw": 207,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    85.04,
+    -87.77
+   ],
+   "yaw": 179,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -194.0,
+    -21.89
+   ],
+   "yaw": 344,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -171.15,
+    208.68
+   ],
+   "yaw": 349,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    40.45,
+    258.72
+   ],
+   "yaw": 224,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -118.63,
+    1.26
+   ],
+   "yaw": 58,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    47.62,
+    190.3
+   ],
+   "yaw": 351,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    79.38,
+    -210.8
+   ],
+   "yaw": 201,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -180.93,
+    -287.11
+   ],
+   "yaw": 312,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -104.57,
+    283.44
+   ],
+   "yaw": 205,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -63.6,
+    223.15
+   ],
+   "yaw": 160,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -83.33,
+    -58.0
+   ],
+   "yaw": 352,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    142.47,
+    -229.94
+   ],
+   "yaw": 273,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    130.1,
+    209.6
+   ],
+   "yaw": 208,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -115.78,
+    -74.23
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    68.9,
+    -11.57
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -135.1,
+    102.38
+   ],
+   "yaw": 286,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    47.18,
+    -66.48
+   ],
+   "yaw": 46,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    98.75,
+    234.85
+   ],
+   "yaw": 254,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    89.24,
+    74.08
+   ],
+   "yaw": 47,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -129.2,
+    -148.86
+   ],
+   "yaw": 311,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    57.88,
+    247.01
+   ],
+   "yaw": 135,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    110.84,
+    -212.78
+   ],
+   "yaw": 193,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    56.17,
+    -276.55
+   ],
+   "yaw": 257,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -100.71,
+    -153.44
+   ],
+   "yaw": 6,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -35.06,
+    184.25
+   ],
+   "yaw": 264,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    90.46,
+    -117.15
+   ],
+   "yaw": 341,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -63.17,
+    2.31
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -67.23,
+    66.5
+   ],
+   "yaw": 323,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -133.41,
+    -57.39
+   ],
+   "yaw": 195,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    156.98,
+    -43.81
+   ],
+   "yaw": 254,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -116.92,
+    105.34
+   ],
+   "yaw": 239,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -129.0,
+    -269.63
+   ],
+   "yaw": 21,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    149.6,
+    -47.51
+   ],
+   "yaw": 116,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    104.87,
+    -257.32
+   ],
+   "yaw": 190,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    46.12,
+    23.55
+   ],
+   "yaw": 178,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -62.13,
+    -15.59
+   ],
+   "yaw": 154,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -97.03,
+    -165.84
+   ],
+   "yaw": 199,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -95.57,
+    -287.12
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    129.82,
+    -244.56
+   ],
+   "yaw": 25,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    168.53,
+    -30.51
+   ],
+   "yaw": 120,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -199.63,
+    -52.46
+   ],
+   "yaw": 344,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    119.72,
+    255.79
+   ],
+   "yaw": 92,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -148.61,
+    71.42
+   ],
+   "yaw": 86,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    143.48,
+    38.23
+   ],
+   "yaw": 141,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -64.69,
+    -112.87
+   ],
+   "yaw": 331,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -152.54,
+    -124.9
+   ],
+   "yaw": 100,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    111.59,
+    74.94
+   ],
+   "yaw": 304,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -185.02,
+    -13.15
+   ],
+   "yaw": 184,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -82.71,
+    127.69
+   ],
+   "yaw": 323,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    56.76,
+    -125.57
+   ],
+   "yaw": 157,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    99.46,
+    94.03
+   ],
+   "yaw": 25,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    97.38,
+    63.25
+   ],
+   "yaw": 311,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -47.92,
+    93.39
+   ],
+   "yaw": 260,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -182.68,
+    -229.6
+   ],
+   "yaw": 236,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    131.24,
+    -160.81
+   ],
+   "yaw": 216,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -89.47,
+    150.16
+   ],
+   "yaw": 177,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -72.65,
+    -201.4
+   ],
+   "yaw": 120,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -101.11,
+    24.69
+   ],
+   "yaw": 137,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    151.38,
+    -124.15
+   ],
+   "yaw": 200,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -68.84,
+    -63.94
+   ],
+   "yaw": 48,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -70.37,
+    -53.79
+   ],
+   "yaw": 78,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -64.38,
+    -26.71
+   ],
+   "yaw": 305,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -35.27,
+    -68.65
+   ],
+   "yaw": 188,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -119.15,
+    -18.11
+   ],
+   "yaw": 16,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -52.46,
+    -56.05
+   ],
+   "yaw": 69,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -9.69,
+    -30.76
+   ],
+   "yaw": 34,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -27.41,
+    -35.87
+   ],
+   "yaw": 47,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -111.24,
+    -9.79
+   ],
+   "yaw": 193,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -84.13,
+    -20.53
+   ],
+   "yaw": 169,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -44.61,
+    -70.49
+   ],
+   "yaw": 24,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -97.54,
+    -47.91
+   ],
+   "yaw": 245,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -105.97,
+    -51.59
+   ],
+   "yaw": 328,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -130.16,
+    -51.33
+   ],
+   "yaw": 174,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -110.89,
+    -47.45
+   ],
+   "yaw": 122,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -92.02,
+    -14.82
+   ],
+   "yaw": 101,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -129.26,
+    -44.16
+   ],
+   "yaw": 187,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.49,
+    -25.83
+   ],
+   "yaw": 128,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -147.36,
+    -43.22
+   ],
+   "yaw": 300,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.06,
+    49.05
+   ],
+   "yaw": 323,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    148.62,
+    -206.56
+   ],
+   "yaw": 120,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -93.02,
+    -54.32
+   ],
+   "yaw": 181,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    126.73,
+    250.29
+   ],
+   "yaw": 105,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -128.25,
+    168.15
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -67.35,
+    140.57
+   ],
+   "yaw": 3,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -77.39,
+    -200.27
+   ],
+   "yaw": 105,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    115.55,
+    -25.71
+   ],
+   "yaw": 301,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    37.26,
+    -18.41
+   ],
+   "yaw": 272,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    30.87,
+    193.97
+   ],
+   "yaw": 177,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    59.1,
+    67.84
+   ],
+   "yaw": 285,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -122.61,
+    -151.65
+   ],
+   "yaw": 326,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -206.36,
+    56.75
+   ],
+   "yaw": 281,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -143.73,
+    -271.75
+   ],
+   "yaw": 142,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -18.71,
+    221.96
+   ],
+   "yaw": 242,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -155.27,
+    -212.09
+   ],
+   "yaw": 143,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -86.91,
+    62.2
+   ],
+   "yaw": 177,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    94.7,
+    -130.47
+   ],
+   "yaw": 325,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -204.91,
+    -280.59
+   ],
+   "yaw": 31,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -116.75,
+    283.47
+   ],
+   "yaw": 179,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    64.57,
+    68.19
+   ],
+   "yaw": 195,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    59.26,
+    77.96
+   ],
+   "yaw": 277,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    85.97,
+    -160.87
+   ],
+   "yaw": 113,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    116.83,
+    68.12
+   ],
+   "yaw": 146,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    201.61,
+    -50.91
+   ],
+   "yaw": 29,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -27.64,
+    -166.55
+   ],
+   "yaw": 170,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.78,
+    293.25
+   ],
+   "yaw": 96,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    105.85,
+    -68.23
+   ],
+   "yaw": 80,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    110.15,
+    215.36
+   ],
+   "yaw": 97,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -94.88,
+    -12.48
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    196.24,
+    284.6
+   ],
+   "yaw": 114,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -160.04,
+    71.39
+   ],
+   "yaw": 241,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    35.45,
+    -12.0
+   ],
+   "yaw": 293,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    101.67,
+    -153.25
+   ],
+   "yaw": 63,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    49.22,
+    -9.09
+   ],
+   "yaw": 266,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    8.05,
+    -190.54
+   ],
+   "yaw": 318,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.22
+   }
+  },
+  {
+   "position": [
+    18.91,
+    -130.02
+   ],
+   "yaw": 44,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.93
+   }
+  },
+  {
+   "position": [
+    11.26,
+    -168.47
+   ],
+   "yaw": 118,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.77
+   }
+  },
+  {
+   "position": [
+    4.67,
+    172.53
+   ],
+   "yaw": 27,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.36
+   }
+  },
+  {
+   "position": [
+    -10.17,
+    187.53
+   ],
+   "yaw": 64,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.78
+   }
+  },
+  {
+   "position": [
+    -15.5,
+    83.75
+   ],
+   "yaw": 222,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.44
+   }
+  },
+  {
+   "position": [
+    -3.66,
+    128.87
+   ],
+   "yaw": 333,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.92
+   }
+  },
+  {
+   "position": [
+    -9.52,
+    -188.42
+   ],
+   "yaw": 80,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.14
+   }
+  },
+  {
+   "position": [
+    11.06,
+    -77.81
+   ],
+   "yaw": 11,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.03
+   }
+  },
+  {
+   "position": [
+    21.04,
+    -123.05
+   ],
+   "yaw": 263,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.01
+   }
+  },
+  {
+   "position": [
+    -5.24,
+    224.9
+   ],
+   "yaw": 93,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.75
+   }
+  },
+  {
+   "position": [
+    15.18,
+    -92.6
+   ],
+   "yaw": 59,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.54
+   }
+  },
+  {
+   "position": [
+    8.99,
+    191.48
+   ],
+   "yaw": 188,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.72
+   }
+  },
+  {
+   "position": [
+    -6.88,
+    222.7
+   ],
+   "yaw": 70,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.81
+   }
+  },
+  {
+   "position": [
+    17.84,
+    -142.5
+   ],
+   "yaw": 83,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.91
+   }
+  },
+  {
+   "position": [
+    -16.77,
+    151.81
+   ],
+   "yaw": 15,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.0
+   }
+  },
+  {
+   "position": [
+    8.43,
+    36.96
+   ],
+   "yaw": 202,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.83
+   }
+  },
+  {
+   "position": [
+    -12.73,
+    -200.33
+   ],
+   "yaw": 123,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.09
+   }
+  },
+  {
+   "position": [
+    -11.72,
+    176.51
+   ],
+   "yaw": 246,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.0
+   }
+  },
+  {
+   "position": [
+    -13.63,
+    -48.31
+   ],
+   "yaw": 122,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.42
+   }
+  },
+  {
+   "position": [
+    -9.14,
+    3.58
+   ],
+   "yaw": 334,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.07
+   }
+  },
+  {
+   "position": [
+    -14.96,
+    165.92
+   ],
+   "yaw": 149,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.15
+   }
+  },
+  {
+   "position": [
+    11.09,
+    197.12
+   ],
+   "yaw": 22,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.81
+   }
+  },
+  {
+   "position": [
+    7.89,
+    185.25
+   ],
+   "yaw": 128,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.67
+   }
+  },
+  {
+   "position": [
+    -5.28,
+    -78.63
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.97
+   }
+  },
+  {
+   "position": [
+    2.0,
+    -136.25
+   ],
+   "yaw": 128,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.92
+   }
+  },
+  {
+   "position": [
+    16.29,
+    -94.08
+   ],
+   "yaw": 330,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.11
+   }
+  },
+  {
+   "position": [
+    9.33,
+    -179.25
+   ],
+   "yaw": 354,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.49
+   }
+  },
+  {
+   "position": [
+    5.56,
+    -111.72
+   ],
+   "yaw": 244,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.06,
+    "offset": [
+     0,
+     -0.15,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    6.44,
+    40.52
+   ],
+   "yaw": 135,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.91
+   }
+  },
+  {
+   "position": [
+    5.64,
+    174.95
+   ],
+   "yaw": 343,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.15
+   }
+  },
+  {
+   "position": [
+    11.64,
+    -171.66
+   ],
+   "yaw": 131,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.77
+   }
+  },
+  {
+   "position": [
+    2.77,
+    -121.54
+   ],
+   "yaw": 39,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.83
+   }
+  },
+  {
+   "position": [
+    4.14,
+    64.74
+   ],
+   "yaw": 105,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.42
+   }
+  },
+  {
+   "position": [
+    -19.13,
+    139.6
+   ],
+   "yaw": 31,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.59
+   }
+  },
+  {
+   "position": [
+    -2.81,
+    -91.62
+   ],
+   "yaw": 248,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.05
+   }
+  },
+  {
+   "position": [
+    -9.88,
+    -10.18
+   ],
+   "yaw": 31,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.33
+   }
+  },
+  {
+   "position": [
+    10.52,
+    231.85
+   ],
+   "yaw": 87,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.88
+   }
+  },
+  {
+   "position": [
+    -6.19,
+    243.17
+   ],
+   "yaw": 310,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.08
+   }
+  },
+  {
+   "position": [
+    17.13,
+    -145.73
+   ],
+   "yaw": 245,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.22
+   }
+  },
+  {
+   "position": [
+    8.37,
+    -69.04
+   ],
+   "yaw": 140,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.21
+   }
+  },
+  {
+   "position": [
+    -15.91,
+    80.49
+   ],
+   "yaw": 295,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.02
+   }
+  },
+  {
+   "position": [
+    -10.71,
+    -31.08
+   ],
+   "yaw": 5,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.09
+   }
+  },
+  {
+   "position": [
+    5.24,
+    170.17
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.88
+   }
+  },
+  {
+   "position": [
+    8.84,
+    6.74
+   ],
+   "yaw": 274,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.09
+   }
+  },
+  {
+   "position": [
+    8.57,
+    250.96
+   ],
+   "yaw": 90,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.71
+   }
+  },
+  {
+   "position": [
+    -8.43,
+    188.59
+   ],
+   "yaw": 23,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.77
+   }
+  },
+  {
+   "position": [
+    8.35,
+    -182.9
+   ],
+   "yaw": 73,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.08
+   }
+  },
+  {
+   "position": [
+    -6.58,
+    -179.38
+   ],
+   "yaw": 261,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.04
+   }
+  },
+  {
+   "position": [
+    9.31,
+    245.27
+   ],
+   "yaw": 214,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.89
+   }
+  },
+  {
+   "position": [
+    2.97,
+    -56.48
+   ],
+   "yaw": 185,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.7
+   }
+  },
+  {
+   "position": [
+    3.31,
+    -37.0
+   ],
+   "yaw": 116,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.08
+   }
+  },
+  {
+   "position": [
+    -20.31,
+    103.42
+   ],
+   "yaw": 9,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.13
+   }
+  },
+  {
+   "position": [
+    -21.43,
+    134.81
+   ],
+   "yaw": 132,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.31
+   }
+  },
+  {
+   "position": [
+    -10.7,
+    -203.49
+   ],
+   "yaw": 95,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.27
+   }
+  },
+  {
+   "position": [
+    12.4,
+    -173.43
+   ],
+   "yaw": 292,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.57
+   }
+  },
+  {
+   "position": [
+    5.04,
+    -60.11
+   ],
+   "yaw": 67,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.28
+   }
+  },
+  {
+   "position": [
+    -8.16,
+    6.97
+   ],
+   "yaw": 268,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.71
+   }
+  },
+  {
+   "position": [
+    1.43,
+    79.07
+   ],
+   "yaw": 185,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.2
+   }
+  },
+  {
+   "position": [
+    -7.15,
+    23.68
+   ],
+   "yaw": 256,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.11
+   }
+  },
+  {
+   "position": [
+    9.07,
+    238.15
+   ],
+   "yaw": 297,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.69
+   }
+  },
+  {
+   "position": [
+    0.35,
+    158.53
+   ],
+   "yaw": 163,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.1
+   }
+  },
+  {
+   "position": [
+    -19.5,
+    114.53
+   ],
+   "yaw": 144,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.53
+   }
+  },
+  {
+   "position": [
+    -16.91,
+    97.85
+   ],
+   "yaw": 145,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.27
+   }
+  },
+  {
+   "position": [
+    -1.17,
+    146.55
+   ],
+   "yaw": 68,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.76
+   }
+  },
+  {
+   "position": [
+    10.85,
+    26.99
+   ],
+   "yaw": 235,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.72
+   }
+  },
+  {
+   "position": [
+    -21.43,
+    137.68
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.87
+   }
+  },
+  {
+   "position": [
+    -18.83,
+    100.46
+   ],
+   "yaw": 69,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.89
+   }
+  },
+  {
+   "position": [
+    -5.29,
+    127.96
+   ],
+   "yaw": 296,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.98
+   }
+  },
+  {
+   "position": [
+    -16.23,
+    155.21
+   ],
+   "yaw": 11,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.78
+   }
+  },
+  {
+   "position": [
+    -112.62,
+    76.96
+   ],
+   "yaw": 199,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.3
+   }
+  },
+  {
+   "position": [
+    130.43,
+    247.45
+   ],
+   "yaw": 113,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.92
+   }
+  },
+  {
+   "position": [
+    91.08,
+    126.43
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.01
+   }
+  },
+  {
+   "position": [
+    113.18,
+    -113.83
+   ],
+   "yaw": 214,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.95
+   }
+  },
+  {
+   "position": [
+    -46.82,
+    -12.77
+   ],
+   "yaw": 226,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.51
+   }
+  },
+  {
+   "position": [
+    -114.45,
+    10.48
+   ],
+   "yaw": 87,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.59
+   }
+  },
+  {
+   "position": [
+    -86.07,
+    60.31
+   ],
+   "yaw": 121,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.04
+   }
+  },
+  {
+   "position": [
+    181.73,
+    12.17
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.07
+   }
+  },
+  {
+   "position": [
+    204.79,
+    73.5
+   ],
+   "yaw": 124,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.84
+   }
+  },
+  {
+   "position": [
+    75.96,
+    -114.04
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.61
+   }
+  },
+  {
+   "position": [
+    133.95,
+    -57.91
+   ],
+   "yaw": 300,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.87
+   }
+  },
+  {
+   "position": [
+    58.25,
+    -139.13
+   ],
+   "yaw": 104,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.35
+   }
+  },
+  {
+   "position": [
+    -193.86,
+    -278.33
+   ],
+   "yaw": 203,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.62
+   }
+  },
+  {
+   "position": [
+    210.57,
+    217.31
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.38
+   }
+  },
+  {
+   "position": [
+    -188.89,
+    190.39
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.55
+   }
+  },
+  {
+   "position": [
+    -173.73,
+    -105.07
+   ],
+   "yaw": 247,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.25
+   }
+  },
+  {
+   "position": [
+    -195.83,
+    240.08
+   ],
+   "yaw": 150,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.92
+   }
+  },
+  {
+   "position": [
+    129.42,
+    -104.97
+   ],
+   "yaw": 201,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.79
+   }
+  },
+  {
+   "position": [
+    136.31,
+    81.9
+   ],
+   "yaw": 163,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.29
+   }
+  },
+  {
+   "position": [
+    -100.33,
+    222.18
+   ],
+   "yaw": 307,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 2.11
+   }
+  },
+  {
+   "position": [
+    -101.51,
+    -90.2
+   ],
+   "yaw": 52,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.16
+   }
+  },
+  {
+   "position": [
+    -103.11,
+    270.55
+   ],
+   "yaw": 181,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.08
+   }
+  },
+  {
+   "position": [
+    -172.86,
+    266.14
+   ],
+   "yaw": 335,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.06
+   }
+  },
+  {
+   "position": [
+    -146.05,
+    78.1
+   ],
+   "yaw": 60,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.78
+   }
+  },
+  {
+   "position": [
+    -44.07,
+    7.32
+   ],
+   "yaw": 327,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.87
+   }
+  },
+  {
+   "position": [
+    143.05,
+    -246.36
+   ],
+   "yaw": 111,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.28
+   }
+  },
+  {
+   "position": [
+    -26.26,
+    -232.94
+   ],
+   "yaw": 205,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.7
+   }
+  },
+  {
+   "position": [
+    11.56,
+    -210.8
+   ],
+   "yaw": 86,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.62
+   }
+  },
+  {
+   "position": [
+    4.9,
+    -247.85
+   ],
+   "yaw": 289,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.98
+   }
+  },
+  {
+   "position": [
+    15.75,
+    -235.25
+   ],
+   "yaw": 307,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.51
+   }
+  },
+  {
+   "position": [
+    -5.0,
+    -250.0
+   ],
+   "yaw": 84,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.23
+   }
+  },
+  {
+   "position": [
+    7.79,
+    -248.02
+   ],
+   "yaw": 55,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.8
+   }
+  },
+  {
+   "position": [
+    -25.55,
+    -239.0
+   ],
+   "yaw": 272,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.74
+   }
+  },
+  {
+   "position": [
+    -20.13,
+    -242.49
+   ],
+   "yaw": 39,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.79
+   }
+  },
+  {
+   "position": [
+    12.56,
+    -214.84
+   ],
+   "yaw": 216,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.92
+   }
+  },
+  {
+   "position": [
+    9.75,
+    -244.0
+   ],
+   "yaw": 176,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.28
+   }
+  },
+  {
+   "position": [
+    -26.97,
+    -220.93
+   ],
+   "yaw": 234,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.77
+   }
+  },
+  {
+   "position": [
+    16.77,
+    -216.19
+   ],
+   "yaw": 292,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.13
+   }
+  },
+  {
+   "position": [
+    15.72,
+    -241.7
+   ],
+   "yaw": 58,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.67
+   }
+  },
+  {
+   "position": [
+    -14.11,
+    -247.76
+   ],
+   "yaw": 316,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.69
+   }
+  },
+  {
+   "position": [
+    -9,
+    -216.5
+   ],
+   "yaw": 165,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    2,
+    -216
+   ],
+   "yaw": 235,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "type": "noticeboard",
+   "position": [
+    6.5,
+    256
+   ],
+   "yaw": 135
+  },
+  {
+   "type": "noticeboard",
+   "position": [
+    -13,
+    -44
+   ],
+   "yaw": -40
+  }
+ ],
+ "portals": [
+  {
+   "id": "canyon-gate-marsh",
+   "name": "轉移門（往東北沼澤）",
+   "position": [
+    0,
+    262
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "activate": "use",
+   "target": {
+    "layout": "ne-marsh",
+    "position": [
+     100,
+     -178
+    ],
+    "yaw": 180
+   }
+  }
+ ]
+}
