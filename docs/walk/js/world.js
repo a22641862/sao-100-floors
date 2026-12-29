@@ -149,9 +149,10 @@ export function buildWorld(L, { mobile, base }) {
     } else for (const r of minus(p, before.filter(q => !q.circle).map(q => q.box))) box(d.material, r, -.1, .2, undefined, 1, discs.filter(q => q.bowl || before.includes(q)));
     if (!s.circle) for (const c of [{ x0: p.x0 - k, x1: p.x1 + k, z0: p.z0 - k, z1: p.z0 }, { x0: p.x0 - k, x1: p.x1 + k, z0: p.z1, z1: p.z1 + k }, { x0: p.x0 - k, x1: p.x0, z0: p.z0, z1: p.z1 }, { x0: p.x1, x1: p.x1 + k, z0: p.z0, z1: p.z1 }]) for (const r of minus(c, [G0.strip, ...P, ...(G0.terrace ? [G0.terrace] : [])])) box('ashlar', r, .02, .26, 0xd8cec8);
     if (d.water) { // 水池：size 是含石框的外緣；水面比框頂低 0.18 m
-      const o = rect(d.water.centre, d.water.size), t = .5, n = { x0: o.x0 + t, x1: o.x1 - t, z0: o.z0 + t, z1: o.z1 - t }; box('ashlar', n, .03, .06, 0x6f8f98);
-      for (const r of minus(o, [n])) { box('ashlar', r, .23, .46, 0xe6dad4, .7); }
-      const c = { x0: o.x0 - .06, x1: o.x1 + .06, z0: o.z0 - .06, z1: o.z1 + .06 }; for (const r of minus(c, [{ x0: n.x0 + .04, x1: n.x1 - .04, z0: n.z0 + .04, z1: n.z1 - .04 }])) box('ashlar', r, .52, .12, 0xfff4ea);
+      // 最後的 []：石框不避開圓形廣場，否則放在圓形廣場裡的水池會整圈被切掉
+      const o = rect(d.water.centre, d.water.size), t = .5, n = { x0: o.x0 + t, x1: o.x1 - t, z0: o.z0 + t, z1: o.z1 - t }; box('ashlar', n, .03, .06, 0x6f8f98, undefined, []);
+      for (const r of minus(o, [n])) { box('ashlar', r, .23, .46, 0xe6dad4, .7, []); }
+      const c = { x0: o.x0 - .06, x1: o.x1 + .06, z0: o.z0 - .06, z1: o.z1 + .06 }; for (const r of minus(c, [{ x0: n.x0 + .04, x1: n.x1 - .04, z0: n.z0 + .04, z1: n.z1 - .04 }])) box('ashlar', r, .52, .12, 0xfff4ea, undefined, []);
       b.poly('water', [[n.x0, .4, n.z1], [n.x1, .4, n.z1], [n.x1, .4, n.z0], [n.x0, .4, n.z0]], 0xffffff, [[n.x0 / 3, n.z1 / 3], [n.x1 / 3, n.z1 / 3], [n.x1 / 3, n.z0 / 3], [n.x0 / 3, n.z0 / 3]]);
       for (const r of minus(o, [n])) colliders.add({ x: (r.x0 + r.x1) / 2, z: (r.z0 + r.z1) / 2, hx: (r.x1 - r.x0) / 2, hz: (r.z1 - r.z0) / 2, yaw: 0, y0: 0, y1: .58 }).noCam = true;
       basins.push({ has: (x, z) => inRect(n, x, z), y: .06 });
@@ -211,7 +212,7 @@ export function buildWorld(L, { mobile, base }) {
     for (const r of minus({ x0: A, x1: B, z0: 0, z1: 1 }, cut)) { const len = r.x1 - r.x0, mid = (r.x0 + r.x1) / 2; if (WOOD) paling(r.x0 === A ? A + trim(g.xa) : r.x0, r.x1 !== B ? r.x1 : toGate ? z1 + .7 : B - trim(g.xb), c, along, g.side, h); else { at(mid, (h - .18) / 2, .9, h - .18, len, 'rubble', 0xe6dcd6, .6); at(mid, h - .09, 1.15, .18, len, 'ashlar'); } along ? block(c, mid, .9, h, len) : block(mid, c, len, h, .9); }
     if (!WOOD) for (let t = g.a + 1; t < g.b; t += 2.2) if (!holes.some(o => t > o.lo - (o.ends === 'pier' ? 1.8 : .6) && t < o.hi + (o.ends === 'pier' ? 1.8 : .6))) at(t, h + .4, .8, .8, 1.2, 'ashlar', 0xeee2dc);
     for (const o of holes) { // 收邊：plain 切齊；pier 加方柱。外面沒有地面的部分用看不見的邊界擋住
-      if (o.ends === 'pier') for (const t of [o.lo - .6, o.hi + .6]) { if (WOOD) { at(t, (h + .5) / 2, 1.2, h + .5, 1, 'planks', 0xc8b49c, .7); for (const p of [-.47, .47]) for (const q of [-.57, .57]) along ? b.box('timber', c + q, (h + .7) / 2, t + p, .26, h + .7, .26, DK, .7) : b.box('timber', t + p, (h + .7) / 2, c + q, .26, h + .7, .26, DK, .7); at(t, h + .8, 1.6, .2, 1.2, 'timber', DK); } else { at(t, (h + .7) / 2, 1.4, h + .7, 1.2, 'ashlar', 0xf4ebe6, .65); at(t, h + .8, 1.6, .2, 1.2, 'ashlar'); } along ? block(c, t, 1.4, h + .9, 1.2) : block(t, c, 1.2, h + .9, 1.4); }
+      if (o.ends === 'pier') for (const t of [o.lo - .6, o.hi + .6]) { if (WOOD) { at(t, (h + .7) / 2, 1.2, h + .7, 1, 'planks', 0xc8b49c, .7); for (const p of [-.47, .47]) for (const q of [-.57, .57]) along ? b.box('timber', c + q, (h + .7) / 2, t + p, .26, h + .7, .26, DK, .7) : b.box('timber', t + p, (h + .7) / 2, c + q, .26, h + .7, .26, DK, .7); at(t, h + .8, 1.6, .2, 1.2, 'timber', DK); } else { at(t, (h + .7) / 2, 1.4, h + .7, 1.2, 'ashlar', 0xf4ebe6, .65); at(t, h + .8, 1.6, .2, 1.2, 'ashlar'); } along ? block(c, t, 1.4, h + .9, 1.2) : block(t, c, 1.2, h + .9, 1.4); }
       for (const [u, v] of o.open) { const m = (u + v) / 2, q = g.at - g.side * .1; along ? block(q, m, .2, FENCE, v - u) : block(m, q, v - u, FENCE, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); }
     }
   }

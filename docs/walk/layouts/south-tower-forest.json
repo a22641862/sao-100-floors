@@ -366,89 +366,533 @@
   {
    "centre": [
     0,
-    190
+    196.0
    ],
    "size": [
     6,
-    130
-   ],
-   "material": "soda-dirt"
-  },
-  {
-   "centre": [
-    -5,
-    128
-   ],
-   "size": [
-    20,
-    16
+    118
    ],
    "material": "soda-dirt"
   },
   {
    "centre": [
     -10,
-    70
+    71.5
    ],
    "size": [
     6,
-    120
-   ],
-   "material": "soda-dirt"
-  },
-  {
-   "centre": [
-    -3,
-    12
-   ],
-   "size": [
-    20,
-    16
+    95
    ],
    "material": "soda-dirt"
   },
   {
    "centre": [
     4,
-    -50
+    -52.5
    ],
    "size": [
     6,
-    130
-   ],
-   "material": "soda-dirt"
-  },
-  {
-   "centre": [
-    0,
-    -113
-   ],
-   "size": [
-    18,
-    16
+    105
    ],
    "material": "soda-dirt"
   },
   {
    "centre": [
     -4,
-    -175
+    -175.0
    ],
    "size": [
     6,
-    125
+    108
    ],
    "material": "soda-dirt"
   },
   {
    "centre": [
     0,
-    -245
+    -249.5
    ],
    "size": [
     6,
-    30
+    21
    ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    0.0,
+    137.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -0.22,
+    135.43
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -0.79,
+    133.9
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -1.56,
+    132.5
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -2.48,
+    131.15
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -3.45,
+    129.89
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -4.48,
+    128.63
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -5.52,
+    127.37
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -6.55,
+    126.11
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -7.52,
+    124.85
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -8.44,
+    123.5
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -9.21,
+    122.11
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -9.78,
+    120.58
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -10.0,
+    119.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -10.0,
+    24.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -9.83,
+    22.44
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -9.38,
+    20.94
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -8.71,
+    19.5
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -7.89,
+    18.12
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -7.02,
+    16.86
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -6.06,
+    15.6
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -5.07,
+    14.4
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -4.05,
+    13.2
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -3.0,
+    12.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -1.95,
+    10.8
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -0.93,
+    9.6
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    0.06,
+    8.4
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    1.02,
+    7.14
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    1.89,
+    5.88
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    2.71,
+    4.5
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    3.38,
+    3.06
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    3.83,
+    1.56
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    4.0,
+    0.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    4.0,
+    -105.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    3.77,
+    -106.64
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    3.19,
+    -108.16
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    2.37,
+    -109.64
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    1.47,
+    -111.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    0.51,
+    -112.32
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -0.51,
+    -113.68
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -1.47,
+    -115.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -2.37,
+    -116.36
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -3.19,
+    -117.84
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -3.77,
+    -119.36
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -4.0,
+    -121.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -4.0,
+    -229.0
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -3.75,
+    -230.53
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -3.15,
+    -231.97
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -2.4,
+    -233.32
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -1.6,
+    -234.68
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -0.85,
+    -236.03
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -0.25,
+    -237.47
+   ],
+   "radius": 3,
+   "shape": "circle",
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    0.0,
+    -239.0
+   ],
+   "radius": 3,
+   "shape": "circle",
    "material": "soda-dirt"
   },
   {

@@ -1,5 +1,5 @@
 {
- "$comment": "街區：第 1 層西草原（野外第一單元，2026-12-28 Soda 定稿）。正典骨架：起始之鎮西方平原獵場（本篇 Vol.1 第 2 章）、波狀丘陵（Floor Data “rippling plains”）、四方定位北森林／南湖／東城牆／西空（Vol.1 第 2 章）、素土路與散生針葉樹（動畫 E1 幀）、Frenzy Boar 棲地（Vol.1 第 2 章＋Floor Data）。代表性編排（非正典）：區尺度 520×480 m 切片、丘陵位置與薄層緩坡作法（每層 ≤0.25 m、grass 同色，待高度場引擎重做）、南側湖位置與 60×40 m 尺度（原文指南湖、Floor Data 作東北，從原文並明標）、土路路線、樹木擺位（腳本種子 20261228 生成，擺位表另存）、岩石簇（rubble 平台權充）、告示牌文字。故 canon 標 false。無 perimeter（開放區、隱形邊界，迷宮塔區先例）；草地基底廣場排 plazas 最後且不加 wall:false（引擎定版）；street 為必填的小塊藏於基底下。樹為 Soda 製 glTF 針葉樹（pine-tree-a/b/c，COL_trunk 碰撞、collision nodes），不用引擎內建 planter 樹（引擎定版）。告示牌文字（已填入 props note，原文留存於此）：林前空地牌「北邊是森林地帶，林深處為未探索區。」；主線旁牌「此地為 Frenzy Boar 棲息平原，新手狩獵區——注意落單的野豬。」（皆編排、中性措辭）。連結：東緣轉移門 [232,0] 往起始之鎮西側街尾圓廣場，落點 [-78,-211.75] 距鎮側門 8 m（定版落點規則）；鎮側 portal 落點 [224,0] 距本門 8 m。單位公尺；x 向東、z 向南。",
+ "$comment": "街區：第 1 層西草原（野外第一單元，2026-12-28 Soda 定稿）。正典骨架：起始之鎮西方平原獵場（本篇 Vol.1 第 2 章）、波狀丘陵（Floor Data “rippling plains”）、四方定位北森林／南湖／東城牆／西空（Vol.1 第 2 章）、素土路與散生針葉樹（動畫 E1 幀）、Frenzy Boar 棲地（Vol.1 第 2 章＋Floor Data）。代表性編排（非正典）：區尺度 520×480 m 切片、丘陵位置與薄層緩坡作法（每層 ≤0.25 m、grass 同色，待高度場引擎重做）、南側湖位置與 60×40 m 尺度（原文指南湖、Floor Data 作東北，從原文並明標）、土路路線、樹木擺位（腳本種子 20261228 生成，擺位表另存）、岩石簇（canyon-rock 模型，collision nodes，頂高同原 rubble 平台）、告示牌文字。故 canon 標 false。無 perimeter（開放區、隱形邊界，迷宮塔區先例）；草地基底廣場排 plazas 最後且不加 wall:false（引擎定版）；street 為必填的小塊藏於基底下。樹為 Soda 製 glTF 針葉樹（pine-tree-a/b/c，COL_trunk 碰撞、collision nodes），不用引擎內建 planter 樹（引擎定版）。告示牌文字（已填入 props note，原文留存於此）：林前空地牌「北邊是森林地帶，林深處為未探索區。」；主線旁牌「此地為 Frenzy Boar 棲息平原，新手狩獵區——注意落單的野豬。」（皆編排、中性措辭）。連結：東緣轉移門 [232,0] 往起始之鎮西側街尾圓廣場，落點 [-78,-211.75] 距鎮側門 8 m（定版落點規則）；鎮側 portal 落點 [224,0] 距本門 8 m。單位公尺；x 向東、z 向南。",
  "$schema": "../layout.schema.json",
  "schema": 1,
  "unit": "metre",
@@ -581,227 +581,6 @@
    "height": 1.98,
    "material": "grass",
    "trim": "grass"
-  },
-  {
-   "centre": [
-    -160,
-    -50
-   ],
-   "size": [
-    2.2,
-    1.8
-   ],
-   "height": 1.0,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -157,
-    -46.5
-   ],
-   "size": [
-    1.4,
-    1.2
-   ],
-   "height": 0.7,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -162.5,
-    -46
-   ],
-   "size": [
-    1.1,
-    0.9
-   ],
-   "height": 0.55,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -105,
-    -28
-   ],
-   "size": [
-    1.8,
-    1.5
-   ],
-   "height": 0.9,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -101.5,
-    -26
-   ],
-   "size": [
-    1.2,
-    1.0
-   ],
-   "height": 0.6,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -108,
-    -25.5
-   ],
-   "size": [
-    1.0,
-    0.8
-   ],
-   "height": 0.5,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -98,
-    214
-   ],
-   "size": [
-    1.6,
-    1.3
-   ],
-   "height": 0.9,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -95,
-    212.5
-   ],
-   "size": [
-    1.1,
-    0.9
-   ],
-   "height": 0.6,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -30,
-    -12
-   ],
-   "size": [
-    1.7,
-    1.4
-   ],
-   "height": 0.8,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -27,
-    -10.5
-   ],
-   "size": [
-    1.1,
-    0.9
-   ],
-   "height": 0.55,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    120,
-    12
-   ],
-   "size": [
-    1.9,
-    1.5
-   ],
-   "height": 1.0,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    123,
-    10.5
-   ],
-   "size": [
-    1.2,
-    1.0
-   ],
-   "height": 0.65,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    117,
-    13.5
-   ],
-   "size": [
-    1.0,
-    0.8
-   ],
-   "height": 0.5,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -238,
-    60
-   ],
-   "size": [
-    2.0,
-    1.6
-   ],
-   "height": 1.1,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -235,
-    57
-   ],
-   "size": [
-    1.3,
-    1.1
-   ],
-   "height": 0.7,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -240,
-    64
-   ],
-   "size": [
-    1.1,
-    0.9
-   ],
-   "height": 0.55,
-   "material": "rubble",
-   "trim": "rubble"
-  },
-  {
-   "centre": [
-    -236,
-    63.5
-   ],
-   "size": [
-    0.9,
-    0.8
-   ],
-   "height": 0.5,
-   "material": "rubble",
-   "trim": "rubble"
   }
  ],
  "props": [
@@ -2974,8 +2753,8 @@
   },
   {
    "position": [
-    -58,
-    161
+    -50,
+    158
    ],
    "yaw": 174,
    "model": {
@@ -3069,6 +2848,295 @@
    "model": {
     "src": "../models/pine-tree-c.glb",
     "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -160,
+    -50
+   ],
+   "yaw": 23,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.43,
+    "offset": [
+     0,
+     -0.57,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -157,
+    -46.5
+   ],
+   "yaw": 140,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.91,
+    "offset": [
+     0,
+     -0.3,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -162.5,
+    -46
+   ],
+   "yaw": 301,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.71,
+    "offset": [
+     0,
+     -0.23,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -105,
+    -28
+   ],
+   "yaw": 77,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.17,
+    "offset": [
+     0,
+     -0.39,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -101.5,
+    -26
+   ],
+   "yaw": 205,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.78,
+    "offset": [
+     0,
+     -0.26,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -108,
+    -25.5
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.65,
+    "offset": [
+     0,
+     -0.22,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -98,
+    214
+   ],
+   "yaw": 112,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.04,
+    "offset": [
+     0,
+     -0.24,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -95,
+    212.5
+   ],
+   "yaw": 249,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.71,
+    "offset": [
+     0,
+     -0.18,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -30,
+    -12
+   ],
+   "yaw": 16,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.1,
+    "offset": [
+     0,
+     -0.41,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -27,
+    -10.5
+   ],
+   "yaw": 163,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.71,
+    "offset": [
+     0,
+     -0.23,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    120,
+    12
+   ],
+   "yaw": 284,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.23,
+    "offset": [
+     0,
+     -0.35,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    123,
+    10.5
+   ],
+   "yaw": 58,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.78,
+    "offset": [
+     0,
+     -0.21,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    117,
+    13.5
+   ],
+   "yaw": 191,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.65,
+    "offset": [
+     0,
+     -0.22,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -238,
+    60
+   ],
+   "yaw": 325,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 1.3,
+    "offset": [
+     0,
+     -0.33,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -235,
+    57
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.84,
+    "offset": [
+     0,
+     -0.22,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -240,
+    64
+   ],
+   "yaw": 222,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.71,
+    "offset": [
+     0,
+     -0.23,
+     0
+    ]
+   }
+  },
+  {
+   "position": [
+    -236,
+    63.5
+   ],
+   "yaw": 349,
+   "model": {
+    "src": "../models/canyon-rock.glb",
+    "collision": "nodes",
+    "scale": 0.58,
+    "offset": [
+     0,
+     -0.14,
+     0
+    ]
    }
   },
   {
