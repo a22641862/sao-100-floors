@@ -1,3 +1,4 @@
+import { spread, FLAT, REST } from './terrain.js';
 // 傳送門的純資料判定：格式檢查、人在哪座門裡、落點能不能站。外觀不歸這裡管。
 const num = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
 export function portalErrors(L) {
@@ -24,6 +25,7 @@ export function portalAt(L, W, P) {
 export function landingError(L, W, t, cfg) {
   const [x, z] = t.position, at = `${L.id} 的落點 [${x}, ${z}]`, y = W.heightAt(x, z), p = { x, z }, c = cfg.player;
   if (y < -10) return `${at} 不在地面上`;
+  if (W.field && W.field.height(x, z) !== null) { const gap = spread((a, b) => W.heightAt(a, b, y + c.step), x, z, REST); if (gap > FLAT) return `${at} 周圍 ${REST} m 內高差 ${gap.toFixed(2)} m，不是平地，請在 ${L.id} 加 pad 整平`; }
   W.colliders.resolve(p, c.radius, y + c.step, y + c.clearance, y + c.step); if (Math.hypot(p.x - x, p.z - z) > .01) return `${at} 被建築或物件擋住`;
   const g = (L.portals || []).find(d => inside(d, x, z) >= 0 && Math.abs(W.heightAt(...d.position) - y) < 1.5); return g ? `${at} 在傳送門 ${g.id} 的觸發範圍內` : '';
 }

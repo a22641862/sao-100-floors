@@ -1,0 +1,760 @@
+{
+  "$schema": "../layout.schema.json",
+  "$comment": "高度場測試：原創場地。北側五座 20／30／38／45／60° 圓台、中央溪谷與橋、東側高丘與西側低地都貼著邊緣、南側 0.9／1.2／1.5／2 m 陡坎溝、淺沼、只有南北兩端能走出來的深坑、斜坡上的物件與平台。非正典。",
+  "schema": 1,
+  "id": "_terrain-test",
+  "name": "高度場測試",
+  "canon": false,
+  "unit": "metre",
+  "spawn": {
+    "position": [
+      0,
+      0
+    ],
+    "yaw": 0
+  },
+  "street": {
+    "centre": [
+      0,
+      0
+    ],
+    "length": 20,
+    "road": 4,
+    "sidewalk": 0,
+    "zone": 20
+  },
+  "plazas": [
+    {
+      "centre": [
+        0,
+        0
+      ],
+      "size": [
+        164,
+        164
+      ],
+      "material": "grass"
+    }
+  ],
+  "heightfields": [
+    {
+      "id": "terrain-test",
+      "centre": [
+        0,
+        0
+      ],
+      "size": [
+        160,
+        160
+      ],
+      "cell": 1,
+      "material": "grass",
+      "base": 0.3,
+      "edge": {
+        "blend": 4
+      },
+      "noise": {
+        "seed": 20261229,
+        "amplitude": 0.1,
+        "wavelength": 20
+      },
+      "features": [
+        {
+          "type": "hill",
+          "centre": [
+            -30,
+            12
+          ],
+          "radius": 14,
+          "height": 3
+        },
+        {
+          "type": "hill",
+          "centre": [
+            72,
+            10
+          ],
+          "radius": [
+            14,
+            26
+          ],
+          "height": 10
+        },
+        {
+          "type": "basin",
+          "centre": [
+            -70,
+            5
+          ],
+          "radius": [
+            14,
+            22
+          ],
+          "depth": 7
+        },
+        {
+          "type": "basin",
+          "centre": [
+            -42,
+            48
+          ],
+          "radius": [
+            20,
+            14
+          ],
+          "depth": 1
+        },
+        {
+          "type": "basin",
+          "centre": [
+            30,
+            15
+          ],
+          "radius": [
+            8,
+            20
+          ],
+          "depth": 5
+        },
+        {
+          "type": "valley",
+          "points": [
+            [
+              -60,
+              -28
+            ],
+            [
+              40,
+              -24
+            ]
+          ],
+          "width": 4,
+          "bank": 9,
+          "depth": 4
+        },
+        {
+          "type": "valley",
+          "points": [
+            [
+              4,
+              40
+            ],
+            [
+              4,
+              56
+            ]
+          ],
+          "width": 6,
+          "bank": 1,
+          "depth": 0.9
+        },
+        {
+          "type": "valley",
+          "points": [
+            [
+              20,
+              40
+            ],
+            [
+              20,
+              56
+            ]
+          ],
+          "width": 6,
+          "bank": 1,
+          "depth": 1.2
+        },
+        {
+          "type": "valley",
+          "points": [
+            [
+              36,
+              40
+            ],
+            [
+              36,
+              56
+            ]
+          ],
+          "width": 6,
+          "bank": 1,
+          "depth": 1.5
+        },
+        {
+          "type": "valley",
+          "points": [
+            [
+              52,
+              40
+            ],
+            [
+              52,
+              56
+            ]
+          ],
+          "width": 6,
+          "bank": 1,
+          "depth": 2
+        },
+        {
+          "type": "path",
+          "points": [
+            [
+              4,
+              52
+            ],
+            [
+              4,
+              72
+            ]
+          ],
+          "width": 2,
+          "tint": "#8a6f4d"
+        },
+        {
+          "type": "path",
+          "points": [
+            [
+              20,
+              52
+            ],
+            [
+              20,
+              72
+            ]
+          ],
+          "width": 2,
+          "tint": "#8a6f4d"
+        },
+        {
+          "type": "path",
+          "points": [
+            [
+              36,
+              52
+            ],
+            [
+              36,
+              72
+            ]
+          ],
+          "width": 2,
+          "tint": "#8a6f4d"
+        },
+        {
+          "type": "path",
+          "points": [
+            [
+              52,
+              52
+            ],
+            [
+              52,
+              72
+            ]
+          ],
+          "width": 2,
+          "tint": "#8a6f4d"
+        },
+        {
+          "type": "pad",
+          "centre": [
+            -60,
+            -55
+          ],
+          "radius": 10,
+          "height": 0.3
+        },
+        {
+          "type": "pad",
+          "centre": [
+            -36,
+            -55
+          ],
+          "radius": 10,
+          "height": 0.3
+        },
+        {
+          "type": "pad",
+          "centre": [
+            -12,
+            -55
+          ],
+          "radius": 10,
+          "height": 0.3
+        },
+        {
+          "type": "pad",
+          "centre": [
+            12,
+            -55
+          ],
+          "radius": 10,
+          "height": 0.3
+        },
+        {
+          "type": "pad",
+          "centre": [
+            36,
+            -55
+          ],
+          "radius": 10,
+          "height": 0.3
+        },
+        {
+          "type": "pad",
+          "centre": [
+            -60,
+            -55
+          ],
+          "radius": 3,
+          "height": 1.756
+        },
+        {
+          "type": "pad",
+          "centre": [
+            -36,
+            -55
+          ],
+          "radius": 3,
+          "height": 2.609
+        },
+        {
+          "type": "pad",
+          "centre": [
+            -12,
+            -55
+          ],
+          "radius": 3,
+          "height": 3.425
+        },
+        {
+          "type": "pad",
+          "centre": [
+            12,
+            -55
+          ],
+          "radius": 3,
+          "height": 4.3
+        },
+        {
+          "type": "pad",
+          "centre": [
+            36,
+            -55
+          ],
+          "radius": 3,
+          "height": 7.228
+        },
+        {
+          "type": "pad",
+          "centre": [
+            0,
+            0
+          ],
+          "radius": 4,
+          "height": 0.3
+        },
+        {
+          "type": "pad",
+          "centre": [
+            -7,
+            21
+          ],
+          "radius": 8.5,
+          "height": 0.3
+        },
+        {
+          "type": "pad",
+          "centre": [
+            13,
+            5
+          ],
+          "radius": 4,
+          "height": 0.3
+        }
+      ],
+      "waters": [
+        {
+          "centre": [
+            -42,
+            48
+          ],
+          "size": [
+            50,
+            36
+          ],
+          "level": -0.35
+        }
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "centre": [
+        -24,
+        12
+      ],
+      "size": [
+        4,
+        4
+      ],
+      "height": 1.5,
+      "material": "ashlar",
+      "trim": "rubble",
+      "onTerrain": true
+    },
+    {
+      "centre": [
+        -6,
+        20
+      ],
+      "size": [
+        6,
+        6
+      ],
+      "height": 1.6,
+      "material": "ashlar",
+      "onTerrain": true
+    }
+  ],
+  "stairs": [
+    {
+      "centre": [
+        -6,
+        24.2
+      ],
+      "size": [
+        3,
+        2.4
+      ],
+      "to": 1.6,
+      "material": "ashlar",
+      "onTerrain": true
+    }
+  ],
+  "ramps": [
+    {
+      "centre": [
+        -11,
+        20
+      ],
+      "size": [
+        2,
+        4
+      ],
+      "rotation": -90,
+      "to": 1.6,
+      "material": "setts",
+      "onTerrain": true
+    }
+  ],
+  "decks": [
+    {
+      "centre": [
+        0,
+        -26
+      ],
+      "size": [
+        3,
+        26
+      ],
+      "height": 0.45,
+      "thickness": 0.3,
+      "material": "planks",
+      "trim": "timber"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "terrain-gate",
+      "name": "轉移門",
+      "position": [
+        13,
+        5
+      ],
+      "rotation": 0,
+      "size": [
+        5.4,
+        2.6
+      ],
+      "height": 5.6,
+      "model": {
+        "src": "../models/transfer-gate.glb",
+        "collision": "boxes",
+        "onPlaza": true,
+        "boxes": [
+          {
+            "at": [
+              0,
+              0,
+              0
+            ],
+            "size": [
+              5.4,
+              0.12,
+              2.6
+            ]
+          },
+          {
+            "at": [
+              0,
+              0.12,
+              0
+            ],
+            "size": [
+              5,
+              0.12,
+              2.2
+            ]
+          },
+          {
+            "at": [
+              0,
+              0.24,
+              0
+            ],
+            "size": [
+              4.6,
+              0.12,
+              1.8
+            ]
+          },
+          {
+            "at": [
+              -2.05,
+              0.36,
+              0
+            ],
+            "size": [
+              0.9,
+              0.22,
+              1.15
+            ]
+          },
+          {
+            "at": [
+              -2.05,
+              0.58,
+              0
+            ],
+            "size": [
+              0.9,
+              3.55,
+              0.9
+            ]
+          },
+          {
+            "at": [
+              -2.05,
+              4.13,
+              0
+            ],
+            "size": [
+              0.9,
+              0.22,
+              1.15
+            ]
+          },
+          {
+            "at": [
+              -2.42,
+              4.29,
+              0
+            ],
+            "size": [
+              0.56,
+              0.72,
+              1.22
+            ]
+          },
+          {
+            "at": [
+              2.05,
+              0.36,
+              0
+            ],
+            "size": [
+              0.9,
+              0.22,
+              1.15
+            ]
+          },
+          {
+            "at": [
+              2.05,
+              0.58,
+              0
+            ],
+            "size": [
+              0.9,
+              3.55,
+              0.9
+            ]
+          },
+          {
+            "at": [
+              2.05,
+              4.13,
+              0
+            ],
+            "size": [
+              0.9,
+              0.22,
+              1.15
+            ]
+          },
+          {
+            "at": [
+              2.42,
+              4.29,
+              0
+            ],
+            "size": [
+              0.56,
+              0.72,
+              1.22
+            ]
+          },
+          {
+            "at": [
+              0,
+              4.35,
+              0
+            ],
+            "size": [
+              5.4,
+              0.6,
+              1.1
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "props": [
+    {
+      "type": "crate",
+      "position": [
+        -36,
+        12
+      ]
+    },
+    {
+      "type": "bench",
+      "position": [
+        -30,
+        20
+      ],
+      "yaw": 40
+    },
+    {
+      "type": "streetlamp",
+      "position": [
+        -34,
+        18
+      ]
+    },
+    {
+      "type": "well",
+      "position": [
+        -22,
+        18
+      ]
+    },
+    {
+      "type": "barrel",
+      "position": [
+        70,
+        22
+      ]
+    },
+    {
+      "position": [
+        70,
+        -6
+      ],
+      "yaw": 30,
+      "model": {
+        "src": "../models/pine-tree-a.glb",
+        "collision": "nodes"
+      }
+    },
+    {
+      "position": [
+        74,
+        28
+      ],
+      "yaw": 120,
+      "model": {
+        "src": "../models/pine-tree-b.glb",
+        "collision": "nodes"
+      }
+    },
+    {
+      "position": [
+        -38,
+        8
+      ],
+      "yaw": 200,
+      "model": {
+        "src": "../models/pine-tree-c.glb",
+        "collision": "nodes"
+      }
+    },
+    {
+      "position": [
+        -30,
+        3
+      ],
+      "yaw": 0,
+      "model": {
+        "src": "../models/ancient-tree.glb",
+        "collision": "nodes"
+      }
+    },
+    {
+      "position": [
+        -70,
+        20
+      ],
+      "yaw": 60,
+      "model": {
+        "src": "../models/broadleaf-tree-a.glb",
+        "collision": "nodes"
+      }
+    },
+    {
+      "position": [
+        -66,
+        -8
+      ],
+      "yaw": 15,
+      "model": {
+        "src": "../models/thorn-shrub.glb",
+        "collision": "nodes"
+      }
+    }
+  ],
+  "portals": [
+    {
+      "id": "terrain-to-a",
+      "name": "測試門（往甲地）",
+      "position": [
+        13,
+        5
+      ],
+      "trigger": {
+        "radius": 2
+      },
+      "target": {
+        "layout": "_portal-a",
+        "position": [
+          0,
+          -48
+        ],
+        "yaw": 0
+      }
+    }
+  ]
+}

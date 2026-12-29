@@ -77,7 +77,7 @@ async function boot() {
   let time = 0, frame = 0;
   function step(dt) {
     if (busy) return; time += dt; updateDoors(W.doors, P.p, dt, CONFIG.door, P.y); P.update(I, dt, cam); lamps(dt, time); interact(dt); if (busy) return; sky.tick(time); W.tick(time); sky.group.position.set(cam.position.x, 0, cam.position.z);
-    q.set(P.p.x - Math.sin(P.yaw) * 18, 0, P.p.z - Math.cos(P.yaw) * 18).applyMatrix4(inv); q.x = Math.round(q.x / texel) * texel; q.y = Math.round(q.y / texel) * texel; q.applyMatrix4(basis); sun.target.position.copy(q); sun.position.copy(q).addScaledVector(SUN, 80);
+    q.set(P.p.x - Math.sin(P.yaw) * 18, W.field ? P.y : 0, P.p.z - Math.cos(P.yaw) * 18).applyMatrix4(inv); q.x = Math.round(q.x / texel) * texel; q.y = Math.round(q.y / texel) * texel; q.applyMatrix4(basis); sun.target.position.copy(q); sun.position.copy(q).addScaledVector(SUN, 80);
   }
   const draw = () => { if (!L.indoor && (!mobile || frame++ % 2 === 0)) renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); };
   const size = () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 82 : CONFIG.fov; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size(); step(0); draw();

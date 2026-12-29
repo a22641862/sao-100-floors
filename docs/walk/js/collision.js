@@ -1,6 +1,6 @@
 // 碰撞體都是可繞 Y 軸旋轉的方塊：{x,z,hx,hz,yaw,y0,y1}。純數學，不依賴 three.js，方便測試。
 export class Colliders {
-  constructor() { this.list = []; this.bowls = []; } // bowls：下沉圓形，只給相機避開地面用
+  constructor() { this.list = []; this.bowls = []; this.fields = []; } // bowls：下沉圓形，fields：高度場，都只給相機避開地面用
   add(c) {
     if (c.circle) { c.hx = c.hz = 0; c.noCam = true; } // 圓形：只擋人；有 inner 就是圓環，中間可以站
     const R = c.r; c.cos = Math.cos(c.yaw || 0); c.sin = Math.sin(c.yaw || 0);
@@ -79,6 +79,10 @@ export class Colliders {
     for (const w of this.bowls) { // 相機在碗裡往後拉時，不能鑽進外圈較高的階梯或碗外的地面
       if (Math.hypot(o.x - w.x, o.z - w.z) > w.R + .5) continue;
       for (let t = 0; t < best; t += .05) { const x = o.x + d.x * t, z = o.z + d.z * t, r = Math.hypot(x - w.x, z - w.z), lo = w.height ? Math.max(...[[0, 0], [skin, 0], [-skin, 0], [0, skin], [0, -skin]].map(([a, b]) => w.height(x + a, z + b) ?? .15)) : r >= w.R ? .15 : w.at(r + skin); if (o.y + d.y * t < lo + skin) { best = Math.max(0, t - .05); break; } }
+    }
+    for (const T of this.fields) for (let t = 0; t < best; t += .05) { // 高度場：相機不能鑽進後方較高的坡
+      const x = o.x + d.x * t, z = o.z + d.z * t; let lo = -Infinity; for (const [a, b] of [[0, 0], [skin, 0], [-skin, 0], [0, skin], [0, -skin]]) lo = Math.max(lo, T.height(x + a, z + b) ?? -Infinity);
+      if (o.y + d.y * t < lo + skin) { best = Math.max(0, t - .05); break; }
     }
     return best;
   }

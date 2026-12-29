@@ -18,24 +18,33 @@ function nodeBox(o) {
   const mx = (lo[0] + hi[0]) / 2, mz = (lo[2] + hi[2]) / 2; return { x: mx * c + mz * s, z: -mx * s + mz * c, hx: (hi[0] - lo[0]) / 2, hz: (hi[2] - lo[2]) / 2, yaw, y0: lo[1], y1: hi[1] };
 }
 
+// 模型底部（最低 0.15 m）接觸地面的點，世界座標 [x, z]
+function contact(root) {
+  const pts = [], v = new THREE.Vector3(); let low = Infinity; root.updateMatrixWorld(true);
+  root.traverse(m => { if (!m.isMesh || /^COL_/i.test(m.name)) return; const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); low = Math.min(low, v.y); pts.push(v.toArray()); } });
+  return pts.filter(p => p[1] < low + .15).map(p => [p[0], p[2]]);
+}
+const rim = (d, yaw, size) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * size[0] / 2, z = b * size[1] / 2, c = Math.cos(yaw), s = Math.sin(yaw); return [d.position[0] + x * c + z * s, d.position[1] - x * s + z * c]; });
+
 export async function loadModels(L, W, base, progress = () => {}) {
   const items = modelItems(L), missing = [], notes = []; if (!items.length) return { missing, notes };
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = new Map(); let done = 0;
   const get = src => { const u = new URL(src, base).href; if (!cache.has(u)) cache.set(u, loader.loadAsync(u)); return cache.get(u); };
   await Promise.all(items.map(async it => {
-    const { d, yaw, size, height } = it, m = d.model, [x, z] = d.position, y = it.solid === 'footprint' && d.id ? W.baseAt(x, z) : W.propAt(d), root = new THREE.Group(); root.name = it.label; root.position.set(x, y, z); root.rotation.y = yaw; W.group.add(root);
+    const { d, yaw, size, height } = it, m = d.model, [x, z] = d.position, stand = it.solid === 'footprint' && d.id, root = new THREE.Group(); let y = stand ? W.footAt(d) : W.propAt(d); const settle = pts => { if (!W.field || stand) return; y = W.restAt(d, pts); root.position.y = y; root.updateMatrixWorld(true); }; root.name = it.label; root.position.set(x, y, z); root.rotation.y = yaw; W.group.add(root);
     let mode = m.collision || it.solid; const foot = () => W.colliders.add({ x, z, hx: size[0] / 2, hz: size[1] / 2, yaw, y0: y, y1: y + height });
     try {
       const o = (await get(m.src)).scene.clone(true), s = m.scale ?? 1, [ox, oy, oz] = m.offset || [0, 0, 0];
       o.scale.multiplyScalar(s); o.position.add(new THREE.Vector3(ox, oy, oz)); const spin = new THREE.Group(); spin.rotation.y = rad(m.yaw); spin.add(o); root.add(spin); root.updateMatrixWorld(true);
       const cols = []; o.traverse(n => { if (/^COL_/i.test(n.name)) cols.push(n); if (n.isMesh) { n.castShadow = m.shadow !== false; n.receiveShadow = true; for (const q of [].concat(n.material)) if (q.map) q.map.anisotropy = 8; } });
+      if (W.field && !stand) settle(contact(root)); // 高度場的斜坡上：取底部範圍的最低點，下側才不會懸空
       const boxes = cols.map(nodeBox).filter(Boolean); cols.forEach(n => n.removeFromParent());
       if (mode === 'nodes') { if (boxes.length) boxes.forEach(b => W.colliders.add(b)); else { notes.push(`${it.label}：模型裡沒有 COL_ 開頭的節點，先改用整塊佔地碰撞`); mode = 'footprint'; } }
       root.rotation.y = 0; root.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(root), got = [bb.max.x - bb.min.x, bb.max.z - bb.min.z, bb.max.y - bb.min.y]; root.rotation.y = yaw; root.updateMatrixWorld(true);
       if (d.size && d.height) { const want = [...size, height]; if (got.some((g, i) => Math.abs(g - want[i]) > Math.max(.5, want[i] * .2))) notes.push(`${it.label}：模型實際 ${got.map(g => g.toFixed(1)).join(' × ')} m（寬 × 深 × 高），資料寫 ${want.join(' × ')}`); }
     } catch (e) {
       console.warn(it.label, e); missing.push(`${it.label}：${m.src}`); if (mode === 'nodes') mode = 'footprint';
-      const g = new THREE.BoxGeometry(size[0], height, size[1]), p = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x8fa3a0, roughness: 1, transparent: true, opacity: .55 })); p.position.y = height / 2; p.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xe9b75c }))); root.add(p);
+      settle(rim(d, yaw, size)); const g = new THREE.BoxGeometry(size[0], height, size[1]), p = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x8fa3a0, roughness: 1, transparent: true, opacity: .55 })); p.position.y = height / 2; p.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0xe9b75c }))); root.add(p);
     }
     if (mode === 'footprint') foot(); progress(++done, items.length);
   }));

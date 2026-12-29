@@ -1051,6 +1051,361 @@
         }
       }
     },
+    "heightfields": {
+      "type": "array",
+      "maxItems": 1,
+      "description": "高度場地形，每張地圖最多一塊，必須整塊落在一座矩形基底廣場裡",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "centre": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "中心 [x, z]"
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "[寬, 深]，要能被 cell 整除"
+          },
+          "cell": {
+            "enum": [
+              1,
+              2,
+              4
+            ],
+            "description": "網格邊長，公尺"
+          },
+          "material": {
+            "type": "string",
+            "description": "材質代號"
+          },
+          "base": {
+            "type": "number",
+            "description": "基準高度，預設 0"
+          },
+          "edge": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "blend": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "最外圈平滑回到 0 的寬度，預設 12 m"
+              }
+            }
+          },
+          "noise": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "細部起伏",
+            "properties": {
+              "seed": {
+                "type": "integer"
+              },
+              "amplitude": {
+                "type": "number",
+                "minimum": 0,
+                "description": "最大起伏 ± 公尺"
+              },
+              "wavelength": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "波長，至少 2 格"
+              }
+            },
+            "required": [
+              "seed",
+              "amplitude",
+              "wavelength"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "description": "依序套用；path 與 pad 放最後",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "description": "往上隆起",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "hill"
+                    },
+                    "centre": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "中心 [x, z]"
+                    },
+                    "radius": {
+                      "oneOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "description": "半徑"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      ],
+                      "description": "半徑，或 [x 半徑, z 半徑]"
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "隆起高度"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "centre",
+                    "radius",
+                    "height"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "description": "往下凹",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "basin"
+                    },
+                    "centre": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "中心 [x, z]"
+                    },
+                    "radius": {
+                      "oneOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "description": "半徑"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "minItems": 2,
+                          "maxItems": 2
+                        }
+                      ],
+                      "description": "半徑，或 [x 半徑, z 半徑]"
+                    },
+                    "depth": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "下挖深度"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "centre",
+                    "radius",
+                    "depth"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "description": "沿折線往下挖",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "valley"
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "[x, z]"
+                      },
+                      "minItems": 2,
+                      "description": "折線的點"
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "谷底寬"
+                    },
+                    "bank": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "單側邊坡寬，至少一格"
+                    },
+                    "depth": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "下挖深度"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "points",
+                    "width",
+                    "bank",
+                    "depth"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "description": "沿折線橫向整平，外圍 4 m 接回原地形",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "path"
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "[x, z]"
+                      },
+                      "minItems": 2,
+                      "description": "折線的點"
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "路寬"
+                    },
+                    "tint": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "description": "路面顏色"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "points",
+                    "width"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "description": "圓形整平，外圍 4 m 接回原地形",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "const": "pad"
+                    },
+                    "centre": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "中心 [x, z]"
+                    },
+                    "radius": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "整平半徑"
+                    },
+                    "height": {
+                      "type": "number",
+                      "minimum": -8,
+                      "maximum": 30,
+                      "description": "整平後的絕對高度"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "centre",
+                    "radius",
+                    "height"
+                  ]
+                }
+              ]
+            }
+          },
+          "waters": {
+            "type": "array",
+            "description": "水面；低於水位的地方自然是水，最深 0.6 m",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "centre": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "中心 [x, z]"
+                },
+                "size": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "[寬, 深]"
+                },
+                "level": {
+                  "type": "number",
+                  "description": "水位，絕對高度"
+                }
+              },
+              "required": [
+                "centre",
+                "size",
+                "level"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "centre",
+          "size",
+          "cell",
+          "material"
+        ]
+      }
+    },
     "platforms": {
       "type": "array",
       "description": "高起的平台，高度從路面算起",
@@ -1092,6 +1447,10 @@
             "type": "number",
             "minimum": 0.2,
             "maximum": 40
+          },
+          "onTerrain": {
+            "type": "boolean",
+            "description": "放在高度場上時必填 true：高度從地形起算（平台看中心點，台階與坡道看腳端），底部自動補到地形最低點以下"
           }
         },
         "required": [
@@ -1152,6 +1511,10 @@
             "type": "integer",
             "minimum": 1,
             "description": "階數；不填時每階約 0.17 m"
+          },
+          "onTerrain": {
+            "type": "boolean",
+            "description": "放在高度場上時必填 true：高度從地形起算（平台看中心點，台階與坡道看腳端），底部自動補到地形最低點以下"
           }
         },
         "required": [
@@ -1207,6 +1570,10 @@
           "to": {
             "type": "number",
             "description": "頂端高度"
+          },
+          "onTerrain": {
+            "type": "boolean",
+            "description": "放在高度場上時必填 true：高度從地形起算（平台看中心點，台階與坡道看腳端），底部自動補到地形最低點以下"
           }
         },
         "required": [

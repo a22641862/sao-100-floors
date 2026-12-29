@@ -6,7 +6,8 @@ import { buildBuilding, hashId } from './building.js';
 import { PIECES, DK, IRON } from './furniture.js';
 import { makeTextures, canvasTexture, rng } from './textures.js';
 import { footprint } from './layout.js';
-import { raisedList, deckList, deckThickness, covers, raisedAt, toLocal, toWorld, slopeAt, stepCount } from './height.js';
+import { raisedList, deckList, deckThickness, covers, raisedAt, toLocal, toWorld, slopeAt, stepCount, lifted } from './height.js';
+import { fieldOf, STEEP } from './terrain.js';
 import { groundPlan, rect, inRect, minus, hits, carve, clip, corners } from './ground.js';
 
 export const FLOOR_Y = .14;
@@ -59,13 +60,15 @@ export function buildWorld(L, { mobile, base }) {
   const S = L.street, [sx, sz] = S.centre, z0 = sz - S.length / 2, z1 = sz + S.length / 2, hr = S.road / 2, hz = S.zone / 2, e = hr + S.sidewalk, SM = { road: 'setts', sidewalk: 'ashlar', ground: 'grass', ...S.materials };
   const G0 = groundPlan(L), P = G0.shapes.filter(p => !p.circle).map(p => p.box), discs = G0.shapes.filter(p => p.circle), terr = G0.terrace, pits = discs.filter(p => p.bowl), solidParts = l => l.flatMap(p => p.parts || [p]); // 扇形下沉由幾塊凸多邊形組成
   // 分層：SOLID 底下是實心的（平台、從地面起的台階）；FLOAT 與 DECKS 底下還可以有別的地面。
-  const RAISED = raisedList(L), SOLID = RAISED.filter(r => r.from <= 0), FLOAT = RAISED.filter(r => r.from > 0), DECKS = deckList(L), INNER = [], onTop = [], basins = []; // basins：水池與噴泉內部的淺水地面
-  const flatAt = (x, z) => { for (const p of pits) { if (p.pit) { const h = p.bowl.height(x, z); if (h !== null) return h; continue; } const d = Math.hypot(x - p.x, z - p.z); if (d < p.r) return p.bowl.at(d); } return levelAt(x, z); };
+  const RAISED = raisedList(L), SOLID = RAISED.filter(r => !lifted(r)), FLOAT = RAISED.filter(lifted), field = fieldOf(L), DECKS = deckList(L), INNER = [], onTop = [], basins = []; // basins：水池與噴泉內部的淺水地面
+  const flatAt = (x, z) => { if (field) { const h = field.height(x, z); if (h !== null) return h; } for (const p of pits) { if (p.pit) { const h = p.bowl.height(x, z); if (h !== null) return h; continue; } const d = Math.hypot(x - p.x, z - p.z); if (d < p.r) return p.bowl.at(d); } return levelAt(x, z); };
   const levelAt = (x, z) => terr && inRect(terr, x, z) ? FLOOR_Y : G0.shapes.some(p => p.has(x, z)) || (Math.abs(x - sx) < hr && z > z0 && z < z1) ? 0 : FLOOR_Y;
   const solidAt = (x, z) => { const h = raisedAt(SOLID, x, z); if (h === null) return flatAt(x, z); for (const t of onTop) { const [a, c] = toLocal(t, x, z); if (Math.abs(a) < t.hx && Math.abs(c) < t.hz) return t.y; } return Math.max(h, flatAt(x, z)); };
   // 不高於 ref 的最高一層；不給 ref 就是最上層
   const layerOver = (base, x, z, ref) => { let y = base; for (const r of FLOAT) if (covers(r, x, z)) { const h = slopeAt(r, toLocal(r, x, z)[1]); if (h > y && h <= ref) y = h; } for (const r of DECKS) if (r.to > y && r.to <= ref && covers(r, x, z)) y = r.to; return y; };
   const heightAt = (x, z, ref = Infinity) => layerOver(solidAt(x, z), x, z, ref);
+  // 模型建築的地板高度：直接站在高度場上時取佔地內最低點（高差已限制在 0.3 m 內）
+  const footAt = d => { const y = solidAt(...d.position), h = field && field.height(...d.position); return field && h === y ? field.range(footprint(d))[0] : y; };
   const kit = (B, solid, world, yaw, R, room, Y = FLOOR_Y) => {
     const K = { b: B, r: R, bush: (x, y, z, r, n, flat, col) => leaves(x, y, z, r, n, flat, col, GREEN),
       at: (x, z, a) => Object.assign(Object.create(K), {
@@ -82,7 +85,7 @@ export function buildWorld(L, { mobile, base }) {
   };
   const ctx = { inner: INNER, float: FLOAT, decks: DECKS, railing, b, kit, colliders, doors, signs, interact, floorY: FLOOR_Y };
   for (const d of L.buildings) {
-    const h = raisedAt(SOLID, ...d.position); if (d.model) { modelParts(ctx, d, lights, solidAt(...d.position)); continue; }
+    const h = raisedAt(SOLID, ...d.position); if (d.model) { modelParts(ctx, d, lights, footAt(d)); continue; }
     ctx.floorY = h === null ? FLOOR_Y : h + FLOOR_Y; // 平台上的建築：底下墊一層石基
     if (h !== null) { const f = footprint(d); onTop.push({ x: f.x, z: f.z, hx: f.hx, hz: f.hz, c: Math.cos(f.yaw), s: Math.sin(f.yaw), y: ctx.floorY }); b.at(f.x, h, f.z, f.yaw, 0, 0, () => b.box('ashlar', 0, FLOOR_Y / 2, 0, f.hx * 2 + .16, FLOOR_Y, f.hz * 2 + .16, 0xd6cbc6)); }
     buildBuilding(ctx, d, L.furnitureSets?.[d.furniture], L.furnitureSets?.[d.upstairs?.furniture]);
@@ -91,8 +94,9 @@ export function buildWorld(L, { mobile, base }) {
   // ---- 地面 ----
   for (const [k, code] of Object.entries(SM)) if (!mats[code]) throw new Error(`street.materials.${k}：沒有材質 ${code}`);
   // 多邊形地面：旁邊比較低的邊補上立面，才不會露出縫
-  const slab = (mat, polys, top, tint) => { for (const p of polys) { b.flat(mat, p, top, tint); if (top < .05) continue; const A = p.reduce((s, v, i) => { const q = p[(i + 1) % p.length]; return s + v[0] * q[1] - q[0] * v[1]; }, 0), pts = A > 0 ? p : [...p].reverse(); pts.forEach((v, i) => { const q = pts[(i + 1) % pts.length], dx = q[0] - v[0], dz = q[1] - v[1], l = Math.hypot(dx, dz); if (l < .01 || solidAt((v[0] + q[0]) / 2 + dz / l * .02, (v[1] + q[1]) / 2 - dx / l * .02) > .05) return; b.poly(mat, [[q[0], -.05, q[1]], [v[0], -.05, v[1]], [v[0], top, v[1]], [q[0], top, q[1]]], tint); }); } };
-  const box = (mat, r, y, h, tint, ao, cut = discs) => { let rest = [r]; const near = solidParts(cut).filter(d => hits(r, d.box)); if (near.length) { rest = minus(r, near.map(d => d.box)); const inner = minus(r, rest); for (const q of inner) slab(mat, near.reduce((ps, d) => carve(ps, d.poly), [corners(q)]), y + h / 2, tint); }
+  const hole = field ? [field.box] : [];
+  const slab = (mat, polys, top, tint) => { if (field) polys = carve(polys, corners(field.box)); for (const p of polys) { b.flat(mat, p, top, tint); if (top < .05) continue; const A = p.reduce((s, v, i) => { const q = p[(i + 1) % p.length]; return s + v[0] * q[1] - q[0] * v[1]; }, 0), pts = A > 0 ? p : [...p].reverse(); pts.forEach((v, i) => { const q = pts[(i + 1) % pts.length], dx = q[0] - v[0], dz = q[1] - v[1], l = Math.hypot(dx, dz); if (l < .01 || solidAt((v[0] + q[0]) / 2 + dz / l * .02, (v[1] + q[1]) / 2 - dx / l * .02) > .05) return; b.poly(mat, [[q[0], -.05, q[1]], [v[0], -.05, v[1]], [v[0], top, v[1]], [q[0], top, q[1]]], tint); }); } };
+  const box = (mat, r, y, h, tint, ao, cut = discs) => { if (field && hits(r, field.box)) { for (const q of minus(r, hole)) box(mat, q, y, h, tint, ao, cut); return; } let rest = [r]; const near = solidParts(cut).filter(d => hits(r, d.box)); if (near.length) { rest = minus(r, near.map(d => d.box)); const inner = minus(r, rest); for (const q of inner) slab(mat, near.reduce((ps, d) => carve(ps, d.poly), [corners(q)]), y + h / 2, tint); }
     for (const q of rest) b.box(mat, (q.x0 + q.x1) / 2, y, (q.z0 + q.z1) / 2, q.x1 - q.x0, h, q.z1 - q.z0, tint, ao); };
   const lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
   for (const r of lane(sx - hr, sx + hr)) box(SM.road, r, -.1, .2);
@@ -152,20 +156,21 @@ export function buildWorld(L, { mobile, base }) {
       basins.push({ has: (x, z) => inRect(n, x, z), y: .06 });
     }
   });
+  if (field) { terrainMesh(field, mats, tile, group, b, ready); colliders.fields.push(field); }
   const block = (x, z, w, h, d, y = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: 0, y0: y, y1: y + h });
   // ---- 高度區 ----
   for (const r of [...RAISED, ...INNER]) {
-    const m = r.d.material, w = r.hx * 2, l = r.hz * 2, rise = r.to - r.from, low = r.from > 0 ? r.from - .05 : -.05; if (!mats[m]) throw new Error(`${r.kind}：沒有材質 ${m}`); const trim = r.d.trim || 'ashlar'; if (!mats[trim]) throw new Error(`${r.kind}：沒有材質 ${trim}`);
+    const m = r.d.material, w = r.hx * 2, l = r.hz * 2, rise = r.to - r.from, low = r.onTerrain ? (lifted(r) ? r.from - .05 : r.low) : r.from > 0 ? r.from - .05 : -.05; if (!mats[m]) throw new Error(`${r.kind}：沒有材質 ${m}`); const trim = r.d.trim || 'ashlar'; if (!mats[trim]) throw new Error(`${r.kind}：沒有材質 ${trim}`);
     b.at(r.x, 0, r.z, r.yaw, 0, 0, () => {
-      if (r.kind === 'platform') { b.box(trim, 0, (r.to - .1) / 2 - .025, 0, w, r.to - .05, l, 0xe0d5cf, .65); b.box(m, 0, r.to - .05, 0, w - .5, .1, l - .5); for (const q of [-1, 1]) { b.box(trim, 0, r.to - .07, q * (r.hz - .1), w + .1, .14, .3, 0xfff4ea); b.box(trim, q * (r.hx - .1), r.to - .07, 0, .3, .14, l - .5, 0xfff4ea); } }
+      if (r.kind === 'platform') { if (r.onTerrain) b.box(trim, 0, (r.to - .1 + r.low) / 2, 0, w, r.to - .1 - r.low, l, 0xe0d5cf, .65); else b.box(trim, 0, (r.to - .1) / 2 - .025, 0, w, r.to - .05, l, 0xe0d5cf, .65); b.box(m, 0, r.to - .05, 0, w - .5, .1, l - .5); for (const q of [-1, 1]) { b.box(trim, 0, r.to - .07, q * (r.hz - .1), w + .1, .14, .3, 0xfff4ea); b.box(trim, q * (r.hx - .1), r.to - .07, 0, .3, .14, l - .5, 0xfff4ea); } }
       else if (r.kind === 'stairs') { const n = stepCount(r), t = l / n, h = rise / n; for (let i = 0; i < n; i++) { const top = r.from + (i + 1) * h, z = r.hz - (i + .5) * t; b.box(trim, 0, (top - .05 + low) / 2, z + .008, w - .04, top - .05 - low, t + .016, 0xd6cbc6, .7); b.box(m, 0, top - .025, z + .015, w, .05, t + .03); } }
       else { const y0 = r.from, y1 = r.to, k = 1 / (tile[m] || 1), L0 = Math.hypot(l, rise); b.poly(m, [[-r.hx, y0, r.hz], [r.hx, y0, r.hz], [r.hx, y1, -r.hz], [-r.hx, y1, -r.hz]], 0xffffff, [[-r.hx * k, 0], [r.hx * k, 0], [r.hx * k, L0 * k], [-r.hx * k, L0 * k]]);
         b.poly(trim, [[r.hx, low, r.hz], [r.hx, low, -r.hz], [r.hx, y1, -r.hz], [r.hx, y0, r.hz]], 0xe0d5cf); b.poly(trim, [[-r.hx, low, -r.hz], [-r.hx, low, r.hz], [-r.hx, y0, r.hz], [-r.hx, y1, -r.hz]], 0xe0d5cf); b.poly(trim, [[r.hx, low, -r.hz], [-r.hx, low, -r.hz], [-r.hx, y1, -r.hz], [r.hx, y1, -r.hz]], 0xe0d5cf);
         const a = Math.atan2(rise, l); for (const q of [-1, 1]) b.at(q * (r.hx - .08), (y0 + y1) / 2, 0, 0, a, 0, () => b.box(trim, 0, .01, 0, .2, .08, L0, 0xfff4ea)); }
     });
     // 碰撞：平台一整塊；斜面切成短段，頂面取該段低的一端，正面走得上去、側面高處擋得住
-    if (r.kind === 'platform') colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: 0, y1: r.to, raised: true });
-    else { const n = Math.ceil(l / .25), t = l / n; for (let i = 0; i < n; i++) { const z = r.hz - (i + .5) * t, y1 = slopeAt(r, z + t / 2); if (y1 < .05) continue; colliders.add({ x: r.x + z * r.s, z: r.z + z * r.c, hx: r.hx, hz: t / 2, yaw: r.yaw, y0: r.from > 0 ? r.from - .05 : 0, y1, raised: true }); } }
+    if (r.kind === 'platform') colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: r.onTerrain ? r.low : 0, y1: r.to, raised: true });
+    else { const n = Math.ceil(l / .25), t = l / n; for (let i = 0; i < n; i++) { const z = r.hz - (i + .5) * t, y1 = slopeAt(r, z + t / 2); if (y1 < (r.onTerrain ? r.from : 0) + .05) continue; colliders.add({ x: r.x + z * r.s, z: r.z + z * r.c, hx: r.hx, hz: t / 2, yaw: r.yaw, y0: r.onTerrain ? low : r.from > 0 ? r.from - .05 : 0, y1, raised: true }); } }
   }
   // ---- 懸空樓板 ----
   for (const r of DECKS) {
@@ -179,6 +184,8 @@ export function buildWorld(L, { mobile, base }) {
       b.at(x, r.to, z, r.yaw + (alongX ? 0 : Math.PI / 2), 0, 0, () => railing(b, len, trim === 'ashlar' ? 'timber' : trim));
     }
   }
+  // 看不見的邊界要比最高的可站面多 3 m，從山頂起跳也越不過去
+  const FENCE = 3 + (field ? Math.max(0, field.max, ...RAISED.filter(r => r.onTerrain).map(r => r.to)) : 0);
   // ---- 外框：有 perimeter 蓋圍牆，沒有就放看不見的邊界 ----
   for (const g of G0.edges) {
     if (G0.gate && g.axis === 'x' && g.side === 1 && Math.abs(g.at - z1) < 1e-6) { // 南門自己有牆；超出街區寬度的部分才補
@@ -187,13 +194,13 @@ export function buildWorld(L, { mobile, base }) {
   }
   function fence(g) {
     const len = g.b - g.a + g.xa + g.xb, mid = (g.a - g.xa + g.b + g.xb) / 2, along = g.axis === 'z', wallOn = L.perimeter && g.k === 'G', c = g.at - g.side * (wallOn ? G0.inset : .1), at = (t, y, th, h, l, mat, tint, ao) => along ? b.box(mat, c, y, t, th, h, l, tint, ao) : b.box(mat, t, y, c, l, h, th, tint, ao);
-    if (!wallOn) { along ? block(c, mid, .2, 3, len) : block(mid, c, len, 3, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); return; }
+    if (!wallOn) { along ? block(c, mid, .2, FENCE, len) : block(mid, c, len, FENCE, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); return; }
     const h = L.perimeter.height, holes = G0.openings.filter(o => o.edge === g), cut = holes.map(o => ({ x0: o.lo, x1: o.hi, z0: 0, z1: 1 }));
     for (const r of minus({ x0: g.a - g.xa, x1: g.b + g.xb, z0: 0, z1: 1 }, cut)) { const len = r.x1 - r.x0, mid = (r.x0 + r.x1) / 2; at(mid, (h - .18) / 2, .9, h - .18, len, 'rubble', 0xe6dcd6, .6); at(mid, h - .09, 1.15, .18, len, 'ashlar'); along ? block(c, mid, .9, h, len) : block(mid, c, len, h, .9); }
     for (let t = g.a + 1; t < g.b; t += 2.2) if (!holes.some(o => t > o.lo - (o.ends === 'pier' ? 1.8 : .6) && t < o.hi + (o.ends === 'pier' ? 1.8 : .6))) at(t, h + .4, .8, .8, 1.2, 'ashlar', 0xeee2dc);
     for (const o of holes) { // 收邊：plain 切齊；pier 加方柱。外面沒有地面的部分用看不見的邊界擋住
       if (o.ends === 'pier') for (const t of [o.lo - .6, o.hi + .6]) { at(t, (h + .7) / 2, 1.4, h + .7, 1.2, 'ashlar', 0xf4ebe6, .65); at(t, h + .8, 1.6, .2, 1.2, 'ashlar'); along ? block(c, t, 1.4, h + .9, 1.2) : block(t, c, 1.2, h + .9, 1.4); }
-      for (const [u, v] of o.open) { const m = (u + v) / 2, q = g.at - g.side * .1; along ? block(q, m, .2, 3, v - u) : block(m, q, v - u, 3, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); }
+      for (const [u, v] of o.open) { const m = (u + v) / 2, q = g.at - g.side * .1; along ? block(q, m, .2, FENCE, v - u) : block(m, q, v - u, FENCE, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); }
     }
   }
   if (G0.gate) { const h = L.perimeter.height;
@@ -205,8 +212,18 @@ export function buildWorld(L, { mobile, base }) {
     const rail = (x, z, w, d) => { const along = w > d, len = along ? w : d, n = Math.round(len / .55); b.box('ashlar', x, .25, z, w, .24, d, 0xffffff, .7); b.box('ashlar', x, 1.08, z, w + .1, .14, d + .1); for (let i = 0; i <= n; i++) { const t = -len / 2 + i * len / n, X = along ? x + t : x, Z = along ? z : z + t; if (i % 8 === 0) b.box('ashlar', X, .72, Z, .46, 1.16, .46, 0xfff4ea); else b.lathe('ashlar', X, .37, Z, [[.1, 0], [.055, .12], [.11, .34], [.06, .54], [.1, .64]], 7); } block(x, z, w, 1.29, d); colliders.list.at(-1).noCam = true; };
     rail(tx, tz0 + .3, tw, .32); for (const q of [-1, 1]) rail(tx + q * (tw / 2 - .2), tz, .32, td); }
   const propAt = p => heightAt(...p.position, p.level == null ? Infinity : p.level + .3); // level：指定放在哪一層
+  // 直接站在高度場上的物件：底部範圍 pts 內取最低點，下側才不會懸空
+  const restAt = (p, pts) => { const y = propAt(p), h = field ? field.height(...p.position) : null; if (h === null || Math.abs(h - y) > 1e-6) return y; let lo = h; for (const [x, z] of pts) lo = Math.min(lo, field.height(x, z) ?? 0); return lo; };
   const K0 = (r, y) => kit(b, (x, z, w, d, y0, y1, a = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: a, y0, y1 }), (x, z) => [x, z], 0, r, 'street', y);
-  for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, k = K0(rng(hashId(p.type + x + z)), propAt(p)); b.at(x, propAt(p), z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
+  // 內建物件的底部範圍：先試做一次，量貼地的頂點與碰撞底面，再把試做留下的幾何、碰撞與燈丟掉
+  const feetOf = (p, a) => {
+    const n = [colliders.list, lights, basins].map(l => [l, l.length]), own = b.parts, [x, z] = p.position, out = []; b.parts = {};
+    b.at(x, 0, z, a, 0, 0, () => PIECES[p.type](kit(b, (u, v, w, d, y0, y1, q = 0) => { for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) out.push([u + i * w / 2 * Math.cos(q) + j * d / 2 * Math.sin(q), v - i * w / 2 * Math.sin(q) + j * d / 2 * Math.cos(q)]); return {}; }, (u, v) => [u, v], 0, rng(1), 'street', 0).at(x, z, a), p));
+    for (const { p: q } of Object.values(b.parts)) for (let i = 0; i < q.length; i += 3) if (q[i + 1] < .1) out.push([q[i], q[i + 2]]);
+    for (const c of colliders.list.slice(n[0][1])) if (c.y0 < .1) for (let i = 0; i < 16; i++) out.push([c.x + c.r * Math.cos(i * Math.PI / 8), c.z + c.r * Math.sin(i * Math.PI / 8)]);
+    b.parts = own; for (const [l, m] of n) l.length = m; return out;
+  };
+  for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, y = restAt(p, field && field.height(x, z) !== null ? feetOf(p, a) : []), k = K0(rng(hashId(p.type + x + z)), y); b.at(x, y, z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
   for (const [z, y] of L.bunting || []) { const n = 22, X = i => sx - e + i * 2 * e / n, Y = i => y - 1.1 * (1 - ((i / n) * 2 - 1) ** 2); for (let i = 0; i < n; i++) { const dx = X(i + 1) - X(i), dy = Y(i + 1) - Y(i); b.at((X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2, z, 0, 0, Math.atan2(dy, dx), () => { b.box('cloth', 0, 0, 0, Math.hypot(dx, dy), .02, .02, 0xd8c8a0); b.poly('cloth', [[-.2, -.01, 0], [0, -.42, 0], [.2, -.01, 0]], [0x3f7a78, 0xe9dfc8, 0xb8573f, 0xc9a55a][i % 4]); }); } }
 
   // ---- 招牌圖集 ----
@@ -230,9 +247,38 @@ export function buildWorld(L, { mobile, base }) {
   // 世界以外是空的：越過外牆真的會掉下去
   const e9 = 1e-6, within = (r, x, z) => x >= r.x0 - e9 && x <= r.x1 + e9 && z >= r.z0 - e9 && z <= r.z1 + e9;
   const groundAt = (x, z, ref = Infinity) => { if (!lands.some(r => within(r, x, z)) && !(terr && within(terr, x, z))) return -60; let base = solidAt(x, z); for (const q of basins) if (q.has(x, z) && (q.y <= ref || base > ref)) { base = q.y; break; } return layerOver(base, x, z, ref); };
-  return { group, ready, tick, colliders, doors, lights, interact, baseAt: solidAt, propAt, heightAt: groundAt, roomAt, bounds };
+  // 腳下最上層就是高度場本身時回傳高度，否則 null；steepAt 再限定坡度超過 40° 的地方
+  const terrainAt = (x, z, ref = Infinity) => { const h = field ? field.height(x, z) : null; return h !== null && Math.abs(groundAt(x, z, ref) - h) < 1e-9 ? h : null; };
+  const steepAt = (x, z, ref = Infinity) => { const s = field && field.slope(x, z); if (!s || s.tan <= STEEP) return null; const h = terrainAt(x, z, ref); return h === null ? null : { ...s, h }; };
+  return { group, ready, tick, colliders, doors, lights, interact, baseAt: solidAt, footAt, propAt, restAt, field, terrainAt, steepAt, heightAt: groundAt, roomAt, bounds };
 }
 const W0 = 0xffffff;
+// 高度場的畫面：一片共用頂點的網格＋每片水域一個水平面。路與陡坡用頂點顏色染色。
+function terrainMesh(T, mats, tile, group, b, ready) {
+  const code = T.d.material, mat = mats[code]; if (!mat) throw new Error(`高度場 ${T.d.id}：沒有材質 ${code}`);
+  const w = T.nx + 1, n = w * (T.nz + 1), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), col = new Float32Array(n * 3).fill(1), idx = new Uint32Array(T.nx * T.nz * 6), k = 1 / (tile[code] || 1), steep = new Float32Array(n), at = (i, j) => i < 0 || j < 0 || i > T.nx || j > T.nz ? 0 : T.H[j * w + i];
+  for (let j = 0, q = 0; j <= T.nz; j++) for (let i = 0; i <= T.nx; i++, q++) {
+    const x = T.x0 + i * T.cell, z = T.z0 + j * T.cell, gx = (at(i + 1, j) - at(i - 1, j)) / (2 * T.cell), gz = (at(i, j + 1) - at(i, j - 1)) / (2 * T.cell), g = Math.hypot(gx, gz), l = Math.hypot(1, g);
+    pos.set([x, T.H[q], z], q * 3); nor.set([-gx / l, 1 / l, -gz / l], q * 3); uv.set([x * k, z * k], q * 2); steep[q] = Math.max(0, Math.min(1, (Math.atan(g) * 180 / Math.PI - 36) / 8));
+  }
+  for (let j = 0, q = 0; j < T.nz; j++) for (let i = 0; i < T.nx; i++) { const a = j * w + i; idx.set([a, a + w, a + 1, a + w + 1, a + 1, a + w], q); q += 6; }
+  const geo = new THREE.BufferGeometry(); for (const [name, arr, size] of [['position', pos, 3], ['normal', nor, 3], ['uv', uv, 2], ['color', col, 3]]) geo.setAttribute(name, new THREE.BufferAttribute(arr, size)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  const ROCK = new THREE.Color('#857d72');
+  // 頂點顏色會乘上貼圖，所以先除掉貼圖的平均色，染出來才是指定的顏色
+  const paint = () => {
+    const avg = new THREE.Color(1, 1, 1), img = mat.map?.image;
+    if (img?.width) { // 內建材質是像素陣列，自訂貼圖是圖片
+      let d = img.data, step = 4 * 61; if (!d) { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); g.drawImage(img, 0, 0, 16, 16); d = g.getImageData(0, 0, 16, 16).data; step = 4; }
+      const s = [0, 0, 0]; let m = 0; for (let i = 0; i < d.length; i += step, m++) for (let k = 0; k < 3; k++) s[k] += d[i + k] / 255; avg.setRGB(s[0] / m, s[1] / m, s[2] / m, THREE.SRGBColorSpace);
+    }
+    avg.multiply(mat.color);
+    const dye = c => [c.r / Math.max(.02, avg.r), c.g / Math.max(.02, avg.g), c.b / Math.max(.02, avg.b)], mix = (q, c, t) => { for (let i = 0; i < 3; i++) col[q * 3 + i] += (c[i] - col[q * 3 + i]) * t; }, rock = dye(ROCK), dyes = {};
+    col.fill(1); for (const [q, [tint, t]] of T.soil) mix(q, dyes[tint] ||= dye(new THREE.Color(tint)), t); for (let q = 0; q < n; q++) if (steep[q]) mix(q, rock, steep[q]); geo.attributes.color.needsUpdate = true;
+  };
+  paint(); if (mat.map && !mat.map.image?.width) ready.then(paint); // 自訂貼圖要等載入完才知道平均色
+  const m = new THREE.Mesh(geo, mat); m.name = '高度場'; m.castShadow = m.receiveShadow = true; group.add(m);
+  for (const s of T.d.waters || []) { const x0 = s.centre[0] - s.size[0] / 2, x1 = x0 + s.size[0], z0 = s.centre[1] - s.size[1] / 2, z1 = z0 + s.size[1], y = s.level; b.poly('water', [[x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0]], 0xffffff, [[x0 / 3, z1 / 3], [x1 / 3, z1 / 3], [x1 / 3, z0 / 3], [x0 / 3, z0 / 3]]); }
+}
 export function railing(b, len, mat) { b.box(mat, 0, 1.01, 0, len, .08, .1, 0xc8b49c); b.box(mat, 0, .12, 0, len, .06, .07, 0xc8b49c); const n = Math.max(2, Math.round(len / .3)); for (let i = 0; i <= n; i++) { const e = i === 0 || i === n; b.box(mat, -len / 2 + .05 + i * (len - .1) / n, .5, 0, e ? .1 : .045, 1, e ? .1 : .045, 0xb8a48c); } }
 
 // 模型建築裡由資料決定的部分：門、燈、碰撞方塊、互動文字。外觀由 models.js 載入。

@@ -1,7 +1,8 @@
-import { heightErrors } from './height.js';
+import { heightErrors, raisedList, raisedAt, covers } from './height.js';
 import { portalErrors } from './portal.js';
 import { stairwell } from './building.js';
-import { rect, hits, plazaShape, bowlErrors, pitProbe, wallErrors } from './ground.js';
+import { rect, hits, plazaShape, bowlErrors, pitProbe, wallErrors, groundPlan } from './ground.js';
+import { fieldErrors, fieldOf, spread, FLAT, REST } from './terrain.js';
 // layout JSON 的讀取與檢查。資料有錯就明講是哪一棟、哪個欄位。
 export function footprint(b) { return { x: b.position[0], z: b.position[1], hx: b.size[0] / 2, hz: b.size[1] / 2, yaw: (b.rotation || 0) * Math.PI / 180 }; }
 function corners(f) { const c = Math.cos(f.yaw), s = Math.sin(f.yaw); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * f.hx, z = b * f.hz; return [f.x + x * c + z * s, f.z - x * s + z * c]; }); }
@@ -21,6 +22,21 @@ function modelErrors(m, n, err) {
   if (typeof m.src !== 'string' || !/\.(glb|gltf)$/i.test(m.src)) err.push(`${n}：model.src 要是 .glb 或 .gltf 路徑`);
   if (m.collision && !['footprint', 'nodes', 'boxes', 'none'].includes(m.collision)) err.push(`${n}：model.collision 只能是 footprint、nodes、boxes、none`);
   if (m.scale != null && !(m.scale > 0)) err.push(`${n}：model.scale 要大於 0`);
+}
+// 放在高度場上的東西：建築、門、起點都要在平地上（平台那些在 heightErrors）
+function siteErrors(L) {
+  const T = fieldOf(L), err = []; if (!T) return err; const F = T.box, list = raisedList(L), mid = { x: (F.x0 + F.x1) / 2, z: (F.z0 + F.z1) / 2, hx: (F.x1 - F.x0) / 2 - .02, hz: (F.z1 - F.z0) / 2 - .02, yaw: 0 }, top = (x, z) => Math.max(raisedAt(list, x, z) ?? -Infinity, T.height(x, z) ?? 0), n2 = v => +v.toFixed(2);
+  for (const b of L.buildings) {
+    const f = footprint(b); if (!overlaps(mid, f)) continue; if (!b.model) { err.push(`建築 ${b.id}：程式生成的建築不能放在高度場 ${T.d.id} 上，請改用模型或移到外面`); continue; }
+    if (list.some(r => covers(r, f.x, f.z))) continue; const [lo, hi] = T.range(f); if (hi - lo > .3) err.push(`建築 ${b.id}：佔地內地形高差 ${n2(hi - lo)} m，超過 0.3 m，請在 [${b.position}] 加 pad 整平`);
+  }
+  for (const d of L.portals || []) {
+    const [x, z] = d.position, need = d.trigger.radius + 1; if (T.height(x, z) === null) continue; const pads = (T.d.features || []).filter(f => f.type === 'pad' && Math.hypot(f.centre[0] - x, f.centre[1] - z) + need <= f.radius + 1e-6);
+    if (!pads.length) err.push(`傳送門 ${d.id}：[${x}, ${z}] 不在 pad 整平地上，整平半徑至少要 ${n2(need)} m（觸發半徑 + 1 m）`); else { const gap = spread((a, b) => T.height(a, b) ?? 0, x, z, need); if (gap > FLAT) err.push(`傳送門 ${d.id}：[${x}, ${z}] 半徑 ${n2(need)} m 內高差 ${n2(gap)} m，pad 被後面的特徵或 edge.blend 改掉了`); }
+  }
+  const [x, z] = L.spawn.position; if (T.height(x, z) !== null) { const gap = spread(top, x, z, REST); if (gap > FLAT) err.push(`spawn：[${x}, ${z}] 周圍 ${REST} m 內高差 ${n2(gap)} m，不是平地，請加 pad 整平`); }
+  for (const e of groundPlan(L).edges) if (e.k === 'G' && (e.axis === 'z' ? e.at > F.x0 && e.at < F.x1 && e.a < F.z1 && e.b > F.z0 : e.at > F.z0 && e.at < F.z1 && e.a < F.x1 && e.b > F.x0)) { err.push(`高度場 ${T.d.id}：街區外框（${e.axis} = ${n2(e.at)}）從中間穿過，基底廣場請不要加 wall: false`); break; }
+  return err;
 }
 export function validate(L) {
   const err = [], ids = new Set(), num = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
@@ -86,7 +102,9 @@ export function validate(L) {
   }
   for (const b of L.buildings || []) if (b.model?.inSunken && !placed.has(b.id)) err.push(`建築 ${b.id}：標了 inSunken，但不在任何下沉廣場裡`);
   if (err.length) return err;
+  err.push(...fieldErrors(L)); if (err.length) return err;
   err.push(...heightErrors(L, overlaps, footprint)); if (err.length) return err;
+  err.push(...siteErrors(L)); if (err.length) return err;
   const F = L.buildings.map(footprint);
   for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) if (overlaps(F[i], F[j])) err.push(`建築 ${L.buildings[i].id} 與 ${L.buildings[j].id} 重疊`);
   if (!err.length) err.push(...wallErrors(L));

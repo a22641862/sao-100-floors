@@ -10,7 +10,7 @@ function dummy() {
 export class Player {
   constructor(cfg, world, spawn) { this.cfg = cfg; this.view = cfg.startView; this.dist = cfg.third.distance; this.body = dummy(); this.enter(world, spawn); }
   // 進入一個場景：位置與面向照 spawn，速度、跳躍、相機全部歸零；人稱與鏡頭距離保留
-  enter(world, spawn) { this.world = world; this.p = { x: spawn.position[0], z: spawn.position[1] }; this.yaw = (spawn.yaw || 0) * Math.PI / 180; this.pitch = 0; this.v = { x: 0, z: 0 }; this.y = world.heightAt(this.p.x, this.p.z); this.vy = 0; this.air = false; this.want = 0; this.home = spawn.position; this.fell = false; this.floor = this.y; this.last = { ...this.p }; this.speed = 0; this.boom = 0; this.blend = this.view === 'third' ? 1 : 0; this.face = this.yaw; this.phase = 0; }
+  enter(world, spawn) { this.world = world; this.p = { x: spawn.position[0], z: spawn.position[1] }; this.yaw = (spawn.yaw || 0) * Math.PI / 180; this.pitch = 0; this.v = { x: 0, z: 0 }; this.y = world.heightAt(this.p.x, this.p.z); this.vy = 0; this.air = false; this.want = 0; this.home = spawn.position; this.fell = false; this.floor = this.y; this.last = { ...this.p }; this.speed = 0; this.boom = 0; this.ball = this.y; this.slip = 0; this.blend = this.view === 'third' ? 1 : 0; this.face = this.yaw; this.phase = 0; }
   update(I, dt, cam) {
     const c = this.cfg, W = this.world; I.poll();
     this.yaw -= I.lookX; this.pitch = Math.max(-c.look.maxPitch, Math.min(c.look.maxPitch, this.pitch - I.lookY)); I.lookX = I.lookY = 0;
@@ -18,19 +18,37 @@ export class Player {
     const s = Math.sin(this.yaw), k = Math.cos(this.yaw), mag = Math.min(1, Math.hypot(I.mx, I.mz)), sp = I.sprint ? c.speed.sprint : I.run ? c.speed.run : c.speed.walk, full = I.sprint || I.run ? 1 / (mag || 1) : 1;
     const tx = (I.mx * k + I.mz * s) * sp * full, tz = (-I.mx * s + I.mz * k) * sp * full, a = 1 - Math.exp(-c.accel * dt); this.v.x += (tx - this.v.x) * a; this.v.z += (tz - this.v.z) * a;
     if (this.p.x !== this.last.x || this.p.z !== this.last.z) this.floor = W.heightAt(this.p.x, this.p.z, this.y + c.player.step); // 被外部移動過
+    const before = W.field && !this.air ? this.footing(this.y + c.player.step) : null; if (before !== null) this.slide(dt, W, c); else this.slip = 0;
     const tol = this.air ? .02 : c.player.step, px = this.p.x, pz = this.p.z, n = Math.max(1, Math.ceil(Math.hypot(this.v.x, this.v.z) * dt / .12)); // 分段推進，衝刺也不穿牆
-    for (let i = 0; i < n; i++) { const ox = this.p.x, oz = this.p.z; this.p.x += this.v.x * dt / n; this.p.z += this.v.z * dt / n; const feet = this.air ? this.y : Math.max(this.y, this.floor), up = feet + c.player.step; W.colliders.resolve(this.p, c.player.radius, up, feet + (this.air ? c.player.height : c.player.clearance), feet + tol); const h = W.heightAt(this.p.x, this.p.z, up); if (h - feet <= 3 && !this.air) this.floor = Math.max(h, W.colliders.support(this.p, c.player.radius - .02, up)); if (h - feet > 3) { this.p.x = ox; this.p.z = oz; break; } }
+    for (let i = 0; i < n; i++) { const ox = this.p.x, oz = this.p.z; this.p.x += this.v.x * dt / n; this.p.z += this.v.z * dt / n; const feet = this.air ? this.y : Math.max(this.y, this.floor), up = feet + c.player.step; W.colliders.resolve(this.p, c.player.radius, up, feet + (this.air ? c.player.height : c.player.clearance), feet + tol); if (W.field) this.climb(ox, oz, feet, W, c); const h = W.heightAt(this.p.x, this.p.z, up); if (h - feet <= 3 && !this.air) this.floor = Math.max(h, W.colliders.support(this.p, c.player.radius - .02, up)); if (h - feet > 3) { this.p.x = ox; this.p.z = oz; break; } }
+    if (before !== null) { const now = this.footing(this.y + c.player.step); if (now !== null && before - now < 12 * dt) this.y += now - before; } // 貼地：跟著地形升降，不靠平滑追趕；掉得太快就交給重力
     this.vertical(I, dt, W, c); this.speed = dt ? Math.hypot(this.p.x - px, this.p.z - pz) / dt : 0;
     this.animate(dt); this.camera(cam, dt);
+  }
+  // ---- 高度場的坡度規則：只在踩著地形本身時生效，平台、樓板、物件上都不算 ----
+  footing(ref) { const h = this.world.terrainAt(this.p.x, this.p.z, ref); return h !== null && this.floor <= h + .01 ? h : null; }
+  // 站在 40° 以上：沿最陡的方向往下滑，直到平緩處或谷底
+  slide(dt, W, c) {
+    const s0 = W.steepAt(this.p.x, this.p.z, this.y + c.player.step); if (!s0) { this.slip = 0; return; } this.slip = Math.min(6, this.slip + 12 * dt); let left = this.slip * dt / Math.hypot(1, s0.tan);
+    while (left > 1e-6) { const s = W.steepAt(this.p.x, this.p.z, this.y + c.player.step); if (!s) break; const d = Math.min(.12, left), q = { x: this.p.x - s.x * d, z: this.p.z - s.z * d }; left -= d; W.colliders.resolve(q, c.player.radius, s.h + c.player.step, s.h + c.player.clearance, s.h + c.player.step); const h = W.terrainAt(q.x, q.z, s.h + c.player.step); if (h === null || h > s.h) break; this.p = q; this.floor = h; }
+  }
+  // 這一小段移動若爬上 40° 以上的坡，去掉上坡分量，只留橫移。跳躍時可以到「拋物線高度＋跨步 0.3 m」
+  climb(ox, oz, feet, W, c) {
+    const p = this.p, ref = feet + c.player.step, h0 = W.terrainAt(ox, oz, ref), lim = this.air ? this.ball + c.player.step : h0 === null || this.floor > h0 + .01 ? ref : h0, from = W.steepAt(ox, oz, ref); let cut = false;
+    for (let k = 0; k < 4; k++) {
+      const s = W.steepAt(p.x, p.z, ref); if (!s || s.h <= lim + 1e-6) break; const up = (p.x - ox) * s.x + (p.z - oz) * s.z;
+      if (up <= 1e-9 && !from) break; if (k === 3 || up <= 1e-9) { p.x = ox; p.z = oz; return; } p.x -= s.x * up * 1.000001; p.z -= s.z * up * 1.000001; cut = true;
+    }
+    if (cut) { const q = { ...p }; W.colliders.resolve(q, c.player.radius, ref, feet + c.player.clearance, ref); if (Math.hypot(q.x - p.x, q.z - p.z) > 1e-4) { p.x = ox; p.z = oz; } }
   }
   // 垂直運動：站著時平滑跟隨地面（台階不會一格一格跳）；跳起或踩空超過 0.7 m 就交給重力。
   vertical(I, dt, W, c) {
     const r = c.player.radius - .02, floor = this.air ? Math.max(W.heightAt(this.p.x, this.p.z, this.y + c.player.step), W.colliders.support(this.p, r, this.y + .02)) : this.floor, G = c.jump.gravity, follow = 1 - Math.exp(-16 * dt); if (I.jump) { this.want = .12; I.jump = false; }
-    if (!this.air) { if (this.want > 0) { this.air = true; this.vy = c.jump.velocity; this.want = 0; } else if (this.y - floor > .7) { this.air = true; this.vy = 0; } }
+    if (!this.air) { if (this.want > 0 && W.field && this.footing(this.y + c.player.step) !== null && W.steepAt(this.p.x, this.p.z, this.y + c.player.step)) this.want = 0; if (this.want > 0) { this.air = true; this.vy = c.jump.velocity; this.want = 0; this.ball = this.y; } else if (this.y - floor > .7) { this.air = true; this.vy = 0; this.ball = this.y; } }
     if (this.air) {
-      const from = this.y, head = c.player.height; let y = from + this.vy * dt - G * dt * dt / 2; this.vy -= G * dt;
-      if (y > from) { const top = W.colliders.ceiling(this.p, c.player.radius, from + head - .02) - head - .01; if (y > top) { y = Math.max(from, top); this.vy = Math.min(0, this.vy); } }
-      if (y <= floor) { if (from >= floor) y = floor; else y = Math.max(y, from) + (floor - Math.max(y, from)) * follow; if (this.vy <= 0) { this.air = false; this.vy = 0; this.floor = floor; } }
+      const from = this.y, head = c.player.height; let y = from + this.vy * dt - G * dt * dt / 2; this.vy -= G * dt; this.ball += y - from;
+      if (y > from) { const top = W.colliders.ceiling(this.p, c.player.radius, from + head - .02) - head - .01; if (y > top) { y = Math.max(from, top); this.vy = Math.min(0, this.vy); this.ball = Math.min(this.ball, y); } }
+      if (y <= floor) { if (from >= floor || (W.field && W.terrainAt(this.p.x, this.p.z, from + c.player.step) === floor)) y = floor; else y = Math.max(y, from) + (floor - Math.max(y, from)) * follow; if (this.vy <= 0) { this.air = false; this.vy = 0; this.floor = floor; } }
       this.y = y;
     } else this.y += (floor - this.y) * follow;
     this.want = Math.max(0, this.want - dt);
