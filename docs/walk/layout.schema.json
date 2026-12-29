@@ -1432,6 +1432,45 @@
                     "description": "全岩色的坡度，度，要大於 from，預設 45"
                   }
                 }
+              },
+              "path": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "有 tint 的 path 改用土色，去掉草地貼圖的色相",
+                "properties": {
+                  "soil": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "土色，預設 #6b4e33"
+                  },
+                  "feather": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "路緣外淡出的距離，公尺，預設 4"
+                  }
+                }
+              },
+              "tile": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "同一張貼圖用第二種比例再取樣一次並混合，打散重複的格紋。預設開啟",
+                "properties": {
+                  "scale": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "第二次取樣的圖案是原本的幾倍大，預設 2.7"
+                  },
+                  "mix": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "第二次取樣佔的比例，0 = 關閉，預設 0.5"
+                  },
+                  "turn": {
+                    "type": "number",
+                    "description": "第二次取樣旋轉的角度，度，預設 37"
+                  }
+                }
               }
             }
           },

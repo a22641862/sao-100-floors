@@ -261,6 +261,10 @@
     }
    ],
    "blend": {
+    "path": {
+     "soil": "#5f4d3a",
+     "feather": 4
+    },
     "slope": {
      "rock": "#857a6b",
      "from": 22,

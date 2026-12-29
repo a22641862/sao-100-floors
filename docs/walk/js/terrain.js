@@ -56,10 +56,10 @@ function make(d) {
   return { d, box, cell, nx, nz, x0, z0, H, soil, min, max, lo, hi, spot, blame, height, slope, range, locate };
 }
 // 材質混合（選填 blend）：只讀算好的高度，回傳每個頂點的顏色權重；沒有 blend 回傳 null，畫面走原本的染色。
-export const MIX = { water: { mud: '#4a3826', wet: '#4d4a2c', band: .15, rise: .35, reach: 24 }, slope: { rock: '#857d72', from: 25, to: 45 } };
-const TINTS = ['mud', 'wet', 'rock'], down = t => 1 - smooth(clamp(t));
+export const MIX = { water: { mud: '#4a3826', wet: '#4d4a2c', band: .15, rise: .35, reach: 24 }, slope: { rock: '#857d72', from: 25, to: 45 }, path: { soil: '#6b4e33', feather: 4 }, tile: { scale: 2.7, mix: .5, turn: 37 } };
+const TINTS = ['mud', 'wet', 'rock', 'soil'], down = t => 1 - smooth(clamp(t));
 export function blendOf(T) {
-  if (!T.d.blend) return null; const w = { ...MIX.water, ...T.d.blend.water }, s = { ...MIX.slope, ...T.d.blend.slope }, n = T.H.length, mud = new Float32Array(n), wet = new Float32Array(n);
+  if (!T.d.blend) return null; const w = { ...MIX.water, ...T.d.blend.water }, s = { ...MIX.slope, ...T.d.blend.slope }, r = { ...MIX.path, ...T.d.blend.path }, tile = { ...MIX.tile, ...T.d.blend.tile }, n = T.H.length, mud = new Float32Array(n), wet = new Float32Array(n), path = new Float32Array(n);
   for (const p of T.d.waters || []) {
     const far = new Float32Array(n), W = T.nx + 1, a = T.cell, b = a * Math.SQRT2; // far：到這片水面的距離（兩趟掃描的近似值）。水域是矩形，拿它的邊來淡出會看到方塊
     for (let k = 0; k < n; k++) { const [x, z] = T.spot(k); far[k] = T.H[k] <= p.level && Math.abs(x - p.centre[0]) <= p.size[0] / 2 && Math.abs(z - p.centre[1]) <= p.size[1] / 2 ? 0 : 1e9; }
@@ -69,7 +69,9 @@ export function blendOf(T) {
       const t = (T.H[k] - p.level - w.band) / w.rise, f = down(far[k] / w.reach * 2 - 1); if (t >= 1 || !f) continue; wet[k] = Math.max(wet[k], f * down(t)); mud[k] = Math.max(mud[k], f * down(t / .4));
     }
   }
-  return { mud, wet, colors: { mud: w.mud, wet: w.wet, rock: s.rock }, rock: deg => 1 - down((deg - s.from) / (s.to - s.from)) };
+  const roads = (T.d.features || []).filter(f => f.type === 'path' && f.tint);
+  if (roads.length) for (let k = 0; k < n; k++) { const [x, z] = T.spot(k); path[k] = down(Math.min(...roads.map(f => near(f.points, x, z) - f.width / 2)) / r.feather); } // 離路緣的距離在路內是負的，所以路面全是土色
+  return { mud, wet, path, tile, colors: { mud: w.mud, wet: w.wet, rock: s.rock, soil: r.soil }, rock: deg => 1 - down((deg - s.from) / (s.to - s.from)) };
 }
 const cache = new WeakMap();
 export function fieldOf(L) { const d = L.heightfields?.[0]; if (!d) return null; if (!cache.has(d)) cache.set(d, make(d)); return cache.get(d); }
@@ -93,9 +95,11 @@ export function fieldErrors(L) {
   if (d.blend != null) {
     const obj = v => v && typeof v === 'object' && !Array.isArray(v); if (!obj(d.blend)) err.push(`${n}：blend 要是物件`);
     else for (const [k, v] of Object.entries(d.blend)) {
-      const m = `${n}：blend.${k}`; if (!MIX[k]) { err.push(`${m} 不認得，只能是 water、slope`); continue; } if (!obj(v)) { err.push(`${m} 要是物件`); continue; }
+      const m = `${n}：blend.${k}`; if (!MIX[k]) { err.push(`${m} 不認得，只能是 ${Object.keys(MIX).join('、')}`); continue; } if (!obj(v)) { err.push(`${m} 要是物件`); continue; }
       for (const [q, e] of Object.entries(v)) if (!(q in MIX[k])) err.push(`${m}.${q} 不認得，只能是 ${Object.keys(MIX[k]).join('、')}`); else if (TINTS.includes(q) ? !/^#[0-9a-f]{6}$/i.test(e) : !Number.isFinite(e)) err.push(`${m}.${q} ${TINTS.includes(q) ? '格式要是 #rrggbb' : '要是數字'}`);
-      const e = { ...MIX[k], ...v }; if (k === 'water' && !(e.band >= 0 && e.rise > 0 && e.reach > 0)) err.push(`${m}：band 要 0 以上，rise、reach 要大於 0（公尺）`); if (k === 'slope' && !(e.from >= 0 && e.to > e.from && e.to <= 90)) err.push(`${m}：要 0 ≤ from < to ≤ 90（度）`);
+      const e = { ...MIX[k], ...v }; if (k === 'water' && !(e.band >= 0 && e.rise > 0 && e.reach > 0)) err.push(`${m}：band 要 0 以上，rise、reach 要大於 0（公尺）`);
+      if (k === 'path' && e.feather <= 0) err.push(`${m}.feather 要大於 0（公尺）`); if (k === 'tile') { if (e.scale <= 0) err.push(`${m}.scale 要大於 0`); if (e.mix < 0 || e.mix > 1) err.push(`${m}.mix 要在 0～1（0 = 關閉）`); }
+      if (k === 'slope' && !(e.from >= 0 && e.to > e.from && e.to <= 90)) err.push(`${m}：要 0 ≤ from < to ≤ 90（度）`);
     }
   }
   const box = { x0: d.centre[0] - d.size[0] / 2, x1: d.centre[0] + d.size[0] / 2, z0: d.centre[1] - d.size[1] / 2, z1: d.centre[1] + d.size[1] / 2 }, inside = p => p[0] >= box.x0 && p[0] <= box.x1 && p[1] >= box.z0 && p[1] <= box.z1;

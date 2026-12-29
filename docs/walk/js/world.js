@@ -265,7 +265,7 @@ export function buildWorld(L, { mobile, base }) {
   return { group, ready, tick, colliders, doors, lights, interact, baseAt: solidAt, footAt, propAt, restAt, field, terrainAt, steepAt, heightAt: groundAt, roomAt, bounds };
 }
 const W0 = 0xffffff;
-// 高度場的畫面：一片共用頂點的網格＋每片水域一個水平面。路與陡坡用頂點顏色染色；有 blend 時再加上水邊的泥與濕土。
+// 高度場的畫面：一片共用頂點的網格＋每片水域一個水平面。路與陡坡用頂點顏色染色；有 blend 時再加上水邊的泥與濕土，路面改用土色，貼圖用兩種比例取樣。
 function terrainMesh(T, mats, tile, group, b, ready) {
   const code = T.d.material, mat = mats[code]; if (!mat) throw new Error(`高度場 ${T.d.id}：沒有材質 ${code}`);
   const w = T.nx + 1, n = w * (T.nz + 1), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), mix4 = blendOf(T), cs = mix4 ? 4 : 3, col = new Float32Array(n * cs).fill(1), idx = new Uint32Array(T.nx * T.nz * 6), k = 1 / (tile[code] || 1), steep = new Float32Array(n), at = (i, j) => i < 0 || j < 0 || i > T.nx || j > T.nz ? 0 : T.H[j * w + i];
@@ -275,7 +275,7 @@ function terrainMesh(T, mats, tile, group, b, ready) {
   }
   for (let j = 0, q = 0; j < T.nz; j++) for (let i = 0; i < T.nx; i++) { const a = j * w + i; idx.set([a, a + w, a + 1, a + w + 1, a + 1, a + w], q); q += 6; }
   const geo = new THREE.BufferGeometry(); for (const [name, arr, size] of [['position', pos, 3], ['normal', nor, 3], ['uv', uv, 2], ['color', col, cs]]) geo.setAttribute(name, new THREE.BufferAttribute(arr, size)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
-  const ROCK = new THREE.Color(mix4?.colors.rock || '#857d72'), skin = mix4 ? toneable(mat) : null, luma = c => .2126 * c.r + .7152 * c.g + .0722 * c.b;
+  const ROCK = new THREE.Color(mix4?.colors.rock || '#857d72'), skin = mix4 ? toneable(mat, mix4.tile) : null, luma = c => .2126 * c.r + .7152 * c.g + .0722 * c.b;
   // 頂點顏色會乘上貼圖，所以先除掉貼圖的平均色，染出來才是指定的顏色
   const paint = () => {
     const avg = new THREE.Color(1, 1, 1), img = mat.map?.image;
@@ -286,8 +286,8 @@ function terrainMesh(T, mats, tile, group, b, ready) {
     if (skin) skin.tone.value.setRGB(avg.r, avg.g, avg.b).multiplyScalar(1 / Math.max(.02, luma(avg)));
     avg.multiply(mat.color);
     const dye = c => [c.r / Math.max(.02, avg.r), c.g / Math.max(.02, avg.g), c.b / Math.max(.02, avg.b)], mix = (q, c, t, keep = 1) => { for (let i = 0; i < 3; i++) col[q * cs + i] += (c[i] - col[q * cs + i]) * t; if (skin) col[q * 4 + 3] += (keep - col[q * 4 + 3]) * t; }, rock = dye(ROCK), dyes = {};
-    col.fill(1); if (mix4) { const mud = dye(new THREE.Color(mix4.colors.mud)), wet = dye(new THREE.Color(mix4.colors.wet)); for (let q = 0; q < n; q++) { if (mix4.wet[q]) mix(q, wet, mix4.wet[q], .35); if (mix4.mud[q]) mix(q, mud, mix4.mud[q], 0); } }
-    for (const [q, [tint, t]] of T.soil) mix(q, dyes[tint] ||= dye(new THREE.Color(tint)), t); for (let q = 0; q < n; q++) if (steep[q]) mix(q, rock, steep[q], 0); geo.attributes.color.needsUpdate = true;
+    col.fill(1); if (mix4) { const mud = dye(new THREE.Color(mix4.colors.mud)), wet = dye(new THREE.Color(mix4.colors.wet)), soil = dye(new THREE.Color(mix4.colors.soil)); for (let q = 0; q < n; q++) { if (mix4.wet[q]) mix(q, wet, mix4.wet[q], .35); if (mix4.mud[q]) mix(q, mud, mix4.mud[q], 0); if (mix4.path[q]) mix(q, soil, mix4.path[q], 0); } }
+    else for (const [q, [tint, t]] of T.soil) mix(q, dyes[tint] ||= dye(new THREE.Color(tint)), t); for (let q = 0; q < n; q++) if (steep[q]) mix(q, rock, steep[q], 0); geo.attributes.color.needsUpdate = true;
   };
   paint(); if (mat.map && !mat.map.image?.width) ready.then(paint); // 自訂貼圖要等載入完才知道平均色
   if (skin && mat.map) ready.then(() => { if (skin.m.map !== mat.map || skin.m.normalMap !== mat.normalMap) { skin.m.map = mat.map; skin.m.normalMap = mat.normalMap; skin.m.needsUpdate = true; } }); // 貼圖讀不到時跟著改用底色
@@ -295,14 +295,16 @@ function terrainMesh(T, mats, tile, group, b, ready) {
   for (const s of T.d.waters || []) { const x0 = s.centre[0] - s.size[0] / 2, x1 = x0 + s.size[0], z0 = s.centre[1] - s.size[1] / 2, z1 = z0 + s.size[1], y = s.level; b.poly('water', [[x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0]], 0xffffff, [[x0 / 3, z1 / 3], [x1 / 3, z1 / 3], [x1 / 3, z0 / 3], [x0 / 3, z0 / 3]]); }
 }
 // 貼圖本身有色相（草地是綠帶褐），直接乘岩石色會變成青綠配紫。頂點顏色的第 4 個分量 = 保留多少貼圖色相；
-// 0 時只留貼圖明暗，染出來才是指定的顏色。每個像素只多一次內積與內插，不加貼圖、不加每幀運算。
-function toneable(mat) {
-  const m = mat.clone(), tone = { value: new THREE.Color(1, 1, 1) };
-  m.onBeforeCompile = s => { s.uniforms.blendTone = tone; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 blendTone;').replace('#include <map_fragment>', `#ifdef USE_MAP
-\tvec4 blendTexel = texture2D( map, vMapUv );
+// 0 時只留貼圖明暗，染出來才是指定的顏色。tile：同一張貼圖放大、轉個角度再取樣一次，和原比例混合，打散每幾公尺重複一次的格紋。
+// 每個像素多一次貼圖取樣（tile.mix 是 0 就不取）、一次內積與內插；不加貼圖檔、不加每幀運算。
+function toneable(mat, tile) {
+  const m = mat.clone(), tone = { value: new THREE.Color(1, 1, 1) }, two = tile.mix > 0, a = tile.turn * Math.PI / 180, turn = { value: new THREE.Vector3(Math.cos(a) / tile.scale, Math.sin(a) / tile.scale, tile.mix) };
+  m.onBeforeCompile = s => { s.uniforms.blendTone = tone; s.uniforms.blendTile = turn; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 blendTone, blendTile;').replace('#include <map_fragment>', `#ifdef USE_MAP
+\tvec4 blendTexel = texture2D( map, vMapUv );${two ? `
+\tblendTexel = mix( blendTexel, texture2D( map, mat2( blendTile.x, blendTile.y, - blendTile.y, blendTile.x ) * vMapUv ), blendTile.z );` : ''}
 \tdiffuseColor.rgb *= mix( blendTone * dot( blendTexel.rgb, vec3( .2126, .7152, .0722 ) ), blendTexel.rgb, vColor.a );
 #endif`); };
-  m.customProgramCacheKey = () => 'field-blend'; return { m, tone };
+  m.customProgramCacheKey = () => two ? 'field-blend-tile' : 'field-blend'; return { m, tone };
 }
 export function railing(b, len, mat) { b.box(mat, 0, 1.01, 0, len, .08, .1, 0xc8b49c); b.box(mat, 0, .12, 0, len, .06, .07, 0xc8b49c); const n = Math.max(2, Math.round(len / .3)); for (let i = 0; i <= n; i++) { const e = i === 0 || i === n; b.box(mat, -len / 2 + .05 + i * (len - .1) / n, .5, 0, e ? .1 : .045, 1, e ? .1 : .045, 0xb8a48c); } }
 

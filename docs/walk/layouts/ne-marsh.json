@@ -265,8 +265,12 @@
      "mud": "#3a2b1c",
      "wet": "#3f3d22",
      "band": 0.15,
-     "rise": 0.45,
-     "reach": 30
+     "rise": 0.3,
+     "reach": 18
+    },
+    "path": {
+     "soil": "#5f4d3a",
+     "feather": 4
     },
     "slope": {
      "rock": "#6f675a",
