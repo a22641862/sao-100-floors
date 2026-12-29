@@ -99,3 +99,16 @@ export function canvasTexture(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
+
+// 告示牌文字：自動換行、置中，字級取放得下的最大值。英數詞不拆開，句讀不放行首，開引號不放行尾。
+export function noteTexture(text) {
+  const chunks = []; for (const s of text.match(/[A-Za-z0-9.'’-]+|—+|…+|\s+|./gu) || []) { const last = chunks.at(-1); if (last !== undefined && (/^[\s，。、；：！？）」』》〉—…,!?)]/u.test(s) || /[（「『《〈(]$/u.test(last))) chunks[chunks.length - 1] += s; else chunks.push(s); }
+  return canvasTexture(1024, 468, (g, w, h) => {
+    g.fillStyle = '#efe2c2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a5a38'; g.lineWidth = 6; g.strokeRect(16, 16, w - 32, h - 32);
+    let size = 112, lines; for (; ; size -= 2) {
+      g.font = `600 ${size}px "Noto Serif TC","Songti TC","Noto Serif CJK TC","PMingLiU",serif`; lines = ['']; for (const c of chunks) { const t = lines.at(-1) + c; if (lines.at(-1) && g.measureText(t.trimEnd()).width > w - 88) lines.push(c); else lines[lines.length - 1] = t; }
+      if (size <= 30 || (lines.length * size * 1.32 <= h - 64 && lines.every(l => g.measureText(l.trimEnd()).width <= w - 88))) break;
+    }
+    g.fillStyle = '#2b2018'; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, i) => g.fillText(l.trim(), w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.32, w - 72));
+  });
+}

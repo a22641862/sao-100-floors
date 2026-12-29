@@ -74,6 +74,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 草地和圍牆會自動沿「街道＋廣場」的外框延伸，廣場外多留 3 m 草地；緊鄰廣場的建築也會一起圈進來。
 - 建築不能壓在廣場上，要放在外緣。廣場蓋到 `terrace` 時要先移動平台，否則會報錯。沒有平台的那一側會由圍牆封住。
 - `props` 的 `fountain` 是直徑 6 m 的圓形噴泉，可放在廣場上。
+- `props` 的 `noticeboard` 可加 `"note": "文字"`（1～120 字），直接顯示在牌面，正反兩面同文，自動換行與縮放。不填就是裝飾用的空白紙張。
 
 範例：`/walk/?layout=_plaza-test`
 
@@ -94,6 +95,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 | 欄位 | 說明 |
 |---|---|
+| `perimeter.style` | 外觀。`stone` 石牆（預設）；`fence` 木柵欄，`pier` 也改成木造。高度仍看 `height`，碰撞和開口完全相同；內建南門本體維持石造 |
 | `perimeter.gate` | `false` 不生成內建南門（圓拱、木門、兩座尖塔），南側改成一般圍牆。省略就是 `true` |
 | `perimeter.openings[].side` | `south`、`north`、`east`、`west`，哪一側的牆 |
 | `perimeter.openings[].at` | 開口中心。南北牆填 x，東西牆填 z |

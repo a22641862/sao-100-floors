@@ -46,6 +46,7 @@ export function validate(L) {
   if (L.indoor != null && typeof L.indoor !== 'boolean') err.push('indoor 只能是 true 或 false');
   if (L.lights != null) err.push('lights 要放在建築的 model.lights 裡，放在最外層不會亮');
   const W = L.perimeter; if (W?.gate != null && typeof W.gate !== 'boolean') err.push('perimeter.gate 只能是 true 或 false');
+  if (W?.style != null && !['stone', 'fence'].includes(W.style)) err.push('perimeter.style 只能是 stone 或 fence');
   if (W?.openings != null && !Array.isArray(W.openings)) err.push('perimeter.openings 要是陣列');
   else for (const [i, o] of (W?.openings || []).entries()) {
     const n = `perimeter.openings 第 ${i + 1} 個`;
@@ -81,7 +82,7 @@ export function validate(L) {
     }
     if (b.enterable && !b.door) err.push(`${n}：可進入的建築要有 door`);
   }
-  for (const [i, p] of (L.props || []).entries()) { const n = `街道物件第 ${i + 1} 個`; if (!num(p.position, 2)) err.push(`${n}：position 要是 [x, z]`); if (!p.type === !p.model) err.push(`${n}：type 與 model 要擇一`); if (p.model) { modelErrors(p.model, n, err); if (p.model.collision === 'boxes') err.push(`${n}：街道物件不支援 boxes，請用 footprint、nodes 或 none`); } }
+  for (const [i, p] of (L.props || []).entries()) { const n = `街道物件第 ${i + 1} 個`; if (!num(p.position, 2)) err.push(`${n}：position 要是 [x, z]`); if (!p.type === !p.model) err.push(`${n}：type 與 model 要擇一`); if (p.note != null && (p.type !== 'noticeboard' || typeof p.note !== 'string' || !p.note.trim() || p.note.length > 120)) err.push(`${n}：note 只能用在 noticeboard，要是 1～120 字的文字`); if (p.model) { modelErrors(p.model, n, err); if (p.model.collision === 'boxes') err.push(`${n}：街道物件不支援 boxes，請用 footprint、nodes 或 none`); } }
   const placed = new Set();
   for (const [i, p] of (L.plazas || []).entries()) {
     const n = `plazas 第 ${i + 1} 座`, pos = (v, m) => num(v, 2) && v.every(q => q > m); const round = p.shape === 'circle';

@@ -134,6 +134,13 @@
         "x": {
           "type": "number"
         },
+        "style": {
+          "enum": [
+            "stone",
+            "fence"
+          ],
+          "description": "外觀：stone 石牆（預設）；fence 木柵欄。碰撞與開口完全相同"
+        },
         "gate": {
           "type": "boolean",
           "description": "false：不生成內建南門（圓拱、木門、兩座尖塔），南側改成一般圍牆。省略就是 true"
@@ -677,6 +684,12 @@
           "level": {
             "type": "number",
             "description": "放在哪一層（該層高度）；不填就放最上層"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "告示牌文字，只能用在 noticeboard；正反兩面都會顯示"
           }
         },
         "required": [

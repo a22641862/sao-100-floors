@@ -4,7 +4,7 @@ import { Batch } from './batch.js';
 import { Colliders } from './collision.js';
 import { buildBuilding, hashId } from './building.js';
 import { PIECES, DK, IRON } from './furniture.js';
-import { makeTextures, canvasTexture, rng } from './textures.js';
+import { makeTextures, canvasTexture, noteTexture, rng } from './textures.js';
 import { footprint } from './layout.js';
 import { raisedList, deckList, deckThickness, covers, raisedAt, toLocal, toWorld, slopeAt, stepCount, lifted } from './height.js';
 import { fieldOf, STEEP } from './terrain.js';
@@ -69,8 +69,9 @@ export function buildWorld(L, { mobile, base }) {
   const heightAt = (x, z, ref = Infinity) => layerOver(solidAt(x, z), x, z, ref);
   // 模型建築的地板高度：直接站在高度場上時取佔地內最低點（高差已限制在 0.3 m 內）
   const footAt = d => { const y = solidAt(...d.position), h = field && field.height(...d.position); return field && h === y ? field.range(footprint(d))[0] : y; };
+  const notes = new Map(), note = text => { if (!notes.has(text)) { const k = `note:${notes.size}`; notes.set(text, k); mats[k] = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, map: noteTexture(text) }); } return notes.get(text); }; // 告示牌文字：每段一張貼圖，同文共用
   const kit = (B, solid, world, yaw, R, room, Y = FLOOR_Y) => {
-    const K = { b: B, r: R, bush: (x, y, z, r, n, flat, col) => leaves(x, y, z, r, n, flat, col, GREEN),
+    const K = { b: B, r: R, note, bush: (x, y, z, r, n, flat, col) => leaves(x, y, z, r, n, flat, col, GREEN),
       at: (x, z, a) => Object.assign(Object.create(K), {
         solid: (w, h, d) => solid(x, z, w, d, Y, Y + h, a).noCam = h < 2.4,
         round: (r, h) => colliders.add({ circle: true, x: world(x, z)[0], z: world(x, z)[1], r, y0: Y, y1: Y + h }),
@@ -187,25 +188,36 @@ export function buildWorld(L, { mobile, base }) {
   // 看不見的邊界要比最高的可站面多 3 m，從山頂起跳也越不過去
   const FENCE = 3 + (field ? Math.max(0, field.max, ...RAISED.filter(r => r.onTerrain).map(r => r.to)) : 0);
   // ---- 外框：有 perimeter 蓋圍牆，沒有就放看不見的邊界 ----
+  const WOOD = L.perimeter?.style === 'fence';
   for (const g of G0.edges) {
     if (G0.gate && g.axis === 'x' && g.side === 1 && Math.abs(g.at - z1) < 1e-6) { // 南門自己有牆；超出街區寬度的部分才補
-      for (const r of minus({ x0: g.a, x1: g.b, z0: 0, z1: 1 }, [{ x0: G0.zone.x0, x1: G0.zone.x1, z0: 0, z1: 1 }])) fence({ ...g, a: r.x0, b: r.x1, xa: 0, xb: 0 });
+      for (const r of minus({ x0: g.a, x1: g.b, z0: 0, z1: 1 }, [{ x0: G0.zone.x0, x1: G0.zone.x1, z0: 0, z1: 1 }])) fence({ ...g, a: r.x0, b: r.x1, xa: 0, xb: 0, cut: true });
     } else fence(g);
+  }
+  // 木柵欄（perimeter.style: "fence"）的外觀：木樁、三道橫木、外側直板。只畫圖，碰撞與石牆共用
+  function paling(a, z, c, along, side, h) {
+    const len = z - a, mid = (a + z) / 2, put = (mat, t, y, o, l, hh, th, tint, ao) => along ? b.box(mat, c + o, y, t, th, hh, l, tint, ao) : b.box(mat, t, y, c + o, l, hh, th, tint, ao); if (len < .3) return;
+    const n = Math.max(1, Math.round((len - .2) / 2.4)), m = Math.max(1, Math.round(len / .3)), r = rng(hashId([a, c, along].join()));
+    for (let i = 0; i <= n; i++) put('timber', a + .1 + i * (len - .2) / n, h / 2, 0, .2, h, .2, DK, .7);
+    for (const y of [.18, .52, .86]) put('timber', mid, h * y, 0, len, .12, .1, 0xc8b49c);
+    for (let i = 0; i < m; i++) { const t = h - .08 - r() * .12; put('planks', a + (i + .5) * len / m, t / 2, side * .08, .22, t, .05, [0xc8b49c, 0xb8a48c, 0xd2c0a8][r() * 3 | 0], .7); }
   }
   function fence(g) {
     const len = g.b - g.a + g.xa + g.xb, mid = (g.a - g.xa + g.b + g.xb) / 2, along = g.axis === 'z', wallOn = L.perimeter && g.k === 'G', c = g.at - g.side * (wallOn ? G0.inset : .1), at = (t, y, th, h, l, mat, tint, ao) => along ? b.box(mat, c, y, t, th, h, l, tint, ao) : b.box(mat, t, y, c, l, h, th, tint, ao);
     if (!wallOn) { along ? block(c, mid, .2, FENCE, len) : block(mid, c, len, FENCE, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); return; }
     const h = L.perimeter.height, holes = G0.openings.filter(o => o.edge === g), cut = holes.map(o => ({ x0: o.lo, x1: o.hi, z0: 0, z1: 1 }));
-    for (const r of minus({ x0: g.a - g.xa, x1: g.b + g.xb, z0: 0, z1: 1 }, cut)) { const len = r.x1 - r.x0, mid = (r.x0 + r.x1) / 2; at(mid, (h - .18) / 2, .9, h - .18, len, 'rubble', 0xe6dcd6, .6); at(mid, h - .09, 1.15, .18, len, 'ashlar'); along ? block(c, mid, .9, h, len) : block(mid, c, len, h, .9); }
-    for (let t = g.a + 1; t < g.b; t += 2.2) if (!holes.some(o => t > o.lo - (o.ends === 'pier' ? 1.8 : .6) && t < o.hi + (o.ends === 'pier' ? 1.8 : .6))) at(t, h + .4, .8, .8, 1.2, 'ashlar', 0xeee2dc);
+    // 柵欄很薄，兩端要收在轉角的牆中心線上（石牆 0.9 m 厚，多出來的部分看不出來）；接內建南門的那端延伸到門牆
+    const A = g.a - g.xa, B = g.b + g.xb, trim = x => x ? .35 : g.cut ? 0 : G0.inset - .1, toGate = G0.gate && along && Math.abs(g.b - z1) < 1e-6 && Math.min(Math.abs(g.at - G0.zone.x0), Math.abs(g.at - G0.zone.x1)) < 1e-6;
+    for (const r of minus({ x0: A, x1: B, z0: 0, z1: 1 }, cut)) { const len = r.x1 - r.x0, mid = (r.x0 + r.x1) / 2; if (WOOD) paling(r.x0 === A ? A + trim(g.xa) : r.x0, r.x1 !== B ? r.x1 : toGate ? z1 + .7 : B - trim(g.xb), c, along, g.side, h); else { at(mid, (h - .18) / 2, .9, h - .18, len, 'rubble', 0xe6dcd6, .6); at(mid, h - .09, 1.15, .18, len, 'ashlar'); } along ? block(c, mid, .9, h, len) : block(mid, c, len, h, .9); }
+    if (!WOOD) for (let t = g.a + 1; t < g.b; t += 2.2) if (!holes.some(o => t > o.lo - (o.ends === 'pier' ? 1.8 : .6) && t < o.hi + (o.ends === 'pier' ? 1.8 : .6))) at(t, h + .4, .8, .8, 1.2, 'ashlar', 0xeee2dc);
     for (const o of holes) { // 收邊：plain 切齊；pier 加方柱。外面沒有地面的部分用看不見的邊界擋住
-      if (o.ends === 'pier') for (const t of [o.lo - .6, o.hi + .6]) { at(t, (h + .7) / 2, 1.4, h + .7, 1.2, 'ashlar', 0xf4ebe6, .65); at(t, h + .8, 1.6, .2, 1.2, 'ashlar'); along ? block(c, t, 1.4, h + .9, 1.2) : block(t, c, 1.2, h + .9, 1.4); }
+      if (o.ends === 'pier') for (const t of [o.lo - .6, o.hi + .6]) { if (WOOD) { at(t, (h + .5) / 2, 1.2, h + .5, 1, 'planks', 0xc8b49c, .7); for (const p of [-.47, .47]) for (const q of [-.57, .57]) along ? b.box('timber', c + q, (h + .7) / 2, t + p, .26, h + .7, .26, DK, .7) : b.box('timber', t + p, (h + .7) / 2, c + q, .26, h + .7, .26, DK, .7); at(t, h + .8, 1.6, .2, 1.2, 'timber', DK); } else { at(t, (h + .7) / 2, 1.4, h + .7, 1.2, 'ashlar', 0xf4ebe6, .65); at(t, h + .8, 1.6, .2, 1.2, 'ashlar'); } along ? block(c, t, 1.4, h + .9, 1.2) : block(t, c, 1.2, h + .9, 1.4); }
       for (const [u, v] of o.open) { const m = (u + v) / 2, q = g.at - g.side * .1; along ? block(q, m, .2, FENCE, v - u) : block(m, q, v - u, FENCE, .2); Object.assign(colliders.list.at(-1), { noCam: true, ghost: true }); }
     }
   }
   if (G0.gate) { const h = L.perimeter.height;
     // 南門：圓拱、封閉的木門
-    const G = z1 + .6, r = 2.5, sp = 2.6, top = 8; for (const q of [-1, 1]) { b.box('rubble', sx + q * (r + (hz - r) / 2), h / 2, G, hz - r, h, 1.4, 0xe6dcd6, .6); b.box('ashlar', sx + q * (r + 1), top / 2, G, 2, top, 2, W0, .65); b.lathe('scale', sx + q * (r + 1), top, G, [[1.75, 0], [.9, 1.1], [0, 3.2]], 4); }
+    const G = z1 + .6, r = 2.5, sp = 2.6, top = 8; for (const q of [-1, 1]) { if (WOOD) { const u = sx + q * (r + 2), v = sx + q * (hz - G0.inset + .1); paling(Math.min(u, v), Math.max(u, v), G, false, 1, h); } else b.box('rubble', sx + q * (r + (hz - r) / 2), h / 2, G, hz - r, h, 1.4, 0xe6dcd6, .6); b.box('ashlar', sx + q * (r + 1), top / 2, G, 2, top, 2, W0, .65); b.lathe('scale', sx + q * (r + 1), top, G, [[1.75, 0], [.9, 1.1], [0, 3.2]], 4); }
     for (let i = 0; i < 20; i++) { const x0 = -r + i * r / 10, y = sp + Math.sqrt(Math.max(0, r * r - (x0 + r / 20) ** 2)); b.box('ashlar', sx + x0 + r / 20, (y + top - .8) / 2, G, r / 10, top - .8 - y, 1.3); } for (let i = 0; i < 15; i++) { const a = (i - 7) * .21; b.at(sx + Math.sin(a) * (r + .2), sp + Math.cos(a) * (r + .2), G - .66, 0, 0, -a, () => b.box('ashlar', 0, 0, 0, .5, .5, .2, i % 2 ? 0xffeedd : 0xdccfca)); }
     b.box('planks', sx, 2.6, G + .1, r * 2, 5.2, .2, 0x8a7a68); for (const y of [.7, 2.2, 3.7]) b.box('metal', sx, y, G - .03, r * 2, .16, .06, IRON); for (let x = -2; x <= 2; x++) for (const y of [.7, 2.2, 3.7]) b.lathe('metal', sx + x, y, G - .1, [[0, -.05], [.06, 0], [0, .05]], 6, IRON); block(sx, G, 9, 8, 1.4); for (const q of [-1, 1]) block(sx + q * (4.5 + (hz - 4.5) / 2), G, hz - 4.5, h, 1.4); }
   if (L.terrace) { const [tx, tz] = L.terrace.centre, [tw, td] = L.terrace.size; const tz0 = tz - td / 2; b.box('ashlar', tx, .0, tz, tw, .28, td, 0xd0c6c0); b.box('rubble', tx, -15.2, tz, tw, 30, td, 0xb0a8a4);
