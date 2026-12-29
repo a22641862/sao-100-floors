@@ -1,6 +1,6 @@
 {
  "$schema": "../layout.schema.json",
- "$comment": "第 1 層東北沼澤湖區（方位＋地貌的工作名，原作無野外區名）。canon: false。正典（區域定性）：第 1 層東北為沼澤低地、點綴湖泊（Progressive Vol.1 Floor Data＋Aria Part 3）；沼澤帶向層中央延伸、Swamp Kobold Trapper 棲息於中央沼澤（Rondo Part 6 回顧一句）——南中央淺水窪群 D 為該中央沼澤的切片意象區。編排：湖的數量／位置／大小、地形高低差、path 走向、全部植被（沼澤柳／蘆葦）造型與擺位、轉移門連結（起始之鎮東門，與西草原門鏡像）。原作第 1 層野外無河流／橋／野外安全圈：本區不用 valley 特徵、不設建築與休整設施（門除外）。告示牌文字（props 無 note 欄位，記於此）：『中央沼澤——Swamp Kobold Trapper 棲地』（出處僅 Rondo Part 6 回顧一句，標示本身為編排呈現）；告示牌規格座標 [-116, 96] 落在 path 中心線上，依規格『path 旁』本意移至 path 東側邊緣 [-113.7, 97.7]。蘆葦（reed-a／reed-b）不帶 COL_、props 不填 size：軟植被，可穿過。北端 pad [100, -186] 已設轉移門（marsh-transfer-gate-north），串連北部山地溪谷遺跡帶（north-canyon）。",
+ "$comment": "第 1 層東北沼澤湖區（方位＋地貌的工作名，原作無野外區名）。canon: false。正典（區域定性）：第 1 層東北為沼澤低地、點綴湖泊（Progressive Vol.1 Floor Data＋Aria Part 3）；沼澤帶向層中央延伸、Swamp Kobold Trapper 棲息於中央沼澤（Rondo Part 6 回顧一句）——南中央淺水窪群 D 為該中央沼澤的切片意象區。編排：湖的數量／位置／大小、地形高低差、path 走向、全部植被（沼澤柳／蘆葦）造型與擺位、轉移門連結（起始之鎮東門，與西草原門鏡像）。原作第 1 層野外無河流／橋／野外安全圈：本區不用 valley 特徵、不設建築與休整設施（門除外）。告示牌文字（props 無 note 欄位，記於此）：『中央沼澤——Swamp Kobold Trapper 棲地』（出處僅 Rondo Part 6 回顧一句，標示本身為編排呈現）；告示牌規格座標 [-116, 96] 落在 path 中心線上，依規格『path 旁』本意移至 path 東側邊緣 [-113.7, 97.7]。蘆葦（reed-a／reed-b）不帶 COL_、props 不填 size：軟植被，可穿過。北端 pad [100, -186] 已設轉移門（marsh-transfer-gate-north），串連北部山地溪谷遺跡帶（north-canyon）。2026-12-29 擴水加密：三湖與窪群 D 的 basin 加寬約 35% 並略加深，水面積 4037→9412 m²（terrain.js 實算），蘆葦 160→282 叢沿新岸線重排。",
  "schema": 1,
  "id": "ne-marsh",
  "name": "第 1 層・東北沼澤湖區",
@@ -73,10 +73,10 @@
       -15
      ],
      "radius": [
-      68,
-      44
+      92,
+      59
      ],
-     "depth": 0.85
+     "depth": 0.95
     },
     {
      "type": "basin",
@@ -85,10 +85,10 @@
       30
      ],
      "radius": [
-      54,
-      38
+      73,
+      51
      ],
-     "depth": 0.8
+     "depth": 0.92
     },
     {
      "type": "basin",
@@ -97,10 +97,10 @@
       -125
      ],
      "radius": [
-      32,
-      23
+      43,
+      31
      ],
-     "depth": 0.6
+     "depth": 0.68
     },
     {
      "type": "basin",
@@ -109,10 +109,10 @@
       110
      ],
      "radius": [
-      26,
-      16
+      35,
+      22
      ],
-     "depth": 0.555
+     "depth": 0.62
     },
     {
      "type": "basin",
@@ -121,10 +121,10 @@
       140
      ],
      "radius": [
-      22,
-      14
+      30,
+      19
      ],
-     "depth": 0.714
+     "depth": 0.76
     },
     {
      "type": "basin",
@@ -133,10 +133,10 @@
       95
      ],
      "radius": [
-      18,
-      12
+      25,
+      16
      ],
-     "depth": 0.546
+     "depth": 0.62
     },
     {
      "type": "hill",
@@ -267,8 +267,8 @@
       -15
      ],
      "size": [
-      150,
-      100
+      186,
+      120
      ],
      "level": -0.15
     },
@@ -278,8 +278,8 @@
       30
      ],
      "size": [
-      120,
-      88
+      148,
+      104
      ],
      "level": -0.15
     },
@@ -289,8 +289,8 @@
       -125
      ],
      "size": [
-      72,
-      52
+      88,
+      64
      ],
      "level": -0.02
     },
@@ -2571,888 +2571,8 @@
   },
   {
    "position": [
-    -112.57,
-    -36.73
-   ],
-   "yaw": 4,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -75.24,
-    -32.58
-   ],
-   "yaw": 102,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -65.33,
-    7.66
-   ],
-   "yaw": 40,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -133.74,
-    -13.74
-   ],
-   "yaw": 38,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -125.69,
-    -8.2
-   ],
-   "yaw": 253,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -78.77,
-    -37.34
-   ],
-   "yaw": 244,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -113.85,
-    -39.23
-   ],
-   "yaw": 152,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -127.12,
-    3.2
-   ],
-   "yaw": 278,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -116.93,
-    -35.37
-   ],
-   "yaw": 24,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -100.31,
-    -32.82
-   ],
-   "yaw": 174,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -65.4,
-    -24.34
-   ],
-   "yaw": 17,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -117.45,
-    6.34
-   ],
-   "yaw": 88,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -64.38,
-    -10.0
-   ],
-   "yaw": 333,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -54.94,
-    -16.51
-   ],
-   "yaw": 9,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -47.01,
-    -14.93
-   ],
-   "yaw": 145,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -58.7,
-    -8.82
-   ],
-   "yaw": 137,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -102.52,
-    4.09
-   ],
-   "yaw": 139,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -66.43,
-    11.8
-   ],
-   "yaw": 21,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -111.69,
-    5.1
-   ],
-   "yaw": 28,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -74.96,
-    -28.93
-   ],
-   "yaw": 86,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -103.29,
-    -37.73
-   ],
-   "yaw": 270,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -107.48,
-    -30.96
-   ],
-   "yaw": 314,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -121.6,
-    0.89
-   ],
-   "yaw": 295,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -116.02,
-    3.05
-   ],
-   "yaw": 223,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -124.23,
-    -26.07
-   ],
-   "yaw": 98,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -41.27,
-    -25.14
-   ],
-   "yaw": 353,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -90.25,
-    -40.86
-   ],
-   "yaw": 243,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -103.64,
-    10.17
-   ],
-   "yaw": 314,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -58.11,
-    6.99
-   ],
-   "yaw": 160,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -117.83,
-    -31.89
-   ],
-   "yaw": 192,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -62.93,
-    -4.42
-   ],
-   "yaw": 305,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -121.92,
-    -5.93
-   ],
-   "yaw": 269,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -62.26,
-    5.54
-   ],
-   "yaw": 187,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -67.14,
-    3.61
-   ],
-   "yaw": 252,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -76.6,
-    4.03
-   ],
-   "yaw": 340,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -59.09,
-    -0.56
-   ],
-   "yaw": 84,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -71.57,
-    -38.68
-   ],
-   "yaw": 271,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -65.19,
-    4.03
-   ],
-   "yaw": 174,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -122.05,
-    -7.75
-   ],
-   "yaw": 308,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -86.61,
-    14.78
-   ],
-   "yaw": 222,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    143.13,
-    23.54
-   ],
-   "yaw": 286,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    134.55,
-    51.2
-   ],
-   "yaw": 207,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    97.51,
-    12.67
-   ],
-   "yaw": 160,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    155.82,
-    44.05
-   ],
-   "yaw": 171,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    137.21,
-    19.65
-   ],
-   "yaw": 272,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    129.51,
-    50.65
-   ],
-   "yaw": 325,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    89.69,
-    40.07
-   ],
-   "yaw": 105,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    123.7,
-    5.47
-   ],
-   "yaw": 35,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    122.53,
-    14.43
-   ],
-   "yaw": 236,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    134.55,
-    47.25
-   ],
-   "yaw": 63,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    147.58,
-    29.96
-   ],
-   "yaw": 94,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    93.34,
-    29.71
-   ],
-   "yaw": 114,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    148.22,
-    26.94
-   ],
-   "yaw": 151,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    114.08,
-    48.96
-   ],
-   "yaw": 101,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    96.47,
-    19.2
-   ],
-   "yaw": 30,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    145.53,
-    12.9
-   ],
-   "yaw": 114,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    152.97,
-    27.28
-   ],
-   "yaw": 341,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    144.07,
-    44.81
-   ],
-   "yaw": 246,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    94.08,
-    13.13
-   ],
-   "yaw": 76,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    148.94,
-    20.07
-   ],
-   "yaw": 131,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    92.11,
-    40.75
-   ],
-   "yaw": 22,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    132.92,
-    47.89
-   ],
-   "yaw": 159,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    145.63,
-    19.28
-   ],
-   "yaw": 160,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    127.65,
-    6.94
-   ],
-   "yaw": 190,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    98.53,
-    18.81
-   ],
-   "yaw": 24,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    127.12,
-    13.2
-   ],
-   "yaw": 107,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    131.8,
-    9.05
-   ],
-   "yaw": 334,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    122.68,
-    48.85
-   ],
-   "yaw": 349,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    129.34,
-    47.87
-   ],
-   "yaw": 57,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    154.23,
-    43.39
-   ],
-   "yaw": 224,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    103.42,
-    17.09
-   ],
-   "yaw": 314,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    110.33,
-    7.79
-   ],
-   "yaw": 276,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -77.58,
-    -151.12
-   ],
-   "yaw": 156,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -22.15,
-    -127.45
-   ],
-   "yaw": 13,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -70.09,
-    -125.16
-   ],
-   "yaw": 169,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -48.82,
-    -108.93
-   ],
-   "yaw": 39,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -65.39,
-    -131.5
-   ],
-   "yaw": 341,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -39.67,
-    -108.49
-   ],
-   "yaw": 94,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -70.25,
-    -115.08
-   ],
-   "yaw": 105,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -70.78,
-    -150.96
-   ],
-   "yaw": 103,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -65.29,
-    -144.25
-   ],
-   "yaw": 348,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -44.1,
-    -144.58
-   ],
-   "yaw": 208,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -57.19,
-    -123.28
-   ],
-   "yaw": 291,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -67.69,
-    -155.18
-   ],
-   "yaw": 253,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -46.13,
-    -140.48
-   ],
-   "yaw": 303,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -46.77,
-    -118.23
-   ],
-   "yaw": 119,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    67.9,
-    83.31
-   ],
-   "yaw": 294,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    70.47,
-    84.62
-   ],
-   "yaw": 149,
-   "model": {
-    "src": "../models/reed-a.glb"
-   }
-  },
-  {
-   "position": [
-    -20.51,
-    111.37
+    -81.63,
+    -45.27
    ],
    "yaw": 0,
    "model": {
@@ -3461,168 +2581,168 @@
   },
   {
    "position": [
-    50.95,
-    135.48
+    -80.92,
+    -41.98
    ],
-   "yaw": 12,
+   "yaw": 175,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    52.15,
-    137.07
+    -78.14,
+    -44.43
    ],
-   "yaw": 273,
+   "yaw": 149,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -27.45,
-    116.45
+    -80.21,
+    -44.7
    ],
-   "yaw": 343,
+   "yaw": 161,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -22.72,
-    103.15
+    -85.2,
+    -43.6
    ],
-   "yaw": 249,
+   "yaw": 131,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    4.01,
-    94.09
+    -55.25,
+    -38.74
    ],
-   "yaw": 27,
+   "yaw": 70,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -17.85,
-    114.33
+    -53.34,
+    -36.41
    ],
-   "yaw": 35,
+   "yaw": 256,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -24.35,
-    118.66
+    -54.28,
+    -35.28
    ],
-   "yaw": 62,
+   "yaw": 9,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    3.74,
-    100.57
+    -54.65,
+    -36.61
    ],
-   "yaw": 180,
+   "yaw": 225,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    45.48,
-    133.61
+    -53.17,
+    -37.7
    ],
-   "yaw": 63,
+   "yaw": 169,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -25.32,
-    100.98
+    -57.19,
+    -37.87
    ],
-   "yaw": 294,
+   "yaw": 312,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -18.81,
-    109.53
+    -54.3,
+    -38.13
    ],
-   "yaw": 107,
+   "yaw": 115,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -25.16,
-    120.22
+    -63.79,
+    12.6
    ],
-   "yaw": 266,
+   "yaw": 79,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    37.27,
-    146.81
+    -64.44,
+    10.92
    ],
-   "yaw": 26,
+   "yaw": 160,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    10.33,
-    100.77
+    -66.86,
+    11.47
    ],
-   "yaw": 136,
+   "yaw": 168,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    0.72,
-    93.33
+    -61.08,
+    10.79
    ],
-   "yaw": 281,
+   "yaw": 172,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -38.36,
-    105.21
+    -107.32,
+    -43.03
    ],
-   "yaw": 197,
+   "yaw": 24,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    46.56,
-    146.94
+    -107.93,
+    -44.07
    ],
    "yaw": 304,
    "model": {
@@ -3631,38 +2751,968 @@
   },
   {
    "position": [
-    44.62,
-    146.91
+    -111.41,
+    -43.03
    ],
-   "yaw": 114,
+   "yaw": 229,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    54.78,
-    146.6
+    -104.47,
+    -41.61
    ],
-   "yaw": 284,
+   "yaw": 7,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -20.78,
-    103.44
+    -107.77,
+    -39.73
    ],
-   "yaw": 117,
+   "yaw": 269,
    "model": {
     "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    40.39,
-    133.08
+    -110.54,
+    -44.99
+   ],
+   "yaw": 191,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -106.37,
+    -44.18
+   ],
+   "yaw": 289,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -72.85,
+    -39.44
+   ],
+   "yaw": 312,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -71.35,
+    -40.13
+   ],
+   "yaw": 345,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -73.41,
+    -43.09
+   ],
+   "yaw": 212,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -73.24,
+    -38.03
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -74.57,
+    -40.85
+   ],
+   "yaw": 239,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -70.64,
+    -38.16
+   ],
+   "yaw": 279,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -74.53,
+    -42.2
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -107.86,
+    13.75
+   ],
+   "yaw": 146,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -108.8,
+    16.56
+   ],
+   "yaw": 48,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -109.03,
+    14.85
+   ],
+   "yaw": 204,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -105.63,
+    14.53
+   ],
+   "yaw": 274,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -110.32,
+    16.43
+   ],
+   "yaw": 296,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -43.26,
+    -21.55
+   ],
+   "yaw": 21,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -45.24,
+    -21.03
+   ],
+   "yaw": 119,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -41.81,
+    -22.76
+   ],
+   "yaw": 198,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -43.97,
+    -19.94
+   ],
+   "yaw": 105,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -46.03,
+    -23.17
+   ],
+   "yaw": 355,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -43.19,
+    -24.76
+   ],
+   "yaw": 312,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -45.18,
+    -23.98
+   ],
+   "yaw": 275,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -91.6,
+    20
+   ],
+   "yaw": 170,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -90.18,
+    17.04
+   ],
+   "yaw": 86,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -93.04,
+    16.53
+   ],
+   "yaw": 93,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -89.22,
+    19.76
+   ],
+   "yaw": 61,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -45.6,
+    -31.41
+   ],
+   "yaw": 167,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -42.29,
+    -29.18
+   ],
+   "yaw": 332,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -43.12,
+    -31.38
+   ],
+   "yaw": 339,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -45.34,
+    -32.5
+   ],
+   "yaw": 40,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -46.46,
+    -28.02
+   ],
+   "yaw": 130,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -48.54,
+    -32.41
+   ],
+   "yaw": 208,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -42.14,
+    -10.64
+   ],
+   "yaw": 289,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -44.11,
+    -8.32
+   ],
+   "yaw": 358,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -45.86,
+    -12.28
+   ],
+   "yaw": 225,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -42.5,
+    -12.12
+   ],
+   "yaw": 262,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -41.77,
+    -7.99
+   ],
+   "yaw": 176,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -144.04,
+    -16.49
+   ],
+   "yaw": 85,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -142.6,
+    -15.68
+   ],
+   "yaw": 95,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -145.38,
+    -13.06
+   ],
+   "yaw": 28,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -141.53,
+    -14.9
+   ],
+   "yaw": 80,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -53.82,
+    4.94
+   ],
+   "yaw": 260,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -56.52,
+    2.18
+   ],
+   "yaw": 198,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -51.14,
+    4.36
+   ],
+   "yaw": 47,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -55.93,
+    5.19
+   ],
+   "yaw": 29,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -53.56,
+    6.4
+   ],
+   "yaw": 151,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -126.81,
+    8.49
+   ],
+   "yaw": 252,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -127.91,
+    5.48
+   ],
+   "yaw": 122,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -126.48,
+    6.65
+   ],
+   "yaw": 15,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -123.41,
+    7.57
+   ],
+   "yaw": 307,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -76.77,
+    17.96
+   ],
+   "yaw": 74,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -77.85,
+    17.07
+   ],
+   "yaw": 151,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -80.38,
+    17.97
+   ],
+   "yaw": 256,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -79.79,
+    19.28
+   ],
+   "yaw": 107,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -75.07,
+    15.58
+   ],
+   "yaw": 111,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -76.3,
+    16.43
+   ],
+   "yaw": 132,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -77.85,
+    18.27
+   ],
+   "yaw": 146,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -91.97,
+    -46.68
+   ],
+   "yaw": 55,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -93.17,
+    -42.94
+   ],
+   "yaw": 267,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -89.95,
+    -46.29
+   ],
+   "yaw": 160,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -94.11,
+    -45.55
+   ],
+   "yaw": 215,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -93.56,
+    -46.92
+   ],
+   "yaw": 42,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    94.48,
+    48.09
+   ],
+   "yaw": 113,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    95.8,
+    47.92
+   ],
+   "yaw": 107,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    95.24,
+    44.86
+   ],
+   "yaw": 7,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    96.36,
+    49.69
+   ],
+   "yaw": 305,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    111.34,
+    3.11
+   ],
+   "yaw": 102,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    113.12,
+    3.09
+   ],
+   "yaw": 217,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    115.14,
+    2.84
+   ],
+   "yaw": 356,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    111.05,
+    4.73
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    109.37,
+    2.15
+   ],
+   "yaw": 351,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    117.25,
+    51.23
+   ],
+   "yaw": 230,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    118.54,
+    53.87
+   ],
+   "yaw": 202,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    119.59,
+    50.99
+   ],
+   "yaw": 253,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    119.44,
+    54.57
+   ],
+   "yaw": 8,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    136.45,
+    6.31
+   ],
+   "yaw": 75,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    133.53,
+    8.14
+   ],
+   "yaw": 311,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    140.08,
+    5.81
+   ],
+   "yaw": 82,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    134.79,
+    6.96
+   ],
+   "yaw": 217,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    136.72,
+    8.84
+   ],
+   "yaw": 300,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    133.76,
+    4.35
+   ],
+   "yaw": 247,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    136.44,
+    4.9
+   ],
+   "yaw": 223,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    89.55,
+    18.96
+   ],
+   "yaw": 259,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    85.98,
+    19.26
+   ],
+   "yaw": 150,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    86.58,
+    21.69
+   ],
+   "yaw": 287,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    89.06,
+    17.44
+   ],
+   "yaw": 190,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    88.17,
+    20.63
+   ],
+   "yaw": 51,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    91.74,
+    20.15
+   ],
+   "yaw": 42,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    163.73,
+    39.72
+   ],
+   "yaw": 151,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    160.18,
+    41.05
+   ],
+   "yaw": 277,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    163.95,
+    37.53
+   ],
+   "yaw": 352,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    161.92,
+    36.86
+   ],
+   "yaw": 65,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    84.45,
+    34.45
+   ],
+   "yaw": 325,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    87.3,
+    31.53
+   ],
+   "yaw": 322,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    88.18,
+    33.53
    ],
    "yaw": 120,
    "model": {
@@ -3671,318 +3721,878 @@
   },
   {
    "position": [
-    -91.27,
-    -5.29
+    86.6,
+    35.62
    ],
-   "yaw": 322,
+   "yaw": 279,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -85.96,
-    -22.5
+    85.04,
+    30.94
    ],
-   "yaw": 317,
+   "yaw": 91,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -73.71,
-    -17.65
+    153.6,
+    16.31
    ],
-   "yaw": 71,
+   "yaw": 10,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -97.95,
-    -7.66
+    155.17,
+    17.59
    ],
-   "yaw": 318,
+   "yaw": 339,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -101.56,
-    -17.0
+    150.38,
+    16.04
    ],
-   "yaw": 271,
+   "yaw": 158,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -98.27,
-    -20.85
+    153.34,
+    15
    ],
-   "yaw": 59,
+   "yaw": 60,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -99.99,
-    -1.98
+    151.86,
+    16.73
    ],
-   "yaw": 267,
+   "yaw": 65,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -76.81,
-    -25.13
+    104.94,
+    49.07
    ],
-   "yaw": 316,
+   "yaw": 176,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -108.46,
-    -13.8
+    108.51,
+    49.77
    ],
-   "yaw": 69,
+   "yaw": 226,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -86.63,
-    -5.44
+    101.38,
+    48.94
    ],
-   "yaw": 338,
+   "yaw": 189,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -83.16,
-    -18.35
+    107.61,
+    51.87
    ],
-   "yaw": 284,
+   "yaw": 196,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -82.97,
-    0.27
+    100.33,
+    7.17
    ],
    "yaw": 149,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -103.81,
-    -10.59
+    99.05,
+    7.99
    ],
-   "yaw": 325,
+   "yaw": 319,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -82.61,
-    -8.42
+    100.9,
+    8.62
    ],
-   "yaw": 345,
+   "yaw": 161,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -101.0,
-    -20.37
+    102.96,
+    9.09
    ],
-   "yaw": 139,
+   "yaw": 357,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -100.55,
-    -30.24
+    146.24,
+    53.55
    ],
-   "yaw": 283,
+   "yaw": 161,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -114.91,
-    -21.39
+    145.17,
+    52.93
    ],
-   "yaw": 108,
+   "yaw": 140,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -83.75,
-    -29.16
+    147.74,
+    51.1
    ],
-   "yaw": 61,
+   "yaw": 87,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -102.05,
-    -26.92
+    142.97,
+    54.22
+   ],
+   "yaw": 181,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -35.66,
+    -108.09
+   ],
+   "yaw": 241,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -33.5,
+    -106.43
+   ],
+   "yaw": 15,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -31.57,
+    -108.24
+   ],
+   "yaw": 135,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -32.88,
+    -108.79
+   ],
+   "yaw": 85,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -37.62,
+    -106.99
+   ],
+   "yaw": 193,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -35.42,
+    -106.68
    ],
    "yaw": 13,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -102.46,
-    0.53
+    -33.83,
+    -109.86
    ],
-   "yaw": 90,
+   "yaw": 123,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    -68.01,
-    -15.61
-   ],
-   "yaw": 195,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    -104.49,
-    -4.2
-   ],
-   "yaw": 156,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    -74.74,
-    -6.47
-   ],
-   "yaw": 240,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    -100.27,
-    -24.22
-   ],
-   "yaw": 37,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    110.35,
-    34.12
-   ],
-   "yaw": 336,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    139.48,
-    27.72
-   ],
-   "yaw": 296,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    107.05,
-    32.62
-   ],
-   "yaw": 96,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    126.14,
-    34.86
-   ],
-   "yaw": 262,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    111.71,
-    29.14
+    -13.62,
+    -121.73
    ],
    "yaw": 16,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    123.29,
-    21.84
+    -12.33,
+    -124.81
    ],
-   "yaw": 5,
+   "yaw": 140,
    "model": {
-    "src": "../models/reed-b.glb"
+    "src": "../models/reed-a.glb"
    }
   },
   {
    "position": [
-    140.58,
-    30.01
+    -13.62,
+    -117.63
+   ],
+   "yaw": 179,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -14.42,
+    -122.76
+   ],
+   "yaw": 328,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -13.63,
+    -124.67
+   ],
+   "yaw": 344,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -15.06,
+    -120.72
+   ],
+   "yaw": 250,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -13.6,
+    -119.16
+   ],
+   "yaw": 111,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -57.87,
+    -130.57
+   ],
+   "yaw": 315,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -54.46,
+    -132.95
    ],
    "yaw": 206,
    "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -57.64,
+    -132.56
+   ],
+   "yaw": 213,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -57.32,
+    -133.72
+   ],
+   "yaw": 259,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -59.59,
+    -129.46
+   ],
+   "yaw": 61,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -59.14,
+    -131.78
+   ],
+   "yaw": 44,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -56.38,
+    -129.68
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -21.42,
+    -110.77
+   ],
+   "yaw": 289,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -19.16,
+    -114.04
+   ],
+   "yaw": 204,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -20.74,
+    -111.67
+   ],
+   "yaw": 55,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    53.56,
+    146.46
+   ],
+   "yaw": 81,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    54.5,
+    145.87
+   ],
+   "yaw": 352,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    53.41,
+    148.5
+   ],
+   "yaw": 297,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    51.18,
+    148.82
+   ],
+   "yaw": 120,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    56.26,
+    144.8
+   ],
+   "yaw": 54,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    55.58,
+    146.12
+   ],
+   "yaw": 217,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    57.46,
+    146.49
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    49.4,
+    131.12
+   ],
+   "yaw": 316,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    50.23,
+    132.62
+   ],
+   "yaw": 129,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    52.76,
+    131.41
+   ],
+   "yaw": 199,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    52.79,
+    132.67
+   ],
+   "yaw": 2,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    51.2,
+    131.21
+   ],
+   "yaw": 292,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    47.93,
+    131.61
+   ],
+   "yaw": 328,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    46.42,
+    131.44
+   ],
+   "yaw": 112,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -31.39,
+    99.73
+   ],
+   "yaw": 242,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -32.81,
+    102.49
+   ],
+   "yaw": 38,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -33.15,
+    100.43
+   ],
+   "yaw": 161,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -31.24,
+    102.04
+   ],
+   "yaw": 21,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -29.47,
+    100.05
+   ],
+   "yaw": 315,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -35.18,
+    101.44
+   ],
+   "yaw": 240,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -2.45,
+    93.11
+   ],
+   "yaw": 202,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -1.01,
+    91.11
+   ],
+   "yaw": 217,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -1.22,
+    93.21
+   ],
+   "yaw": 245,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -2.78,
+    94.66
+   ],
+   "yaw": 71,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -2.13,
+    91.67
+   ],
+   "yaw": 148,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    31.42,
+    134.58
+   ],
+   "yaw": 115,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    32.82,
+    137.36
+   ],
+   "yaw": 79,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    33.68,
+    135.9
+   ],
+   "yaw": 321,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    34.68,
+    132.6
+   ],
+   "yaw": 271,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    19.6,
+    96.05
+   ],
+   "yaw": 43,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    19.53,
+    98.4
+   ],
+   "yaw": 59,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    21.48,
+    96.7
+   ],
+   "yaw": 167,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    17.89,
+    97.03
+   ],
+   "yaw": 159,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -30.09,
+    120.74
+   ],
+   "yaw": 263,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -31.74,
+    119.8
+   ],
+   "yaw": 102,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -27.63,
+    118.73
+   ],
+   "yaw": 125,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -62.19,
+    -10.97
+   ],
+   "yaw": 227,
+   "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    104.09,
-    25.08
+    -64.94,
+    -8.39
+   ],
+   "yaw": 111,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -63.27,
+    -10.54
+   ],
+   "yaw": 197,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -60.19,
+    -9.69
+   ],
+   "yaw": 68,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -59.78,
+    -12.01
+   ],
+   "yaw": 331,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -75.97,
+    -24.97
+   ],
+   "yaw": 186,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -77.36,
+    -27.23
+   ],
+   "yaw": 253,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -78.86,
+    -24.45
+   ],
+   "yaw": 0,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -75.11,
+    -26.57
    ],
    "yaw": 311,
    "model": {
@@ -3991,158 +4601,118 @@
   },
   {
    "position": [
-    106.72,
-    22.06
+    -74.11,
+    -26.11
    ],
-   "yaw": 232,
+   "yaw": 354,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    126.69,
-    28.99
+    -75.86,
+    -28.37
    ],
-   "yaw": 280,
+   "yaw": 147,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    110.61,
-    26.83
+    -63.35,
+    0.22
    ],
-   "yaw": 31,
+   "yaw": 200,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    128.57,
-    27.78
+    -63.95,
+    3.69
    ],
-   "yaw": 110,
+   "yaw": 358,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    114.2,
-    22.75
+    -66.16,
+    -1.59
    ],
-   "yaw": 241,
+   "yaw": 5,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    134.09,
-    30.75
+    -61.24,
+    3.13
    ],
-   "yaw": 204,
+   "yaw": 291,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    131.77,
-    38.45
+    -65.29,
+    3.19
    ],
-   "yaw": 63,
+   "yaw": 99,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    131.75,
-    28.39
+    -123.66,
+    -0.23
    ],
-   "yaw": 64,
+   "yaw": 288,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    129.34,
-    39.97
+    -125.45,
+    -1.4
    ],
-   "yaw": 193,
+   "yaw": 264,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    114.71,
-    40.85
+    -121.76,
+    -0.3
    ],
-   "yaw": 272,
+   "yaw": 225,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    130.66,
-    36.38
+    -123.3,
+    -2.91
    ],
-   "yaw": 322,
+   "yaw": 285,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    111.18,
-    31.76
-   ],
-   "yaw": 198,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    -46.45,
-    -120.62
-   ],
-   "yaw": 255,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    -36.81,
-    -123.6
-   ],
-   "yaw": 259,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    -34.22,
-    -125.9
-   ],
-   "yaw": 314,
-   "model": {
-    "src": "../models/reed-b.glb"
-   }
-  },
-  {
-   "position": [
-    -38.91,
-    -120.38
+    -120.72,
+    -2.26
    ],
    "yaw": 98,
    "model": {
@@ -4151,20 +4721,670 @@
   },
   {
    "position": [
-    -35.68,
-    -132.59
+    -124.73,
+    -3.12
    ],
-   "yaw": 78,
+   "yaw": 127,
    "model": {
     "src": "../models/reed-b.glb"
    }
   },
   {
    "position": [
-    -45.71,
-    -123.37
+    -119.14,
+    -11.1
    ],
-   "yaw": 355,
+   "yaw": 357,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -119.37,
+    -12.56
+   ],
+   "yaw": 270,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -119.88,
+    -8.9
+   ],
+   "yaw": 301,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -117.66,
+    -12.11
+   ],
+   "yaw": 127,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -117.59,
+    -10.55
+   ],
+   "yaw": 261,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -116.96,
+    -13.28
+   ],
+   "yaw": 132,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -50.07,
+    -21.24
+   ],
+   "yaw": 335,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -50.71,
+    -24.68
+   ],
+   "yaw": 353,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -52.43,
+    -20.16
+   ],
+   "yaw": 300,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -50.41,
+    -20.12
+   ],
+   "yaw": 249,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -111.43,
+    -9.08
+   ],
+   "yaw": 145,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -112.29,
+    -8.36
+   ],
+   "yaw": 281,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -109.75,
+    -8.37
+   ],
+   "yaw": 39,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -115.34,
+    -8.89
+   ],
+   "yaw": 273,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -109.71,
+    -21.69
+   ],
+   "yaw": 308,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -112.26,
+    -19.57
+   ],
+   "yaw": 80,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -113.53,
+    -21.24
+   ],
+   "yaw": 72,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -110.93,
+    -21.85
+   ],
+   "yaw": 139,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    104.49,
+    16.11
+   ],
+   "yaw": 186,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    103.19,
+    13.36
+   ],
+   "yaw": 202,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    103.08,
+    19.19
+   ],
+   "yaw": 322,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    101.09,
+    15.74
+   ],
+   "yaw": 176,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    103.3,
+    14.63
+   ],
+   "yaw": 164,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    102.99,
+    16.5
+   ],
+   "yaw": 260,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    103.34,
+    38.1
+   ],
+   "yaw": 342,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    106.86,
+    36.44
+   ],
+   "yaw": 49,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    103.01,
+    36.96
+   ],
+   "yaw": 266,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    100.77,
+    41.41
+   ],
+   "yaw": 275,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    103.83,
+    35.51
+   ],
+   "yaw": 37,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    102.11,
+    34.2
+   ],
+   "yaw": 318,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    141.64,
+    14.7
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    137.68,
+    14.48
+   ],
+   "yaw": 344,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    142.64,
+    16.88
+   ],
+   "yaw": 328,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    142.51,
+    15.41
+   ],
+   "yaw": 125,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    113.75,
+    35.05
+   ],
+   "yaw": 276,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    114.74,
+    37.95
+   ],
+   "yaw": 10,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    114.65,
+    34.4
+   ],
+   "yaw": 67,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    117.47,
+    36.44
+   ],
+   "yaw": 310,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    113.56,
+    37.94
+   ],
+   "yaw": 348,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    112.73,
+    33.78
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    138.28,
+    29.1
+   ],
+   "yaw": 283,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    136.8,
+    29.46
+   ],
+   "yaw": 199,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    140.96,
+    28.44
+   ],
+   "yaw": 12,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    137.67,
+    25.36
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    135.88,
+    26.57
+   ],
+   "yaw": 46,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    139.56,
+    31.57
+   ],
+   "yaw": 185,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -46.81,
+    -123.32
+   ],
+   "yaw": 137,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -46.25,
+    -124.99
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -47.58,
+    -126.69
+   ],
+   "yaw": 238,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -47.09,
+    -121.44
+   ],
+   "yaw": 85,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -50.97,
+    -123.34
+   ],
+   "yaw": 284,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -49.64,
+    -125.9
+   ],
+   "yaw": 125,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -30.07,
+    -125.36
+   ],
+   "yaw": 260,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -28.52,
+    -124.04
+   ],
+   "yaw": 351,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -28.02,
+    -126.22
+   ],
+   "yaw": 277,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -30.56,
+    -124.07
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -23.45,
+    -130.54
+   ],
+   "yaw": 55,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -24.42,
+    -133.03
+   ],
+   "yaw": 54,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    47.7,
+    140.01
+   ],
+   "yaw": 333,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    47.19,
+    138.89
+   ],
+   "yaw": 252,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    49.25,
+    140.41
+   ],
+   "yaw": 250,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    50.73,
+    141.34
+   ],
+   "yaw": 213,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    46.98,
+    142.31
+   ],
+   "yaw": 45,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    41.81,
+    135.19
+   ],
+   "yaw": 98,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    44.46,
+    134.74
+   ],
+   "yaw": 281,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    41.3,
+    138.23
+   ],
+   "yaw": 34,
    "model": {
     "src": "../models/reed-b.glb"
    }
