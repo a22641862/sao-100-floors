@@ -55,6 +55,22 @@ function make(d) {
   const range = f => { const c = Math.cos(f.yaw || 0), s = Math.sin(f.yaw || 0), a = Math.max(1, Math.ceil(f.hx * 4)), b = Math.max(1, Math.ceil(f.hz * 4)); let u = Infinity, v = -Infinity; for (let i = 0; i <= a; i++) for (let j = 0; j <= b; j++) { const p = (i / a * 2 - 1) * f.hx, q = (j / b * 2 - 1) * f.hz, h = height(f.x + p * c + q * s, f.z - p * s + q * c) ?? 0; u = Math.min(u, h); v = Math.max(v, h); } return [u, v]; };
   return { d, box, cell, nx, nz, x0, z0, H, soil, min, max, lo, hi, spot, blame, height, slope, range, locate };
 }
+// 材質混合（選填 blend）：只讀算好的高度，回傳每個頂點的顏色權重；沒有 blend 回傳 null，畫面走原本的染色。
+export const MIX = { water: { mud: '#4a3826', wet: '#4d4a2c', band: .15, rise: .35, reach: 24 }, slope: { rock: '#857d72', from: 25, to: 45 } };
+const TINTS = ['mud', 'wet', 'rock'], down = t => 1 - smooth(clamp(t));
+export function blendOf(T) {
+  if (!T.d.blend) return null; const w = { ...MIX.water, ...T.d.blend.water }, s = { ...MIX.slope, ...T.d.blend.slope }, n = T.H.length, mud = new Float32Array(n), wet = new Float32Array(n);
+  for (const p of T.d.waters || []) {
+    const far = new Float32Array(n), W = T.nx + 1, a = T.cell, b = a * Math.SQRT2; // far：到這片水面的距離（兩趟掃描的近似值）。水域是矩形，拿它的邊來淡出會看到方塊
+    for (let k = 0; k < n; k++) { const [x, z] = T.spot(k); far[k] = T.H[k] <= p.level && Math.abs(x - p.centre[0]) <= p.size[0] / 2 && Math.abs(z - p.centre[1]) <= p.size[1] / 2 ? 0 : 1e9; }
+    const pull = (k, i, j, di, dj, c) => { if (i + di >= 0 && i + di < W && j + dj >= 0 && j + dj <= T.nz) far[k] = Math.min(far[k], far[k + dj * W + di] + c); };
+    for (const s of [-1, 1]) for (let q = 0; q < n; q++) { const k = s < 0 ? q : n - 1 - q, i = k % W, j = k / W | 0; pull(k, i, j, s, 0, a); pull(k, i, j, 0, s, a); pull(k, i, j, s, s, b); pull(k, i, j, -s, s, b); }
+    for (let k = 0; k < n; k++) { // 泥色 → 濕土 → 原色；離水面超過 reach 的一半開始淡出
+      const t = (T.H[k] - p.level - w.band) / w.rise, f = down(far[k] / w.reach * 2 - 1); if (t >= 1 || !f) continue; wet[k] = Math.max(wet[k], f * down(t)); mud[k] = Math.max(mud[k], f * down(t / .4));
+    }
+  }
+  return { mud, wet, colors: { mud: w.mud, wet: w.wet, rock: s.rock }, rock: deg => 1 - down((deg - s.from) / (s.to - s.from)) };
+}
 const cache = new WeakMap();
 export function fieldOf(L) { const d = L.heightfields?.[0]; if (!d) return null; if (!cache.has(d)) cache.set(d, make(d)); return cache.get(d); }
 // 圓形範圍內的高差；at(x, z) 是高度查詢
@@ -74,6 +90,14 @@ export function fieldErrors(L) {
   if (d.base != null && !Number.isFinite(d.base)) err.push(`${n}：base 要是數字（公尺）`);
   const blend = d.edge?.blend ?? EDGE; if (!(blend >= d.cell && blend <= Math.min(...d.size) / 2)) err.push(`${n}：edge.blend 要在 ${d.cell} m 以上、不超過短邊的一半`);
   if (d.noise && !(Number.isInteger(d.noise.seed) && d.noise.amplitude >= 0 && d.noise.wavelength >= d.cell * 2)) err.push(`${n}：noise 要有 seed（整數）、amplitude（0 以上）、wavelength（至少 ${d.cell * 2} m）`);
+  if (d.blend != null) {
+    const obj = v => v && typeof v === 'object' && !Array.isArray(v); if (!obj(d.blend)) err.push(`${n}：blend 要是物件`);
+    else for (const [k, v] of Object.entries(d.blend)) {
+      const m = `${n}：blend.${k}`; if (!MIX[k]) { err.push(`${m} 不認得，只能是 water、slope`); continue; } if (!obj(v)) { err.push(`${m} 要是物件`); continue; }
+      for (const [q, e] of Object.entries(v)) if (!(q in MIX[k])) err.push(`${m}.${q} 不認得，只能是 ${Object.keys(MIX[k]).join('、')}`); else if (TINTS.includes(q) ? !/^#[0-9a-f]{6}$/i.test(e) : !Number.isFinite(e)) err.push(`${m}.${q} ${TINTS.includes(q) ? '格式要是 #rrggbb' : '要是數字'}`);
+      const e = { ...MIX[k], ...v }; if (k === 'water' && !(e.band >= 0 && e.rise > 0 && e.reach > 0)) err.push(`${m}：band 要 0 以上，rise、reach 要大於 0（公尺）`); if (k === 'slope' && !(e.from >= 0 && e.to > e.from && e.to <= 90)) err.push(`${m}：要 0 ≤ from < to ≤ 90（度）`);
+    }
+  }
   const box = { x0: d.centre[0] - d.size[0] / 2, x1: d.centre[0] + d.size[0] / 2, z0: d.centre[1] - d.size[1] / 2, z1: d.centre[1] + d.size[1] / 2 }, inside = p => p[0] >= box.x0 && p[0] <= box.x1 && p[1] >= box.z0 && p[1] <= box.z1;
   if (d.features != null && !Array.isArray(d.features)) return [...err, `${n}：features 要是陣列`]; if (d.waters != null && !Array.isArray(d.waters)) return [...err, `${n}：waters 要是陣列`];
   const F = d.features || [], tag = i => `${n} 的 features 第 ${i + 1} 個（${F[i]?.type ?? '無 type'}）`; let late = -1;

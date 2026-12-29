@@ -260,6 +260,20 @@
      "height": 0.3
     }
    ],
+   "blend": {
+    "water": {
+     "mud": "#3a2b1c",
+     "wet": "#3f3d22",
+     "band": 0.15,
+     "rise": 0.45,
+     "reach": 30
+    },
+    "slope": {
+     "rock": "#6f675a",
+     "from": 25,
+     "to": 45
+    }
+   },
    "waters": [
     {
      "centre": [

@@ -260,6 +260,13 @@
      "height": 1.17
     }
    ],
+   "blend": {
+    "slope": {
+     "rock": "#857a6b",
+     "from": 22,
+     "to": 40
+    }
+   },
    "waters": []
   }
  ],

@@ -1372,6 +1372,69 @@
               ]
             }
           },
+          "blend": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "材質混合：依水位與坡度染頂點顏色，只影響畫面。不寫就維持原本的染色；寫 {} 全用預設值",
+            "properties": {
+              "water": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "水邊，以各 waters 的水位為準",
+                "properties": {
+                  "mud": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "泥色，預設 #4a3826"
+                  },
+                  "wet": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "濕土色，預設 #4d4a2c"
+                  },
+                  "band": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "水位以上多少公尺內仍是泥色，預設 0.15"
+                  },
+                  "rise": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "泥色之上漸變回原色的高差，公尺，預設 0.35"
+                  },
+                  "reach": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "影響範圍：離實際水面多少公尺內，後半段淡出，預設 24"
+                  }
+                }
+              },
+              "slope": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "陡坡",
+                "properties": {
+                  "rock": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "岩色，預設 #857d72"
+                  },
+                  "from": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 90,
+                    "description": "開始混入岩色的坡度，度，預設 25"
+                  },
+                  "to": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 90,
+                    "description": "全岩色的坡度，度，要大於 from，預設 45"
+                  }
+                }
+              }
+            }
+          },
           "waters": {
             "type": "array",
             "description": "水面；低於水位的地方自然是水，最深 0.6 m",
