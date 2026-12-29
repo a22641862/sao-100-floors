@@ -900,6 +900,19 @@
     30
    ],
    "material": "soda-stone"
+  },
+  {
+   "centre": [
+    0,
+    -164.75
+   ],
+   "size": [
+    120,
+    30.5
+   ],
+   "material": "soda-stone",
+   "wall": false,
+   "margin": 0
   }
  ],
  "props": [
