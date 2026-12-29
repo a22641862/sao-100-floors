@@ -1,0 +1,4038 @@
+{
+ "$schema": "../layout.schema.json",
+ "$comment": "第 1 層東北沼澤湖區（方位＋地貌的工作名，原作無野外區名）。canon: false。正典（區域定性）：第 1 層東北為沼澤低地、點綴湖泊（Progressive Vol.1 Floor Data＋Aria Part 3）；沼澤帶向層中央延伸、Swamp Kobold Trapper 棲息於中央沼澤（Rondo Part 6 回顧一句）——南中央淺水窪群 D 為該中央沼澤的切片意象區。編排：湖的數量／位置／大小、地形高低差、path 走向、全部植被（沼澤柳／蘆葦）造型與擺位、轉移門連結（起始之鎮東門，與西草原門鏡像）。原作第 1 層野外無河流／橋／野外安全圈：本區不用 valley 特徵、不設建築與休整設施（門除外）。告示牌文字（props 無 note 欄位，記於此）：『中央沼澤——Swamp Kobold Trapper 棲地』（出處僅 Rondo Part 6 回顧一句，標示本身為編排呈現）；告示牌規格座標 [-116, 96] 落在 path 中心線上，依規格『path 旁』本意移至 path 東側邊緣 [-113.7, 97.7]。蘆葦（reed-a／reed-b）不帶 COL_、props 不填 size：軟植被，可穿過。北端 pad [100, -186] 為預留門位（往北部山地遺跡帶），本期不放門。",
+ "schema": 1,
+ "id": "ne-marsh",
+ "name": "第 1 層・東北沼澤湖區",
+ "canon": false,
+ "unit": "metre",
+ "materials": {
+  "soda-dirt": {
+   "base": "plaster",
+   "color": "#8a6f4d",
+   "metres": 2
+  }
+ },
+ "street": {
+  "centre": [
+   0,
+   0
+  ],
+  "length": 20,
+  "road": 4,
+  "sidewalk": 0,
+  "zone": 20
+ },
+ "spawn": {
+  "position": [
+   -160,
+   200
+  ],
+  "yaw": 0
+ },
+ "plazas": [
+  {
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    480,
+    480
+   ],
+   "material": "grass"
+  }
+ ],
+ "heightfields": [
+  {
+   "id": "ne-marsh",
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    440,
+    440
+   ],
+   "cell": 2,
+   "material": "grass",
+   "base": 0.3,
+   "edge": {
+    "blend": 6
+   },
+   "noise": {
+    "seed": 20261229,
+    "amplitude": 0.15,
+    "wavelength": 40
+   },
+   "features": [
+    {
+     "type": "basin",
+     "centre": [
+      -95,
+      -15
+     ],
+     "radius": [
+      68,
+      44
+     ],
+     "depth": 0.85
+    },
+    {
+     "type": "basin",
+     "centre": [
+      120,
+      30
+     ],
+     "radius": [
+      54,
+      38
+     ],
+     "depth": 0.8
+    },
+    {
+     "type": "basin",
+     "centre": [
+      -35,
+      -125
+     ],
+     "radius": [
+      32,
+      23
+     ],
+     "depth": 0.6
+    },
+    {
+     "type": "basin",
+     "centre": [
+      -30,
+      110
+     ],
+     "radius": [
+      26,
+      16
+     ],
+     "depth": 0.555
+    },
+    {
+     "type": "basin",
+     "centre": [
+      45,
+      140
+     ],
+     "radius": [
+      22,
+      14
+     ],
+     "depth": 0.714
+    },
+    {
+     "type": "basin",
+     "centre": [
+      10,
+      95
+     ],
+     "radius": [
+      18,
+      12
+     ],
+     "depth": 0.546
+    },
+    {
+     "type": "hill",
+     "centre": [
+      -150,
+      60
+     ],
+     "radius": [
+      38,
+      26
+     ],
+     "height": 1.6
+    },
+    {
+     "type": "hill",
+     "centre": [
+      40,
+      -80
+     ],
+     "radius": [
+      42,
+      30
+     ],
+     "height": 2.2
+    },
+    {
+     "type": "hill",
+     "centre": [
+      165,
+      -95
+     ],
+     "radius": [
+      36,
+      26
+     ],
+     "height": 2.6
+    },
+    {
+     "type": "hill",
+     "centre": [
+      -160,
+      -160
+     ],
+     "radius": [
+      40,
+      28
+     ],
+     "height": 1.8
+    },
+    {
+     "type": "hill",
+     "centre": [
+      175,
+      150
+     ],
+     "radius": [
+      34,
+      24
+     ],
+     "height": 1.4
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       -160,
+       200
+      ],
+      [
+       -148,
+       138
+      ],
+      [
+       -108,
+       84
+      ],
+      [
+       -44,
+       58
+      ],
+      [
+       28,
+       16
+      ],
+      [
+       66,
+       -42
+      ],
+      [
+       88,
+       -104
+      ],
+      [
+       96,
+       -168
+      ],
+      [
+       100,
+       -186
+      ]
+     ],
+     "width": 5,
+     "tint": "#8a6f4d"
+    },
+    {
+     "type": "pad",
+     "centre": [
+      -160,
+      202
+     ],
+     "radius": 11.5,
+     "height": 0.3
+    },
+    {
+     "type": "pad",
+     "centre": [
+      100,
+      -186
+     ],
+     "radius": 8,
+     "height": 0.3
+    }
+   ],
+   "waters": [
+    {
+     "centre": [
+      -95,
+      -15
+     ],
+     "size": [
+      150,
+      100
+     ],
+     "level": -0.15
+    },
+    {
+     "centre": [
+      120,
+      30
+     ],
+     "size": [
+      120,
+      88
+     ],
+     "level": -0.15
+    },
+    {
+     "centre": [
+      -35,
+      -125
+     ],
+     "size": [
+      72,
+      52
+     ],
+     "level": -0.02
+    },
+    {
+     "centre": [
+      0,
+      125
+     ],
+     "size": [
+      150,
+      80
+     ],
+     "level": -0.08
+    }
+   ]
+  }
+ ],
+ "buildings": [
+  {
+   "id": "marsh-transfer-gate-tob",
+   "name": "轉移門",
+   "position": [
+    -160,
+    210
+   ],
+   "rotation": 0,
+   "size": [
+    5.4,
+    2.6
+   ],
+   "height": 5.6,
+   "model": {
+    "src": "../models/transfer-gate.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "boxes": [
+     {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       5.4,
+       0.12,
+       2.6
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.12,
+       0
+      ],
+      "size": [
+       5,
+       0.12,
+       2.2
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.24,
+       0
+      ],
+      "size": [
+       4.6,
+       0.12,
+       1.8
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       0,
+       4.35,
+       0
+      ],
+      "size": [
+       5.4,
+       0.6,
+       1.1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "platforms": [
+  {
+   "centre": [
+    40,
+    -80
+   ],
+   "size": [
+    5.5,
+    4.5
+   ],
+   "height": 0.55,
+   "rotation": 15,
+   "material": "rubble",
+   "onTerrain": true
+  },
+  {
+   "centre": [
+    152,
+    -76
+   ],
+   "size": [
+    4.5,
+    3.5
+   ],
+   "height": 0.5,
+   "rotation": 40,
+   "material": "rubble",
+   "onTerrain": true
+  },
+  {
+   "centre": [
+    104,
+    -22
+   ],
+   "size": [
+    5,
+    3.5
+   ],
+   "height": 0.45,
+   "rotation": 70,
+   "material": "rubble",
+   "onTerrain": true
+  },
+  {
+   "centre": [
+    -141,
+    164
+   ],
+   "size": [
+    4,
+    3
+   ],
+   "height": 0.45,
+   "rotation": 25,
+   "material": "rubble",
+   "onTerrain": true
+  }
+ ],
+ "props": [
+  {
+   "position": [
+    83.72,
+    139.43
+   ],
+   "yaw": 183,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    83.72,
+    63.02
+   ],
+   "yaw": 62,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -60.49,
+    97.98
+   ],
+   "yaw": 345,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -148.24,
+    -56.86
+   ],
+   "yaw": 216,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -100.34,
+    31.75
+   ],
+   "yaw": 328,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -71.54,
+    39.85
+   ],
+   "yaw": 340,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    134.68,
+    67.94
+   ],
+   "yaw": 152,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    156.45,
+    12.46
+   ],
+   "yaw": 272,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -167.05,
+    -73.44
+   ],
+   "yaw": 179,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -93.37,
+    -115.85
+   ],
+   "yaw": 306,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -34.36,
+    -53.0
+   ],
+   "yaw": 47,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    76.17,
+    19.95
+   ],
+   "yaw": 24,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -179.23,
+    10.15
+   ],
+   "yaw": 66,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -13.43,
+    -128.09
+   ],
+   "yaw": 152,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -33.35,
+    -167.09
+   ],
+   "yaw": 300,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    76.12,
+    167.91
+   ],
+   "yaw": 115,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    9.85,
+    -66.79
+   ],
+   "yaw": 203,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    40.96,
+    123.51
+   ],
+   "yaw": 350,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -5.53,
+    -20.59
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -49.57,
+    23.25
+   ],
+   "yaw": 202,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    183.11,
+    78.42
+   ],
+   "yaw": 275,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -181.73,
+    -58.07
+   ],
+   "yaw": 141,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    84.26,
+    29.52
+   ],
+   "yaw": 1,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -26.96,
+    135.52
+   ],
+   "yaw": 139,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -43.59,
+    -178.42
+   ],
+   "yaw": 206,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.64,
+    190.79
+   ],
+   "yaw": 348,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    172.56,
+    84.6
+   ],
+   "yaw": 329,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.44,
+    -25.46
+   ],
+   "yaw": 295,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -137.85,
+    18.08
+   ],
+   "yaw": 335,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    143.11,
+    81.8
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -1.26,
+    -97.07
+   ],
+   "yaw": 254,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    54.23,
+    66.3
+   ],
+   "yaw": 88,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    99.22,
+    75.96
+   ],
+   "yaw": 66,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -94.02,
+    -81.63
+   ],
+   "yaw": 344,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.15,
+    95.75
+   ],
+   "yaw": 56,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -94.54,
+    145.5
+   ],
+   "yaw": 312,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -13.46,
+    -19.51
+   ],
+   "yaw": 169,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -141.55,
+    -31.29
+   ],
+   "yaw": 50,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -101.03,
+    50.59
+   ],
+   "yaw": 103,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -124.93,
+    -77.25
+   ],
+   "yaw": 326,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -36.17,
+    86.86
+   ],
+   "yaw": 47,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    11.59,
+    -120.64
+   ],
+   "yaw": 12,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    100.22,
+    144.6
+   ],
+   "yaw": 45,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    201.51,
+    33.19
+   ],
+   "yaw": 257,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -170.97,
+    -93.84
+   ],
+   "yaw": 132,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    25.19,
+    -125.72
+   ],
+   "yaw": 7,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -26.32,
+    -176.17
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -72.63,
+    187.77
+   ],
+   "yaw": 45,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -128.77,
+    6.87
+   ],
+   "yaw": 218,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -86.23,
+    112.44
+   ],
+   "yaw": 209,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.48,
+    -95.99
+   ],
+   "yaw": 274,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    98.05,
+    127.24
+   ],
+   "yaw": 265,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -94.54,
+    170.93
+   ],
+   "yaw": 324,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -4.67,
+    -13.48
+   ],
+   "yaw": 268,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -188.3,
+    -33.32
+   ],
+   "yaw": 267,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -48.3,
+    -80.12
+   ],
+   "yaw": 225,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -197.91,
+    -59.38
+   ],
+   "yaw": 168,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.93,
+    -29.39
+   ],
+   "yaw": 315,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    112.28,
+    131.79
+   ],
+   "yaw": 155,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    28.39,
+    -160.21
+   ],
+   "yaw": 328,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    137.29,
+    96.67
+   ],
+   "yaw": 8,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -137.95,
+    -213.07
+   ],
+   "yaw": 146,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    83.87,
+    -202.42
+   ],
+   "yaw": 41,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -96.62,
+    56.69
+   ],
+   "yaw": 280,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    139.84,
+    -199.12
+   ],
+   "yaw": 143,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    104.9,
+    -41.53
+   ],
+   "yaw": 293,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    139.22,
+    -180.15
+   ],
+   "yaw": 60,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    43.73,
+    168.98
+   ],
+   "yaw": 317,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -113.19,
+    -74.15
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -20.91,
+    -142.76
+   ],
+   "yaw": 25,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -90.92,
+    -87.94
+   ],
+   "yaw": 176,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -115.39,
+    -92.92
+   ],
+   "yaw": 337,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -25.96,
+    14.4
+   ],
+   "yaw": 151,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -96.96,
+    205.18
+   ],
+   "yaw": 357,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    94.57,
+    168.6
+   ],
+   "yaw": 23,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    56.87,
+    109.9
+   ],
+   "yaw": 51,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -78.24,
+    108.12
+   ],
+   "yaw": 349,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    43.86,
+    204.16
+   ],
+   "yaw": 224,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    150.17,
+    86.94
+   ],
+   "yaw": 252,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -166.34,
+    -48.95
+   ],
+   "yaw": 5,
+   "model": {
+    "src": "../models/marsh-willow.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    177.16,
+    138.84
+   ],
+   "yaw": 205,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    31.84,
+    -73.66
+   ],
+   "yaw": 29,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    160.76,
+    141.66
+   ],
+   "yaw": 46,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    185.32,
+    140.55
+   ],
+   "yaw": 254,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    165.12,
+    -109.18
+   ],
+   "yaw": 122,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    21.9,
+    -93.69
+   ],
+   "yaw": 118,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    43.88,
+    -70.12
+   ],
+   "yaw": 27,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.25,
+    -149.32
+   ],
+   "yaw": 199,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    28.51,
+    -85.57
+   ],
+   "yaw": 184,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    35.51,
+    -66.24
+   ],
+   "yaw": 5,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    185.61,
+    150.64
+   ],
+   "yaw": 37,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -147.47,
+    -159.99
+   ],
+   "yaw": 119,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    34.3,
+    -91.39
+   ],
+   "yaw": 277,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -148.98,
+    -170.11
+   ],
+   "yaw": 200,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -150.22,
+    63.71
+   ],
+   "yaw": 357,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -152.47,
+    49.92
+   ],
+   "yaw": 290,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    49.31,
+    -79.62
+   ],
+   "yaw": 349,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    19.5,
+    -81.98
+   ],
+   "yaw": 241,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -170.48,
+    -171.97
+   ],
+   "yaw": 281,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -155.03,
+    -145.73
+   ],
+   "yaw": 196,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -147.05,
+    -146.53
+   ],
+   "yaw": 300,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -133.61,
+    62.72
+   ],
+   "yaw": 37,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -137.4,
+    -164.56
+   ],
+   "yaw": 110,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -178.01,
+    -166.58
+   ],
+   "yaw": 318,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -131.44,
+    52.47
+   ],
+   "yaw": 84,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.07,
+    -167.86
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -141.41,
+    69.51
+   ],
+   "yaw": 124,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -169.14,
+    60.84
+   ],
+   "yaw": 218,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    47.94,
+    -89.05
+   ],
+   "yaw": 358,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -139.67,
+    54.65
+   ],
+   "yaw": 131,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -151.84,
+    -153.79
+   ],
+   "yaw": 135,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -178.49,
+    -158.3
+   ],
+   "yaw": 343,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    58.16,
+    -67.0
+   ],
+   "yaw": 3,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    157.26,
+    151.22
+   ],
+   "yaw": 170,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    57.25,
+    -93.19
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -160.21,
+    70.06
+   ],
+   "yaw": 52,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    188.28,
+    158.03
+   ],
+   "yaw": 59,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -172.53,
+    -146.97
+   ],
+   "yaw": 234,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    164.39,
+    154.09
+   ],
+   "yaw": 287,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.33,
+    157.1
+   ],
+   "yaw": 49,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.27,
+    49.38
+   ],
+   "yaw": 294,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    49.14,
+    -64.12
+   ],
+   "yaw": 145,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    40.71,
+    -98.75
+   ],
+   "yaw": 4,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    64.96,
+    -83.1
+   ],
+   "yaw": 263,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -141.47,
+    61.98
+   ],
+   "yaw": 101,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -167.28,
+    -155.72
+   ],
+   "yaw": 119,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -152.58,
+    74.0
+   ],
+   "yaw": 139,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -160.22,
+    57.15
+   ],
+   "yaw": 221,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    175.48,
+    -86.5
+   ],
+   "yaw": 15,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    175.4,
+    147.78
+   ],
+   "yaw": 58,
+   "model": {
+    "src": "../models/broadleaf-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    147.71,
+    -85.4
+   ],
+   "yaw": 269,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    176.69,
+    -101.72
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    153.51,
+    -95.6
+   ],
+   "yaw": 175,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    166.96,
+    -88.63
+   ],
+   "yaw": 126,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    172.09,
+    -96.5
+   ],
+   "yaw": 103,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    157.01,
+    -89.95
+   ],
+   "yaw": 223,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    148.27,
+    -104.79
+   ],
+   "yaw": 145,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.74,
+    -94.95
+   ],
+   "yaw": 228,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    154.88,
+    -103.27
+   ],
+   "yaw": 74,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    182.71,
+    -94.44
+   ],
+   "yaw": 84,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    145.46,
+    -92.56
+   ],
+   "yaw": 54,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    154.93,
+    -83.58
+   ],
+   "yaw": 85,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    169.44,
+    -103.72
+   ],
+   "yaw": 93,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    184.17,
+    -102.73
+   ],
+   "yaw": 304,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    183.31,
+    -87.28
+   ],
+   "yaw": 76,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    163.84,
+    -81.17
+   ],
+   "yaw": 348,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -101.63,
+    47.07
+   ],
+   "yaw": 36,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    70.41,
+    150.62
+   ],
+   "yaw": 175,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    189.3,
+    69.81
+   ],
+   "yaw": 133,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    21.75,
+    -75.59
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    188.19,
+    115.25
+   ],
+   "yaw": 70,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -9.9,
+    25.57
+   ],
+   "yaw": 199,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -136.34,
+    144.63
+   ],
+   "yaw": 24,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    141.11,
+    -16.97
+   ],
+   "yaw": 257,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -198.27,
+    -70.26
+   ],
+   "yaw": 37,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -118.33,
+    -199.25
+   ],
+   "yaw": 232,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    143.96,
+    -37.7
+   ],
+   "yaw": 355,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    84.56,
+    5.31
+   ],
+   "yaw": 358,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    50.04,
+    -99.06
+   ],
+   "yaw": 160,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    191.64,
+    -149.66
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -197.2,
+    75.71
+   ],
+   "yaw": 272,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    34.73,
+    130.21
+   ],
+   "yaw": 134,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.87,
+    -62.24
+   ],
+   "yaw": 182,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    182.05,
+    -198.31
+   ],
+   "yaw": 86,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    170.98,
+    122.07
+   ],
+   "yaw": 218,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    119.16,
+    -208.54
+   ],
+   "yaw": 9,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -113.47,
+    -166.24
+   ],
+   "yaw": 204,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    40.4,
+    62.57
+   ],
+   "yaw": 111,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    98.18,
+    103.56
+   ],
+   "yaw": 162,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    146.77,
+    -80.59
+   ],
+   "yaw": 51,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -112.57,
+    -36.73
+   ],
+   "yaw": 4,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -75.24,
+    -32.58
+   ],
+   "yaw": 102,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -65.33,
+    7.66
+   ],
+   "yaw": 40,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -133.74,
+    -13.74
+   ],
+   "yaw": 38,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -125.69,
+    -8.2
+   ],
+   "yaw": 253,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -78.77,
+    -37.34
+   ],
+   "yaw": 244,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -113.85,
+    -39.23
+   ],
+   "yaw": 152,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -127.12,
+    3.2
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -116.93,
+    -35.37
+   ],
+   "yaw": 24,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -100.31,
+    -32.82
+   ],
+   "yaw": 174,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -65.4,
+    -24.34
+   ],
+   "yaw": 17,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -117.45,
+    6.34
+   ],
+   "yaw": 88,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -64.38,
+    -10.0
+   ],
+   "yaw": 333,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -54.94,
+    -16.51
+   ],
+   "yaw": 9,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -47.01,
+    -14.93
+   ],
+   "yaw": 145,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -58.7,
+    -8.82
+   ],
+   "yaw": 137,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -102.52,
+    4.09
+   ],
+   "yaw": 139,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -66.43,
+    11.8
+   ],
+   "yaw": 21,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -111.69,
+    5.1
+   ],
+   "yaw": 28,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -74.96,
+    -28.93
+   ],
+   "yaw": 86,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -103.29,
+    -37.73
+   ],
+   "yaw": 270,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -107.48,
+    -30.96
+   ],
+   "yaw": 314,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -121.6,
+    0.89
+   ],
+   "yaw": 295,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -116.02,
+    3.05
+   ],
+   "yaw": 223,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -124.23,
+    -26.07
+   ],
+   "yaw": 98,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -41.27,
+    -25.14
+   ],
+   "yaw": 353,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -90.25,
+    -40.86
+   ],
+   "yaw": 243,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -103.64,
+    10.17
+   ],
+   "yaw": 314,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -58.11,
+    6.99
+   ],
+   "yaw": 160,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -117.83,
+    -31.89
+   ],
+   "yaw": 192,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -62.93,
+    -4.42
+   ],
+   "yaw": 305,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -121.92,
+    -5.93
+   ],
+   "yaw": 269,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -62.26,
+    5.54
+   ],
+   "yaw": 187,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -67.14,
+    3.61
+   ],
+   "yaw": 252,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -76.6,
+    4.03
+   ],
+   "yaw": 340,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -59.09,
+    -0.56
+   ],
+   "yaw": 84,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -71.57,
+    -38.68
+   ],
+   "yaw": 271,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -65.19,
+    4.03
+   ],
+   "yaw": 174,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -122.05,
+    -7.75
+   ],
+   "yaw": 308,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -86.61,
+    14.78
+   ],
+   "yaw": 222,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    143.13,
+    23.54
+   ],
+   "yaw": 286,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    134.55,
+    51.2
+   ],
+   "yaw": 207,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    97.51,
+    12.67
+   ],
+   "yaw": 160,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    155.82,
+    44.05
+   ],
+   "yaw": 171,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    137.21,
+    19.65
+   ],
+   "yaw": 272,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    129.51,
+    50.65
+   ],
+   "yaw": 325,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    89.69,
+    40.07
+   ],
+   "yaw": 105,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    123.7,
+    5.47
+   ],
+   "yaw": 35,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    122.53,
+    14.43
+   ],
+   "yaw": 236,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    134.55,
+    47.25
+   ],
+   "yaw": 63,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    147.58,
+    29.96
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    93.34,
+    29.71
+   ],
+   "yaw": 114,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    148.22,
+    26.94
+   ],
+   "yaw": 151,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    114.08,
+    48.96
+   ],
+   "yaw": 101,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    96.47,
+    19.2
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    145.53,
+    12.9
+   ],
+   "yaw": 114,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    152.97,
+    27.28
+   ],
+   "yaw": 341,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    144.07,
+    44.81
+   ],
+   "yaw": 246,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    94.08,
+    13.13
+   ],
+   "yaw": 76,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    148.94,
+    20.07
+   ],
+   "yaw": 131,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    92.11,
+    40.75
+   ],
+   "yaw": 22,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    132.92,
+    47.89
+   ],
+   "yaw": 159,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    145.63,
+    19.28
+   ],
+   "yaw": 160,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    127.65,
+    6.94
+   ],
+   "yaw": 190,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    98.53,
+    18.81
+   ],
+   "yaw": 24,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    127.12,
+    13.2
+   ],
+   "yaw": 107,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    131.8,
+    9.05
+   ],
+   "yaw": 334,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    122.68,
+    48.85
+   ],
+   "yaw": 349,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    129.34,
+    47.87
+   ],
+   "yaw": 57,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    154.23,
+    43.39
+   ],
+   "yaw": 224,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    103.42,
+    17.09
+   ],
+   "yaw": 314,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    110.33,
+    7.79
+   ],
+   "yaw": 276,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -77.58,
+    -151.12
+   ],
+   "yaw": 156,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -22.15,
+    -127.45
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -70.09,
+    -125.16
+   ],
+   "yaw": 169,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -48.82,
+    -108.93
+   ],
+   "yaw": 39,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -65.39,
+    -131.5
+   ],
+   "yaw": 341,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -39.67,
+    -108.49
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -70.25,
+    -115.08
+   ],
+   "yaw": 105,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -70.78,
+    -150.96
+   ],
+   "yaw": 103,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -65.29,
+    -144.25
+   ],
+   "yaw": 348,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -44.1,
+    -144.58
+   ],
+   "yaw": 208,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -57.19,
+    -123.28
+   ],
+   "yaw": 291,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -67.69,
+    -155.18
+   ],
+   "yaw": 253,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -46.13,
+    -140.48
+   ],
+   "yaw": 303,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -46.77,
+    -118.23
+   ],
+   "yaw": 119,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    67.9,
+    83.31
+   ],
+   "yaw": 294,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    70.47,
+    84.62
+   ],
+   "yaw": 149,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -20.51,
+    111.37
+   ],
+   "yaw": 0,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    50.95,
+    135.48
+   ],
+   "yaw": 12,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    52.15,
+    137.07
+   ],
+   "yaw": 273,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -27.45,
+    116.45
+   ],
+   "yaw": 343,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -22.72,
+    103.15
+   ],
+   "yaw": 249,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    4.01,
+    94.09
+   ],
+   "yaw": 27,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -17.85,
+    114.33
+   ],
+   "yaw": 35,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -24.35,
+    118.66
+   ],
+   "yaw": 62,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    3.74,
+    100.57
+   ],
+   "yaw": 180,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    45.48,
+    133.61
+   ],
+   "yaw": 63,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -25.32,
+    100.98
+   ],
+   "yaw": 294,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -18.81,
+    109.53
+   ],
+   "yaw": 107,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -25.16,
+    120.22
+   ],
+   "yaw": 266,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    37.27,
+    146.81
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    10.33,
+    100.77
+   ],
+   "yaw": 136,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    0.72,
+    93.33
+   ],
+   "yaw": 281,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -38.36,
+    105.21
+   ],
+   "yaw": 197,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    46.56,
+    146.94
+   ],
+   "yaw": 304,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    44.62,
+    146.91
+   ],
+   "yaw": 114,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    54.78,
+    146.6
+   ],
+   "yaw": 284,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -20.78,
+    103.44
+   ],
+   "yaw": 117,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    40.39,
+    133.08
+   ],
+   "yaw": 120,
+   "model": {
+    "src": "../models/reed-a.glb"
+   }
+  },
+  {
+   "position": [
+    -91.27,
+    -5.29
+   ],
+   "yaw": 322,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -85.96,
+    -22.5
+   ],
+   "yaw": 317,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -73.71,
+    -17.65
+   ],
+   "yaw": 71,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -97.95,
+    -7.66
+   ],
+   "yaw": 318,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -101.56,
+    -17.0
+   ],
+   "yaw": 271,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -98.27,
+    -20.85
+   ],
+   "yaw": 59,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -99.99,
+    -1.98
+   ],
+   "yaw": 267,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -76.81,
+    -25.13
+   ],
+   "yaw": 316,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -108.46,
+    -13.8
+   ],
+   "yaw": 69,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -86.63,
+    -5.44
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -83.16,
+    -18.35
+   ],
+   "yaw": 284,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -82.97,
+    0.27
+   ],
+   "yaw": 149,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -103.81,
+    -10.59
+   ],
+   "yaw": 325,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -82.61,
+    -8.42
+   ],
+   "yaw": 345,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -101.0,
+    -20.37
+   ],
+   "yaw": 139,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -100.55,
+    -30.24
+   ],
+   "yaw": 283,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -114.91,
+    -21.39
+   ],
+   "yaw": 108,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -83.75,
+    -29.16
+   ],
+   "yaw": 61,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -102.05,
+    -26.92
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -102.46,
+    0.53
+   ],
+   "yaw": 90,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -68.01,
+    -15.61
+   ],
+   "yaw": 195,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -104.49,
+    -4.2
+   ],
+   "yaw": 156,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -74.74,
+    -6.47
+   ],
+   "yaw": 240,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -100.27,
+    -24.22
+   ],
+   "yaw": 37,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    110.35,
+    34.12
+   ],
+   "yaw": 336,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    139.48,
+    27.72
+   ],
+   "yaw": 296,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    107.05,
+    32.62
+   ],
+   "yaw": 96,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    126.14,
+    34.86
+   ],
+   "yaw": 262,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    111.71,
+    29.14
+   ],
+   "yaw": 16,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    123.29,
+    21.84
+   ],
+   "yaw": 5,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    140.58,
+    30.01
+   ],
+   "yaw": 206,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    104.09,
+    25.08
+   ],
+   "yaw": 311,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    106.72,
+    22.06
+   ],
+   "yaw": 232,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    126.69,
+    28.99
+   ],
+   "yaw": 280,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    110.61,
+    26.83
+   ],
+   "yaw": 31,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    128.57,
+    27.78
+   ],
+   "yaw": 110,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    114.2,
+    22.75
+   ],
+   "yaw": 241,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    134.09,
+    30.75
+   ],
+   "yaw": 204,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    131.77,
+    38.45
+   ],
+   "yaw": 63,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    131.75,
+    28.39
+   ],
+   "yaw": 64,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    129.34,
+    39.97
+   ],
+   "yaw": 193,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    114.71,
+    40.85
+   ],
+   "yaw": 272,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    130.66,
+    36.38
+   ],
+   "yaw": 322,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    111.18,
+    31.76
+   ],
+   "yaw": 198,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -46.45,
+    -120.62
+   ],
+   "yaw": 255,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -36.81,
+    -123.6
+   ],
+   "yaw": 259,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -34.22,
+    -125.9
+   ],
+   "yaw": 314,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -38.91,
+    -120.38
+   ],
+   "yaw": 98,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -35.68,
+    -132.59
+   ],
+   "yaw": 78,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "position": [
+    -45.71,
+    -123.37
+   ],
+   "yaw": 355,
+   "model": {
+    "src": "../models/reed-b.glb"
+   }
+  },
+  {
+   "type": "noticeboard",
+   "position": [
+    -113.68,
+    97.72
+   ],
+   "yaw": 53
+  }
+ ],
+ "portals": [
+  {
+   "id": "marsh-gate-tob",
+   "name": "轉移門（往起始之鎮）",
+   "position": [
+    -160,
+    210
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "activate": "use",
+   "target": {
+    "layout": "town-of-beginnings-avenue",
+    "position": [
+     78,
+     -211.75
+    ],
+    "yaw": 90
+   }
+  }
+ ]
+}
