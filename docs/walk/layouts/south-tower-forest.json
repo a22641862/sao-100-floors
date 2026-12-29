@@ -1,0 +1,7449 @@
+{
+ "$comment": "街區：第 1 層塔南森林（野外第二單元，2026-12-29 Soda 定稿），托爾巴納往迷宮塔的必經林間小徑（插入式連結）。正典骨架：攻略隊沿樹下之路行軍往塔（Progressive Vol.1 〈Aria〉Part 10）、塔旁約 100 m 林間空地圓形 Ø7–8 m、古樹覆金色苔蘚、帶刺灌木開小花、中央柔軟草毯（Part 2）、空地→出森林→托爾巴納北門為連續步行動線（Part 3）、野外素土路與高直樹幹（動畫 E1 森林幀）。代表性編排（非正典）：區尺度 360×560 m 切片、緩 S 形小徑走向、空地在區內相對位置（北段路東側、岔路接入）、古樹尺寸（高約 19 m、冠幅約 15 m、幹基 Ø3.4 m，Soda 製 glTF）、樹種構成（針葉樹為主）與擺位（腳本種子 20261229 生成、擺位表另存）、區間以轉移門抽象距離。故 canon 標 false。無 perimeter（開放區、密植林緣＋隱形邊界收口，西草原／迷宮塔區先例）；草地基底廣場排 plazas 最後且不加 wall:false（引擎定版）；street 為必填小塊藏於基底下；本區不放告示牌（規格第一節）。樹幹距路中心線 ≥6 m（Q2 定版）。連結：南門 [0,252] 往托爾巴納噴泉廣場北門，落點 [0,-30] 距托爾巴納門 8 m；北門 [0,-252] 往迷宮塔區，落點 [0,288] 距塔區回程門 8 m；反向落點 [0,244]／[0,-244] 各距本區門 8 m（補丁條目另附）。單位公尺；x 向東、z 向南。",
+ "$schema": "../layout.schema.json",
+ "schema": 1,
+ "unit": "metre",
+ "id": "south-tower-forest",
+ "name": "第 1 層・塔南森林",
+ "canon": false,
+ "materials": {
+  "soda-dirt": {
+   "base": "plaster",
+   "color": "#8a6f4d",
+   "metres": 2
+  }
+ },
+ "street": {
+  "centre": [
+   0,
+   0
+  ],
+  "length": 20,
+  "road": 4,
+  "sidewalk": 0,
+  "zone": 20
+ },
+ "spawn": {
+  "position": [
+   0,
+   244
+  ],
+  "yaw": 0
+ },
+ "buildings": [
+  {
+   "id": "forest-transfer-gate-south",
+   "name": "轉移門",
+   "position": [
+    0,
+    252
+   ],
+   "rotation": 0,
+   "size": [
+    5.4,
+    2.6
+   ],
+   "height": 5.6,
+   "model": {
+    "src": "../models/transfer-gate.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "boxes": [
+     {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       5.4,
+       0.12,
+       2.6
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.12,
+       0
+      ],
+      "size": [
+       5,
+       0.12,
+       2.2
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.24,
+       0
+      ],
+      "size": [
+       4.6,
+       0.12,
+       1.8
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       0,
+       4.35,
+       0
+      ],
+      "size": [
+       5.4,
+       0.6,
+       1.1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "forest-transfer-gate-north",
+   "name": "轉移門",
+   "position": [
+    0,
+    -252
+   ],
+   "rotation": 0,
+   "size": [
+    5.4,
+    2.6
+   ],
+   "height": 5.6,
+   "model": {
+    "src": "../models/transfer-gate.glb",
+    "collision": "boxes",
+    "onPlaza": true,
+    "boxes": [
+     {
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "size": [
+       5.4,
+       0.12,
+       2.6
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.12,
+       0
+      ],
+      "size": [
+       5,
+       0.12,
+       2.2
+      ]
+     },
+     {
+      "at": [
+       0,
+       0.24,
+       0
+      ],
+      "size": [
+       4.6,
+       0.12,
+       1.8
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       -2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       -2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.36,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       0.58,
+       0
+      ],
+      "size": [
+       0.9,
+       3.55,
+       0.9
+      ]
+     },
+     {
+      "at": [
+       2.05,
+       4.13,
+       0
+      ],
+      "size": [
+       0.9,
+       0.22,
+       1.15
+      ]
+     },
+     {
+      "at": [
+       2.42,
+       4.29,
+       0
+      ],
+      "size": [
+       0.56,
+       0.72,
+       1.22
+      ]
+     },
+     {
+      "at": [
+       0,
+       4.35,
+       0
+      ],
+      "size": [
+       5.4,
+       0.6,
+       1.1
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "plazas": [
+  {
+   "centre": [
+    0,
+    190
+   ],
+   "size": [
+    6,
+    130
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -5,
+    128
+   ],
+   "size": [
+    20,
+    16
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -10,
+    70
+   ],
+   "size": [
+    6,
+    120
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -3,
+    12
+   ],
+   "size": [
+    20,
+    16
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    4,
+    -50
+   ],
+   "size": [
+    6,
+    130
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    0,
+    -113
+   ],
+   "size": [
+    18,
+    16
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    -4,
+    -175
+   ],
+   "size": [
+    6,
+    125
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    0,
+    -245
+   ],
+   "size": [
+    6,
+    30
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    4,
+    -196
+   ],
+   "size": [
+    14,
+    3
+   ],
+   "material": "soda-dirt"
+  },
+  {
+   "centre": [
+    12,
+    -196
+   ],
+   "radius": 4,
+   "shape": "circle",
+   "material": "grass"
+  },
+  {
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    360,
+    560
+   ],
+   "material": "grass"
+  }
+ ],
+ "props": [
+  {
+   "position": [
+    -171.49,
+    -273.28
+   ],
+   "yaw": 144,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -165.22,
+    -273.61
+   ],
+   "yaw": 252,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -157.71,
+    -273.84
+   ],
+   "yaw": 131,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -152.34,
+    -273.94
+   ],
+   "yaw": 20,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -139.45,
+    -274.09
+   ],
+   "yaw": 175,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -134.62,
+    -274.19
+   ],
+   "yaw": 221,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -128.87,
+    -275.02
+   ],
+   "yaw": 314,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -121.34,
+    -274.14
+   ],
+   "yaw": 247,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -115.64,
+    -274.72
+   ],
+   "yaw": 142,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -106.75,
+    -274.94
+   ],
+   "yaw": 108,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -101.37,
+    -274.37
+   ],
+   "yaw": 166,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -80.42,
+    -273.13
+   ],
+   "yaw": 112,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -61.03,
+    -274.49
+   ],
+   "yaw": 118,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -42.78,
+    -274.56
+   ],
+   "yaw": 248,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -36.24,
+    -273.34
+   ],
+   "yaw": 88,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -29.23,
+    -274.68
+   ],
+   "yaw": 214,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.25,
+    -273.99
+   ],
+   "yaw": 2,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -16.07,
+    -273.92
+   ],
+   "yaw": 275,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -8.44,
+    -274.88
+   ],
+   "yaw": 128,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    2.84,
+    -273.78
+   ],
+   "yaw": 42,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    10.15,
+    -273.12
+   ],
+   "yaw": 251,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    17.79,
+    -274.93
+   ],
+   "yaw": 59,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    24.41,
+    -273.17
+   ],
+   "yaw": 29,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    30.68,
+    -274.66
+   ],
+   "yaw": 56,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    36.09,
+    -273.61
+   ],
+   "yaw": 128,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    42.68,
+    -274.59
+   ],
+   "yaw": 322,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    47.71,
+    -274.23
+   ],
+   "yaw": 150,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    55.2,
+    -273.79
+   ],
+   "yaw": 176,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    74.27,
+    -273.2
+   ],
+   "yaw": 238,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    94.62,
+    -273.2
+   ],
+   "yaw": 173,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    114.05,
+    -273.23
+   ],
+   "yaw": 201,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    120.92,
+    -273.04
+   ],
+   "yaw": 315,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    128.71,
+    -273.47
+   ],
+   "yaw": 3,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    136.25,
+    -275.12
+   ],
+   "yaw": 321,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    142.2,
+    -272.83
+   ],
+   "yaw": 50,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    146.79,
+    -274.86
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    154.22,
+    -274.11
+   ],
+   "yaw": 147,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    160.32,
+    -274.81
+   ],
+   "yaw": 127,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    167.87,
+    -274.25
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -172.53,
+    -262.69
+   ],
+   "yaw": 154,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -167.11,
+    -261.09
+   ],
+   "yaw": 280,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -159.31,
+    -262.41
+   ],
+   "yaw": 203,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -151.62,
+    -263.01
+   ],
+   "yaw": 352,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -146.04,
+    -262.98
+   ],
+   "yaw": 356,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -141.47,
+    -262.3
+   ],
+   "yaw": 4,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -134.99,
+    -260.89
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -126.03,
+    -262.14
+   ],
+   "yaw": 99,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -120.85,
+    -261.78
+   ],
+   "yaw": 22,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -113.07,
+    -261.01
+   ],
+   "yaw": 23,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -107.66,
+    -262.78
+   ],
+   "yaw": 358,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -98.62,
+    -262.88
+   ],
+   "yaw": 347,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -81.23,
+    -262.13
+   ],
+   "yaw": 129,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -62.69,
+    -261.27
+   ],
+   "yaw": 73,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -40.91,
+    -262.95
+   ],
+   "yaw": 88,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -35.82,
+    -262.88
+   ],
+   "yaw": 154,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -28.68,
+    -261.63
+   ],
+   "yaw": 261,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -23.32,
+    -263.1
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -15.73,
+    -262.38
+   ],
+   "yaw": 119,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -9.66,
+    -262.98
+   ],
+   "yaw": 24,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    10.97,
+    -262.79
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    18.28,
+    -262.79
+   ],
+   "yaw": 212,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    23.61,
+    -263.18
+   ],
+   "yaw": 355,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    30.7,
+    -262.28
+   ],
+   "yaw": 163,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    37.41,
+    -262.42
+   ],
+   "yaw": 109,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    45.12,
+    -261.5
+   ],
+   "yaw": 220,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    49.74,
+    -263.16
+   ],
+   "yaw": 354,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    57.7,
+    -261.74
+   ],
+   "yaw": 185,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    77.86,
+    -261.99
+   ],
+   "yaw": 207,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    97.16,
+    -262.42
+   ],
+   "yaw": 108,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    117.76,
+    -262.7
+   ],
+   "yaw": 194,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    123.26,
+    -260.92
+   ],
+   "yaw": 265,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    129.84,
+    -261.43
+   ],
+   "yaw": 297,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    135.49,
+    -260.99
+   ],
+   "yaw": 355,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    140.58,
+    -263.16
+   ],
+   "yaw": 327,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    148.3,
+    -261.16
+   ],
+   "yaw": 67,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    153.71,
+    -262.6
+   ],
+   "yaw": 87,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    160.82,
+    -262.4
+   ],
+   "yaw": 282,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    167.32,
+    -261.51
+   ],
+   "yaw": 297,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -172.87,
+    274.82
+   ],
+   "yaw": 268,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -167.46,
+    274.2
+   ],
+   "yaw": 231,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -158.45,
+    273.11
+   ],
+   "yaw": 170,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -151.52,
+    274.17
+   ],
+   "yaw": 262,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -139.8,
+    273.63
+   ],
+   "yaw": 257,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -134.17,
+    274.89
+   ],
+   "yaw": 183,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -127.16,
+    274.9
+   ],
+   "yaw": 160,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -121.05,
+    272.94
+   ],
+   "yaw": 78,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -113.77,
+    273.25
+   ],
+   "yaw": 297,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -105.94,
+    273.61
+   ],
+   "yaw": 264,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -100.56,
+    275.04
+   ],
+   "yaw": 143,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -81.19,
+    274.75
+   ],
+   "yaw": 5,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -63.08,
+    275.16
+   ],
+   "yaw": 352,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -43.88,
+    272.81
+   ],
+   "yaw": 162,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -36.96,
+    274.58
+   ],
+   "yaw": 317,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -29.33,
+    275.16
+   ],
+   "yaw": 4,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -23.94,
+    274.09
+   ],
+   "yaw": 260,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.37,
+    273.32
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.5,
+    272.82
+   ],
+   "yaw": 283,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    0.66,
+    272.97
+   ],
+   "yaw": 183,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    8.83,
+    274.32
+   ],
+   "yaw": 49,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    19.75,
+    274.5
+   ],
+   "yaw": 178,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    27.41,
+    274.56
+   ],
+   "yaw": 225,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    32.39,
+    273.17
+   ],
+   "yaw": 212,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    39.0,
+    274.96
+   ],
+   "yaw": 68,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    46.27,
+    274.24
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    51.97,
+    273.06
+   ],
+   "yaw": 247,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    57.86,
+    273.6
+   ],
+   "yaw": 159,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    74.86,
+    274.48
+   ],
+   "yaw": 156,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    96.64,
+    272.99
+   ],
+   "yaw": 349,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    114.16,
+    272.85
+   ],
+   "yaw": 235,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    120.49,
+    273.83
+   ],
+   "yaw": 31,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    127.51,
+    274.85
+   ],
+   "yaw": 87,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    134.25,
+    273.21
+   ],
+   "yaw": 179,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    140.28,
+    272.84
+   ],
+   "yaw": 180,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    148.52,
+    274.66
+   ],
+   "yaw": 300,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    154.45,
+    274.18
+   ],
+   "yaw": 312,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    159.12,
+    274.64
+   ],
+   "yaw": 35,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    165.05,
+    273.31
+   ],
+   "yaw": 69,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -172.36,
+    261.59
+   ],
+   "yaw": 241,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -165.62,
+    262.56
+   ],
+   "yaw": 153,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -157.23,
+    261.54
+   ],
+   "yaw": 132,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -150.82,
+    263.04
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -145.72,
+    261.31
+   ],
+   "yaw": 125,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -136.48,
+    260.84
+   ],
+   "yaw": 233,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -131.72,
+    260.88
+   ],
+   "yaw": 11,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -124.33,
+    262.49
+   ],
+   "yaw": 323,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -119.49,
+    262.34
+   ],
+   "yaw": 25,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -111.44,
+    261.67
+   ],
+   "yaw": 2,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -105.36,
+    262.51
+   ],
+   "yaw": 217,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -98.94,
+    261.29
+   ],
+   "yaw": 76,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -80.28,
+    262.26
+   ],
+   "yaw": 242,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -60.65,
+    262.29
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -40.0,
+    261.76
+   ],
+   "yaw": 156,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -34.08,
+    262.69
+   ],
+   "yaw": 214,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -27.8,
+    262.75
+   ],
+   "yaw": 244,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.34,
+    261.25
+   ],
+   "yaw": 294,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -14.97,
+    262.47
+   ],
+   "yaw": 265,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -7.81,
+    262.87
+   ],
+   "yaw": 348,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    6.0,
+    262.9
+   ],
+   "yaw": 308,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    13.74,
+    261.26
+   ],
+   "yaw": 121,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.2,
+    263.04
+   ],
+   "yaw": 266,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    25.19,
+    262.38
+   ],
+   "yaw": 219,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    31.86,
+    261.51
+   ],
+   "yaw": 338,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    37.18,
+    261.77
+   ],
+   "yaw": 143,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    45.59,
+    262.49
+   ],
+   "yaw": 184,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    50.47,
+    261.91
+   ],
+   "yaw": 347,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    58.05,
+    262.56
+   ],
+   "yaw": 156,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    78.89,
+    263.06
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    98.17,
+    262.73
+   ],
+   "yaw": 328,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    117.34,
+    262.49
+   ],
+   "yaw": 57,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    122.71,
+    261.75
+   ],
+   "yaw": 325,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    130.49,
+    260.83
+   ],
+   "yaw": 216,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    137.67,
+    262.09
+   ],
+   "yaw": 104,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    145.18,
+    261.76
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    151.69,
+    261.55
+   ],
+   "yaw": 287,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    156.8,
+    262.81
+   ],
+   "yaw": 121,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    163.99,
+    262.45
+   ],
+   "yaw": 230,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    169.87,
+    261.39
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.14,
+    -267.15
+   ],
+   "yaw": 332,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.09,
+    -254.43
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.32,
+    -247.37
+   ],
+   "yaw": 164,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.8,
+    -242.83
+   ],
+   "yaw": 93,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.98,
+    -235.23
+   ],
+   "yaw": 21,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.44,
+    -226.64
+   ],
+   "yaw": 74,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.45,
+    -220.58
+   ],
+   "yaw": 19,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.72,
+    -213.71
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.1,
+    -207.34
+   ],
+   "yaw": 346,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.04,
+    -200.23
+   ],
+   "yaw": 202,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.29,
+    -194.76
+   ],
+   "yaw": 135,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.46,
+    -172.65
+   ],
+   "yaw": 188,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.56,
+    -152.31
+   ],
+   "yaw": 307,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.69,
+    -135.59
+   ],
+   "yaw": 2,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -175.0,
+    -115.1
+   ],
+   "yaw": 177,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.6,
+    -95.18
+   ],
+   "yaw": 264,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.11,
+    -75.28
+   ],
+   "yaw": 206,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.69,
+    -55.58
+   ],
+   "yaw": 128,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.12,
+    -36.25
+   ],
+   "yaw": 49,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.8,
+    -16.82
+   ],
+   "yaw": 301,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.33,
+    1.94
+   ],
+   "yaw": 335,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.65,
+    21.1
+   ],
+   "yaw": 324,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.16,
+    41.56
+   ],
+   "yaw": 60,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.18,
+    59.16
+   ],
+   "yaw": 262,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.9,
+    79.35
+   ],
+   "yaw": 328,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.06,
+    98.53
+   ],
+   "yaw": 146,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.93,
+    117.07
+   ],
+   "yaw": 198,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.09,
+    135.89
+   ],
+   "yaw": 111,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.95,
+    155.92
+   ],
+   "yaw": 230,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.12,
+    177.42
+   ],
+   "yaw": 181,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.56,
+    196.47
+   ],
+   "yaw": 346,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -172.99,
+    216.56
+   ],
+   "yaw": 86,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.79,
+    221.62
+   ],
+   "yaw": 96,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.36,
+    228.58
+   ],
+   "yaw": 320,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.86,
+    235.68
+   ],
+   "yaw": 61,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.37,
+    241.34
+   ],
+   "yaw": 307,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.8,
+    247.46
+   ],
+   "yaw": 53,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -174.54,
+    253.9
+   ],
+   "yaw": 311,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -173.62,
+    268.09
+   ],
+   "yaw": 220,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.59,
+    -268.69
+   ],
+   "yaw": 212,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.94,
+    -256.18
+   ],
+   "yaw": 44,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.42,
+    -248.98
+   ],
+   "yaw": 345,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.19,
+    -240.35
+   ],
+   "yaw": 286,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.82,
+    -230.03
+   ],
+   "yaw": 272,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.9,
+    -223.05
+   ],
+   "yaw": 87,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.51,
+    -214.42
+   ],
+   "yaw": 282,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.5,
+    -208.85
+   ],
+   "yaw": 66,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.96,
+    -200.62
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.08,
+    -194.81
+   ],
+   "yaw": 100,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.83,
+    -175.58
+   ],
+   "yaw": 216,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.38,
+    -156.86
+   ],
+   "yaw": 228,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.43,
+    -137.45
+   ],
+   "yaw": 176,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -163.01,
+    -115.42
+   ],
+   "yaw": 234,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.15,
+    -98.62
+   ],
+   "yaw": 108,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.75,
+    -78.43
+   ],
+   "yaw": 292,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.72,
+    -57.87
+   ],
+   "yaw": 57,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.64,
+    -40.43
+   ],
+   "yaw": 58,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.92,
+    -21.52
+   ],
+   "yaw": 130,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.67,
+    -1.36
+   ],
+   "yaw": 153,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.07,
+    17.87
+   ],
+   "yaw": 329,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.7,
+    37.56
+   ],
+   "yaw": 316,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.95,
+    58.72
+   ],
+   "yaw": 235,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.07,
+    78.58
+   ],
+   "yaw": 203,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.87,
+    96.08
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.53,
+    118.06
+   ],
+   "yaw": 189,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.6,
+    135.96
+   ],
+   "yaw": 7,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -163.11,
+    155.67
+   ],
+   "yaw": 330,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.26,
+    175.0
+   ],
+   "yaw": 12,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.2,
+    196.59
+   ],
+   "yaw": 231,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.88,
+    216.63
+   ],
+   "yaw": 54,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.27,
+    222.92
+   ],
+   "yaw": 359,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.62,
+    228.56
+   ],
+   "yaw": 260,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.72,
+    235.89
+   ],
+   "yaw": 203,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -160.91,
+    241.33
+   ],
+   "yaw": 219,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.32,
+    247.72
+   ],
+   "yaw": 223,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -162.6,
+    256.08
+   ],
+   "yaw": 95,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -161.68,
+    269.37
+   ],
+   "yaw": 252,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.4,
+    -267.88
+   ],
+   "yaw": 267,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.79,
+    -261.19
+   ],
+   "yaw": 332,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.99,
+    -255.32
+   ],
+   "yaw": 289,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.82,
+    -246.9
+   ],
+   "yaw": 280,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.22,
+    -241.27
+   ],
+   "yaw": 138,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    172.82,
+    -234.79
+   ],
+   "yaw": 274,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.65,
+    -228.51
+   ],
+   "yaw": 301,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.97,
+    -221.48
+   ],
+   "yaw": 191,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.79,
+    -215.32
+   ],
+   "yaw": 305,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.28,
+    -208.25
+   ],
+   "yaw": 139,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.38,
+    -202.4
+   ],
+   "yaw": 299,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.61,
+    -195.44
+   ],
+   "yaw": 20,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.19,
+    -176.87
+   ],
+   "yaw": 329,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    172.98,
+    -157.54
+   ],
+   "yaw": 253,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.13,
+    -138.9
+   ],
+   "yaw": 303,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.25,
+    -118.61
+   ],
+   "yaw": 257,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.94,
+    -98.82
+   ],
+   "yaw": 273,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    172.95,
+    -81.39
+   ],
+   "yaw": 97,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.36,
+    -58.92
+   ],
+   "yaw": 110,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.4,
+    -40.67
+   ],
+   "yaw": 151,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.34,
+    -20.46
+   ],
+   "yaw": 191,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.53,
+    -2.0
+   ],
+   "yaw": 92,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    175.09,
+    18.04
+   ],
+   "yaw": 333,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.6,
+    36.89
+   ],
+   "yaw": 180,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.75,
+    57.09
+   ],
+   "yaw": 325,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.19,
+    76.58
+   ],
+   "yaw": 206,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.52,
+    98.32
+   ],
+   "yaw": 285,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.26,
+    118.02
+   ],
+   "yaw": 245,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    175.1,
+    135.29
+   ],
+   "yaw": 199,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.1,
+    157.4
+   ],
+   "yaw": 274,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.03,
+    175.74
+   ],
+   "yaw": 250,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.13,
+    193.91
+   ],
+   "yaw": 277,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.7,
+    214.82
+   ],
+   "yaw": 130,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.05,
+    221.39
+   ],
+   "yaw": 207,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.63,
+    228.63
+   ],
+   "yaw": 342,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.57,
+    234.53
+   ],
+   "yaw": 197,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    175.0,
+    242.41
+   ],
+   "yaw": 293,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    174.09,
+    246.86
+   ],
+   "yaw": 326,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.64,
+    254.74
+   ],
+   "yaw": 145,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    173.1,
+    268.05
+   ],
+   "yaw": 78,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.98,
+    -268.49
+   ],
+   "yaw": 73,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.66,
+    -253.37
+   ],
+   "yaw": 188,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.36,
+    -246.47
+   ],
+   "yaw": 276,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.5,
+    -241.26
+   ],
+   "yaw": 202,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.94,
+    -235.7
+   ],
+   "yaw": 336,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.77,
+    -227.73
+   ],
+   "yaw": 345,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.38,
+    -220.95
+   ],
+   "yaw": 336,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.88,
+    -208.88
+   ],
+   "yaw": 284,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.87,
+    -203.99
+   ],
+   "yaw": 281,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.55,
+    -198.58
+   ],
+   "yaw": 275,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.81,
+    -178.11
+   ],
+   "yaw": 50,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.9,
+    -158.73
+   ],
+   "yaw": 275,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.93,
+    -136.18
+   ],
+   "yaw": 336,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.41,
+    -117.32
+   ],
+   "yaw": 2,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.39,
+    -98.85
+   ],
+   "yaw": 189,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.82,
+    -80.16
+   ],
+   "yaw": 272,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.38,
+    -59.66
+   ],
+   "yaw": 257,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.38,
+    -40.26
+   ],
+   "yaw": 287,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.67,
+    -22.75
+   ],
+   "yaw": 74,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    160.82,
+    -2.32
+   ],
+   "yaw": 205,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.14,
+    16.25
+   ],
+   "yaw": 127,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.39,
+    38.04
+   ],
+   "yaw": 265,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.25,
+    57.94
+   ],
+   "yaw": 104,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.16,
+    77.51
+   ],
+   "yaw": 359,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.68,
+    96.93
+   ],
+   "yaw": 264,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.39,
+    114.78
+   ],
+   "yaw": 181,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.4,
+    135.85
+   ],
+   "yaw": 330,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.16,
+    154.18
+   ],
+   "yaw": 352,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.49,
+    174.68
+   ],
+   "yaw": 246,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.74,
+    193.06
+   ],
+   "yaw": 227,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.44,
+    214.26
+   ],
+   "yaw": 132,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.88,
+    220.15
+   ],
+   "yaw": 184,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    163.05,
+    225.41
+   ],
+   "yaw": 306,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.66,
+    233.81
+   ],
+   "yaw": 135,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.03,
+    245.99
+   ],
+   "yaw": 42,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    162.38,
+    251.46
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    161.43,
+    256.42
+   ],
+   "yaw": 134,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.89,
+    252.0
+   ],
+   "yaw": 66,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    17.13,
+    245.11
+   ],
+   "yaw": 248,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.98,
+    245.11
+   ],
+   "yaw": 4,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    9.76,
+    238.22
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.07,
+    238.22
+   ],
+   "yaw": 77,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    7.61,
+    231.33
+   ],
+   "yaw": 257,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    19.17,
+    231.33
+   ],
+   "yaw": 119,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -7.96,
+    231.33
+   ],
+   "yaw": 117,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -15.14,
+    231.33
+   ],
+   "yaw": 115,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.69,
+    224.44
+   ],
+   "yaw": 9,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    21.62,
+    224.44
+   ],
+   "yaw": 313,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.23,
+    224.44
+   ],
+   "yaw": 112,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    13.7,
+    217.56
+   ],
+   "yaw": 159,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -13.66,
+    217.56
+   ],
+   "yaw": 93,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    11.41,
+    210.67
+   ],
+   "yaw": 73,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    19.62,
+    210.67
+   ],
+   "yaw": 1,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -9.16,
+    210.67
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -21.68,
+    210.67
+   ],
+   "yaw": 84,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    8.5,
+    203.78
+   ],
+   "yaw": 9,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.94,
+    203.78
+   ],
+   "yaw": 128,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.56,
+    203.78
+   ],
+   "yaw": 284,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -20.34,
+    203.78
+   ],
+   "yaw": 258,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    15.01,
+    196.89
+   ],
+   "yaw": 90,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -9.97,
+    196.89
+   ],
+   "yaw": 61,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -15.9,
+    196.89
+   ],
+   "yaw": 289,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    8.06,
+    189.35
+   ],
+   "yaw": 266,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    15.64,
+    188.74
+   ],
+   "yaw": 96,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.63,
+    190.86
+   ],
+   "yaw": 87,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -20.96,
+    191.69
+   ],
+   "yaw": 73,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    11.38,
+    182.15
+   ],
+   "yaw": 294,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.17,
+    181.44
+   ],
+   "yaw": 178,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -9.51,
+    183.83
+   ],
+   "yaw": 104,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -18.97,
+    184.6
+   ],
+   "yaw": 83,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    7.88,
+    175.5
+   ],
+   "yaw": 153,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    14.93,
+    174.93
+   ],
+   "yaw": 227,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -9.32,
+    176.88
+   ],
+   "yaw": 184,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -21.38,
+    177.86
+   ],
+   "yaw": 134,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    6.96,
+    168.64
+   ],
+   "yaw": 150,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    22.02,
+    167.42
+   ],
+   "yaw": 314,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    9.19,
+    161.52
+   ],
+   "yaw": 99,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    18.79,
+    160.75
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -15.25,
+    163.5
+   ],
+   "yaw": 262,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.26,
+    164.06
+   ],
+   "yaw": 318,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    6.65,
+    154.8
+   ],
+   "yaw": 188,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    19.25,
+    153.78
+   ],
+   "yaw": 263,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -15.91,
+    156.61
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    19.45,
+    146.83
+   ],
+   "yaw": 253,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -16.73,
+    149.75
+   ],
+   "yaw": 154,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -26.07,
+    150.5
+   ],
+   "yaw": 58,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    9.87,
+    140.67
+   ],
+   "yaw": 342,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -16.87,
+    142.82
+   ],
+   "yaw": 147,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -25.15,
+    143.49
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    14.99,
+    133.32
+   ],
+   "yaw": 223,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -18.04,
+    135.99
+   ],
+   "yaw": 76,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.23,
+    136.48
+   ],
+   "yaw": 134,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.44,
+    126.5
+   ],
+   "yaw": 56,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.56,
+    129.69
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    11.11,
+    120.12
+   ],
+   "yaw": 5,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.02,
+    122.72
+   ],
+   "yaw": 350,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -26.66,
+    123.37
+   ],
+   "yaw": 22,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    2.85,
+    114.34
+   ],
+   "yaw": 249,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.26,
+    113.53
+   ],
+   "yaw": 171,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -16.42,
+    116.0
+   ],
+   "yaw": 246,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -26.56,
+    116.87
+   ],
+   "yaw": 306,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    5.5,
+    107.62
+   ],
+   "yaw": 86,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    14.89,
+    106.81
+   ],
+   "yaw": 230,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -30.29,
+    110.7
+   ],
+   "yaw": 140,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    6.41,
+    101.05
+   ],
+   "yaw": 343,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    14.76,
+    100.33
+   ],
+   "yaw": 55,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -23.27,
+    103.61
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    5.82,
+    94.61
+   ],
+   "yaw": 48,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -17.01,
+    96.57
+   ],
+   "yaw": 229,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -28.16,
+    97.53
+   ],
+   "yaw": 96,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    2.01,
+    88.44
+   ],
+   "yaw": 116,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    15.02,
+    87.32
+   ],
+   "yaw": 241,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.23,
+    90.53
+   ],
+   "yaw": 23,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    3.8,
+    81.8
+   ],
+   "yaw": 2,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.97,
+    81.0
+   ],
+   "yaw": 269,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -16.26,
+    83.52
+   ],
+   "yaw": 35,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -27.79,
+    84.52
+   ],
+   "yaw": 337,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    9.17,
+    74.84
+   ],
+   "yaw": 173,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.29,
+    77.29
+   ],
+   "yaw": 90,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -25.32,
+    77.81
+   ],
+   "yaw": 279,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.51,
+    68.49
+   ],
+   "yaw": 27,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -28.74,
+    67.74
+   ],
+   "yaw": 79,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    2.84,
+    65.01
+   ],
+   "yaw": 219,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -18.39,
+    62.45
+   ],
+   "yaw": 187,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.2,
+    61.75
+   ],
+   "yaw": 143,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    1.93,
+    58.36
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    8.32,
+    59.13
+   ],
+   "yaw": 303,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -21.26,
+    55.56
+   ],
+   "yaw": 147,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -29.44,
+    54.58
+   ],
+   "yaw": 126,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    1.69,
+    51.8
+   ],
+   "yaw": 46,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    10.4,
+    52.85
+   ],
+   "yaw": 349,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -23.87,
+    48.71
+   ],
+   "yaw": 135,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    2.26,
+    45.33
+   ],
+   "yaw": 72,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    11.91,
+    46.49
+   ],
+   "yaw": 300,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -26.41,
+    41.87
+   ],
+   "yaw": 156,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    3.98,
+    39.0
+   ],
+   "yaw": 23,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    13.9,
+    40.19
+   ],
+   "yaw": 25,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -18.96,
+    36.23
+   ],
+   "yaw": 256,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -29.13,
+    35.0
+   ],
+   "yaw": 255,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    13.91,
+    33.66
+   ],
+   "yaw": 67,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -28.94,
+    28.48
+   ],
+   "yaw": 226,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    4.39,
+    25.97
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    15.95,
+    27.36
+   ],
+   "yaw": 349,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -21.06,
+    22.9
+   ],
+   "yaw": 53,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.87,
+    20.94
+   ],
+   "yaw": 256,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -16.63,
+    16.89
+   ],
+   "yaw": 210,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.75,
+    16.15
+   ],
+   "yaw": 340,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.82,
+    14.69
+   ],
+   "yaw": 106,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -16.54,
+    10.47
+   ],
+   "yaw": 70,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.21,
+    3.19
+   ],
+   "yaw": 285,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    11.12,
+    -0.36
+   ],
+   "yaw": 231,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    18.06,
+    0.42
+   ],
+   "yaw": 243,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -12.06,
+    -2.98
+   ],
+   "yaw": 259,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -21.31,
+    -4.02
+   ],
+   "yaw": 90,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.12,
+    -6.32
+   ],
+   "yaw": 262,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -11.42,
+    -9.88
+   ],
+   "yaw": 189,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.94,
+    -13.66
+   ],
+   "yaw": 265,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -7.03,
+    -16.36
+   ],
+   "yaw": 52,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -20.61,
+    -17.89
+   ],
+   "yaw": 109,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.32,
+    -20.25
+   ],
+   "yaw": 288,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -12.15,
+    -23.92
+   ],
+   "yaw": 56,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.2,
+    -25.05
+   ],
+   "yaw": 99,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    23.15,
+    -26.91
+   ],
+   "yaw": 273,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.92,
+    -30.75
+   ],
+   "yaw": 174,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -18.98,
+    -31.66
+   ],
+   "yaw": 156,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    14.12,
+    -34.9
+   ],
+   "yaw": 65,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -7.11,
+    -37.3
+   ],
+   "yaw": 301,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    14.41,
+    -41.85
+   ],
+   "yaw": 82,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    26.44,
+    -40.49
+   ],
+   "yaw": 39,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -18.42,
+    -45.56
+   ],
+   "yaw": 184,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    25.81,
+    -51.38
+   ],
+   "yaw": 274,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -3.71,
+    -49.51
+   ],
+   "yaw": 225,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -13.3,
+    -48.9
+   ],
+   "yaw": 186,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.96,
+    -57.6
+   ],
+   "yaw": 41,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    24.15,
+    -58.31
+   ],
+   "yaw": 170,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -6.6,
+    -56.35
+   ],
+   "yaw": 44,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -20.1,
+    -55.5
+   ],
+   "yaw": 62,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    14.55,
+    -64.73
+   ],
+   "yaw": 331,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    22.72,
+    -65.25
+   ],
+   "yaw": 125,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -5.68,
+    -63.44
+   ],
+   "yaw": 335,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -14.37,
+    -62.89
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    15.66,
+    -71.83
+   ],
+   "yaw": 233,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -5.48,
+    -70.48
+   ],
+   "yaw": 43,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -14.48,
+    -69.91
+   ],
+   "yaw": 233,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.45,
+    -78.65
+   ],
+   "yaw": 152,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.28,
+    -79.15
+   ],
+   "yaw": 319,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.36,
+    -85.67
+   ],
+   "yaw": 197,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    24.66,
+    -86.45
+   ],
+   "yaw": 112,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.55,
+    -84.22
+   ],
+   "yaw": 10,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -17.77,
+    -83.76
+   ],
+   "yaw": 199,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    10.15,
+    -92.56
+   ],
+   "yaw": 250,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    22.28,
+    -93.33
+   ],
+   "yaw": 192,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -6.15,
+    -91.52
+   ],
+   "yaw": 131,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.88,
+    -90.65
+   ],
+   "yaw": 84,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    10.99,
+    -99.64
+   ],
+   "yaw": 92,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -7.05,
+    -98.5
+   ],
+   "yaw": 274,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.62,
+    -97.7
+   ],
+   "yaw": 278,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -17.55,
+    -104.86
+   ],
+   "yaw": 20,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    17.3,
+    -114.12
+   ],
+   "yaw": 167,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -15.02,
+    -112.03
+   ],
+   "yaw": 167,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.03,
+    -121.21
+   ],
+   "yaw": 15,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -23.03,
+    -118.43
+   ],
+   "yaw": 104,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    11.87,
+    -127.6
+   ],
+   "yaw": 74,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    19.77,
+    -128.11
+   ],
+   "yaw": 340,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -11.84,
+    -126.07
+   ],
+   "yaw": 229,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    17.35,
+    -134.87
+   ],
+   "yaw": 95,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -17.14,
+    -132.65
+   ],
+   "yaw": 194,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    19.94,
+    -141.96
+   ],
+   "yaw": 220,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.82,
+    -139.97
+   ],
+   "yaw": 94,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.55,
+    -139.22
+   ],
+   "yaw": 220,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    10.72,
+    -148.28
+   ],
+   "yaw": 85,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -13.46,
+    -146.72
+   ],
+   "yaw": 231,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.13,
+    -146.16
+   ],
+   "yaw": 139,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    7.4,
+    -154.98
+   ],
+   "yaw": 259,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.86,
+    -155.59
+   ],
+   "yaw": 283,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -14.22,
+    -153.59
+   ],
+   "yaw": 163,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    4.4,
+    -161.71
+   ],
+   "yaw": 279,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    13.11,
+    -162.27
+   ],
+   "yaw": 29,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -12.09,
+    -160.64
+   ],
+   "yaw": 55,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -21.71,
+    -160.02
+   ],
+   "yaw": 155,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    15.53,
+    -169.34
+   ],
+   "yaw": 198,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -13.03,
+    -167.5
+   ],
+   "yaw": 309,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.66,
+    -166.75
+   ],
+   "yaw": 128,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -12.18,
+    -175.47
+   ],
+   "yaw": 21,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -19.77,
+    -175.9
+   ],
+   "yaw": 101,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    8.67,
+    -181.3
+   ],
+   "yaw": 11,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.25,
+    -180.87
+   ],
+   "yaw": 250,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.98,
+    -183.11
+   ],
+   "yaw": 6,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.86,
+    -189.44
+   ],
+   "yaw": 18,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -21.4,
+    -190.04
+   ],
+   "yaw": 6,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.69,
+    -196.45
+   ],
+   "yaw": 310,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -18.12,
+    -196.88
+   ],
+   "yaw": 313,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -13.37,
+    -203.63
+   ],
+   "yaw": 48,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.48,
+    -204.15
+   ],
+   "yaw": 102,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    6.32,
+    -209.52
+   ],
+   "yaw": 76,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    17.41,
+    -208.89
+   ],
+   "yaw": 103,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.43,
+    -211.28
+   ],
+   "yaw": 109,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    5.44,
+    -216.6
+   ],
+   "yaw": 111,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    15.46,
+    -216.03
+   ],
+   "yaw": 15,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -11.13,
+    -217.54
+   ],
+   "yaw": 261,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -24.02,
+    -218.28
+   ],
+   "yaw": 47,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.5,
+    -223.22
+   ],
+   "yaw": 311,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -14.36,
+    -224.75
+   ],
+   "yaw": 125,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    6.5,
+    -230.58
+   ],
+   "yaw": 314,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.98,
+    -229.98
+   ],
+   "yaw": 184,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -10.32,
+    -231.54
+   ],
+   "yaw": 145,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    10.97,
+    -237.35
+   ],
+   "yaw": 288,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.61,
+    -236.8
+   ],
+   "yaw": 153,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -22.08,
+    -239.24
+   ],
+   "yaw": 227,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    13.42,
+    -245.0
+   ],
+   "yaw": 286,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    21.08,
+    -245.0
+   ],
+   "yaw": 29,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -15.8,
+    -245.0
+   ],
+   "yaw": 304,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    20.44,
+    -252.0
+   ],
+   "yaw": 340,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -13.07,
+    -252.0
+   ],
+   "yaw": 205,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -21.43,
+    -252.0
+   ],
+   "yaw": 102,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -85.59,
+    -244.25
+   ],
+   "yaw": 228,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    75.94,
+    201.01
+   ],
+   "yaw": 264,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    56.27,
+    -216.8
+   ],
+   "yaw": 309,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    33.0,
+    -185.04
+   ],
+   "yaw": 147,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    55.95,
+    51.66
+   ],
+   "yaw": 150,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    87.63,
+    -93.3
+   ],
+   "yaw": 157,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    129.02,
+    32.47
+   ],
+   "yaw": 253,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    145.74,
+    86.38
+   ],
+   "yaw": 270,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -60.24,
+    -37.08
+   ],
+   "yaw": 295,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -78.7,
+    -110.34
+   ],
+   "yaw": 346,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    113.78,
+    -9.66
+   ],
+   "yaw": 198,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -148.93,
+    -10.86
+   ],
+   "yaw": 352,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -137.39,
+    164.05
+   ],
+   "yaw": 310,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -96.71,
+    -90.8
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -82.13,
+    -28.66
+   ],
+   "yaw": 69,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    80.06,
+    -135.81
+   ],
+   "yaw": 90,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    42.15,
+    211.36
+   ],
+   "yaw": 310,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    24.73,
+    51.5
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    82.5,
+    -222.64
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    106.09,
+    147.53
+   ],
+   "yaw": 82,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -93.76,
+    -148.84
+   ],
+   "yaw": 277,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    84.23,
+    -160.01
+   ],
+   "yaw": 200,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -128.33,
+    -93.63
+   ],
+   "yaw": 26,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -73.88,
+    8.87
+   ],
+   "yaw": 255,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -111.46,
+    -213.2
+   ],
+   "yaw": 212,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -81.9,
+    -197.34
+   ],
+   "yaw": 290,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    94.57,
+    59.76
+   ],
+   "yaw": 237,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -47.9,
+    -160.02
+   ],
+   "yaw": 101,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -137.37,
+    40.76
+   ],
+   "yaw": 33,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    119.23,
+    -105.35
+   ],
+   "yaw": 163,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    80.64,
+    -250.51
+   ],
+   "yaw": 133,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    69.82,
+    127.26
+   ],
+   "yaw": 249,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -95.75,
+    180.34
+   ],
+   "yaw": 61,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    68.31,
+    249.06
+   ],
+   "yaw": 358,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    132.78,
+    184.75
+   ],
+   "yaw": 102,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    63.01,
+    -86.24
+   ],
+   "yaw": 206,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -140.7,
+    -175.94
+   ],
+   "yaw": 57,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    102.3,
+    -36.16
+   ],
+   "yaw": 206,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    147.96,
+    155.73
+   ],
+   "yaw": 110,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -40.27,
+    -63.91
+   ],
+   "yaw": 263,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    34.28,
+    -239.59
+   ],
+   "yaw": 122,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -122.08,
+    204.16
+   ],
+   "yaw": 56,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    107.87,
+    -134.83
+   ],
+   "yaw": 68,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -114.1,
+    -37.09
+   ],
+   "yaw": 206,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    148.71,
+    -193.04
+   ],
+   "yaw": 13,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    50.19,
+    166.1
+   ],
+   "yaw": 31,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -66.59,
+    117.35
+   ],
+   "yaw": 244,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    45.02,
+    24.94
+   ],
+   "yaw": 129,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -113.12,
+    -4.47
+   ],
+   "yaw": 69,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    62.23,
+    -24.96
+   ],
+   "yaw": 81,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    151.19,
+    17.84
+   ],
+   "yaw": 208,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    120.93,
+    240.73
+   ],
+   "yaw": 24,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -149.56,
+    109.9
+   ],
+   "yaw": 345,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    152.19,
+    235.36
+   ],
+   "yaw": 268,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    41.03,
+    2.66
+   ],
+   "yaw": 316,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -135.83,
+    -43.77
+   ],
+   "yaw": 196,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    146.99,
+    -107.38
+   ],
+   "yaw": 353,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -104.63,
+    119.04
+   ],
+   "yaw": 337,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    143.71,
+    209.22
+   ],
+   "yaw": 351,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -43.81,
+    141.89
+   ],
+   "yaw": 192,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -122.53,
+    60.08
+   ],
+   "yaw": 56,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -115.37,
+    238.82
+   ],
+   "yaw": 105,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -88.13,
+    67.79
+   ],
+   "yaw": 244,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -39.12,
+    -187.47
+   ],
+   "yaw": 203,
+   "model": {
+    "src": "../models/pine-tree-b.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -60.29,
+    -9.75
+   ],
+   "yaw": 157,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    153.14,
+    57.5
+   ],
+   "yaw": 43,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    62.91,
+    89.57
+   ],
+   "yaw": 244,
+   "model": {
+    "src": "../models/pine-tree-c.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    92.75,
+    217.87
+   ],
+   "yaw": 316,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -109.71,
+    148.23
+   ],
+   "yaw": 21,
+   "model": {
+    "src": "../models/pine-tree-a.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12,
+    -200.5
+   ],
+   "yaw": 0,
+   "model": {
+    "src": "../models/ancient-tree.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    17.2,
+    -196.0
+   ],
+   "yaw": 74,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.5,
+    -193.4
+   ],
+   "yaw": 332,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    14.6,
+    -191.5
+   ],
+   "yaw": 74,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.0,
+    -190.8
+   ],
+   "yaw": 145,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    9.4,
+    -191.5
+   ],
+   "yaw": 333,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    7.5,
+    -193.4
+   ],
+   "yaw": 189,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    7.5,
+    -198.6
+   ],
+   "yaw": 344,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    9.4,
+    -200.5
+   ],
+   "yaw": 302,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    12.0,
+    -201.2
+   ],
+   "yaw": 30,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    16.5,
+    -198.6
+   ],
+   "yaw": 239,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    3.13,
+    -216.73
+   ],
+   "yaw": 113,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -4.5,
+    183.43
+   ],
+   "yaw": 216,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -3.49,
+    -91.69
+   ],
+   "yaw": 158,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    4.55,
+    203.78
+   ],
+   "yaw": 132,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -3.31,
+    -22.92
+   ],
+   "yaw": 355,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    3.85,
+    -237.76
+   ],
+   "yaw": 204,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -6.7,
+    162.81
+   ],
+   "yaw": 224,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -2.35,
+    -36.76
+   ],
+   "yaw": 113,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -4.32,
+    88.99
+   ],
+   "yaw": 269,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    2.73,
+    -140.85
+   ],
+   "yaw": 121,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -4.28,
+    231.33
+   ],
+   "yaw": 207,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -14.12,
+    69.5
+   ],
+   "yaw": 89,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -8.79,
+    -175.27
+   ],
+   "yaw": 97,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -6.26,
+    -2.32
+   ],
+   "yaw": 315,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -3.21,
+    51.2
+   ],
+   "yaw": 88,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    8.81,
+    -50.31
+   ],
+   "yaw": 256,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    0.62,
+    -168.38
+   ],
+   "yaw": 187,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    3.67,
+    -127.07
+   ],
+   "yaw": 261,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -4.13,
+    196.89
+   ],
+   "yaw": 229,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  },
+  {
+   "position": [
+    -2.08,
+    38.26
+   ],
+   "yaw": 78,
+   "model": {
+    "src": "../models/thorn-shrub.glb",
+    "collision": "nodes"
+   }
+  }
+ ],
+ "portals": [
+  {
+   "id": "forest-gate-tolbana",
+   "name": "轉移門（往托爾巴納）",
+   "position": [
+    0,
+    252
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "activate": "use",
+   "target": {
+    "layout": "tolbana",
+    "position": [
+     0,
+     -30
+    ],
+    "yaw": 0
+   }
+  },
+  {
+   "id": "forest-gate-tower",
+   "name": "轉移門（往迷宮塔）",
+   "position": [
+    0,
+    -252
+   ],
+   "trigger": {
+    "radius": 2.5
+   },
+   "activate": "use",
+   "target": {
+    "layout": "labyrinth-tower",
+    "position": [
+     0,
+     288
+    ],
+    "yaw": 0
+   }
+  }
+ ]
+}

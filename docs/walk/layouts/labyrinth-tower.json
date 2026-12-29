@@ -942,7 +942,7 @@
  "portals": [
   {
    "id": "tower-gate-tolbana",
-   "name": "轉移門（往托爾巴納）",
+   "name": "轉移門（往塔南森林）",
    "position": [
     0,
     296
@@ -952,12 +952,12 @@
    },
    "activate": "use",
    "target": {
-    "layout": "tolbana",
+    "layout": "south-tower-forest",
     "position": [
      0,
-     -30
+     -244
     ],
-    "yaw": 0
+    "yaw": 180
    }
   },
   {
