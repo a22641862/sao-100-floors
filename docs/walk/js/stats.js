@@ -1,0 +1,27 @@
+// 引擎內統計（?stats=1，實機量測用）。沒開就不會下載這個檔。
+// 即時：最近 5 秒的幀時間中位數／P95、主畫面與陰影 pass 的繪製次數和三角形、實際解析度、像素比、載入時間。
+// 「量測」：自動沿固定路線走，暖機 8 秒後連跑三輪各 30 秒；手動操作或切到背景會作廢。
+const ROUTES = { horunka: [[-9, 0], [-30, 0], [-30, -12], [-57, -12], [-104, -12], [-57, -12], [-30, -12], [-30, 0], [-9, 0], [0, 8]] };
+const pick = (a, q) => a.length ? a[Math.min(a.length - 1, Math.floor(a.length * q))] : 0, sum = a => { const s = [...a].sort((x, y) => x - y); return { n: s.length, med: +pick(s, .5).toFixed(1), p95: +pick(s, .95).toFixed(1), max: +(s.at(-1) || 0).toFixed(1) }; };
+export function makeStats({ api, I, P, label, loadMs }) {
+  const box = document.createElement('div'), text = document.createElement('pre'), go = document.createElement('button'), R = api.renderer, info = R.info.render; box.id = 'stats';
+  box.style.cssText = 'position:fixed;left:8px;top:64px;z-index:30;background:#000a;color:#e8f0e4;padding:6px 8px;border-radius:6px;font:11px/1.45 ui-monospace,monospace'; text.style.cssText = 'margin:0;font:inherit;white-space:pre'; go.textContent = '量測 3×30 秒'; go.style.cssText = 'margin-top:6px;font:inherit;padding:6px 10px'; box.append(text, go); document.body.append(box);
+  // 陰影 pass 在 three 內部先畫、之後才歸零計數，所以在歸零的那一刻讀到的就是陰影的量
+  const shadow = { calls: 0, tris: 0 }; R.info.autoReset = false; const raw = R.shadowMap.render; R.shadowMap.render = function (...a) { R.info.reset(); raw.apply(this, a); if (info.calls) { shadow.calls = info.calls; shadow.tris = info.triangles; } R.info.reset(); };
+  let recent = [], shown = 0, run = null, done = [];
+  const res = () => `${R.domElement.width}×${R.domElement.height}`, poll = I.poll;
+  const stop = why => { run = null; I.poll = poll; I.mx = I.mz = 0; I.run = false; go.textContent = why || '量測 3×30 秒'; };
+  go.addEventListener('click', () => { if (run) return stop('已取消，重新量測'); const route = ROUTES[api.L.id]; if (!route) return void (go.textContent = '這個場景沒有固定路線'); done = []; P.enter(api.W, { position: [0, 8], yaw: 45 }); run = { route, i: 0, t: -8, a: [], ratio: R.getPixelRatio() }; I.poll = () => {}; go.textContent = '量測中…（點這裡取消）'; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && run) stop('切到背景，作廢；重新量測'); });
+  return {
+    // 每幀 step 之前：固定路線的駕駛（轉向以秒計，和幀率無關）
+    drive(dt) { if (!run) return; const [x, z] = run.route[run.i], dx = x - P.p.x, dz = z - P.p.z; if (Math.hypot(dx, dz) < .5) run.i = (run.i + 1) % run.route.length; let d = Math.atan2(-dx, -dz) - P.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); P.yaw += Math.max(-1.8 * dt, Math.min(1.8 * dt, d)); P.pitch = .06; I.lookX = I.lookY = 0; I.mx = 0; I.mz = Math.abs(d) < .6 ? -1 : 0; I.run = false; },
+    // 每幀 draw 之後
+    frame(now, ms) {
+      recent.push([now, ms]); while (recent.length && now - recent[0][0] > 5000) recent.shift();
+      if (run) { run.t += ms / 1000; if (run.t > 0) run.a.push(ms); if (run.t >= 30) { done.push({ ...sum(run.a), ratio: `${run.ratio.toFixed(2)}→${R.getPixelRatio().toFixed(2)}`, res: res() }); if (done.length === 3) { stop('完成，重新量測'); console.info('stats', JSON.stringify({ label, load: loadMs, runs: done, ua: navigator.userAgent })); } else run = { ...run, t: 0, a: [], ratio: R.getPixelRatio() }; } }
+      if (now - shown < 500) return; shown = now; const s = sum(recent.map(r => r[1]));
+      text.textContent = [`${api.L.id}　${label}`, `幀 中位 ${s.med} ms　P95 ${s.p95} ms`, `主畫面 ${info.calls} calls　${(info.triangles / 1e6).toFixed(2)}M 三角`, `陰影　 ${shadow.calls} calls　${(shadow.tris / 1e6).toFixed(2)}M 三角`, `${res()}　像素比 ${R.getPixelRatio().toFixed(2)}　載入 ${(loadMs / 1000).toFixed(1)} s`, ...(run ? [run.t < 0 ? `暖機 ${(-run.t).toFixed(0)} 秒` : `第 ${done.length + 1} 輪 ${run.t.toFixed(0)}／30 秒`] : []), ...done.map((r, i) => `${i + 1}：中位 ${r.med}　P95 ${r.p95}　最長 ${r.max} ms　${r.n} 幀　比 ${r.ratio}　${r.res}`)].join('\n');
+    }
+  };
+}

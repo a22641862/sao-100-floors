@@ -7,6 +7,8 @@ import { loadModels, debugColliders } from './models.js';
 import { createInput } from './input.js';
 import { Player } from './player.js';
 import { landingError, portalAt } from './portal.js';
+import { leafSwap } from './leaf.js';
+import { ENV, makeEnv } from './env.js';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), TEST = Q.has('test');
 const fail = m => { $('start').hidden = true; $('error').hidden = false; $('errorText').textContent = m; };
@@ -30,13 +32,14 @@ async function boot() {
   const mobile = matchMedia('(pointer: coarse)').matches, canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   let ratio = Math.min(devicePixelRatio, mobile ? 1.6 : 2); renderer.setPixelRatio(ratio); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(CONFIG.fov, 1, .05, 7000); scene.fog = new THREE.Fog(0xb9c3cf, 70, 900);
-  const sky = makeSky(mobile), es = new THREE.Scene(); es.add(sky.dome); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, .03, 1, 5000).texture; scene.environmentIntensity = .42; sky.group.add(sky.dome); scene.add(sky.group);
+  const sky = makeSky(mobile), es = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer), bake = () => { es.add(sky.dome); const t = pm.fromScene(es, .03, 1, 5000).texture; sky.group.add(sky.dome); return t; }; scene.environment = bake(); scene.environmentIntensity = .42; scene.add(sky.group);
   const hemi = new THREE.HemisphereLight(0xc4d6ee, 0x9a7d62, .75), sun = new THREE.DirectionalLight(0xffdcae, 3.7), SR = 42, SM = mobile ? 1536 : 2048; scene.add(hemi, sun, sun.target); sun.castShadow = true; sun.shadow.mapSize.set(SM, SM); Object.assign(sun.shadow.camera, { left: -SR, right: SR, top: SR, bottom: -SR, near: 1, far: 160 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035;
   // indoor：整區都在室內。沒有日光、天空和陰影，環境光很暗，靠 model.lights 照明
   const FOG = new THREE.Color(0xb9c3cf), DARK = new THREE.Color(0x0d0b0a); let ambient = [.75, .42];
-  function mood() { const n = !!L.indoor; ambient = n ? [.25, .1] : [.75, .42]; [hemi.intensity, scene.environmentIntensity] = ambient; sun.intensity = n ? 0 : 3.7; sky.group.visible = !n; scene.fog.color.copy(n ? DARK : FOG); }
+  const envC = makeEnv(Q, { sky, scene, sun, hemi, bake }); // ?env=c：環境對照版，平常是 null
+  function mood() { const n = !!L.indoor, c = envC?.(L.id); ambient = n ? [.25, .1] : c ? [ENV.hemi.intensity, .42] : [.75, .42]; [hemi.intensity, scene.environmentIntensity] = ambient; sun.intensity = n ? 0 : c ? ENV.sun.intensity : 3.7; sky.group.visible = !n; if (c) scene.fog.color.set(ENV.fog.color); else scene.fog.color.copy(n ? DARK : FOG); }
   const DEBUG = Q.has('debug');
-  async function make({ L, url }, progress) { const W = buildWorld(L, { mobile, base: url }); try { const report = await loadModels(L, W, url, progress); await W.ready; return { L, W, report }; } catch (e) { dispose(W.group); throw e; } }
+  async function make({ L, url }, progress) { const W = buildWorld(L, { mobile, base: url }); try { const report = await loadModels(L, W, url, progress, leafSwap(Q, L.id, renderer.toneMappingExposure)); await W.ready; return { L, W, report }; } catch (e) { dispose(W.group); throw e; } }
   function adopt(n) { // 換上新場景，丟掉舊的
     if (W) dispose(W.group); if (marks) dispose(marks); marks = null; ({ L, W, report } = n); scene.add(W.group); mood(); if (DEBUG) scene.add(marks = debugColliders(W));
     const lines = [...report.missing.map(x => `缺模型（先用佔位方塊）　${x}`), ...(DEBUG ? report.notes : [])]; $('report').textContent = lines.join('\n'); $('report').hidden = !lines.length;
@@ -84,7 +87,8 @@ async function boot() {
   const api = { P, I, step, draw, cam, renderer, get busy() { return busy; }, get armed() { return armed; } }, expose = () => { window.__walk = Object.assign(api, { report, W, L }); }; expose();
   $('loading').hidden = true; $('go').hidden = false; document.body.classList.add('ready');
   let on = false; const go = () => { on = true; $('start').hidden = true; document.body.classList.add('playing'); if (!I.touch) try { canvas.requestPointerLock?.()?.catch?.(() => {}); } catch {} }; $('go').addEventListener('click', go);
+  const stats = Q.has('stats') ? (await import('./stats.js')).makeStats({ api, I, P, label: `leaf=${Q.get('leaf') || 'a'} env=${Q.get('env') || 'a'}`, loadMs: performance.now() }) : null; if (stats) api.stats = stats;
   if (TEST) return; let last = performance.now(), acc = 0, cnt = 0;
-  requestAnimationFrame(function loop(now) { const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (on && !busy) { step(dt); if (!busy) draw(); if (raw < .5) { acc += raw; cnt++; } if (acc > 3) { if (cnt / acc < 38 && ratio > .8) { ratio = Math.max(.8, ratio * .85); renderer.setPixelRatio(ratio); size(); } acc = cnt = 0; } } requestAnimationFrame(loop); });
+  requestAnimationFrame(function loop(now) { const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (on && !busy) { stats?.drive(dt); step(dt); if (!busy) { draw(); stats?.frame(now, raw * 1000); } if (raw < .5) { acc += raw; cnt++; } if (acc > 3) { if (cnt / acc < 38 && ratio > .8) { ratio = Math.max(.8, ratio * .85); renderer.setPixelRatio(ratio); size(); } acc = cnt = 0; } } requestAnimationFrame(loop); });
 }
 boot().catch(e => { console.error(e); fail(e.message); });
