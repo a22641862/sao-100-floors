@@ -935,7 +935,7 @@
    ],
    "yaw": 144,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -946,7 +946,7 @@
    ],
    "yaw": 252,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -957,7 +957,7 @@
    ],
    "yaw": 131,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -968,7 +968,7 @@
    ],
    "yaw": 20,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -979,7 +979,7 @@
    ],
    "yaw": 175,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -990,7 +990,7 @@
    ],
    "yaw": 221,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1001,7 +1001,7 @@
    ],
    "yaw": 314,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1012,7 +1012,7 @@
    ],
    "yaw": 247,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1023,7 +1023,7 @@
    ],
    "yaw": 142,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1034,7 +1034,7 @@
    ],
    "yaw": 108,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1045,7 +1045,7 @@
    ],
    "yaw": 166,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1056,7 +1056,7 @@
    ],
    "yaw": 112,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1067,7 +1067,7 @@
    ],
    "yaw": 118,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1078,7 +1078,7 @@
    ],
    "yaw": 248,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1089,7 +1089,7 @@
    ],
    "yaw": 88,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1100,7 +1100,7 @@
    ],
    "yaw": 214,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1111,7 +1111,7 @@
    ],
    "yaw": 2,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1122,7 +1122,7 @@
    ],
    "yaw": 275,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1133,7 +1133,7 @@
    ],
    "yaw": 128,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1144,7 +1144,7 @@
    ],
    "yaw": 42,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -1155,7 +1155,7 @@
    ],
    "yaw": 251,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -1166,7 +1166,7 @@
    ],
    "yaw": 59,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1177,7 +1177,7 @@
    ],
    "yaw": 29,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1188,7 +1188,7 @@
    ],
    "yaw": 56,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1199,7 +1199,7 @@
    ],
    "yaw": 128,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1210,7 +1210,7 @@
    ],
    "yaw": 322,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1221,7 +1221,7 @@
    ],
    "yaw": 150,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1232,7 +1232,7 @@
    ],
    "yaw": 176,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1243,7 +1243,7 @@
    ],
    "yaw": 238,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1254,7 +1254,7 @@
    ],
    "yaw": 173,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1265,7 +1265,7 @@
    ],
    "yaw": 201,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1276,7 +1276,7 @@
    ],
    "yaw": 315,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1287,7 +1287,7 @@
    ],
    "yaw": 3,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1298,7 +1298,7 @@
    ],
    "yaw": 321,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1309,7 +1309,7 @@
    ],
    "yaw": 50,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1320,7 +1320,7 @@
    ],
    "yaw": 237,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1331,7 +1331,7 @@
    ],
    "yaw": 147,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1342,7 +1342,7 @@
    ],
    "yaw": 127,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1353,7 +1353,7 @@
    ],
    "yaw": 30,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1364,7 +1364,7 @@
    ],
    "yaw": 154,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1375,7 +1375,7 @@
    ],
    "yaw": 280,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1386,7 +1386,7 @@
    ],
    "yaw": 203,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1397,7 +1397,7 @@
    ],
    "yaw": 352,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1408,7 +1408,7 @@
    ],
    "yaw": 356,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1419,7 +1419,7 @@
    ],
    "yaw": 4,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1430,7 +1430,7 @@
    ],
    "yaw": 89,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1441,7 +1441,7 @@
    ],
    "yaw": 99,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1452,7 +1452,7 @@
    ],
    "yaw": 22,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1463,7 +1463,7 @@
    ],
    "yaw": 23,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1474,7 +1474,7 @@
    ],
    "yaw": 358,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1485,7 +1485,7 @@
    ],
    "yaw": 347,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1496,7 +1496,7 @@
    ],
    "yaw": 129,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1507,7 +1507,7 @@
    ],
    "yaw": 73,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1518,7 +1518,7 @@
    ],
    "yaw": 88,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1529,7 +1529,7 @@
    ],
    "yaw": 154,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1540,7 +1540,7 @@
    ],
    "yaw": 261,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1551,7 +1551,7 @@
    ],
    "yaw": 302,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1562,7 +1562,7 @@
    ],
    "yaw": 119,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -1573,7 +1573,7 @@
    ],
    "yaw": 24,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -1584,7 +1584,7 @@
    ],
    "yaw": 89,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -1595,7 +1595,7 @@
    ],
    "yaw": 212,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1606,7 +1606,7 @@
    ],
    "yaw": 355,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1617,7 +1617,7 @@
    ],
    "yaw": 163,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1628,7 +1628,7 @@
    ],
    "yaw": 109,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1639,7 +1639,7 @@
    ],
    "yaw": 220,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1650,7 +1650,7 @@
    ],
    "yaw": 354,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1661,7 +1661,7 @@
    ],
    "yaw": 185,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1672,7 +1672,7 @@
    ],
    "yaw": 207,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1683,7 +1683,7 @@
    ],
    "yaw": 108,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1694,7 +1694,7 @@
    ],
    "yaw": 194,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1705,7 +1705,7 @@
    ],
    "yaw": 265,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1716,7 +1716,7 @@
    ],
    "yaw": 297,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1727,7 +1727,7 @@
    ],
    "yaw": 355,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1738,7 +1738,7 @@
    ],
    "yaw": 327,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1749,7 +1749,7 @@
    ],
    "yaw": 67,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1760,7 +1760,7 @@
    ],
    "yaw": 87,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1771,7 +1771,7 @@
    ],
    "yaw": 282,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1782,7 +1782,7 @@
    ],
    "yaw": 297,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1793,7 +1793,7 @@
    ],
    "yaw": 268,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1804,7 +1804,7 @@
    ],
    "yaw": 231,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1815,7 +1815,7 @@
    ],
    "yaw": 170,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1826,7 +1826,7 @@
    ],
    "yaw": 262,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1837,7 +1837,7 @@
    ],
    "yaw": 257,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1848,7 +1848,7 @@
    ],
    "yaw": 183,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1859,7 +1859,7 @@
    ],
    "yaw": 160,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1870,7 +1870,7 @@
    ],
    "yaw": 78,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1881,7 +1881,7 @@
    ],
    "yaw": 297,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1892,7 +1892,7 @@
    ],
    "yaw": 264,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1903,7 +1903,7 @@
    ],
    "yaw": 143,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1914,7 +1914,7 @@
    ],
    "yaw": 5,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1925,7 +1925,7 @@
    ],
    "yaw": 352,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1936,7 +1936,7 @@
    ],
    "yaw": 162,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1947,7 +1947,7 @@
    ],
    "yaw": 317,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1958,7 +1958,7 @@
    ],
    "yaw": 4,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1969,7 +1969,7 @@
    ],
    "yaw": 260,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1980,7 +1980,7 @@
    ],
    "yaw": 338,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -1991,7 +1991,7 @@
    ],
    "yaw": 283,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2002,7 +2002,7 @@
    ],
    "yaw": 183,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2013,7 +2013,7 @@
    ],
    "yaw": 49,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2024,7 +2024,7 @@
    ],
    "yaw": 178,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2035,7 +2035,7 @@
    ],
    "yaw": 225,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2046,7 +2046,7 @@
    ],
    "yaw": 212,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2057,7 +2057,7 @@
    ],
    "yaw": 68,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2068,7 +2068,7 @@
    ],
    "yaw": 26,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2079,7 +2079,7 @@
    ],
    "yaw": 247,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2090,7 +2090,7 @@
    ],
    "yaw": 159,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2101,7 +2101,7 @@
    ],
    "yaw": 156,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2112,7 +2112,7 @@
    ],
    "yaw": 349,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2123,7 +2123,7 @@
    ],
    "yaw": 235,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2134,7 +2134,7 @@
    ],
    "yaw": 31,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2145,7 +2145,7 @@
    ],
    "yaw": 87,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2156,7 +2156,7 @@
    ],
    "yaw": 179,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2167,7 +2167,7 @@
    ],
    "yaw": 180,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2178,7 +2178,7 @@
    ],
    "yaw": 300,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2189,7 +2189,7 @@
    ],
    "yaw": 312,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2200,7 +2200,7 @@
    ],
    "yaw": 35,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2211,7 +2211,7 @@
    ],
    "yaw": 69,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2222,7 +2222,7 @@
    ],
    "yaw": 241,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2233,7 +2233,7 @@
    ],
    "yaw": 153,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2244,7 +2244,7 @@
    ],
    "yaw": 132,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2255,7 +2255,7 @@
    ],
    "yaw": 94,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2266,7 +2266,7 @@
    ],
    "yaw": 125,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2277,7 +2277,7 @@
    ],
    "yaw": 233,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2288,7 +2288,7 @@
    ],
    "yaw": 11,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2299,7 +2299,7 @@
    ],
    "yaw": 323,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2310,7 +2310,7 @@
    ],
    "yaw": 25,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2321,7 +2321,7 @@
    ],
    "yaw": 2,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2332,7 +2332,7 @@
    ],
    "yaw": 217,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2343,7 +2343,7 @@
    ],
    "yaw": 76,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2354,7 +2354,7 @@
    ],
    "yaw": 242,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2365,7 +2365,7 @@
    ],
    "yaw": 278,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2376,7 +2376,7 @@
    ],
    "yaw": 156,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2387,7 +2387,7 @@
    ],
    "yaw": 214,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2398,7 +2398,7 @@
    ],
    "yaw": 244,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2409,7 +2409,7 @@
    ],
    "yaw": 294,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2420,7 +2420,7 @@
    ],
    "yaw": 265,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -2431,7 +2431,7 @@
    ],
    "yaw": 348,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -2442,7 +2442,7 @@
    ],
    "yaw": 308,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -2453,7 +2453,7 @@
    ],
    "yaw": 121,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -2464,7 +2464,7 @@
    ],
    "yaw": 266,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2475,7 +2475,7 @@
    ],
    "yaw": 219,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2486,7 +2486,7 @@
    ],
    "yaw": 338,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2497,7 +2497,7 @@
    ],
    "yaw": 143,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2508,7 +2508,7 @@
    ],
    "yaw": 184,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2519,7 +2519,7 @@
    ],
    "yaw": 347,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2530,7 +2530,7 @@
    ],
    "yaw": 156,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2541,7 +2541,7 @@
    ],
    "yaw": 278,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2552,7 +2552,7 @@
    ],
    "yaw": 328,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2563,7 +2563,7 @@
    ],
    "yaw": 57,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2574,7 +2574,7 @@
    ],
    "yaw": 325,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2585,7 +2585,7 @@
    ],
    "yaw": 216,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2596,7 +2596,7 @@
    ],
    "yaw": 104,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2607,7 +2607,7 @@
    ],
    "yaw": 13,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2618,7 +2618,7 @@
    ],
    "yaw": 287,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2629,7 +2629,7 @@
    ],
    "yaw": 121,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2640,7 +2640,7 @@
    ],
    "yaw": 230,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2651,7 +2651,7 @@
    ],
    "yaw": 237,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2662,7 +2662,7 @@
    ],
    "yaw": 332,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2673,7 +2673,7 @@
    ],
    "yaw": 30,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2684,7 +2684,7 @@
    ],
    "yaw": 164,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2695,7 +2695,7 @@
    ],
    "yaw": 93,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2706,7 +2706,7 @@
    ],
    "yaw": 21,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2717,7 +2717,7 @@
    ],
    "yaw": 74,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2728,7 +2728,7 @@
    ],
    "yaw": 19,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2739,7 +2739,7 @@
    ],
    "yaw": 30,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2750,7 +2750,7 @@
    ],
    "yaw": 346,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2761,7 +2761,7 @@
    ],
    "yaw": 202,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2772,7 +2772,7 @@
    ],
    "yaw": 135,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2783,7 +2783,7 @@
    ],
    "yaw": 188,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2794,7 +2794,7 @@
    ],
    "yaw": 307,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2805,7 +2805,7 @@
    ],
    "yaw": 2,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2816,7 +2816,7 @@
    ],
    "yaw": 177,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2827,7 +2827,7 @@
    ],
    "yaw": 264,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2838,7 +2838,7 @@
    ],
    "yaw": 206,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2849,7 +2849,7 @@
    ],
    "yaw": 128,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2860,7 +2860,7 @@
    ],
    "yaw": 49,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2871,7 +2871,7 @@
    ],
    "yaw": 301,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2882,7 +2882,7 @@
    ],
    "yaw": 335,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2893,7 +2893,7 @@
    ],
    "yaw": 324,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2904,7 +2904,7 @@
    ],
    "yaw": 60,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2915,7 +2915,7 @@
    ],
    "yaw": 262,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2926,7 +2926,7 @@
    ],
    "yaw": 328,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2937,7 +2937,7 @@
    ],
    "yaw": 146,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2948,7 +2948,7 @@
    ],
    "yaw": 198,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2959,7 +2959,7 @@
    ],
    "yaw": 111,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2970,7 +2970,7 @@
    ],
    "yaw": 230,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2981,7 +2981,7 @@
    ],
    "yaw": 181,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -2992,7 +2992,7 @@
    ],
    "yaw": 346,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3003,7 +3003,7 @@
    ],
    "yaw": 86,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3014,7 +3014,7 @@
    ],
    "yaw": 96,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3025,7 +3025,7 @@
    ],
    "yaw": 320,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3036,7 +3036,7 @@
    ],
    "yaw": 61,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3047,7 +3047,7 @@
    ],
    "yaw": 307,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3058,7 +3058,7 @@
    ],
    "yaw": 53,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3069,7 +3069,7 @@
    ],
    "yaw": 311,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3080,7 +3080,7 @@
    ],
    "yaw": 220,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3091,7 +3091,7 @@
    ],
    "yaw": 212,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3102,7 +3102,7 @@
    ],
    "yaw": 44,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3113,7 +3113,7 @@
    ],
    "yaw": 345,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3124,7 +3124,7 @@
    ],
    "yaw": 286,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3135,7 +3135,7 @@
    ],
    "yaw": 272,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3146,7 +3146,7 @@
    ],
    "yaw": 87,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3157,7 +3157,7 @@
    ],
    "yaw": 282,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3168,7 +3168,7 @@
    ],
    "yaw": 66,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3179,7 +3179,7 @@
    ],
    "yaw": 13,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3190,7 +3190,7 @@
    ],
    "yaw": 100,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3201,7 +3201,7 @@
    ],
    "yaw": 216,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3212,7 +3212,7 @@
    ],
    "yaw": 228,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3223,7 +3223,7 @@
    ],
    "yaw": 176,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3234,7 +3234,7 @@
    ],
    "yaw": 234,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3245,7 +3245,7 @@
    ],
    "yaw": 108,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3256,7 +3256,7 @@
    ],
    "yaw": 292,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3267,7 +3267,7 @@
    ],
    "yaw": 57,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3278,7 +3278,7 @@
    ],
    "yaw": 58,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3289,7 +3289,7 @@
    ],
    "yaw": 130,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3300,7 +3300,7 @@
    ],
    "yaw": 153,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3311,7 +3311,7 @@
    ],
    "yaw": 329,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3322,7 +3322,7 @@
    ],
    "yaw": 316,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3333,7 +3333,7 @@
    ],
    "yaw": 235,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3344,7 +3344,7 @@
    ],
    "yaw": 203,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3355,7 +3355,7 @@
    ],
    "yaw": 94,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3366,7 +3366,7 @@
    ],
    "yaw": 189,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3377,7 +3377,7 @@
    ],
    "yaw": 7,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3388,7 +3388,7 @@
    ],
    "yaw": 330,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3399,7 +3399,7 @@
    ],
    "yaw": 12,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3410,7 +3410,7 @@
    ],
    "yaw": 231,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3421,7 +3421,7 @@
    ],
    "yaw": 54,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3432,7 +3432,7 @@
    ],
    "yaw": 359,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3443,7 +3443,7 @@
    ],
    "yaw": 260,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3454,7 +3454,7 @@
    ],
    "yaw": 203,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3465,7 +3465,7 @@
    ],
    "yaw": 219,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3476,7 +3476,7 @@
    ],
    "yaw": 223,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3487,7 +3487,7 @@
    ],
    "yaw": 95,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3498,7 +3498,7 @@
    ],
    "yaw": 252,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3509,7 +3509,7 @@
    ],
    "yaw": 267,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3520,7 +3520,7 @@
    ],
    "yaw": 332,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3531,7 +3531,7 @@
    ],
    "yaw": 289,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3542,7 +3542,7 @@
    ],
    "yaw": 280,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3553,7 +3553,7 @@
    ],
    "yaw": 138,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3564,7 +3564,7 @@
    ],
    "yaw": 274,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3575,7 +3575,7 @@
    ],
    "yaw": 301,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3586,7 +3586,7 @@
    ],
    "yaw": 191,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3597,7 +3597,7 @@
    ],
    "yaw": 305,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3608,7 +3608,7 @@
    ],
    "yaw": 139,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3619,7 +3619,7 @@
    ],
    "yaw": 299,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3630,7 +3630,7 @@
    ],
    "yaw": 20,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3641,7 +3641,7 @@
    ],
    "yaw": 329,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3652,7 +3652,7 @@
    ],
    "yaw": 253,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3663,7 +3663,7 @@
    ],
    "yaw": 303,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3674,7 +3674,7 @@
    ],
    "yaw": 257,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3685,7 +3685,7 @@
    ],
    "yaw": 273,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3696,7 +3696,7 @@
    ],
    "yaw": 97,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3707,7 +3707,7 @@
    ],
    "yaw": 110,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3718,7 +3718,7 @@
    ],
    "yaw": 151,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3729,7 +3729,7 @@
    ],
    "yaw": 191,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3740,7 +3740,7 @@
    ],
    "yaw": 92,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3751,7 +3751,7 @@
    ],
    "yaw": 333,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3762,7 +3762,7 @@
    ],
    "yaw": 180,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3773,7 +3773,7 @@
    ],
    "yaw": 325,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3784,7 +3784,7 @@
    ],
    "yaw": 206,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3795,7 +3795,7 @@
    ],
    "yaw": 285,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3806,7 +3806,7 @@
    ],
    "yaw": 245,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3817,7 +3817,7 @@
    ],
    "yaw": 199,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3828,7 +3828,7 @@
    ],
    "yaw": 274,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3839,7 +3839,7 @@
    ],
    "yaw": 250,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3850,7 +3850,7 @@
    ],
    "yaw": 277,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3861,7 +3861,7 @@
    ],
    "yaw": 130,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3872,7 +3872,7 @@
    ],
    "yaw": 207,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3883,7 +3883,7 @@
    ],
    "yaw": 342,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3894,7 +3894,7 @@
    ],
    "yaw": 197,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3905,7 +3905,7 @@
    ],
    "yaw": 293,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3916,7 +3916,7 @@
    ],
    "yaw": 326,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3927,7 +3927,7 @@
    ],
    "yaw": 145,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3938,7 +3938,7 @@
    ],
    "yaw": 78,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3949,7 +3949,7 @@
    ],
    "yaw": 73,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3960,7 +3960,7 @@
    ],
    "yaw": 188,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3971,7 +3971,7 @@
    ],
    "yaw": 276,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3982,7 +3982,7 @@
    ],
    "yaw": 202,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -3993,7 +3993,7 @@
    ],
    "yaw": 336,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4004,7 +4004,7 @@
    ],
    "yaw": 345,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4015,7 +4015,7 @@
    ],
    "yaw": 336,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4026,7 +4026,7 @@
    ],
    "yaw": 284,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4037,7 +4037,7 @@
    ],
    "yaw": 281,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4048,7 +4048,7 @@
    ],
    "yaw": 275,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4059,7 +4059,7 @@
    ],
    "yaw": 50,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4070,7 +4070,7 @@
    ],
    "yaw": 275,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4081,7 +4081,7 @@
    ],
    "yaw": 336,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4092,7 +4092,7 @@
    ],
    "yaw": 2,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4103,7 +4103,7 @@
    ],
    "yaw": 189,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4114,7 +4114,7 @@
    ],
    "yaw": 272,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4125,7 +4125,7 @@
    ],
    "yaw": 257,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4136,7 +4136,7 @@
    ],
    "yaw": 287,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4147,7 +4147,7 @@
    ],
    "yaw": 74,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4158,7 +4158,7 @@
    ],
    "yaw": 205,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4169,7 +4169,7 @@
    ],
    "yaw": 127,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4180,7 +4180,7 @@
    ],
    "yaw": 265,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4191,7 +4191,7 @@
    ],
    "yaw": 104,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4202,7 +4202,7 @@
    ],
    "yaw": 359,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4213,7 +4213,7 @@
    ],
    "yaw": 264,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4224,7 +4224,7 @@
    ],
    "yaw": 181,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4235,7 +4235,7 @@
    ],
    "yaw": 330,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4246,7 +4246,7 @@
    ],
    "yaw": 352,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4257,7 +4257,7 @@
    ],
    "yaw": 246,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4268,7 +4268,7 @@
    ],
    "yaw": 227,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4279,7 +4279,7 @@
    ],
    "yaw": 132,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4290,7 +4290,7 @@
    ],
    "yaw": 184,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4301,7 +4301,7 @@
    ],
    "yaw": 306,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4312,7 +4312,7 @@
    ],
    "yaw": 135,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4323,7 +4323,7 @@
    ],
    "yaw": 42,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4334,7 +4334,7 @@
    ],
    "yaw": 26,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4345,7 +4345,7 @@
    ],
    "yaw": 134,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4356,7 +4356,7 @@
    ],
    "yaw": 66,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4367,7 +4367,7 @@
    ],
    "yaw": 248,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4378,7 +4378,7 @@
    ],
    "yaw": 4,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4389,7 +4389,7 @@
    ],
    "yaw": 302,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4400,7 +4400,7 @@
    ],
    "yaw": 77,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4411,7 +4411,7 @@
    ],
    "yaw": 257,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4422,7 +4422,7 @@
    ],
    "yaw": 119,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4433,7 +4433,7 @@
    ],
    "yaw": 117,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4444,7 +4444,7 @@
    ],
    "yaw": 115,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4455,7 +4455,7 @@
    ],
    "yaw": 9,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4466,7 +4466,7 @@
    ],
    "yaw": 313,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4477,7 +4477,7 @@
    ],
    "yaw": 112,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4488,7 +4488,7 @@
    ],
    "yaw": 159,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4499,7 +4499,7 @@
    ],
    "yaw": 93,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4510,7 +4510,7 @@
    ],
    "yaw": 73,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4521,7 +4521,7 @@
    ],
    "yaw": 1,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4532,7 +4532,7 @@
    ],
    "yaw": 89,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4543,7 +4543,7 @@
    ],
    "yaw": 84,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4554,7 +4554,7 @@
    ],
    "yaw": 9,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4565,7 +4565,7 @@
    ],
    "yaw": 128,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4576,7 +4576,7 @@
    ],
    "yaw": 284,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4587,7 +4587,7 @@
    ],
    "yaw": 258,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4598,7 +4598,7 @@
    ],
    "yaw": 90,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4609,7 +4609,7 @@
    ],
    "yaw": 61,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4620,7 +4620,7 @@
    ],
    "yaw": 289,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4631,7 +4631,7 @@
    ],
    "yaw": 266,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4642,7 +4642,7 @@
    ],
    "yaw": 96,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4653,7 +4653,7 @@
    ],
    "yaw": 87,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4664,7 +4664,7 @@
    ],
    "yaw": 73,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4675,7 +4675,7 @@
    ],
    "yaw": 294,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4686,7 +4686,7 @@
    ],
    "yaw": 178,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4697,7 +4697,7 @@
    ],
    "yaw": 104,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4708,7 +4708,7 @@
    ],
    "yaw": 83,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4719,7 +4719,7 @@
    ],
    "yaw": 153,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4730,7 +4730,7 @@
    ],
    "yaw": 227,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4741,7 +4741,7 @@
    ],
    "yaw": 184,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4752,7 +4752,7 @@
    ],
    "yaw": 134,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4763,7 +4763,7 @@
    ],
    "yaw": 150,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4774,7 +4774,7 @@
    ],
    "yaw": 314,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4785,7 +4785,7 @@
    ],
    "yaw": 99,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4796,7 +4796,7 @@
    ],
    "yaw": 26,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4807,7 +4807,7 @@
    ],
    "yaw": 262,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4818,7 +4818,7 @@
    ],
    "yaw": 318,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4829,7 +4829,7 @@
    ],
    "yaw": 188,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4840,7 +4840,7 @@
    ],
    "yaw": 263,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4851,7 +4851,7 @@
    ],
    "yaw": 302,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4862,7 +4862,7 @@
    ],
    "yaw": 253,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4873,7 +4873,7 @@
    ],
    "yaw": 154,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4884,7 +4884,7 @@
    ],
    "yaw": 58,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4895,7 +4895,7 @@
    ],
    "yaw": 342,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4906,7 +4906,7 @@
    ],
    "yaw": 147,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4917,7 +4917,7 @@
    ],
    "yaw": 302,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4928,7 +4928,7 @@
    ],
    "yaw": 223,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4939,7 +4939,7 @@
    ],
    "yaw": 76,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4950,7 +4950,7 @@
    ],
    "yaw": 134,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -4961,7 +4961,7 @@
    ],
    "yaw": 56,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4972,7 +4972,7 @@
    ],
    "yaw": 237,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4983,7 +4983,7 @@
    ],
    "yaw": 5,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4994,7 +4994,7 @@
    ],
    "yaw": 350,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5005,7 +5005,7 @@
    ],
    "yaw": 22,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5016,7 +5016,7 @@
    ],
    "yaw": 249,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5027,7 +5027,7 @@
    ],
    "yaw": 171,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5038,7 +5038,7 @@
    ],
    "yaw": 246,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5049,7 +5049,7 @@
    ],
    "yaw": 306,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5060,7 +5060,7 @@
    ],
    "yaw": 86,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5071,7 +5071,7 @@
    ],
    "yaw": 230,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5082,7 +5082,7 @@
    ],
    "yaw": 140,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5093,7 +5093,7 @@
    ],
    "yaw": 343,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5104,7 +5104,7 @@
    ],
    "yaw": 55,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5115,7 +5115,7 @@
    ],
    "yaw": 89,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5126,7 +5126,7 @@
    ],
    "yaw": 48,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5137,7 +5137,7 @@
    ],
    "yaw": 229,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5148,7 +5148,7 @@
    ],
    "yaw": 96,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5159,7 +5159,7 @@
    ],
    "yaw": 116,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5170,7 +5170,7 @@
    ],
    "yaw": 241,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5181,7 +5181,7 @@
    ],
    "yaw": 23,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5192,7 +5192,7 @@
    ],
    "yaw": 2,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5203,7 +5203,7 @@
    ],
    "yaw": 269,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5214,7 +5214,7 @@
    ],
    "yaw": 35,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5225,7 +5225,7 @@
    ],
    "yaw": 337,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5236,7 +5236,7 @@
    ],
    "yaw": 173,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5247,7 +5247,7 @@
    ],
    "yaw": 90,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5258,7 +5258,7 @@
    ],
    "yaw": 279,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5269,7 +5269,7 @@
    ],
    "yaw": 27,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5280,7 +5280,7 @@
    ],
    "yaw": 79,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5291,7 +5291,7 @@
    ],
    "yaw": 219,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5302,7 +5302,7 @@
    ],
    "yaw": 187,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5313,7 +5313,7 @@
    ],
    "yaw": 143,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5324,7 +5324,7 @@
    ],
    "yaw": 26,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5335,7 +5335,7 @@
    ],
    "yaw": 303,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5346,7 +5346,7 @@
    ],
    "yaw": 147,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5357,7 +5357,7 @@
    ],
    "yaw": 126,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5368,7 +5368,7 @@
    ],
    "yaw": 46,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5379,7 +5379,7 @@
    ],
    "yaw": 349,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5390,7 +5390,7 @@
    ],
    "yaw": 135,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5401,7 +5401,7 @@
    ],
    "yaw": 72,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5412,7 +5412,7 @@
    ],
    "yaw": 300,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5423,7 +5423,7 @@
    ],
    "yaw": 156,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5434,7 +5434,7 @@
    ],
    "yaw": 23,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5445,7 +5445,7 @@
    ],
    "yaw": 25,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5456,7 +5456,7 @@
    ],
    "yaw": 256,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5467,7 +5467,7 @@
    ],
    "yaw": 255,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5478,7 +5478,7 @@
    ],
    "yaw": 67,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5489,7 +5489,7 @@
    ],
    "yaw": 226,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5500,7 +5500,7 @@
    ],
    "yaw": 94,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5511,7 +5511,7 @@
    ],
    "yaw": 349,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5522,7 +5522,7 @@
    ],
    "yaw": 53,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5533,7 +5533,7 @@
    ],
    "yaw": 256,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5544,7 +5544,7 @@
    ],
    "yaw": 210,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5555,7 +5555,7 @@
    ],
    "yaw": 340,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5566,7 +5566,7 @@
    ],
    "yaw": 106,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5577,7 +5577,7 @@
    ],
    "yaw": 70,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5588,7 +5588,7 @@
    ],
    "yaw": 285,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5599,7 +5599,7 @@
    ],
    "yaw": 231,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5610,7 +5610,7 @@
    ],
    "yaw": 243,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5621,7 +5621,7 @@
    ],
    "yaw": 259,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5632,7 +5632,7 @@
    ],
    "yaw": 90,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5643,7 +5643,7 @@
    ],
    "yaw": 262,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5654,7 +5654,7 @@
    ],
    "yaw": 189,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5665,7 +5665,7 @@
    ],
    "yaw": 265,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5676,7 +5676,7 @@
    ],
    "yaw": 52,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5687,7 +5687,7 @@
    ],
    "yaw": 109,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5698,7 +5698,7 @@
    ],
    "yaw": 288,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5709,7 +5709,7 @@
    ],
    "yaw": 56,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5720,7 +5720,7 @@
    ],
    "yaw": 99,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5731,7 +5731,7 @@
    ],
    "yaw": 273,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5742,7 +5742,7 @@
    ],
    "yaw": 174,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5753,7 +5753,7 @@
    ],
    "yaw": 156,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5764,7 +5764,7 @@
    ],
    "yaw": 65,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5775,7 +5775,7 @@
    ],
    "yaw": 301,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5786,7 +5786,7 @@
    ],
    "yaw": 82,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5797,7 +5797,7 @@
    ],
    "yaw": 39,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5808,7 +5808,7 @@
    ],
    "yaw": 184,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5819,7 +5819,7 @@
    ],
    "yaw": 274,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5830,7 +5830,7 @@
    ],
    "yaw": 225,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5841,7 +5841,7 @@
    ],
    "yaw": 186,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5852,7 +5852,7 @@
    ],
    "yaw": 41,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5863,7 +5863,7 @@
    ],
    "yaw": 170,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5874,7 +5874,7 @@
    ],
    "yaw": 44,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5885,7 +5885,7 @@
    ],
    "yaw": 62,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5896,7 +5896,7 @@
    ],
    "yaw": 331,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5907,7 +5907,7 @@
    ],
    "yaw": 125,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5918,7 +5918,7 @@
    ],
    "yaw": 335,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5929,7 +5929,7 @@
    ],
    "yaw": 13,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5940,7 +5940,7 @@
    ],
    "yaw": 233,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5951,7 +5951,7 @@
    ],
    "yaw": 43,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5962,7 +5962,7 @@
    ],
    "yaw": 233,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -5973,7 +5973,7 @@
    ],
    "yaw": 152,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5984,7 +5984,7 @@
    ],
    "yaw": 319,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -5995,7 +5995,7 @@
    ],
    "yaw": 197,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6006,7 +6006,7 @@
    ],
    "yaw": 112,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6017,7 +6017,7 @@
    ],
    "yaw": 10,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6028,7 +6028,7 @@
    ],
    "yaw": 199,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6039,7 +6039,7 @@
    ],
    "yaw": 250,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6050,7 +6050,7 @@
    ],
    "yaw": 192,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6061,7 +6061,7 @@
    ],
    "yaw": 131,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6072,7 +6072,7 @@
    ],
    "yaw": 84,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6083,7 +6083,7 @@
    ],
    "yaw": 92,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6094,7 +6094,7 @@
    ],
    "yaw": 274,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6105,7 +6105,7 @@
    ],
    "yaw": 278,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6116,7 +6116,7 @@
    ],
    "yaw": 20,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6127,7 +6127,7 @@
    ],
    "yaw": 167,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6138,7 +6138,7 @@
    ],
    "yaw": 167,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6149,7 +6149,7 @@
    ],
    "yaw": 15,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6160,7 +6160,7 @@
    ],
    "yaw": 104,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6171,7 +6171,7 @@
    ],
    "yaw": 74,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6182,7 +6182,7 @@
    ],
    "yaw": 340,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6193,7 +6193,7 @@
    ],
    "yaw": 229,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6204,7 +6204,7 @@
    ],
    "yaw": 95,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6215,7 +6215,7 @@
    ],
    "yaw": 194,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6226,7 +6226,7 @@
    ],
    "yaw": 220,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6237,7 +6237,7 @@
    ],
    "yaw": 94,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6248,7 +6248,7 @@
    ],
    "yaw": 220,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6259,7 +6259,7 @@
    ],
    "yaw": 85,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6270,7 +6270,7 @@
    ],
    "yaw": 231,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6281,7 +6281,7 @@
    ],
    "yaw": 139,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6292,7 +6292,7 @@
    ],
    "yaw": 259,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6303,7 +6303,7 @@
    ],
    "yaw": 283,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6314,7 +6314,7 @@
    ],
    "yaw": 163,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6325,7 +6325,7 @@
    ],
    "yaw": 279,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6336,7 +6336,7 @@
    ],
    "yaw": 29,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6347,7 +6347,7 @@
    ],
    "yaw": 55,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6358,7 +6358,7 @@
    ],
    "yaw": 155,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6369,7 +6369,7 @@
    ],
    "yaw": 198,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6380,7 +6380,7 @@
    ],
    "yaw": 309,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6391,7 +6391,7 @@
    ],
    "yaw": 128,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6402,7 +6402,7 @@
    ],
    "yaw": 21,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6413,7 +6413,7 @@
    ],
    "yaw": 101,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6424,7 +6424,7 @@
    ],
    "yaw": 11,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6435,7 +6435,7 @@
    ],
    "yaw": 250,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6446,7 +6446,7 @@
    ],
    "yaw": 6,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6457,7 +6457,7 @@
    ],
    "yaw": 18,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6468,7 +6468,7 @@
    ],
    "yaw": 6,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6479,7 +6479,7 @@
    ],
    "yaw": 310,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6490,7 +6490,7 @@
    ],
    "yaw": 313,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6501,7 +6501,7 @@
    ],
    "yaw": 48,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6512,7 +6512,7 @@
    ],
    "yaw": 102,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6523,7 +6523,7 @@
    ],
    "yaw": 76,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6534,7 +6534,7 @@
    ],
    "yaw": 103,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6545,7 +6545,7 @@
    ],
    "yaw": 109,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6556,7 +6556,7 @@
    ],
    "yaw": 111,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6567,7 +6567,7 @@
    ],
    "yaw": 15,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6578,7 +6578,7 @@
    ],
    "yaw": 261,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6589,7 +6589,7 @@
    ],
    "yaw": 47,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6600,7 +6600,7 @@
    ],
    "yaw": 311,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6611,7 +6611,7 @@
    ],
    "yaw": 125,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6622,7 +6622,7 @@
    ],
    "yaw": 314,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6633,7 +6633,7 @@
    ],
    "yaw": 184,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6644,7 +6644,7 @@
    ],
    "yaw": 145,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6655,7 +6655,7 @@
    ],
    "yaw": 288,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6666,7 +6666,7 @@
    ],
    "yaw": 153,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6677,7 +6677,7 @@
    ],
    "yaw": 227,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6688,7 +6688,7 @@
    ],
    "yaw": 286,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6699,7 +6699,7 @@
    ],
    "yaw": 29,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6710,7 +6710,7 @@
    ],
    "yaw": 304,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6721,7 +6721,7 @@
    ],
    "yaw": 340,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6732,7 +6732,7 @@
    ],
    "yaw": 205,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4.glb",
     "collision": "nodes"
    }
   },
@@ -6743,7 +6743,7 @@
    ],
    "yaw": 102,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6754,7 +6754,7 @@
    ],
    "yaw": 228,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6765,7 +6765,7 @@
    ],
    "yaw": 264,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6776,7 +6776,7 @@
    ],
    "yaw": 309,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6787,7 +6787,7 @@
    ],
    "yaw": 147,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6798,7 +6798,7 @@
    ],
    "yaw": 150,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6809,7 +6809,7 @@
    ],
    "yaw": 157,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6820,7 +6820,7 @@
    ],
    "yaw": 253,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6831,7 +6831,7 @@
    ],
    "yaw": 270,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6842,7 +6842,7 @@
    ],
    "yaw": 295,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6853,7 +6853,7 @@
    ],
    "yaw": 346,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6864,7 +6864,7 @@
    ],
    "yaw": 198,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6875,7 +6875,7 @@
    ],
    "yaw": 352,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6886,7 +6886,7 @@
    ],
    "yaw": 310,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6897,7 +6897,7 @@
    ],
    "yaw": 302,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6908,7 +6908,7 @@
    ],
    "yaw": 69,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6919,7 +6919,7 @@
    ],
    "yaw": 90,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6930,7 +6930,7 @@
    ],
    "yaw": 310,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6941,7 +6941,7 @@
    ],
    "yaw": 13,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6952,7 +6952,7 @@
    ],
    "yaw": 26,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6963,7 +6963,7 @@
    ],
    "yaw": 82,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6974,7 +6974,7 @@
    ],
    "yaw": 277,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6985,7 +6985,7 @@
    ],
    "yaw": 200,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -6996,7 +6996,7 @@
    ],
    "yaw": 26,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7007,7 +7007,7 @@
    ],
    "yaw": 255,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7018,7 +7018,7 @@
    ],
    "yaw": 212,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7029,7 +7029,7 @@
    ],
    "yaw": 290,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7040,7 +7040,7 @@
    ],
    "yaw": 237,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7051,7 +7051,7 @@
    ],
    "yaw": 101,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7062,7 +7062,7 @@
    ],
    "yaw": 33,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7073,7 +7073,7 @@
    ],
    "yaw": 163,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7084,7 +7084,7 @@
    ],
    "yaw": 133,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7095,7 +7095,7 @@
    ],
    "yaw": 249,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7106,7 +7106,7 @@
    ],
    "yaw": 61,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7117,7 +7117,7 @@
    ],
    "yaw": 358,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7128,7 +7128,7 @@
    ],
    "yaw": 102,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7139,7 +7139,7 @@
    ],
    "yaw": 206,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7150,7 +7150,7 @@
    ],
    "yaw": 57,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7161,7 +7161,7 @@
    ],
    "yaw": 206,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7172,7 +7172,7 @@
    ],
    "yaw": 110,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7183,7 +7183,7 @@
    ],
    "yaw": 263,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7194,7 +7194,7 @@
    ],
    "yaw": 122,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7205,7 +7205,7 @@
    ],
    "yaw": 56,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7216,7 +7216,7 @@
    ],
    "yaw": 68,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7227,7 +7227,7 @@
    ],
    "yaw": 206,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7238,7 +7238,7 @@
    ],
    "yaw": 13,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7249,7 +7249,7 @@
    ],
    "yaw": 31,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7260,7 +7260,7 @@
    ],
    "yaw": 244,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7271,7 +7271,7 @@
    ],
    "yaw": 129,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7282,7 +7282,7 @@
    ],
    "yaw": 69,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7293,7 +7293,7 @@
    ],
    "yaw": 81,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7304,7 +7304,7 @@
    ],
    "yaw": 208,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7315,7 +7315,7 @@
    ],
    "yaw": 24,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7326,7 +7326,7 @@
    ],
    "yaw": 345,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7337,7 +7337,7 @@
    ],
    "yaw": 268,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7348,7 +7348,7 @@
    ],
    "yaw": 316,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7359,7 +7359,7 @@
    ],
    "yaw": 196,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7370,7 +7370,7 @@
    ],
    "yaw": 353,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7381,7 +7381,7 @@
    ],
    "yaw": 337,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7392,7 +7392,7 @@
    ],
    "yaw": 351,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7403,7 +7403,7 @@
    ],
    "yaw": 192,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7414,7 +7414,7 @@
    ],
    "yaw": 56,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7425,7 +7425,7 @@
    ],
    "yaw": 105,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7436,7 +7436,7 @@
    ],
    "yaw": 244,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7447,7 +7447,7 @@
    ],
    "yaw": 203,
    "model": {
-    "src": "../models/pine-tree-b.glb",
+    "src": "../models/pine-tree-b-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7458,7 +7458,7 @@
    ],
    "yaw": 157,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7469,7 +7469,7 @@
    ],
    "yaw": 43,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7480,7 +7480,7 @@
    ],
    "yaw": 244,
    "model": {
-    "src": "../models/pine-tree-c.glb",
+    "src": "../models/pine-tree-c-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7491,7 +7491,7 @@
    ],
    "yaw": 316,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7502,7 +7502,7 @@
    ],
    "yaw": 21,
    "model": {
-    "src": "../models/pine-tree-a.glb",
+    "src": "../models/pine-tree-a-v4-lite.glb",
     "collision": "nodes"
    }
   },
@@ -7513,7 +7513,7 @@
    ],
    "yaw": 0,
    "model": {
-    "src": "../models/ancient-tree.glb",
+    "src": "../models/ancient-tree-v5.glb",
     "collision": "nodes"
    }
   },
@@ -7524,7 +7524,7 @@
    ],
    "yaw": 74,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7535,7 +7535,7 @@
    ],
    "yaw": 332,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7546,7 +7546,7 @@
    ],
    "yaw": 74,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7557,7 +7557,7 @@
    ],
    "yaw": 145,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7568,7 +7568,7 @@
    ],
    "yaw": 333,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7579,7 +7579,7 @@
    ],
    "yaw": 189,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7590,7 +7590,7 @@
    ],
    "yaw": 344,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7601,7 +7601,7 @@
    ],
    "yaw": 302,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7612,7 +7612,7 @@
    ],
    "yaw": 30,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7623,7 +7623,7 @@
    ],
    "yaw": 239,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7634,7 +7634,7 @@
    ],
    "yaw": 113,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7645,7 +7645,7 @@
    ],
    "yaw": 216,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7656,7 +7656,7 @@
    ],
    "yaw": 158,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7667,7 +7667,7 @@
    ],
    "yaw": 132,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7678,7 +7678,7 @@
    ],
    "yaw": 355,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7689,7 +7689,7 @@
    ],
    "yaw": 204,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7700,7 +7700,7 @@
    ],
    "yaw": 224,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7711,7 +7711,7 @@
    ],
    "yaw": 113,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7722,7 +7722,7 @@
    ],
    "yaw": 269,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7733,7 +7733,7 @@
    ],
    "yaw": 121,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7744,7 +7744,7 @@
    ],
    "yaw": 207,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7755,7 +7755,7 @@
    ],
    "yaw": 89,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7766,7 +7766,7 @@
    ],
    "yaw": 97,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7777,7 +7777,7 @@
    ],
    "yaw": 315,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7788,7 +7788,7 @@
    ],
    "yaw": 88,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7799,7 +7799,7 @@
    ],
    "yaw": 256,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7810,7 +7810,7 @@
    ],
    "yaw": 187,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7821,7 +7821,7 @@
    ],
    "yaw": 261,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7832,7 +7832,7 @@
    ],
    "yaw": 229,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   },
@@ -7843,7 +7843,7 @@
    ],
    "yaw": 78,
    "model": {
-    "src": "../models/thorn-shrub.glb",
+    "src": "../models/thorn-shrub-v4.glb",
     "collision": "nodes"
    }
   }
