@@ -483,6 +483,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 |---|---|
 | `leaf=a` | 葉材質回到原版。不寫 `leaf` 等於 `leaf=b`；要改預設，改 `js/leaf.js` 的 `LEAF_DEFAULT` |
 | `leaf=b1` | H-4.2c-1 候選色票對照，**不是預設**。只換四個顏色，其餘參數和 `b` 相同；原本 `b` 的色票不變 |
+| `pine=b` | H-4.2b-1 針葉受光**試驗，預設關閉**，見下方「針葉受光」。和 `leaf` 互不影響，可以同時使用 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 
@@ -493,6 +494,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `requested mode` | 要求的版本：網址有寫就照網址，沒寫就是預設的 `b` |
 | `actual leaf mode` | 實際使用的版本。`b`、`b1` 會附上網格數，以及著色器是否已在顯示卡上編譯 |
 | `fallback reason` | 要求 `b` 或 `b1` 卻沒用上的原因。因故障退回時整塊變成紅字；「不在 B 範圍」是正常狀況 |
+| `pine requested mode`、`actual pine mode`、`pine fallback reason` | 針葉的同三項，只在網址寫了 `pine=b` 時出現 |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
 
@@ -508,6 +510,15 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 受光版的參數在 `js/leaf.js` 的 `LEAF`（`b1` 只在 `PALETTES` 覆蓋四個顏色），可用網址覆寫，例：`leaf.group=0.7&leaf.leaf=0.3`。
 - H-4.2c-2 局部透光**試驗，預設關閉**：`leaf.lux`（透光強度）、`leaf.luxPow`（對齊日光的陡度）、`leaf.luxDepth`（只留外層葉的程度）、`leaf.midSep`（背光區分層）。四個都預設 0；`lux` 與 `midSep` 都是 0 時，著色器與原本的 `b` 相同。
 - 每個模型旁邊有同名的 `.clusters.bin`，記錄每片葉的枝群方向。它和模型的葉片座標綁定：模型重新匯出後要重做，並更新 `js/leaf.js` 的 `SUMS`（整檔 FNV-1a），否則會退回 `a`。
+
+### 針葉受光（試驗，預設關閉）
+
+`?pine=b` 讓針葉 a／b／c 的 v4（全版與 lite）改用受光材質，只作用在 `south-tower-forest` 和 `west-fields`；其他場景會顯示「不在 B 範圍（非故障）」。不寫 `pine` 或寫了別的值都是原版。
+
+- 受光法、枝群檔格式、自動退回規則都和闊葉相同，但狀態各自獨立：針葉退回 `a` 不影響闊葉，反過來也是。故障測試用 `pine=b&pine.fault=compile`（或 `link`）。
+- 枝群以「層（tier）」為單位：針簇著生在哪一層，就屬於那一群。
+- 參數在 `js/leaf.js` 的 `PINE`，用 `pine.*` 覆寫，例：`pine=b&pine.crown=0&pine.lit=8bb944`。與闊葉不同的只有 `crown` 0.25、`detail` 0.8 和四個顏色；沒有透光參數。
+- 四色取自 `pine_bunch` 貼圖的綠色針葉像素，不是闊葉色票：`lit` `78ab44`、`base` `4b7c3f`、`shade` `2f5c3c`、`deep` `193b2d`。
 
 ## 目前限制
 
