@@ -486,6 +486,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `pine=b` | H-4.2b-1 針葉受光**試驗，預設關閉**，見下方「針葉受光」。和 `leaf` 互不影響，可以同時使用 |
 | `willow=b` | H-4.2b-2 沼澤柳受光**試驗，預設關閉**，見下方「沼澤柳受光」。和 `leaf`、`pine` 互不影響 |
 | `ancient=b` | H-4.2b-3 古樹受光**試驗，預設關閉**，見下方「古樹受光」。和 `leaf`、`pine`、`willow` 互不影響 |
+| `shrub=b` | H-4.2b-4 帶刺灌木受光**試驗，預設關閉**，見下方「帶刺灌木受光」。和 `leaf`、`pine`、`willow`、`ancient` 互不影響 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 
@@ -499,6 +500,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `pine requested mode`、`actual pine mode`、`pine fallback reason` | 針葉的同三項，只在網址寫了 `pine=b` 時出現 |
 | `willow requested mode`、`actual willow mode`、`willow fallback reason` | 沼澤柳的同三項，只在網址寫了 `willow=b` 時出現 |
 | `ancient requested mode`、`actual ancient mode`、`ancient fallback reason` | 古樹的同三項，只在網址寫了 `ancient=b` 時出現 |
+| `shrub requested mode`、`actual shrub mode`、`shrub fallback reason` | 帶刺灌木的同三項，只在網址寫了 `shrub=b` 時出現 |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
 
@@ -542,6 +544,16 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 枝群以 L1 細枝為單位，共 36 群。
 - 參數在 `js/leaf.js` 的 `ANCIENT`，用 `ancient.*` 覆寫，例：`ancient=b&ancient.crown=.35`。數值與闊葉 `b` 相同，只有四個顏色不同。
 - 四色取自古樹原版在這兩個場景的實際畫面：`lit` `759429`、`base` `507615`、`shade` `315c12`、`deep` `0a2e10`。
+
+### 帶刺灌木受光（試驗，預設關閉）
+
+`?shrub=b` 讓 `thorn-shrub-v4` 的葉片改用受光材質，作用在 `horunka`、`ne-marsh`、`north-canyon`、`south-tower-forest`；其他場景會顯示「不在 B 範圍（非故障）」。不寫 `shrub` 或寫了別的值都是原版。
+
+- 只換葉片。深色內核和細枝的材質與顏色都不變。v4 模型沒有獨立的刺。
+- 受光法、枝群檔格式、自動退回規則都和闊葉相同，狀態獨立。故障測試用 `shrub=b&shrub.fault=compile`（或 `link`）。
+- 枝群以枝為單位：40 根枝，每枝 9 片葉。
+- 參數在 `js/leaf.js` 的 `SHRUB`，用 `shrub.*` 覆寫。`group` .6、`leaf` .4、`detail` .8 與闊葉不同，因為闊葉的 .8／.2／.5 會讓每簇葉變成同一塊亮綠；要看闊葉起始值用 `shrub=b&shrub.group=.8&shrub.leaf=.2&shrub.detail=.5`。
+- 四色取自灌木原版在 `horunka` 和 `north-canyon` 的實際畫面：`lit` `8cb036`、`base` `538822`、`shade` `2b641d`、`deep` `0f361a`。
 
 ## 目前限制
 

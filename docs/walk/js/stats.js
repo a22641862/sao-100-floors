@@ -15,12 +15,12 @@ export function makeStats({ api, I, P, label, loadMs }) {
   const stop = why => { run = null; I.poll = poll; I.mx = I.mz = 0; I.run = false; go.textContent = why || '量測 3×30 秒'; };
   go.addEventListener('click', () => { if (run) return stop('已取消，重新量測'); const route = ROUTES[api.L.id]; if (!route) return void (go.textContent = '這個場景沒有固定路線'); done = []; P.enter(api.W, { position: [0, 8], yaw: 45 }); run = { route, i: 0, t: -8, a: [], ratio: R.getPixelRatio() }; I.poll = () => {}; go.textContent = '量測中…（點這裡取消）'; });
   document.addEventListener('visibilitychange', () => { if (document.hidden && run) stop('切到背景，作廢；重新量測'); });
-  // 要求受光模式（leaf 的 b、b1，或 pine、willow、ancient 的 b）卻因故障退回 A 時，整塊標成紅字。針葉、沼澤柳、古樹各三行，只在要求 b 時出現
+  // 要求受光模式（leaf 的 b、b1，或 pine、willow、ancient、shrub 的 b）卻因故障退回 A 時，整塊標成紅字。針葉、沼澤柳、古樹、帶刺灌木各三行，只在要求 b 時出現
   const rows = (k, f) => f.requested === 'a' ? [] : [`${k} requested mode ${f.requested}`, `actual ${k} mode ${f.actual}${used(f)}`, `${k} fallback reason ${f.reason || '無'}`];
   const down = f => f.requested !== f.actual && !f.reason.includes('非故障'), used = f => f.actual !== 'a' ? `（${f.meshes} 個網格，著色器${f.compiled ? '已編譯' : '尚未用到'}）` : '';
   function show() {
-    const s = sum(recent.map(r => r[1])), f = api.leaf, n = api.pine, w = api.willow, t = api.ancient; box.style.color = down(f) || down(n) || down(w) || down(t) ? '#ff9a8a' : '#e8f0e4';
-    const mode = [`requested mode ${f.requested}`, `actual leaf mode ${f.actual}${used(f)}`, `fallback reason ${f.reason || '無'}`, ...rows('pine', n), ...rows('willow', w), ...rows('ancient', t), `Pixel Ratio ${R.getPixelRatio().toFixed(2)}（起始 ${ratio0.toFixed(2)}）`, `FPS ${s.med ? (1000 / s.med).toFixed(1) : '—'} / frame time ${s.med || '—'} ms`];
+    const s = sum(recent.map(r => r[1])), f = api.leaf, n = api.pine, w = api.willow, t = api.ancient, h = api.shrub; box.style.color = down(f) || down(n) || down(w) || down(t) || down(h) ? '#ff9a8a' : '#e8f0e4';
+    const mode = [`requested mode ${f.requested}`, `actual leaf mode ${f.actual}${used(f)}`, `fallback reason ${f.reason || '無'}`, ...rows('pine', n), ...rows('willow', w), ...rows('ancient', t), ...rows('shrub', h), `Pixel Ratio ${R.getPixelRatio().toFixed(2)}（起始 ${ratio0.toFixed(2)}）`, `FPS ${s.med ? (1000 / s.med).toFixed(1) : '—'} / frame time ${s.med || '—'} ms`];
     text.textContent = [`${api.L.id}　${label}`, `幀 中位 ${s.med} ms　P95 ${s.p95} ms`, `主畫面 ${info.calls} calls　${(info.triangles / 1e6).toFixed(2)}M 三角`, `陰影　 ${shadow.calls} calls　${(shadow.tris / 1e6).toFixed(2)}M 三角`, `${res()}　像素比 ${R.getPixelRatio().toFixed(2)}　載入 ${(loadMs / 1000).toFixed(1)} s`, ...mode, ...(run ? [run.t < 0 ? `暖機 ${(-run.t).toFixed(0)} 秒` : `第 ${done.length + 1} 輪 ${run.t.toFixed(0)}／30 秒`] : []), ...done.map((r, i) => `${i + 1}：中位 ${r.med}　P95 ${r.p95}　最長 ${r.max} ms　${r.n} 幀　比 ${r.ratio}　${r.res}`)].join('\n');
   }
   show();
@@ -30,7 +30,7 @@ export function makeStats({ api, I, P, label, loadMs }) {
     // 每幀 draw 之後
     frame(now, ms) {
       recent.push([now, ms]); while (recent.length && now - recent[0][0] > 5000) recent.shift();
-      if (run) { run.t += ms / 1000; if (run.t > 0) run.a.push(ms); if (run.t >= 30) { done.push({ ...sum(run.a), ratio: `${run.ratio.toFixed(2)}→${R.getPixelRatio().toFixed(2)}`, res: res() }); if (done.length === 3) { stop('完成，重新量測'); console.info('stats', JSON.stringify({ label, load: loadMs, runs: done, leaf: api.leaf, pine: api.pine, willow: api.willow, ancient: api.ancient, ua: navigator.userAgent })); } else run = { ...run, t: 0, a: [], ratio: R.getPixelRatio() }; } }
+      if (run) { run.t += ms / 1000; if (run.t > 0) run.a.push(ms); if (run.t >= 30) { done.push({ ...sum(run.a), ratio: `${run.ratio.toFixed(2)}→${R.getPixelRatio().toFixed(2)}`, res: res() }); if (done.length === 3) { stop('完成，重新量測'); console.info('stats', JSON.stringify({ label, load: loadMs, runs: done, leaf: api.leaf, pine: api.pine, willow: api.willow, ancient: api.ancient, shrub: api.shrub, ua: navigator.userAgent })); } else run = { ...run, t: 0, a: [], ratio: R.getPixelRatio() }; } }
       if (now - shown < 500) return; shown = now; show();
     }
   };

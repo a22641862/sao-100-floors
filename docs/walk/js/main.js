@@ -7,7 +7,7 @@ import { loadModels, debugColliders } from './models.js';
 import { createInput } from './input.js';
 import { Player } from './player.js';
 import { landingError, portalAt } from './portal.js';
-import { makeLeaf, NEEDLE, WEEPING, AGED } from './leaf.js';
+import { makeLeaf, NEEDLE, WEEPING, AGED, THORNY } from './leaf.js';
 import { ENV, makeEnv } from './env.js';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), TEST = Q.has('test');
@@ -26,7 +26,7 @@ function dispose(root) {
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function boot() {
-  const first = await readLayout(Q.get('layout') || 'dawnbell-row'); let L = first.L, W, report, marks, leafState, pineState, willowState, ancientState;
+  const first = await readLayout(Q.get('layout') || 'dawnbell-row'); let L = first.L, W, report, marks, leafState, pineState, willowState, ancientState, shrubState;
   document.title = L.name; $('title').textContent = L.name; await wait(30);
 
   const mobile = matchMedia('(pointer: coarse)').matches, canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -38,10 +38,10 @@ async function boot() {
   const FOG = new THREE.Color(0xb9c3cf), DARK = new THREE.Color(0x0d0b0a); let ambient = [.75, .42];
   const envC = makeEnv(Q, { sky, scene, sun, hemi, bake }); // ?env=c：環境對照版，平常是 null
   function mood() { const n = !!L.indoor, c = envC?.(L.id); ambient = n ? [.25, .1] : c ? [ENV.hemi.intensity, .42] : [.75, .42]; [hemi.intensity, scene.environmentIntensity] = ambient; sun.intensity = n ? 0 : c ? ENV.sun.intensity : 3.7; sky.group.visible = !n; if (c) scene.fog.color.set(ENV.fog.color); else scene.fog.color.copy(n ? DARK : FOG); }
-  const DEBUG = Q.has('debug'), leaf = makeLeaf(Q, renderer), pine = makeLeaf(Q, renderer, NEEDLE), willow = makeLeaf(Q, renderer, WEEPING), ancient = makeLeaf(Q, renderer, AGED); // pine 針葉、willow 沼澤柳、ancient 古樹受光：?pine=b、?willow=b、?ancient=b 才啟用
-  async function make({ L, url }, progress) { const W = buildWorld(L, { mobile, base: url }), lf = leaf.load(L.id), pf = pine.load(L.id), wf = willow.load(L.id), af = ancient.load(L.id), swaps = [lf, pf, wf, af].map(f => f.swap).filter(Boolean), swap = swaps.length ? async (g, u) => { for (const s of swaps) g = await s(g, u); return g; } : null; try { const report = await loadModels(L, W, url, progress, swap); await W.ready; return { L, W, report, leafState: lf.done(W.group), pineState: pf.done(W.group), willowState: wf.done(W.group), ancientState: af.done(W.group) }; } catch (e) { dispose(W.group); throw e; } }
+  const DEBUG = Q.has('debug'), leaf = makeLeaf(Q, renderer), pine = makeLeaf(Q, renderer, NEEDLE), willow = makeLeaf(Q, renderer, WEEPING), ancient = makeLeaf(Q, renderer, AGED), shrub = makeLeaf(Q, renderer, THORNY); // pine 針葉、willow 沼澤柳、ancient 古樹、shrub 帶刺灌木受光：?pine=b、?willow=b、?ancient=b、?shrub=b 才啟用
+  async function make({ L, url }, progress) { const W = buildWorld(L, { mobile, base: url }), lf = leaf.load(L.id), pf = pine.load(L.id), wf = willow.load(L.id), af = ancient.load(L.id), sf = shrub.load(L.id), swaps = [lf, pf, wf, af, sf].map(f => f.swap).filter(Boolean), swap = swaps.length ? async (g, u) => { for (const s of swaps) g = await s(g, u); return g; } : null; try { const report = await loadModels(L, W, url, progress, swap); await W.ready; return { L, W, report, leafState: lf.done(W.group), pineState: pf.done(W.group), willowState: wf.done(W.group), ancientState: af.done(W.group), shrubState: sf.done(W.group) }; } catch (e) { dispose(W.group); throw e; } }
   function adopt(n) { // 換上新場景，丟掉舊的
-    if (W) dispose(W.group); if (marks) dispose(marks); marks = null; ({ L, W, report, leafState, pineState, willowState, ancientState } = n); scene.add(W.group); mood(); if (DEBUG) scene.add(marks = debugColliders(W));
+    if (W) dispose(W.group); if (marks) dispose(marks); marks = null; ({ L, W, report, leafState, pineState, willowState, ancientState, shrubState } = n); scene.add(W.group); mood(); if (DEBUG) scene.add(marks = debugColliders(W));
     const lines = [...report.missing.map(x => `缺模型（先用佔位方塊）　${x}`), ...(DEBUG ? report.notes : [])]; $('report').textContent = lines.join('\n'); $('report').hidden = !lines.length;
   }
   adopt(await make(first, (i, n) => { $('loading').textContent = `正在載入模型 ${i}／${n}…`; }));
@@ -82,12 +82,12 @@ async function boot() {
     if (busy) return; time += dt; updateDoors(W.doors, P.p, dt, CONFIG.door, P.y); P.update(I, dt, cam); lamps(dt, time); interact(dt); if (busy) return; sky.tick(time); W.tick(time); sky.group.position.set(cam.position.x, 0, cam.position.z);
     q.set(P.p.x - Math.sin(P.yaw) * 18, W.field ? P.y : 0, P.p.z - Math.cos(P.yaw) * 18).applyMatrix4(inv); q.x = Math.round(q.x / texel) * texel; q.y = Math.round(q.y / texel) * texel; q.applyMatrix4(basis); sun.target.position.copy(q); sun.position.copy(q).addScaledVector(SUN, 80);
   }
-  const draw = () => { if (!L.indoor && (!mobile || frame++ % 2 === 0)) renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); const back = leaf.check(W.group, leafState), pineBack = pine.check(W.group, pineState), willowBack = willow.check(W.group, willowState), ancientBack = ancient.check(W.group, ancientState); if (back || pineBack || willowBack || ancientBack) renderer.render(scene, cam); };
+  const draw = () => { if (!L.indoor && (!mobile || frame++ % 2 === 0)) renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); const back = leaf.check(W.group, leafState), pineBack = pine.check(W.group, pineState), willowBack = willow.check(W.group, willowState), ancientBack = ancient.check(W.group, ancientState), shrubBack = shrub.check(W.group, shrubState); if (back || pineBack || willowBack || ancientBack || shrubBack) renderer.render(scene, cam); };
   const size = () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 82 : CONFIG.fov; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size(); step(0); draw();
-  const api = { P, I, step, draw, cam, renderer, get busy() { return busy; }, get armed() { return armed; }, get leaf() { return { ...leafState, compiled: leaf.compiled }; }, get pine() { return { ...pineState, compiled: pine.compiled }; }, get willow() { return { ...willowState, compiled: willow.compiled }; }, get ancient() { return { ...ancientState, compiled: ancient.compiled }; } }, expose = () => { window.__walk = Object.assign(api, { report, W, L }); }; expose();
+  const api = { P, I, step, draw, cam, renderer, get busy() { return busy; }, get armed() { return armed; }, get leaf() { return { ...leafState, compiled: leaf.compiled }; }, get pine() { return { ...pineState, compiled: pine.compiled }; }, get willow() { return { ...willowState, compiled: willow.compiled }; }, get ancient() { return { ...ancientState, compiled: ancient.compiled }; }, get shrub() { return { ...shrubState, compiled: shrub.compiled }; } }, expose = () => { window.__walk = Object.assign(api, { report, W, L }); }; expose();
   $('loading').hidden = true; $('go').hidden = false; document.body.classList.add('ready');
   let on = false; const go = () => { on = true; $('start').hidden = true; document.body.classList.add('playing'); if (!I.touch) try { canvas.requestPointerLock?.()?.catch?.(() => {}); } catch {} }; $('go').addEventListener('click', go);
-  const stats = Q.has('stats') ? (await import('./stats.js')).makeStats({ api, I, P, label: `leaf=${leaf.requested}${pine.requested === 'a' ? '' : ` pine=${pine.requested}`}${willow.requested === 'a' ? '' : ` willow=${willow.requested}`}${ancient.requested === 'a' ? '' : ` ancient=${ancient.requested}`} env=${Q.get('env') || 'a'}`, loadMs: performance.now() }) : null; if (stats) api.stats = stats;
+  const stats = Q.has('stats') ? (await import('./stats.js')).makeStats({ api, I, P, label: `leaf=${leaf.requested}${pine.requested === 'a' ? '' : ` pine=${pine.requested}`}${willow.requested === 'a' ? '' : ` willow=${willow.requested}`}${ancient.requested === 'a' ? '' : ` ancient=${ancient.requested}`}${shrub.requested === 'a' ? '' : ` shrub=${shrub.requested}`} env=${Q.get('env') || 'a'}`, loadMs: performance.now() }) : null; if (stats) api.stats = stats;
   if (TEST) return; let last = performance.now(), acc = 0, cnt = 0;
   requestAnimationFrame(function loop(now) { const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; if (on && !busy) { stats?.drive(dt); step(dt); if (!busy) { draw(); stats?.frame(now, raw * 1000); } if (raw < .5) { acc += raw; cnt++; } if (acc > 3) { if (cnt / acc < 38 && ratio > .8) { ratio = Math.max(.8, ratio * .85); renderer.setPixelRatio(ratio); size(); } acc = cnt = 0; } } requestAnimationFrame(loop); });
 }

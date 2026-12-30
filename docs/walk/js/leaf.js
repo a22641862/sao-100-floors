@@ -57,6 +57,16 @@ export const ANCIENT = {
   group: .8, leaf: .2, crown: .5, mid: .02, midSoft: .3, high: .53, highSoft: .22, shadow: .5, depth: 1, floor: .9, detail: .5,
   lit: '759429', base: '507615', shade: '315c12', deep: '0a2e10'
 };
+
+// 帶刺灌木 v4（H-4.2b-4 試驗，預設關閉）：?shrub=b 啟用，與 leaf、pine、willow、ancient 互不影響；參數用 shrub.* 覆寫，例：?shrub=b&shrub.group=.8&shrub.leaf=.2&shrub.detail=.5（闊葉起始值）
+// 受光法與闊葉相同，枝群以 40 根枝為單位（每枝 9 葉）。四色取自灌木原版在 horunka 與 north-canyon 的實際畫面（中、近十鏡位的葉像素，依亮度四等分、各取平均），不是其他樹種的色票
+export const SHRUB = {
+  layouts: ['horunka', 'ne-marsh', 'north-canyon', 'south-tower-forest'],
+  group: .6, leaf: .4,          // 比闊葉弱：每枝只有 9 葉，照闊葉的 .8／.2 會讓整簇葉變成同一塊亮綠
+  crown: .5, mid: .02, midSoft: .3, high: .53, highSoft: .22, shadow: .5, depth: 1, floor: .9,
+  detail: .8,                   // 比闊葉高：保留貼圖的深色葉緣，葉片才不會糊在一起
+  lit: '8cb036', base: '538822', shade: '2b641d', deep: '0f361a'
+};
 const luma = c => c.r * .2126 + c.g * .7152 + c.b * .0722;
 
 // 畫面上的顏色 → 打光階段的亮度值（three 的 ACES 反算）
@@ -119,6 +129,8 @@ export const NEEDLE = { q: 'pine', key: 'pine-lit', def: 'a', palettes: { b: {} 
 export const WEEPING = { q: 'willow', key: 'willow-lit', def: 'a', palettes: { b: {} }, params: WILLOW, url: /\/marsh-willow-v4\.glb$/, material: 'leaf_single', mean: .283, tint: [.9066, 1, .7263], name: '沼澤柳 v4', lit: new WeakMap() };
 // 只換樹冠的葉材質：金苔面、苔盤、樹幹、枝條是另外的節點與材質，名稱對不上就不會動到
 export const AGED = { q: 'ancient', key: 'ancient-lit', def: 'a', palettes: { b: {} }, params: ANCIENT, url: /\/ancient-tree-v5\.glb$/, material: 'leaf_single', mean: .283, name: '古樹 v5', lit: new WeakMap() };
+// 只換葉片：深色內核（thorn_shrub）與細枝（thorn_twigs）是另外的節點，沒有命名材質，名稱對不上就不會動到
+export const THORNY = { q: 'shrub', key: 'shrub-lit', def: 'a', palettes: { b: {} }, params: SHRUB, url: /\/thorn-shrub-v4\.glb$/, material: 'leaf_single', mean: .283, name: '帶刺灌木 v4', lit: new WeakMap() };
 function makeMaterial(src, U, fault, lux, S = BROAD) {
   const m = new THREE.MeshLambertMaterial({ name: src.name + '_lit', map: src.map, alphaTest: src.alphaTest, side: src.side, vertexColors: true });
   // 先改好著色器：插入點對不上會在這裡就丟錯、退回原材質。陰影比例要在 getShadow 之後、累加之前套用，所以先展開 lights_fragment_begin
@@ -135,7 +147,8 @@ const LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.col
 const SUMS = { 'broadleaf-tree-a-v4': 0x0bb98fce, 'broadleaf-tree-a-v4-lite': 0x9b32d54f, 'broadleaf-tree-b-v4': 0x9c75966b, 'broadleaf-tree-b-v4-lite': 0xa9c182df,
   'pine-tree-a-v4': 0x7b1a4dcf, 'pine-tree-a-v4-lite': 0x7007476f, 'pine-tree-b-v4': 0xd3303798, 'pine-tree-b-v4-lite': 0xc97fa59a, 'pine-tree-c-v4': 0xc3eff8fe, 'pine-tree-c-v4-lite': 0xb966f9f3,
   'marsh-willow-v4': 0xe19c2a65,
-  'ancient-tree-v5': 0x9763405a };
+  'ancient-tree-v5': 0x9763405a,
+  'thorn-shrub-v4': 0x2d1efc92 };
 function checkSum(buf, name) { let f = 0x811c9dc5; for (const b of new Uint8Array(buf)) f = Math.imul(f ^ b, 0x01000193); if (f >>> 0 !== SUMS[name]) throw new Error('枝群檔內容雜湊不符'); }
 function readClusters(buf, geo) {
   const h = new DataView(buf), n = h.getUint32(4, true), pos = geo.attributes.position; if (h.getUint32(0, true) !== 0x31434c53) throw new Error('枝群檔格式不對');
@@ -164,7 +177,7 @@ export function leafSwap(Q, layout, exposure, onFail, S = BROAD) {
 
 // 葉材質的實際狀態與回退。要求 B 或 B1 時，只要有一個模型用不了、或葉著色器在 GPU 上編譯／連結失敗，整個場景都退回 A，不會混用。
 // 狀態：requested 網址要求、actual 實際、reason 沒用上受光材質的原因、meshes 目前使用受光材質的網格數。
-// S：樹種設定，預設是闊葉；針葉傳 NEEDLE、沼澤柳傳 WEEPING、古樹傳 AGED，各有一份獨立的狀態。
+// S：樹種設定，預設是闊葉；針葉傳 NEEDLE、沼澤柳傳 WEEPING、古樹傳 AGED、帶刺灌木傳 THORNY，各有一份獨立的狀態。
 export function makeLeaf(Q, renderer, S = BROAD) {
   const requested = leafMode(Q, S), LIT = S.lit, KEY = S.key; let broken = ''; // GPU 失敗後，到重新整理前都不再試
   const lit = root => { const a = []; root.traverse(o => { if (o.isMesh && LIT.has(o.material)) a.push(o); }); return a; };
