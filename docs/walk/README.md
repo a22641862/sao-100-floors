@@ -506,6 +506,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `b1`（候選，非預設） | `c7d95f` | `719e49` | `32684b` | `23463e` |
 
 - 受光版的參數在 `js/leaf.js` 的 `LEAF`（`b1` 只在 `PALETTES` 覆蓋四個顏色），可用網址覆寫，例：`leaf.group=0.7&leaf.leaf=0.3`。
+- H-4.2c-2 局部透光**試驗，預設關閉**：`leaf.lux`（透光強度）、`leaf.luxPow`（對齊日光的陡度）、`leaf.luxDepth`（只留外層葉的程度）、`leaf.midSep`（背光區分層）。四個都預設 0；`lux` 與 `midSep` 都是 0 時，著色器與原本的 `b` 相同。
 - 每個模型旁邊有同名的 `.clusters.bin`，記錄每片葉的枝群方向。它和模型的葉片座標綁定：模型重新匯出後要重做，並更新 `js/leaf.js` 的 `SUMS`（整檔 FNV-1a），否則會退回 `a`。
 
 ## 目前限制

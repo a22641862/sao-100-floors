@@ -1,6 +1,7 @@
 // 樹冠受光（H-4.1）。預設啟用，?leaf=a 回到原版；只在 LEAF.layouts 列出的場景、只換闊葉 v4 的葉材質。
 // 明暗以枝群為單位：每片葉帶「枝群中心→葉」與「樹冠中心→枝群」兩個方向（models/*.clusters.bin），
 // 在世界座標與日光比對，所以樹怎麼轉（yaw）亮面都朝同一邊；不看鏡頭、不看葉片正反面，也沒有逐片亂數。
+// 例外是試驗中的局部透光（lux，預設關閉）：只有它會看鏡頭方向。
 import * as THREE from '../vendor/three.module.min.js';
 import { SUN } from './sky.js';
 
@@ -21,6 +22,11 @@ export const LEAF = {
   depth: 1,                     // 內層壓暗（COLOR_0）的作用比例，與方向受光相乘
   floor: .9,                    // 環境光下限：不低於「最深色 × 這個值」
   detail: .5,                   // 手繪葉紋的對比
+  // H-4.2c-2 試驗，全部 0＝關閉；lux 與 midSep 都是 0 時，著色器和沒有這項功能時一字不差
+  lux: 0,                       // 透光強度 0..1：逆光看背光側的外層葉時，加上日光透過來的顏色（最多到 base 與 lit 的中間）
+  luxPow: 0,                    // 視線與日光對齊的陡度：冪次＝1＋這個值，越大越集中在太陽附近
+  luxDepth: 0,                  // 透光受深度（COLOR_0，外層＝薄）限制的程度 0..1：1＝內層完全不透光
+  midSep: 0,                    // 背光區分層 0..1：外層靠向 shade、內層靠向最深色下限
   lit: 'b9d958', base: '609e49', shade: '286451', deep: '193f40' // 試色對照：正常曝光下各區想看到的顏色
 };
 const luma = c => c.r * .2126 + c.g * .7152 + c.b * .0722;
@@ -60,18 +66,32 @@ slEven=dot(hemisphereLights[0].skyColor+hemisphereLights[0].groundColor,slW)*.5*
 float slSunK=dot(slDir,slW)*slK.z;
 vec3 slBody=slShade*slAmb+slSunK*((slBase-slShade)*vLeafLight.x+(slLit-slBase)*vLeafLight.y);
 vec3 outgoingLight=max(slBody*vLeafLight.z,slDeep*(slEven*slK.x))*slInk+reflectedLight.directDiffuse*vLeafLight.z;`]];
+// 局部透光與背光分層：接在上面兩組改完的著色器之後，只有 lux 或 midSep 大於 0 才套用。slLux＝lux、冪次、luxDepth、midSep
+const THIN = 'smoothstep(.5,.8,max(color.r,max(color.g,color.b)))'; // 外層程度。葉片深度值實際落在 .4–1、中位數約 .78
+const LUX_VERT = [['vec3 slOct(vec2 e)', 'uniform vec4 slLux;varying vec2 vLeafLux;\nvec3 slOct(vec2 e)'],
+['vNormal=normalize(normalMatrix*slN);', `vNormal=normalize(normalMatrix*slN);
+vLeafLux=vec2(pow(max(dot(normalize((modelMatrix*vec4(position,1.)).xyz-cameraPosition),slSun),0.),slLux.y),${THIN});`]];
+const LUX_FRAG = [['uniform float slShadow;', 'uniform float slShadow;uniform vec4 slLux;varying vec2 vLeafLux;'],
+['vec3 outgoingLight=max(slBody*vLeafLight.z,slDeep*(slEven*slK.x))*slInk+', `
+vec3 slFloor=slDeep*(slEven*slK.x),slLeaf=max(slBody*vLeafLight.z,slFloor);float slBack=1.-vLeafLight.x;
+float slOver=dot(slLeaf*slInk,slW)/max(dot(slFloor,slW),1e-5); // 比最深色下限亮幾倍。貼著下限的深陰影不提亮，也不透光
+vec3 slOuter=slShade*slAmb;slOuter+=(slBody-slOuter)*vLeafLight.z; // 外層：環境光不再被深度壓暗，直射光照舊
+slLeaf=mix(slLeaf,max(mix(slFloor,slOuter,vLeafLux.y*smoothstep(1.05,1.25,slOver)),slFloor),slLux.w*slBack);
+slLeaf+=(mix(slBase,slLit,.5*vLeafLux.x)-slShade)*(slSunK*slLux.x*slBack*vLeafLux.x*mix(1.,vLeafLux.y,slLux.z)*smoothstep(1.35,1.8,slOver)); // 乘日光量：沒有日光就沒有透光
+vec3 outgoingLight=slLeaf*slInk+`]];
 const patch = (src, list, name) => { for (const [a, b] of list) { if (src.split(a).length !== 2) throw new Error(`葉材質：${name} 找不到唯一的插入點「${a.slice(0, 40)}」`); src = src.replace(a, () => b); } return src; };
 
 // 測試專用（?leaf.fault=compile 或 link）：故意讓葉著色器在 GPU 編譯或連結時失敗，用來驗證回退。沒寫就原封不動。
 const FAULT = { __proto__: null, compile: s => s + '\n#error leaf.fault\n', link: s => s.replace('varying vec3 vLeafLight;', 'varying vec4 vLeafLight;') };
 const LIT = new WeakMap(); // 受光材質 → 原材質，回退時換回去
-function makeMaterial(src, U, fault) {
+function makeMaterial(src, U, fault, lux) {
   const m = new THREE.MeshLambertMaterial({ name: src.name + '_lit', map: src.map, alphaTest: src.alphaTest, side: src.side, vertexColors: true });
   // 先改好著色器：插入點對不上會在這裡就丟錯、退回原材質。陰影比例要在 getShadow 之後、累加之前套用，所以先展開 lights_fragment_begin
-  const lib = THREE.ShaderLib.lambert, vs = patch(lib.vertexShader, VERT, 'vertex'), fs = patch(lib.fragmentShader.replace('#include <lights_fragment_begin>', () => LIGHTS), FRAG, 'fragment'), gs = fault ? fault(fs) : fs;
+  const lib = THREE.ShaderLib.lambert, vs = patch(lib.vertexShader, VERT, 'vertex'), fs = patch(lib.fragmentShader.replace('#include <lights_fragment_begin>', () => LIGHTS), FRAG, 'fragment');
+  const xv = lux ? patch(vs, LUX_VERT, 'vertex 透光') : vs, xf = lux ? patch(fs, LUX_FRAG, 'fragment 透光') : fs, gs = fault ? fault(xf) : xf;
   if (!LIGHTS.includes('slShadow')) throw new Error('葉材質：找不到日光陰影的插入點');
-  m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = vs; s.fragmentShader = gs; };
-  m.customProgramCacheKey = () => KEY; LIT.set(m, src); return m;
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = xv; s.fragmentShader = gs; };
+  m.customProgramCacheKey = () => lux ? KEY + '-lux' : KEY; LIT.set(m, src); return m;
 }
 const KEY = 'leaf-lit', LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \].*? : 1\.0);/, 'directLight.color *= mix( 1.0, $1, slShadow );');
 
@@ -95,9 +115,10 @@ export function leafSwap(Q, layout, exposure, onFail) {
   const U = { slSun: val(SUN), slMix: val(new THREE.Vector4(o.group, o.leaf, o.crown, o.depth)), slRamp: val(new THREE.Vector4(o.mid, Math.max(.001, o.midSoft), o.high, Math.max(.001, o.highSoft))), slShadow: val(o.shadow),
     slK: val(new THREE.Vector4(o.floor, o.detail, 1 / (luma(sun) * 3.7), 1 / ((luma(sky) + luma(gnd)) / 2 * .75))), slMean: val(.283), // leaf-single 貼圖不透明處的平均亮度（線性）
     slLit: val(unTone(o.lit, exposure)), slBase: val(unTone(o.base, exposure)), slShade: val(unTone(o.shade, exposure)), slDeep: val(unTone(o.deep, exposure)) };
+  const unit = v => Math.max(0, Math.min(1, v)), lux = o.lux > 0 || o.midSep > 0; if (lux) U.slLux = val(new THREE.Vector4(unit(o.lux), 1 + Math.max(0, o.luxPow), unit(o.luxDepth), unit(o.midSep)));
   const swap = async (g, url) => {
     if (!/\/broadleaf-tree-[ab]-v4(-lite)?\.glb$/.test(url)) return g; const hit = []; g.scene.traverse(n => { if (n.isMesh && n.material.name === 'leaf_single') hit.push(n); });
-    try { const r = await fetch(url.replace(/\.glb$/, '.clusters.bin')); if (!r.ok) throw new Error('讀不到枝群檔 ' + r.status); const b = await r.arrayBuffer(), a = hit.map(n => readClusters(b, n.geometry)); checkSum(b, url.split('/').at(-1).slice(0, -4)); hit.forEach((n, i) => { n.geometry.setAttribute('clusterDir', a[i]); n.material = makeMaterial(n.material, U, FAULT[Q.get('leaf.fault')]); }); }
+    try { const r = await fetch(url.replace(/\.glb$/, '.clusters.bin')); if (!r.ok) throw new Error('讀不到枝群檔 ' + r.status); const b = await r.arrayBuffer(), a = hit.map(n => readClusters(b, n.geometry)); checkSum(b, url.split('/').at(-1).slice(0, -4)); hit.forEach((n, i) => { n.geometry.setAttribute('clusterDir', a[i]); n.material = makeMaterial(n.material, U, FAULT[Q.get('leaf.fault')], lux); }); }
     catch (e) { console.warn('葉材質沿用原版：' + url, e); onFail?.(`${url.split('/').at(-1)}：${e.message}`); } return g;
   };
   swap.uniforms = U; swap.params = o; return swap;
