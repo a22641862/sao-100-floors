@@ -4,6 +4,10 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { SUN } from './sky.js';
 
+// 網址沒寫 leaf（或寫了不認得的值）時用哪一版：'a' 原版、'b' 受光版
+export const LEAF_DEFAULT = 'a';
+export const leafMode = Q => { const v = Q.get('leaf'); return v === 'a' || v === 'b' ? v : LEAF_DEFAULT; };
+
 // 全部可用網址覆寫，例：?leaf=b&leaf.group=0.7&leaf.leaf=0.3&leaf.lit=d8e070
 export const LEAF = {
   layouts: ['horunka'],
@@ -56,17 +60,23 @@ vec3 slBody=slShade*slAmb+slSunK*((slBase-slShade)*vLeafLight.x+(slLit-slBase)*v
 vec3 outgoingLight=max(slBody*vLeafLight.z,slDeep*(slEven*slK.x))*slInk+reflectedLight.directDiffuse*vLeafLight.z;`]];
 const patch = (src, list, name) => { for (const [a, b] of list) { if (src.split(a).length !== 2) throw new Error(`葉材質：${name} 找不到唯一的插入點「${a.slice(0, 40)}」`); src = src.replace(a, () => b); } return src; };
 
-function makeMaterial(src, U) {
+// 測試專用（?leaf.fault=compile 或 link）：故意讓葉著色器在 GPU 編譯或連結時失敗，用來驗證回退。沒寫就原封不動。
+const FAULT = { __proto__: null, compile: s => s + '\n#error leaf.fault\n', link: s => s.replace('varying vec3 vLeafLight;', 'varying vec4 vLeafLight;') };
+const LIT = new WeakMap(); // 受光材質 → 原材質，回退時換回去
+function makeMaterial(src, U, fault) {
   const m = new THREE.MeshLambertMaterial({ name: src.name + '_lit', map: src.map, alphaTest: src.alphaTest, side: src.side, vertexColors: true });
   // 先改好著色器：插入點對不上會在這裡就丟錯、退回原材質。陰影比例要在 getShadow 之後、累加之前套用，所以先展開 lights_fragment_begin
-  const lib = THREE.ShaderLib.lambert, vs = patch(lib.vertexShader, VERT, 'vertex'), fs = patch(lib.fragmentShader.replace('#include <lights_fragment_begin>', () => LIGHTS), FRAG, 'fragment');
+  const lib = THREE.ShaderLib.lambert, vs = patch(lib.vertexShader, VERT, 'vertex'), fs = patch(lib.fragmentShader.replace('#include <lights_fragment_begin>', () => LIGHTS), FRAG, 'fragment'), gs = fault ? fault(fs) : fs;
   if (!LIGHTS.includes('slShadow')) throw new Error('葉材質：找不到日光陰影的插入點');
-  m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = vs; s.fragmentShader = fs; };
-  m.customProgramCacheKey = () => 'leaf-lit'; return m;
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = vs; s.fragmentShader = gs; };
+  m.customProgramCacheKey = () => KEY; LIT.set(m, src); return m;
 }
-const LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \].*? : 1\.0);/, 'directLight.color *= mix( 1.0, $1, slShadow );');
+const KEY = 'leaf-lit', LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \].*? : 1\.0);/, 'directLight.color *= mix( 1.0, $1, slShadow );');
 
 // 枝群檔：'SLC1'、葉數、葉片座標雜湊、枝群數，之後每葉 4 個 int8。雜湊不符就不用（代表模型換過）。
+// SUMS：整個檔案的 FNV-1a，擋掉方向資料本身損壞或被改過的檔。重做枝群檔後要一起更新。
+const SUMS = { 'broadleaf-tree-a-v4': 0x0bb98fce, 'broadleaf-tree-a-v4-lite': 0x9b32d54f, 'broadleaf-tree-b-v4': 0x9c75966b, 'broadleaf-tree-b-v4-lite': 0xa9c182df };
+function checkSum(buf, name) { let f = 0x811c9dc5; for (const b of new Uint8Array(buf)) f = Math.imul(f ^ b, 0x01000193); if (f >>> 0 !== SUMS[name]) throw new Error('枝群檔內容雜湊不符'); }
 function readClusters(buf, geo) {
   const h = new DataView(buf), n = h.getUint32(4, true), pos = geo.attributes.position; if (h.getUint32(0, true) !== 0x31434c53) throw new Error('枝群檔格式不對');
   const w = new Uint32Array(pos.array.buffer, pos.array.byteOffset, pos.array.length); let f = 0x811c9dc5; for (let i = 0; i < w.length; i++) f = Math.imul(f ^ w[i], 0x01000193);
@@ -75,9 +85,9 @@ function readClusters(buf, geo) {
   return new THREE.BufferAttribute(out, 4, true);
 }
 
-// 回傳 null＝A 原版。否則回傳 (gltf, 模型網址) => gltf，載入後換掉葉材質；任何一步失敗就保留原材質。
-export function leafSwap(Q, layout, exposure) {
-  if (Q.get('leaf') !== 'b' || !LEAF.layouts.includes(layout)) return null;
+// 回傳 null＝A 原版。否則回傳 (gltf, 模型網址) => gltf，載入後換掉葉材質；任何一步失敗就保留原材質，並用 onFail 回報原因。
+export function leafSwap(Q, layout, exposure, onFail) {
+  if (leafMode(Q) !== 'b' || !LEAF.layouts.includes(layout)) return null;
   const o = { ...LEAF }; for (const k in LEAF) { const v = Q.get('leaf.' + k); if (v === null || k === 'layouts') continue; if (typeof LEAF[k] === 'string' ? /^[0-9a-f]{6}$/i.test(v) : v !== '' && isFinite(v)) o[k] = typeof LEAF[k] === 'string' ? v : +v; }
   const sky = new THREE.Color(0xc4d6ee), gnd = new THREE.Color(0x9a7d62), sun = new THREE.Color(0xffdcae), val = v => ({ value: v }); // 基準光：main.js 的預設日光與半球光
   const U = { slSun: val(SUN), slMix: val(new THREE.Vector4(o.group, o.leaf, o.crown, o.depth)), slRamp: val(new THREE.Vector4(o.mid, Math.max(.001, o.midSoft), o.high, Math.max(.001, o.highSoft))), slShadow: val(o.shadow),
@@ -85,8 +95,37 @@ export function leafSwap(Q, layout, exposure) {
     slLit: val(unTone(o.lit, exposure)), slBase: val(unTone(o.base, exposure)), slShade: val(unTone(o.shade, exposure)), slDeep: val(unTone(o.deep, exposure)) };
   const swap = async (g, url) => {
     if (!/\/broadleaf-tree-[ab]-v4(-lite)?\.glb$/.test(url)) return g; const hit = []; g.scene.traverse(n => { if (n.isMesh && n.material.name === 'leaf_single') hit.push(n); });
-    try { const r = await fetch(url.replace(/\.glb$/, '.clusters.bin')); if (!r.ok) throw new Error('讀不到枝群檔 ' + r.status); const b = await r.arrayBuffer(), a = hit.map(n => readClusters(b, n.geometry)); hit.forEach((n, i) => { n.geometry.setAttribute('clusterDir', a[i]); n.material = makeMaterial(n.material, U); }); }
-    catch (e) { console.warn('葉材質沿用原版：' + url, e); } return g;
+    try { const r = await fetch(url.replace(/\.glb$/, '.clusters.bin')); if (!r.ok) throw new Error('讀不到枝群檔 ' + r.status); const b = await r.arrayBuffer(), a = hit.map(n => readClusters(b, n.geometry)); checkSum(b, url.split('/').at(-1).slice(0, -4)); hit.forEach((n, i) => { n.geometry.setAttribute('clusterDir', a[i]); n.material = makeMaterial(n.material, U, FAULT[Q.get('leaf.fault')]); }); }
+    catch (e) { console.warn('葉材質沿用原版：' + url, e); onFail?.(`${url.split('/').at(-1)}：${e.message}`); } return g;
   };
   swap.uniforms = U; swap.params = o; return swap;
+}
+
+// 葉材質的實際狀態與回退。要求 B 時，只要有一個模型用不了、或葉著色器在 GPU 上編譯／連結失敗，整個場景都退回 A，不會混用。
+// 狀態：requested 網址要求、actual 實際、reason 沒用上 B 的原因、meshes 目前使用受光材質的網格數。
+export function makeLeaf(Q, renderer) {
+  const requested = leafMode(Q); let broken = ''; // GPU 失敗後，到重新整理前都不再試
+  const lit = root => { const a = []; root.traverse(o => { if (o.isMesh && LIT.has(o.material)) a.push(o); }); return a; };
+  const restore = root => { const old = new Set(); for (const o of lit(root)) { old.add(o.material); o.material = LIT.get(o.material); } old.forEach(m => m.dispose()); };
+  const failed = p => p.diagnostics?.runnable === false;
+  return {
+    requested,
+    // 載入一個場景：swap 交給 loadModels，載完呼叫 done 取得狀態
+    load(layout) {
+      const errs = [], covered = LEAF.layouts.includes(layout), swap = broken ? null : leafSwap(Q, layout, renderer.toneMappingExposure, m => errs.push(m));
+      return { swap, done(root) {
+        if (errs.length) restore(root); const n = lit(root).length;
+        return { requested, actual: n ? 'b' : 'a', meshes: n, reason: requested === 'a' || n ? '' : !covered ? '此場景不在 B 範圍（非故障）' : broken || errs.join('；') || '場景裡沒有闊葉 v4' };
+      } };
+    },
+    // 葉著色器是否已在 GPU 上建好（畫面裡還沒出現過樹時是 false）
+    get compiled() { return renderer.info.programs.some(p => p.cacheKey.includes(KEY) && !failed(p)); },
+    // 每次畫完檢查。three 要到第一次使用程式時才知道連結結果，而且不會丟例外；失敗就換回原材質並回傳 true，由呼叫端立刻重畫
+    check(root, state) {
+      if (state.actual !== 'b') return false; const p = renderer.info.programs.find(p => failed(p) && p.cacheKey.includes(KEY)); if (!p) return false;
+      const d = p.diagnostics, log = [d.vertexShader.log, d.fragmentShader.log].find(s => /ERROR/i.test(s));
+      broken = `GLSL ${log ? '編譯' : '連結'}失敗：${(log || d.programLog || '沒有訊息').replace(/\0/g, '').split('\n')[0].slice(0, 120)}`;
+      restore(root); Object.assign(state, { actual: 'a', meshes: 0, reason: broken }); console.warn('葉材質退回原版：' + broken); return true;
+    }
+  };
 }
