@@ -3277,7 +3277,7 @@
    ],
    "yaw": 65,
    "model": {
-    "src": "../models/broadleaf-tree-a.glb",
+    "src": "../models/broadleaf-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -3563,7 +3563,7 @@
    ],
    "yaw": 339,
    "model": {
-    "src": "../models/broadleaf-tree-a.glb",
+    "src": "../models/broadleaf-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -3750,7 +3750,7 @@
    ],
    "yaw": 25,
    "model": {
-    "src": "../models/broadleaf-tree-a.glb",
+    "src": "../models/broadleaf-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -3783,7 +3783,7 @@
    ],
    "yaw": 105,
    "model": {
-    "src": "../models/broadleaf-tree-a.glb",
+    "src": "../models/broadleaf-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
@@ -4069,7 +4069,7 @@
    ],
    "yaw": 256,
    "model": {
-    "src": "../models/broadleaf-tree-a.glb",
+    "src": "../models/broadleaf-tree-a-v4.glb",
     "collision": "nodes"
    }
   },
