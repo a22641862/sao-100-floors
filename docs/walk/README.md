@@ -475,13 +475,13 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 擺場景時的算法：**障礙物旁最高的可站面＋1.0 m**，超過頂端就翻得過去。可站面包含平台和平台上的長椅、花壇、木桶。`basket`、`rug`、`toolrack`、`mapwall`、`herbs`、吊燈和遮陽棚沒有碰撞。
 
-## 對照開關（H-4.1 樹冠受光樣板）
+## 樹冠受光與對照開關
 
-預設全部關閉，畫面與沒有這些開關時相同。目前只作用在 `horunka`；拿掉參數就回到原版。
+闊葉 v4（全版與 lite）的葉子預設使用受光材質（`b`），樹幹、枝條和其他植物不變。目前只作用在 `horunka`，其他場景仍是原版（`a`）。`env` 與 `stats` 預設關閉。
 
 | 網址參數 | 作用 |
 |---|---|
-| `leaf=b` | 闊葉 v4（全版與 lite）換受光葉材質，樹幹、枝條和其他植物不變 |
+| `leaf=a` | 葉材質回到原版。不寫 `leaf` 等於 `leaf=b`；要改預設，改 `js/leaf.js` 的 `LEAF_DEFAULT` |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 
@@ -489,7 +489,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 | 顯示 | 意思 |
 |---|---|
-| `requested mode` | 網址要求的版本 |
+| `requested mode` | 要求的版本：網址有寫就照網址，沒寫就是預設的 `b` |
 | `actual leaf mode` | 實際使用的版本。`b` 會附上網格數，以及著色器是否已在顯示卡上編譯 |
 | `fallback reason` | 要求 `b` 卻沒用上的原因。因故障退回時整塊變成紅字；「不在 B 範圍」是正常狀況 |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
@@ -497,7 +497,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 **自動退回 A**：枝群檔缺少、內容或雜湊不符，或葉著色器在顯示卡上編譯、連結失敗，整個場景都會退回 `a`，並在主控台警告。顯示卡失敗後，到重新整理前都不再嘗試。測試用的 `leaf=b&leaf.fault=compile`（或 `link`）會故意製造這種失敗。
 
-- `leaf=b` 的參數在 `js/leaf.js` 的 `LEAF`，可用網址覆寫，例：`leaf=b&leaf.group=0.7&leaf.leaf=0.3`。
+- 受光版的參數在 `js/leaf.js` 的 `LEAF`，可用網址覆寫，例：`leaf.group=0.7&leaf.leaf=0.3`。
 - 每個模型旁邊有同名的 `.clusters.bin`，記錄每片葉的枝群方向。它和模型的葉片座標綁定：模型重新匯出後要重做，並更新 `js/leaf.js` 的 `SUMS`（整檔 FNV-1a），否則會退回 `a`。
 
 ## 目前限制

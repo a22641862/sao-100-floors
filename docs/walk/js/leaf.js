@@ -1,11 +1,11 @@
-// 樹冠受光樣板（H-4.1）。預設關閉；?leaf=b 才啟用，而且只在 LEAF.layouts 列出的場景、只換闊葉 v4 的葉材質。
+// 樹冠受光（H-4.1）。預設啟用，?leaf=a 回到原版；只在 LEAF.layouts 列出的場景、只換闊葉 v4 的葉材質。
 // 明暗以枝群為單位：每片葉帶「枝群中心→葉」與「樹冠中心→枝群」兩個方向（models/*.clusters.bin），
 // 在世界座標與日光比對，所以樹怎麼轉（yaw）亮面都朝同一邊；不看鏡頭、不看葉片正反面，也沒有逐片亂數。
 import * as THREE from '../vendor/three.module.min.js';
 import { SUN } from './sky.js';
 
 // 網址沒寫 leaf（或寫了不認得的值）時用哪一版：'a' 原版、'b' 受光版
-export const LEAF_DEFAULT = 'a';
+export const LEAF_DEFAULT = 'b';
 export const leafMode = Q => { const v = Q.get('leaf'); return v === 'a' || v === 'b' ? v : LEAF_DEFAULT; };
 
 // 全部可用網址覆寫，例：?leaf=b&leaf.group=0.7&leaf.leaf=0.3&leaf.lit=d8e070
