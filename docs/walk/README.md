@@ -485,6 +485,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `leaf=b1` | H-4.2c-1 候選色票對照，**不是預設**。只換四個顏色，其餘參數和 `b` 相同；原本 `b` 的色票不變 |
 | `pine=b` | H-4.2b-1 針葉受光**試驗，預設關閉**，見下方「針葉受光」。和 `leaf` 互不影響，可以同時使用 |
 | `willow=b` | H-4.2b-2 沼澤柳受光**試驗，預設關閉**，見下方「沼澤柳受光」。和 `leaf`、`pine` 互不影響 |
+| `ancient=b` | H-4.2b-3 古樹受光**試驗，預設關閉**，見下方「古樹受光」。和 `leaf`、`pine`、`willow` 互不影響 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 
@@ -497,6 +498,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `fallback reason` | 要求 `b` 或 `b1` 卻沒用上的原因。因故障退回時整塊變成紅字；「不在 B 範圍」是正常狀況 |
 | `pine requested mode`、`actual pine mode`、`pine fallback reason` | 針葉的同三項，只在網址寫了 `pine=b` 時出現 |
 | `willow requested mode`、`actual willow mode`、`willow fallback reason` | 沼澤柳的同三項，只在網址寫了 `willow=b` 時出現 |
+| `ancient requested mode`、`actual ancient mode`、`ancient fallback reason` | 古樹的同三項，只在網址寫了 `ancient=b` 時出現 |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
 
@@ -530,6 +532,16 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 枝群：垂條以束為單位（每根主枝分枝端、枝中段兩束），方向沿垂條走向逐節點取樣，束頂朝上受光、束尾朝下入陰；頂冠小葉以 L1 細枝為單位。
 - 參數在 `js/leaf.js` 的 `WILLOW`，用 `willow.*` 覆寫，例：`willow=b&willow.crown=.35`。數值與闊葉 `b` 相同，只有四個顏色不同。
 - 四色取自柳樹原版在 `ne-marsh` 的實際畫面：`lit` `95b640`、`base` `5d831f`、`shade` `386a13`、`deep` `0b370f`。
+
+### 古樹受光（試驗，預設關閉）
+
+`?ancient=b` 讓 `ancient-tree-v5` 的樹冠改用受光材質，只作用在 `horunka` 和 `south-tower-forest`；其他場景會顯示「不在 B 範圍（非故障）」。不寫 `ancient` 或寫了別的值都是原版。
+
+- 只換樹冠葉片。金苔面、苔盤、樹幹和枝條的材質與顏色都不變。
+- 受光法、枝群檔格式、自動退回規則都和闊葉相同，狀態獨立。故障測試用 `ancient=b&ancient.fault=compile`（或 `link`）。
+- 枝群以 L1 細枝為單位，共 36 群。
+- 參數在 `js/leaf.js` 的 `ANCIENT`，用 `ancient.*` 覆寫，例：`ancient=b&ancient.crown=.35`。數值與闊葉 `b` 相同，只有四個顏色不同。
+- 四色取自古樹原版在這兩個場景的實際畫面：`lit` `759429`、`base` `507615`、`shade` `315c12`、`deep` `0a2e10`。
 
 ## 目前限制
 
