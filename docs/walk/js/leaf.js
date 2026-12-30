@@ -4,9 +4,11 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { SUN } from './sky.js';
 
-// 網址沒寫 leaf（或寫了不認得的值）時用哪一版：'a' 原版、'b' 受光版
+// 網址沒寫 leaf（或寫了不認得的值）時用哪一版：'a' 原版、'b' 受光版、'b1' 受光版的候選色票
 export const LEAF_DEFAULT = 'b';
-export const leafMode = Q => { const v = Q.get('leaf'); return v === 'a' || v === 'b' ? v : LEAF_DEFAULT; };
+// 受光模式各自覆蓋的色票，其餘參數一律用下面的 LEAF。b 就是 LEAF 原值；b1 是 H-4.2c-1 候選對照，不是預設
+const PALETTES = { b: {}, b1: { lit: 'c7d95f', base: '719e49', shade: '32684b', deep: '23463e' } };
+export const leafMode = Q => { const v = Q.get('leaf'); return v === 'a' || Object.hasOwn(PALETTES, v) ? v : LEAF_DEFAULT; };
 
 // 全部可用網址覆寫，例：?leaf=b&leaf.group=0.7&leaf.leaf=0.3&leaf.lit=d8e070
 export const LEAF = {
@@ -87,8 +89,8 @@ function readClusters(buf, geo) {
 
 // 回傳 null＝A 原版。否則回傳 (gltf, 模型網址) => gltf，載入後換掉葉材質；任何一步失敗就保留原材質，並用 onFail 回報原因。
 export function leafSwap(Q, layout, exposure, onFail) {
-  if (leafMode(Q) !== 'b' || !LEAF.layouts.includes(layout)) return null;
-  const o = { ...LEAF }; for (const k in LEAF) { const v = Q.get('leaf.' + k); if (v === null || k === 'layouts') continue; if (typeof LEAF[k] === 'string' ? /^[0-9a-f]{6}$/i.test(v) : v !== '' && isFinite(v)) o[k] = typeof LEAF[k] === 'string' ? v : +v; }
+  const mode = leafMode(Q); if (mode === 'a' || !LEAF.layouts.includes(layout)) return null;
+  const o = { ...LEAF, ...PALETTES[mode] }; for (const k in LEAF) { const v = Q.get('leaf.' + k); if (v === null || k === 'layouts') continue; if (typeof LEAF[k] === 'string' ? /^[0-9a-f]{6}$/i.test(v) : v !== '' && isFinite(v)) o[k] = typeof LEAF[k] === 'string' ? v : +v; }
   const sky = new THREE.Color(0xc4d6ee), gnd = new THREE.Color(0x9a7d62), sun = new THREE.Color(0xffdcae), val = v => ({ value: v }); // 基準光：main.js 的預設日光與半球光
   const U = { slSun: val(SUN), slMix: val(new THREE.Vector4(o.group, o.leaf, o.crown, o.depth)), slRamp: val(new THREE.Vector4(o.mid, Math.max(.001, o.midSoft), o.high, Math.max(.001, o.highSoft))), slShadow: val(o.shadow),
     slK: val(new THREE.Vector4(o.floor, o.detail, 1 / (luma(sun) * 3.7), 1 / ((luma(sky) + luma(gnd)) / 2 * .75))), slMean: val(.283), // leaf-single 貼圖不透明處的平均亮度（線性）
@@ -101,8 +103,8 @@ export function leafSwap(Q, layout, exposure, onFail) {
   swap.uniforms = U; swap.params = o; return swap;
 }
 
-// 葉材質的實際狀態與回退。要求 B 時，只要有一個模型用不了、或葉著色器在 GPU 上編譯／連結失敗，整個場景都退回 A，不會混用。
-// 狀態：requested 網址要求、actual 實際、reason 沒用上 B 的原因、meshes 目前使用受光材質的網格數。
+// 葉材質的實際狀態與回退。要求 B 或 B1 時，只要有一個模型用不了、或葉著色器在 GPU 上編譯／連結失敗，整個場景都退回 A，不會混用。
+// 狀態：requested 網址要求、actual 實際、reason 沒用上受光材質的原因、meshes 目前使用受光材質的網格數。
 export function makeLeaf(Q, renderer) {
   const requested = leafMode(Q); let broken = ''; // GPU 失敗後，到重新整理前都不再試
   const lit = root => { const a = []; root.traverse(o => { if (o.isMesh && LIT.has(o.material)) a.push(o); }); return a; };
@@ -115,14 +117,14 @@ export function makeLeaf(Q, renderer) {
       const errs = [], covered = LEAF.layouts.includes(layout), swap = broken ? null : leafSwap(Q, layout, renderer.toneMappingExposure, m => errs.push(m));
       return { swap, done(root) {
         if (errs.length) restore(root); const n = lit(root).length;
-        return { requested, actual: n ? 'b' : 'a', meshes: n, reason: requested === 'a' || n ? '' : !covered ? '此場景不在 B 範圍（非故障）' : broken || errs.join('；') || '場景裡沒有闊葉 v4' };
+        return { requested, actual: n ? requested : 'a', meshes: n, reason: requested === 'a' || n ? '' : !covered ? '此場景不在 B 範圍（非故障）' : broken || errs.join('；') || '場景裡沒有闊葉 v4' };
       } };
     },
     // 葉著色器是否已在 GPU 上建好（畫面裡還沒出現過樹時是 false）
     get compiled() { return renderer.info.programs.some(p => p.cacheKey.includes(KEY) && !failed(p)); },
     // 每次畫完檢查。three 要到第一次使用程式時才知道連結結果，而且不會丟例外；失敗就換回原材質並回傳 true，由呼叫端立刻重畫
     check(root, state) {
-      if (state.actual !== 'b') return false; const p = renderer.info.programs.find(p => failed(p) && p.cacheKey.includes(KEY)); if (!p) return false;
+      if (state.actual === 'a') return false; const p = renderer.info.programs.find(p => failed(p) && p.cacheKey.includes(KEY)); if (!p) return false;
       const d = p.diagnostics, log = [d.vertexShader.log, d.fragmentShader.log].find(s => /ERROR/i.test(s));
       broken = `GLSL ${log ? '編譯' : '連結'}失敗：${(log || d.programLog || '沒有訊息').replace(/\0/g, '').split('\n')[0].slice(0, 120)}`;
       restore(root); Object.assign(state, { actual: 'a', meshes: 0, reason: broken }); console.warn('葉材質退回原版：' + broken); return true;
