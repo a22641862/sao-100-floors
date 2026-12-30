@@ -15,7 +15,7 @@ export function makeStats({ api, I, P, label, loadMs }) {
   const stop = why => { run = null; I.poll = poll; I.mx = I.mz = 0; I.run = false; go.textContent = why || '量測 3×30 秒'; };
   go.addEventListener('click', () => { if (run) return stop('已取消，重新量測'); const route = ROUTES[api.L.id]; if (!route) return void (go.textContent = '這個場景沒有固定路線'); done = []; P.enter(api.W, { position: [0, 8], yaw: 45 }); run = { route, i: 0, t: -8, a: [], ratio: R.getPixelRatio() }; I.poll = () => {}; go.textContent = '量測中…（點這裡取消）'; });
   document.addEventListener('visibilitychange', () => { if (document.hidden && run) stop('切到背景，作廢；重新量測'); });
-  // 要求受光模式（leaf 的 b、b1，或 pine、willow、ancient、shrub 的 b）卻因故障退回 A 時，整塊標成紅字。針葉、沼澤柳、古樹、帶刺灌木各三行，只在要求 b 時出現
+  // 要求受光模式（leaf 的 b、b1，或 pine、willow、ancient、shrub 的 b）卻因故障退回 A 時，整塊標成紅字。針葉、沼澤柳、古樹、帶刺灌木各三行，網址寫 a 時不出現
   const rows = (k, f) => f.requested === 'a' ? [] : [`${k} requested mode ${f.requested}`, `actual ${k} mode ${f.actual}${used(f)}`, `${k} fallback reason ${f.reason || '無'}`];
   const down = f => f.requested !== f.actual && !f.reason.includes('非故障'), used = f => f.actual !== 'a' ? `（${f.meshes} 個網格，著色器${f.compiled ? '已編譯' : '尚未用到'}）` : '';
   function show() {

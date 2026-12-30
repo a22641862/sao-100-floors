@@ -30,7 +30,7 @@ export const LEAF = {
   lit: 'b9d958', base: '609e49', shade: '286451', deep: '193f40' // 試色對照：正常曝光下各區想看到的顏色
 };
 
-// 針葉 a／b／c v4 與 lite（H-4.2b-1 試驗，預設關閉）：?pine=b 啟用，與 leaf 互不影響；參數用 pine.* 覆寫，例：?pine=b&pine.crown=0
+// 針葉 a／b／c v4 與 lite（H-4.2b-1，預設 B）：?pine=a 回到原版，與 leaf 互不影響；參數用 pine.* 覆寫，例：?pine=b&pine.crown=0
 // 受光法與闊葉相同，枝群改以「層（tier）」為單位。四色取自 pine_bunch 貼圖的綠色針葉像素（色相 80–200°，依亮度四等分、各取平均），不是闊葉色票
 export const PINE = {
   layouts: ['south-tower-forest', 'west-fields'],
@@ -38,10 +38,10 @@ export const PINE = {
   crown: .25,                   // 比闊葉低：各層中心都在樹軸上，方向只剩上或下，佔多了會變成上半亮、下半暗的硬切
   mid: .02, midSoft: .3, high: .53, highSoft: .22, shadow: .5, depth: 1, floor: .9,
   detail: .8,                   // 比闊葉高：保留貼圖的明暗，近看才分得出一根根針葉
-  lit: '78ab44', base: '4b7c3f', shade: '2f5c3c', deep: '193b2d'
+  lit: '78ab44', base: '4b7c3f', shade: '365f40', deep: '254737' // 暗部兩階在 H-4.2b-INT 提亮（原 2f5c3c／193b2d），近看陰面才分得出針簇
 };
 
-// 沼澤柳 v4（H-4.2b-2 試驗，預設關閉）：?willow=b 啟用，只在 ne-marsh，與 leaf、pine 互不影響；參數用 willow.* 覆寫，例：?willow=b&willow.crown=.35
+// 沼澤柳 v4（H-4.2b-2，預設 B）：?willow=a 回到原版，只在 ne-marsh，與 leaf、pine 互不影響；參數用 willow.* 覆寫，例：?willow=b&willow.crown=.35
 // 受光法與數值都和闊葉相同，垂簾的上下層次做在枝群檔：垂條以束為單位，方向沿垂條走向逐節點取樣（束頂朝上受光、束尾朝下入陰）
 // 四色取自柳樹原版在 ne-marsh 的實際畫面（中、近六鏡位的柳葉像素，依亮度百分位），不是闊葉或針葉色票
 export const WILLOW = {
@@ -50,15 +50,15 @@ export const WILLOW = {
   lit: '95b640', base: '5d831f', shade: '386a13', deep: '0b370f'
 };
 
-// 古樹 v5（H-4.2b-3 試驗，預設關閉）：?ancient=b 啟用，只在 horunka 與 south-tower-forest，與 leaf、pine、willow 互不影響；參數用 ancient.* 覆寫，例：?ancient=b&ancient.crown=.35
+// 古樹 v5（H-4.2b-3，預設 B）：?ancient=a 回到原版，只在 horunka 與 south-tower-forest，與 leaf、pine、willow 互不影響；參數用 ancient.* 覆寫，例：?ancient=b&ancient.crown=.35
 // 受光法與數值都和闊葉相同，枝群也是 L1 細枝；只有四色不同，取自古樹原版在這兩個場景的實際畫面（中、近八鏡位的樹冠像素，依亮度百分位），不是其他樹種的色票
 export const ANCIENT = {
   layouts: ['horunka', 'south-tower-forest'],
   group: .8, leaf: .2, crown: .5, mid: .02, midSoft: .3, high: .53, highSoft: .22, shadow: .5, depth: 1, floor: .9, detail: .5,
-  lit: '759429', base: '507615', shade: '315c12', deep: '0a2e10'
+  lit: '759429', base: '507615', shade: '3a6120', deep: '173c20' // 暗部兩階在 H-4.2b-INT 提亮（原 315c12／0a2e10），近看陰面才分得出葉群
 };
 
-// 帶刺灌木 v4（H-4.2b-4 試驗，預設關閉）：?shrub=b 啟用，與 leaf、pine、willow、ancient 互不影響；參數用 shrub.* 覆寫，例：?shrub=b&shrub.group=.8&shrub.leaf=.2&shrub.detail=.5（闊葉起始值）
+// 帶刺灌木 v4（H-4.2b-4，預設 B）：?shrub=a 回到原版，與 leaf、pine、willow、ancient 互不影響；參數用 shrub.* 覆寫，例：?shrub=b&shrub.group=.8&shrub.leaf=.2&shrub.detail=.5（闊葉起始值）
 // 受光法與闊葉相同，枝群以 40 根枝為單位（每枝 9 葉）。四色取自灌木原版在 horunka 與 north-canyon 的實際畫面（中、近十鏡位的葉像素，依亮度四等分、各取平均），不是其他樹種的色票
 export const SHRUB = {
   layouts: ['horunka', 'ne-marsh', 'north-canyon', 'south-tower-forest'],
@@ -124,13 +124,13 @@ const FAULT = { __proto__: null, compile: s => s + '\n#error leaf.fault\n', link
 // 各樹種自己的設定。key 是著色器的識別字，lit 記「受光材質 → 原材質」供回退時換回；都分開，一種樹退回 A 不會牽動另一種
 // mean：葉貼圖不透明處（alpha ≥ .45）的平均亮度（線性）
 const BROAD = { q: 'leaf', key: 'leaf-lit', def: LEAF_DEFAULT, palettes: PALETTES, params: LEAF, url: /\/broadleaf-tree-[ab]-v4(-lite)?\.glb$/, material: 'leaf_single', mean: .283, name: '闊葉 v4', lit: new WeakMap() };
-export const NEEDLE = { q: 'pine', key: 'pine-lit', def: 'a', palettes: { b: {} }, params: PINE, url: /\/pine-tree-[abc]-v4(-lite)?\.glb$/, material: 'pine_bunch', mean: .2577, name: '針葉 v4', lit: new WeakMap() };
+export const NEEDLE = { q: 'pine', key: 'pine-lit', def: 'b', palettes: { b: {} }, params: PINE, url: /\/pine-tree-[abc]-v4(-lite)?\.glb$/, material: 'pine_bunch', mean: .2577, name: '針葉 v4', lit: new WeakMap() };
 // tint：柳葉 COLOR_0 本身帶的偏黃色相（線性平均）。著色器會再乘一次 COLOR_0 的色相，所以四色先除掉它，畫面才會是 WILLOW 寫的顏色
-export const WEEPING = { q: 'willow', key: 'willow-lit', def: 'a', palettes: { b: {} }, params: WILLOW, url: /\/marsh-willow-v4\.glb$/, material: 'leaf_single', mean: .283, tint: [.9066, 1, .7263], name: '沼澤柳 v4', lit: new WeakMap() };
+export const WEEPING = { q: 'willow', key: 'willow-lit', def: 'b', palettes: { b: {} }, params: WILLOW, url: /\/marsh-willow-v4\.glb$/, material: 'leaf_single', mean: .283, tint: [.9066, 1, .7263], name: '沼澤柳 v4', lit: new WeakMap() };
 // 只換樹冠的葉材質：金苔面、苔盤、樹幹、枝條是另外的節點與材質，名稱對不上就不會動到
-export const AGED = { q: 'ancient', key: 'ancient-lit', def: 'a', palettes: { b: {} }, params: ANCIENT, url: /\/ancient-tree-v5\.glb$/, material: 'leaf_single', mean: .283, name: '古樹 v5', lit: new WeakMap() };
+export const AGED = { q: 'ancient', key: 'ancient-lit', def: 'b', palettes: { b: {} }, params: ANCIENT, url: /\/ancient-tree-v5\.glb$/, material: 'leaf_single', mean: .283, name: '古樹 v5', lit: new WeakMap() };
 // 只換葉片：深色內核（thorn_shrub）與細枝（thorn_twigs）是另外的節點，沒有命名材質，名稱對不上就不會動到
-export const THORNY = { q: 'shrub', key: 'shrub-lit', def: 'a', palettes: { b: {} }, params: SHRUB, url: /\/thorn-shrub-v4\.glb$/, material: 'leaf_single', mean: .283, name: '帶刺灌木 v4', lit: new WeakMap() };
+export const THORNY = { q: 'shrub', key: 'shrub-lit', def: 'b', palettes: { b: {} }, params: SHRUB, url: /\/thorn-shrub-v4\.glb$/, material: 'leaf_single', mean: .283, name: '帶刺灌木 v4', lit: new WeakMap() };
 function makeMaterial(src, U, fault, lux, S = BROAD) {
   const m = new THREE.MeshLambertMaterial({ name: src.name + '_lit', map: src.map, alphaTest: src.alphaTest, side: src.side, vertexColors: true });
   // 先改好著色器：插入點對不上會在這裡就丟錯、退回原材質。陰影比例要在 getShadow 之後、累加之前套用，所以先展開 lights_fragment_begin
