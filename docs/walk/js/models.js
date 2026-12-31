@@ -27,10 +27,12 @@ function contact(root) {
 const rim = (d, yaw, size) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * size[0] / 2, z = b * size[1] / 2, c = Math.cos(yaw), s = Math.sin(yaw); return [d.position[0] + x * c + z * s, d.position[1] - x * s + z * c]; });
 
 // swap：載入後先處理一次的函式（樹冠受光樣板換葉材質用），平常是 null
-export async function loadModels(L, W, base, progress = () => {}, swap = null) {
+// prepare：載入前改模型網址（木質版本開關用，見 trunk.js），平常是 null
+export async function loadModels(L, W, base, progress = () => {}, swap = null, prepare = null) {
   const items = modelItems(L), missing = [], notes = []; if (!items.length) return { missing, notes };
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = new Map(); let done = 0;
-  const get = src => { const u = new URL(src, base).href; if (!cache.has(u)) cache.set(u, swap ? loader.loadAsync(u).then(g => swap(g, u)) : loader.loadAsync(u)); return cache.get(u); };
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = new Map(), full = src => new URL(src, base).href, alt = prepare && await prepare(items.map(it => full(it.d.model.src)), u => loader.loadAsync(u)); let done = 0;
+  const read = u => alt?.ready.has(u) ? Promise.resolve(alt.ready.get(u)) : loader.loadAsync(u);
+  const get = src => { const u = alt ? alt.map(full(src)) : full(src); if (!cache.has(u)) cache.set(u, swap ? read(u).then(g => swap(g, u)) : read(u)); return cache.get(u); };
   await Promise.all(items.map(async it => {
     const { d, yaw, size, height } = it, m = d.model, [x, z] = d.position, stand = it.solid === 'footprint' && d.id, root = new THREE.Group(); let y = stand ? W.footAt(d) : W.propAt(d); const settle = pts => { if (!W.field || stand) return; y = W.restAt(d, pts); root.position.y = y; root.updateMatrixWorld(true); }; root.name = it.label; root.position.set(x, y, z); root.rotation.y = yaw; W.group.add(root);
     let mode = m.collision || it.solid; const foot = () => W.colliders.add({ x, z, hx: size[0] / 2, hz: size[1] / 2, yaw, y0: y, y1: y + height });

@@ -487,6 +487,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `willow=a` | 沼澤柳葉材質回到原版。不寫 `willow` 等於 `willow=b`（H-4.2b-2 受光版）；要改預設，改 `js/leaf.js` 裡該樹種設定的 `def`。見下方「沼澤柳受光」。和 `leaf`、`pine` 互不影響 |
 | `ancient=a` | 古樹葉材質回到原版。不寫 `ancient` 等於 `ancient=b`（H-4.2b-3 受光版）；要改預設，改 `js/leaf.js` 裡該樹種設定的 `def`。見下方「古樹受光」。和 `leaf`、`pine`、`willow` 互不影響 |
 | `shrub=a` | 帶刺灌木葉材質回到原版。不寫 `shrub` 等於 `shrub=b`（H-4.2b-4 受光版）；要改預設，改 `js/leaf.js` 裡該樹種設定的 `def`。見下方「帶刺灌木受光」。和 `leaf`、`pine`、`willow`、`ancient` 互不影響 |
+| `trunk=g1` | 木質版本：闊葉 a 的枝幹與樹皮換成 G1 接入候選，**不是預設**，只作用在 `horunka`。不寫或寫了不認得的值都是 `v4`。見下方「木質版本」。和 `leaf` 等葉材質開關互不影響 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 
@@ -501,6 +502,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `willow requested mode`、`actual willow mode`、`willow fallback reason` | 沼澤柳的同三項，網址寫 `willow=a` 時不出現 |
 | `ancient requested mode`、`actual ancient mode`、`ancient fallback reason` | 古樹的同三項，網址寫 `ancient=a` 時不出現 |
 | `shrub requested mode`、`actual shrub mode`、`shrub fallback reason` | 帶刺灌木的同三項，網址寫 `shrub=a` 時不出現 |
+| `trunk requested mode`、`actual trunk mode`、`trunk fallback reason` | 木質版本的同三項，一律顯示；換上候選時附棵數 |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
 
@@ -554,6 +556,18 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 枝群以枝為單位：40 根枝，每枝 9 片葉。
 - 參數在 `js/leaf.js` 的 `SHRUB`，用 `shrub.*` 覆寫。`group` .6、`leaf` .4、`detail` .8 與闊葉不同，因為闊葉的 .8／.2／.5 會讓每簇葉變成同一塊亮綠；要看闊葉起始值用 `shrub=b&shrub.group=.8&shrub.leaf=.2&shrub.detail=.5`。
 - 四色取自灌木原版在 `horunka` 和 `north-canyon` 的實際畫面：`lit` `8cb036`、`base` `538822`、`shade` `2b641d`、`deep` `0f361a`。
+
+### 木質版本（預設 v4，`?trunk=g1` 為 G1 接入候選）
+
+`?trunk=g1` 把 `horunka` 的闊葉 a 換成枝幹重建、換新樹皮的候選：`broadleaf-tree-a-v4.glb` → `broadleaf-tree-a-g1s2-deep.glb`，`-lite` 對 `-lite`。其他場景與其他樹種不變，會顯示「不在 g1 範圍（非故障）」；`_terrain-test` 用的舊版 `broadleaf-tree-a.glb` 也不換。
+
+- 在載入時改模型網址（`js/trunk.js`），layout 的 `src` 不用改。v4 的檔案都還在，拿掉參數重新載入就回到原樣。
+- 候選檔只要有一個讀不到，整個場景都留在 v4，覆疊層變紅字並寫出原因，不會新舊混用。
+- 傳送後網址會保留參數，回到 `horunka` 仍是 g1。
+- 碰撞節點與 v4 相同，葉片數與枝群也相同；葉材質照 `leaf` 的設定，枝群檔雜湊已登錄在 `SUMS`。
+- 檔案較大：全版 2.99 MB（v4 為 1.89 MB），lite 2.09 MB（v4 為 0.85 MB），因為兩份都內嵌新樹皮。
+- **已知未達門檻**：次枝洞口一圈的樹皮貼圖有擠扁與歪斜，主幹分岔的截面積偏差超過 30%。所以目前只供預覽。
+- 模型由 `tools/tree-g1/` 產生，參數與雜湊都在設定檔裡，用法見該目錄的 README。
 
 ## 目前限制
 
