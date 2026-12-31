@@ -17,7 +17,12 @@ gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` }));
-  const sea = new THREE.Mesh(new THREE.CircleGeometry(3300, 48).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: u, defines, fog: false,
+  // 雲海圓盤跟著相機走，平視時圓心頂點落在眼平面上（clip w≈0），連著它的巨大三角形深度會算錯、蓋住腳邊地面。
+  // 所以大三角形只留在外環（10–3300 m），圓心另用 10 m 的小三角形補滿。兩塊合成同一個 mesh：共用材質的兩個 mesh 會讓 env.js 重複替換著色器。
+  const seaGeo = new THREE.RingGeometry(10, 3300, 48, 1), cap = new THREE.CircleGeometry(10, 48), base = seaGeo.attributes.position.count;
+  for (const k of ['position', 'normal', 'uv']) seaGeo.setAttribute(k, new THREE.Float32BufferAttribute([...seaGeo.attributes[k].array, ...cap.attributes[k].array], seaGeo.attributes[k].itemSize));
+  seaGeo.setIndex([...seaGeo.index.array, ...Array.from(cap.index.array, i => i + base)]);
+  const sea = new THREE.Mesh(seaGeo.rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: u, defines, fog: false,
     vertexShader: 'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
     fragmentShader: `uniform float t;uniform vec3 s;varying vec3 w;${NOISE}
 void main(){vec3 v=normalize(w-cameraPosition);vec2 p=w.xz*.0085+vec2(t*.008,t*.003);float f=fbm(p),q=fbm(p+s.xz*.28);float big=fbm(p*.22+3.);float l=clamp((f-q)*2.6+.5+(big-.45)*.7,0.,1.);
