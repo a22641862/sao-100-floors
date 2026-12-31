@@ -491,6 +491,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `trunk=g1uv` | 同上，改用樹皮 UV 修正版（uvfix）。**不是預設** |
 | `trunk=g1uv2` | 同上，改用接縫修復候選（uvfix2）。**不是預設** |
 | `trunk=g1uv2c` | 外觀同 `g1uv2`，碰撞改成貼合樹幹的版本（uvfix2c）。**不是預設** |
+| `style=sample` | 街道手繪樣板：起始之鎮大道南段換成手繪貼圖，**不是預設**。不寫或寫了不認得的值都是 `default`。見下方「街道手繪樣板」 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
@@ -507,6 +508,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `ancient requested mode`、`actual ancient mode`、`ancient fallback reason` | 古樹的同三項，網址寫 `ancient=a` 時不出現 |
 | `shrub requested mode`、`actual shrub mode`、`shrub fallback reason` | 帶刺灌木的同三項，網址寫 `shrub=a` 時不出現 |
 | `trunk requested mode`、`actual trunk mode`、`trunk fallback reason` | 木質版本的同三項，一律顯示；換上候選時附棵數 |
+| `style requested mode`、`actual style mode`、`style fallback reason` | 街道樣板的同三項，一律顯示；換上時附貼圖張數 |
 | `audio track`、`bus` | 目前場景的曲目與狀態；是否已解鎖、靜音、音量，以及讀不到的曲目。`audio=off` 時顯示 `audio: off` |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
@@ -586,6 +588,15 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 主枝1→次枝11、主枝0→次枝3 的貼環硬切消失，花紋跨過環邊連續。次枝枝領的方向 p95 由 38.62°／36.87° 降為 28.85°／24.54°，拉伸 p95 由 4.72／3.05 降為 2.27／2.18（全版／lite，全部次枝合計）。
 - lite 主枝2→次枝18、次枝21 的截面積偏差由 −20.0%／−23.3% 變成 −17.1%／−18.6%。
 - **仍未達門檻**：上面的枝領數字仍高於 15° 與 1.5；接上母枝座標的次枝3、次枝11（lite 還有次枝21），枝領內的紋理會轉向，方向比 `g1uv` 更歪；其餘次枝只換位移，近看仍可能有淡的接縫；主幹主枝最大拉伸不變。所以同樣只供預覽。
+
+### 街道手繪樣板（預設關閉，`?style=sample` 預覽）
+
+`?layout=town-of-beginnings-avenue&style=sample` 把大道南口到第一個巷口（z 0～−54）換成手繪貼圖：起始之宿、旅人道具店、鐵風武器店、南門鍛冶屋四棟的外觀，加上這一段的路面、路緣、人行道、路燈基座、告示牌和攤位。其他街段、室內、佔地與碰撞都不變。
+
+- 設定都在 `js/style.js` 的 `SAMPLE`：範圍、貼圖、每格公尺數、底色、原材質對應哪一種樣板材質。
+- 貼圖在 `assets/street/`，五張 512² webp，由專案原創的手繪圖裁切、校正透視並修接縫而成。石板瓦、路面、人行道與石砌牆共用 `stone.webp`，只差尺度與底色。木紋沿貼圖的橫向。
+- 路面在巷口用一道 0.6 m、與路面齊平的石帶收邊，只是地面換材質，沒有高差。
+- 五張貼圖有任何一張讀不到，整段都留在原材質，覆疊層變紅字並寫出檔名。預設模式不會下載這些貼圖。
 
 ## 背景音樂
 

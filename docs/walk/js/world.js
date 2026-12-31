@@ -52,8 +52,9 @@ const ICON = {
   scroll: g => { g.strokeRect(-20, -26, 40, 52); for (const y of [-12, 0, 12]) g.fillRect(-12, y - 2, 24, 4); }
 };
 
-export function buildWorld(L, { mobile, base }) {
+export function buildWorld(L, { mobile, base, style = null }) { // style：街道樣板（style.js），平常是 null
   const group = new THREE.Group(), { m: mats, tile, ready } = makeMaterials(L.materials, mobile, base), b = new Batch(tile), colliders = new Colliders(), lights = [], interact = [], signs = [], doors = [];
+  if (style) { Object.assign(mats, style.mats); Object.assign(tile, style.tile); }
   const v = new THREE.Vector3();
   const leaves = (x, y, z, rad, n, flat, color, colors) => { const r = rng(hashId([x, y, z, n].join())); for (let i = 0; i < n; i++) { const a = r() * 6.283, e = Math.acos(2 * r() - 1), q = rad * (.55 + .45 * r()), nx = Math.sin(e) * Math.cos(a), ny = Math.cos(e), nz = Math.sin(e) * Math.sin(a), s = flat ? .24 : .3 + rad * .2; const px = x + nx * q, py = y + ny * (flat || q), pz = z + nz * (flat || q), c = color && r() < .4 ? color : colors[r() * colors.length | 0]; b.at(px, py, pz, r() * 6.28, r() * 2 - 1, 0, () => b.poly('leaf', [[-s / 2, -s / 2, 0], [s / 2, -s / 2, 0], [s / 2, s / 2, 0], [-s / 2, s / 2, 0]], c, [[0, 0], [1, 0], [1, 1], [0, 1]])); } };
   const GREEN = [0x6f8a44, 0x86984e, 0x587542];
@@ -84,7 +85,7 @@ export function buildWorld(L, { mobile, base }) {
       tree: s => { const r = rng(s * 99), h = 2.3 + r() * .6, A = [[0xd99a3e, 0xc9803a, 0xe0b04e], [0x86984e, 0x9aa858, 0x6f8a44], [0xb8623e, 0xd08a48, 0xa8503c]][s % 3]; B.lathe('timber', 0, .55, 0, [[.17, 0], [.12, .5], [.09, h], [.03, h + .9]], 8, DK); for (let i = 0; i < 5; i++) { const a = i * 1.257 + r(), q = .75 + r() * .35, x = Math.cos(a) * q, z = Math.sin(a) * q, y = h + .4 + r() * .8; B.at(Math.cos(a) * q / 2, (h + y) / 2 + .1, Math.sin(a) * q / 2, -a, 0, Math.atan2(y - h + .4, q) - Math.PI / 2, () => B.cyl('timber', 0, -.6, 0, .04, 1.1, 5, DK)); leaves(x, y, z, .95, mobile ? 80 : 130, 0, 0, A); } leaves(0, h + 1.5, 0, 1.05, mobile ? 90 : 150, 0, 0, A); }
     }; return K;
   };
-  const ctx = { inner: INNER, float: FLOAT, decks: DECKS, railing, b, kit, colliders, doors, signs, interact, floorY: FLOOR_Y };
+  const ctx = { inner: INNER, float: FLOAT, decks: DECKS, railing, b, kit, colliders, doors, signs, interact, style, floorY: FLOOR_Y };
   for (const d of L.buildings) {
     const h = raisedAt(SOLID, ...d.position); if (d.model) { modelParts(ctx, d, lights, footAt(d)); continue; }
     ctx.floorY = h === null ? FLOOR_Y : h + FLOOR_Y; // 平台上的建築：底下墊一層石基
@@ -100,11 +101,12 @@ export function buildWorld(L, { mobile, base }) {
   const box = (mat, r, y, h, tint, ao, cut = discs) => { if (field && hits(r, field.box)) { for (const q of minus(r, hole)) box(mat, q, y, h, tint, ao, cut); return; } let rest = [r]; const near = solidParts(cut).filter(d => hits(r, d.box)); if (near.length) { rest = minus(r, near.map(d => d.box)); const inner = minus(r, rest); for (const q of inner) slab(mat, near.reduce((ps, d) => carve(ps, d.poly), [corners(q)]), y + h / 2, tint); }
     for (const q of rest) b.box(mat, (q.x0 + q.x1) / 2, y, (q.z0 + q.z1) / 2, q.x1 - q.x0, h, q.z1 - q.z0, tint, ao); };
   const lane = (x0, x1) => minus({ x0, x1, z0, z1 }, P);
-  for (const r of lane(sx - hr, sx + hr)) box(SM.road, r, -.1, .2);
+  const lay = (part, rs, fn) => { for (const r of rs) for (const [q, skin] of style ? style.lay(part, r) : [[r, null]]) { b.skin = skin; fn(q); b.skin = null; } };
+  lay('road', lane(sx - hr, sx + hr), r => box(SM.road, r, -.1, .2));
   const hollow = solidParts(pits).map(p => ({ poly: p.poly, box: { x0: p.box.x0 - .06, x1: p.box.x1 + .06, z0: p.box.z0 - .06, z1: p.box.z1 + .06 } })); // 地基側面退開一點，才不會和擋土牆疊在同一平面
   const lands = [...G0.regions, ...G0.outside];
   for (const r of lands) box('rubble', r, -15.3, 30, 0xb0a8a4, 1, hollow); // 下沉廣場要把地基挖空
-  for (const q of [-1, 1]) { const span = (u, v) => q < 0 ? lane(sx - v, sx - u) : lane(sx + u, sx + v); for (const r of span(hr, hr + .26)) box('ashlar', r, .02, .26, 0xd8cec8); for (const r of span(hr + .26, e)) box(SM.sidewalk, r, .01, .25, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac); }
+  for (const q of [-1, 1]) { const span = (u, v) => q < 0 ? lane(sx - v, sx - u) : lane(sx + u, sx + v); lay('curb', span(hr, hr + .26), r => box('ashlar', r, .02, .26, 0xd8cec8)); lay('sidewalk', span(hr + .26, e), r => box(SM.sidewalk, r, .01, .25, S.materials?.sidewalk ? 0xffffff : 0xb9b0ac)); }
   lands.forEach((g, i) => { for (const r of minus(g, [G0.strip, ...P, ...lands.slice(0, i)])) box(SM.ground, r, .0, .26); });
   // ---- 下沉圓形：一圈圈踏面、立面、中心平台 ----
   const bowl = (d, w, i) => {
@@ -236,7 +238,7 @@ export function buildWorld(L, { mobile, base }) {
     for (const c of colliders.list.slice(n[0][1])) if (c.y0 < .1) for (let i = 0; i < 16; i++) out.push([c.x + c.r * Math.cos(i * Math.PI / 8), c.z + c.r * Math.sin(i * Math.PI / 8)]);
     b.parts = own; for (const [l, m] of n) l.length = m; return out;
   };
-  for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, y = restAt(p, field && field.height(x, z) !== null ? feetOf(p, a) : []), k = K0(rng(hashId(p.type + x + z)), y); b.at(x, y, z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); }
+  for (const p of L.props || []) { if (p.model) continue; if (!PIECES[p.type]) throw new Error('街道物件：沒有 ' + p.type); const a = (p.yaw || 0) * Math.PI / 180, [x, z] = p.position, y = restAt(p, field && field.height(x, z) !== null ? feetOf(p, a) : []), k = K0(rng(hashId(p.type + x + z)), y); b.skin = style?.prop(p) || null; b.at(x, y, z, a, 0, 0, () => PIECES[p.type](k.at(x, z, a), p)); b.skin = null; }
   for (const [z, y] of L.bunting || []) { const n = 22, X = i => sx - e + i * 2 * e / n, Y = i => y - 1.1 * (1 - ((i / n) * 2 - 1) ** 2); for (let i = 0; i < n; i++) { const dx = X(i + 1) - X(i), dy = Y(i + 1) - Y(i); b.at((X(i) + X(i + 1)) / 2, (Y(i) + Y(i + 1)) / 2, z, 0, 0, Math.atan2(dy, dx), () => { b.box('cloth', 0, 0, 0, Math.hypot(dx, dy), .02, .02, 0xd8c8a0); b.poly('cloth', [[-.2, -.01, 0], [0, -.42, 0], [.2, -.01, 0]], [0x3f7a78, 0xe9dfc8, 0xb8573f, 0xc9a55a][i % 4]); }); } }
 
   // ---- 招牌圖集 ----
@@ -248,7 +250,7 @@ export function buildWorld(L, { mobile, base }) {
   // ---- 自動門：雙扇、向內開 ----
   for (const d of doors) {
     d.leaves = []; const lw = d.w / 2 - .035;
-    for (const q of [-1, 1]) { const D = new Batch(tile), g = new THREE.Group(), c = Math.cos(d.yaw), s = Math.sin(d.yaw), ox = q * (d.w / 2 - .03), off = -q * lw / 2; D.box('planks', off, d.h / 2, 0, lw, d.h - .03, .06, d.color); for (const y of [.4, 1.65]) D.box('metal', off - q * -.04, y, .035, lw * .8, .07, .02, IRON); for (const y of [.12, 1.05, 2]) D.box('timber', off, y, .035, lw, .12, .025, d.color); D.lathe('brass', off * 1.75, 1.02, .07, [[0, -.035], [.035, 0], [0, .035]], 8); D.build(mats, g); g.position.set(d.x + ox * c, d.y, d.z - ox * s); g.rotation.y = d.yaw; group.add(g); d.leaves.push([g, -q]); }
+    for (const q of [-1, 1]) { const D = new Batch(tile), g = new THREE.Group(); D.skin = d.skin || null; const c = Math.cos(d.yaw), s = Math.sin(d.yaw), ox = q * (d.w / 2 - .03), off = -q * lw / 2; D.box('planks', off, d.h / 2, 0, lw, d.h - .03, .06, d.color); for (const y of [.4, 1.65]) D.box('metal', off - q * -.04, y, .035, lw * .8, .07, .02, IRON); for (const y of [.12, 1.05, 2]) D.box('timber', off, y, .035, lw, .12, .025, d.color); D.lathe('brass', off * 1.75, 1.02, .07, [[0, -.035], [.035, 0], [0, .035]], 8); D.build(mats, g); g.position.set(d.x + ox * c, d.y, d.z - ox * s); g.rotation.y = d.yaw; group.add(g); d.leaves.push([g, -q]); }
     d.col = colliders.add({ x: d.x, z: d.z, hx: d.w / 2, hz: .06, yaw: d.yaw, y0: d.y, y1: d.y + d.h });
   }
   if (L.bell) interact.push({ p: L.bell.position, text: L.bell.text, label: '敲鐘', bell: true });
