@@ -44,6 +44,7 @@ export function validate(L) {
   if (!L.spawn || !num(L.spawn.position, 2)) err.push('缺 spawn.position [x, z]');
   err.push(...portalErrors(L));
   if (L.indoor != null && typeof L.indoor !== 'boolean') err.push('indoor 只能是 true 或 false');
+  if (L.bgm != null && (typeof L.bgm !== 'string' || !/^[\w-]+$/.test(L.bgm))) err.push('bgm 要是 audio/manifest.json 裡的曲目代號（英數、底線、連字號）');
   if (L.lights != null) err.push('lights 要放在建築的 model.lights 裡，放在最外層不會亮');
   const W = L.perimeter; if (W?.gate != null && typeof W.gate !== 'boolean') err.push('perimeter.gate 只能是 true 或 false');
   if (W?.style != null && !['stone', 'fence'].includes(W.style)) err.push('perimeter.style 只能是 stone 或 fence');

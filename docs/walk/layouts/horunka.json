@@ -4,6 +4,7 @@
  "schema": 1,
  "id": "horunka",
  "name": "霍魯卡・森林小村",
+ "bgm": "horunka",
  "canon": false,
  "unit": "metre",
  "materials": {

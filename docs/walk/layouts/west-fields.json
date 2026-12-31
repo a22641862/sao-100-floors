@@ -5,6 +5,7 @@
  "unit": "metre",
  "id": "west-fields",
  "name": "第 1 層・西草原",
+ "bgm": "west-fields",
  "canon": false,
  "materials": {
   "soda-dirt": {

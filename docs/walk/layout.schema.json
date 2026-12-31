@@ -1852,6 +1852,11 @@
         }
       }
     },
+    "bgm": {
+      "type": "string",
+      "pattern": "^[\\w-]+$",
+      "description": "背景音樂：audio/manifest.json 裡 tracks 的代號，慣例和 layout id 相同。省略就是沒有音樂"
+    },
     "indoor": {
       "type": "boolean",
       "description": "true：整個分區都在室內，沒有日光、天空和陰影，環境光很暗，靠 model.lights 照明。省略就是 false"

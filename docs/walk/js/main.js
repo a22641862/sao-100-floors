@@ -26,8 +26,11 @@ function dispose(root) {
   root.traverse(o => { drop(o.geometry); for (const m of [].concat(o.material || [])) { for (const v of Object.values(m)) if (v?.isTexture) drop(v); for (const u of Object.values(m.uniforms || {})) if (u?.value?.isTexture) drop(u.value); drop(m); } });
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// 音訊獨立載入，失敗只會沒有聲音。?audio=off：連檔案都不下載
+const AUDIO_OFF = Q.get('audio') === 'off', audioReady = AUDIO_OFF ? null : import('./audio.js').then(m => m.makeAudio()).catch(e => { console.warn('音訊模組載入失敗，保持無聲', e); return null; });
 async function boot() {
-  const first = await readLayout(Q.get('layout') || 'dawnbell-row'); let L = first.L, W, report, marks, leafState, pineState, willowState, ancientState, shrubState, trunkState;
+  const first = await readLayout(Q.get('layout') || 'dawnbell-row'); let L = first.L, W, report, marks, leafState, pineState, willowState, ancientState, shrubState, trunkState, audio = null;
+  audioReady?.then(a => { audio = a; if (W) audio?.scene(L); });
   document.title = L.name; $('title').textContent = L.name; await wait(30);
 
   const mobile = matchMedia('(pointer: coarse)').matches, canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -43,7 +46,7 @@ async function boot() {
   async function make({ L, url }, progress) { const W = buildWorld(L, { mobile, base: url }), lf = leaf.load(L.id), pf = pine.load(L.id), wf = willow.load(L.id), af = ancient.load(L.id), sf = shrub.load(L.id), tk = trunk.load(L.id), swaps = [lf, pf, wf, af, sf].map(f => f.swap).filter(Boolean), swap = swaps.length ? async (g, u) => { for (const s of swaps) g = await s(g, u); return g; } : null; try { const report = await loadModels(L, W, url, progress, swap, tk.prepare); await W.ready; return { L, W, report, leafState: lf.done(W.group), pineState: pf.done(W.group), willowState: wf.done(W.group), ancientState: af.done(W.group), shrubState: sf.done(W.group), trunkState: tk.done() }; } catch (e) { dispose(W.group); throw e; } }
   function adopt(n) { // 換上新場景，丟掉舊的
     if (W) dispose(W.group); if (marks) dispose(marks); marks = null; ({ L, W, report, leafState, pineState, willowState, ancientState, shrubState, trunkState } = n); scene.add(W.group); mood(); if (DEBUG) scene.add(marks = debugColliders(W));
-    const lines = [...report.missing.map(x => `缺模型（先用佔位方塊）　${x}`), ...(DEBUG ? report.notes : [])]; $('report').textContent = lines.join('\n'); $('report').hidden = !lines.length;
+    const lines = [...report.missing.map(x => `缺模型（先用佔位方塊）　${x}`), ...(DEBUG ? report.notes : [])]; $('report').textContent = lines.join('\n'); $('report').hidden = !lines.length; audio?.scene(L);
   }
   adopt(await make(first, (i, n) => { $('loading').textContent = `正在載入模型 ${i}／${n}…`; }));
   const ui = { stick: $('stick'), knob: $('knob'), stickZone: $('stickZone'), view: $('bView'), sprint: $('bSprint'), use: $('bUse'), jump: $('bJump') }, I = createInput(canvas, ui, CONFIG), P = new Player(CONFIG, W, L.spawn); scene.add(P.body.g);
@@ -70,10 +73,10 @@ async function boot() {
     if (busy) return; busy = true; const t0 = performance.now(), el = $('travel'), to = d.target.layout; let made = null, bad = '';
     $('prompt').hidden = true; ui.use.disabled = true; $('travelName').textContent = d.name || ''; el.hidden = false; el.offsetWidth; el.classList.add('on'); await wait(380);
     try {
-      made = await make(await readLayout(to)); bad = landingError(made.L, made.W, d.target, CONFIG); if (bad) throw new Error(bad);
+      const next = await readLayout(to); audio?.prepare(next.L); made = await make(next); bad = landingError(made.L, made.W, d.target, CONFIG); if (bad) throw new Error(bad);
       adopt(made); P.enter(W, d.target); for (const p of pool) { p.t = null; p.k = p.l.intensity = 0; } armed = false; near = place = null; toastT = 0; $('toast').hidden = true; document.title = L.name;
       try { const u = new URL(location.href); u.searchParams.set('layout', to); history.replaceState(null, '', u); } catch {}
-    } catch (e) { console.warn(`傳送門 ${d.id} → ${to}`, e); bad = e.message; if (made && made.W !== W) dispose(made.W.group); armed = d.activate !== 'step'; toast(`傳送失敗，留在原地。${d.id} → ${to}：${bad}`, 7); }
+    } catch (e) { console.warn(`傳送門 ${d.id} → ${to}`, e); bad = e.message; if (made && made.W !== W) dispose(made.W.group); audio?.scene(L); armed = d.activate !== 'step'; toast(`傳送失敗，留在原地。${d.id} → ${to}：${bad}`, 7); }
     P.v.x = P.v.z = 0; Object.assign(I, { lookX: 0, lookY: 0, zoom: 0, toggle: false, use: false, jump: false }); expose(); busy = false; step(0); draw();
     await wait(Math.max(0, 800 - (performance.now() - t0))); el.classList.remove('on'); await wait(380); if (!busy) el.hidden = true;
   }
@@ -85,7 +88,7 @@ async function boot() {
   }
   const draw = () => { if (!L.indoor && (!mobile || frame++ % 2 === 0)) renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); const back = leaf.check(W.group, leafState), pineBack = pine.check(W.group, pineState), willowBack = willow.check(W.group, willowState), ancientBack = ancient.check(W.group, ancientState), shrubBack = shrub.check(W.group, shrubState); if (back || pineBack || willowBack || ancientBack || shrubBack) renderer.render(scene, cam); };
   const size = () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 82 : CONFIG.fov; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size(); step(0); draw();
-  const api = { P, I, step, draw, cam, renderer, get busy() { return busy; }, get armed() { return armed; }, get leaf() { return { ...leafState, compiled: leaf.compiled }; }, get pine() { return { ...pineState, compiled: pine.compiled }; }, get willow() { return { ...willowState, compiled: willow.compiled }; }, get ancient() { return { ...ancientState, compiled: ancient.compiled }; }, get shrub() { return { ...shrubState, compiled: shrub.compiled }; }, get trunk() { return { ...trunkState }; } }, expose = () => { window.__walk = Object.assign(api, { report, W, L }); }; expose();
+  const api = { P, I, step, draw, cam, renderer, get busy() { return busy; }, get armed() { return armed; }, get leaf() { return { ...leafState, compiled: leaf.compiled }; }, get pine() { return { ...pineState, compiled: pine.compiled }; }, get willow() { return { ...willowState, compiled: willow.compiled }; }, get ancient() { return { ...ancientState, compiled: ancient.compiled }; }, get shrub() { return { ...shrubState, compiled: shrub.compiled }; }, get trunk() { return { ...trunkState }; }, get audio() { return audio; }, get audioLine() { return AUDIO_OFF ? 'audio: off' : audio ? audio.line() : 'audio: 模組未載入'; } }, expose = () => { window.__walk = Object.assign(api, { report, W, L }); }; expose();
   $('loading').hidden = true; $('go').hidden = false; document.body.classList.add('ready');
   let on = false; const go = () => { on = true; $('start').hidden = true; document.body.classList.add('playing'); if (!I.touch) try { canvas.requestPointerLock?.()?.catch?.(() => {}); } catch {} }; $('go').addEventListener('click', go);
   const stats = Q.has('stats') ? (await import('./stats.js')).makeStats({ api, I, P, label: `leaf=${leaf.requested}${pine.requested === 'a' ? '' : ` pine=${pine.requested}`}${willow.requested === 'a' ? '' : ` willow=${willow.requested}`}${ancient.requested === 'a' ? '' : ` ancient=${ancient.requested}`}${shrub.requested === 'a' ? '' : ` shrub=${shrub.requested}`}${trunk.requested === 'v4' ? '' : ` trunk=${trunk.requested}`} env=${Q.get('env') || 'a'}`, loadMs: performance.now() }) : null; if (stats) api.stats = stats;

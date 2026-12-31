@@ -4277,6 +4277,7 @@
   }
  },
  "name": "起始之鎮・中央大道＋黑鐵宮",
+ "bgm": "town-of-beginnings-avenue",
  "perimeter": {
   "height": 4.6,
   "x": 21.5,

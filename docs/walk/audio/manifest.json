@@ -1,0 +1,66 @@
+{
+  "$comment": "loopEndSample 不含該樣本（end exclusive）。appliedGainDb 已經套用在檔案裡，播放時不要再套。loop 數據照抄 logs/audio1/process.json。",
+  "schema": 1,
+  "tracks": {
+    "town-of-beginnings-avenue": {
+      "path": "audio/bgm/town-of-beginnings-avenue.ogg",
+      "version": "1",
+      "loopStartSample": 0,
+      "loopEndSample": 4969143,
+      "sampleRate": 48000,
+      "durationS": 103.5238125,
+      "lufsI": -20.0,
+      "truePeakDbtp": -7.8,
+      "appliedGainDb": -3.5,
+      "bus": "bgm",
+      "sha256": "84547fbcae937e94ac8e624442529bb5825be029447bb79cdca3fdf13ae7199b",
+      "source": {
+        "title": "Morning Light in the Town",
+        "generator": "SUNO V6.1 生成",
+        "producer": "負責人產製",
+        "approved": "先導定版 2026-12-31",
+        "master": "MP3 來源（48 kHz 立體聲）"
+      }
+    },
+    "horunka": {
+      "path": "audio/bgm/horunka.ogg",
+      "version": "1",
+      "loopStartSample": 0,
+      "loopEndSample": 5502758,
+      "sampleRate": 48000,
+      "durationS": 114.64079166666667,
+      "lufsI": -20.0,
+      "truePeakDbtp": -7.3,
+      "appliedGainDb": -4.8,
+      "bus": "bgm",
+      "sha256": "69d60682d2e09e065fd32288e6a42d5be3be7442d770e5bf6b62a91ad3f73996",
+      "source": {
+        "title": "Sunlight in the Glade",
+        "generator": "SUNO V6.1 生成",
+        "producer": "負責人產製",
+        "approved": "先導定版 2026-12-31",
+        "master": "MP3 來源（48 kHz 立體聲）"
+      }
+    },
+    "west-fields": {
+      "path": "audio/bgm/west-fields.ogg",
+      "version": "1",
+      "loopStartSample": 0,
+      "loopEndSample": 3300358,
+      "sampleRate": 48000,
+      "durationS": 68.75745833333333,
+      "lufsI": -20.0,
+      "truePeakDbtp": -7.7,
+      "appliedGainDb": -5.0,
+      "bus": "bgm",
+      "sha256": "08650654d543a84e88ab2543b5e8953156a516ab945293ac13adc86b4ff15d5d",
+      "source": {
+        "title": "Vast Rolling Fields",
+        "generator": "SUNO V6.1 生成",
+        "producer": "負責人產製",
+        "approved": "先導定版 2026-12-31",
+        "master": "MP3 來源（48 kHz 立體聲）"
+      }
+    }
+  }
+}
