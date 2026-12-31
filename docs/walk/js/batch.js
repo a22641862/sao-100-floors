@@ -58,6 +58,18 @@ export class Batch {
     for (const [x, z] of pts) this.vert(P, x, y, z, 0, 1, 0, x * k, z * k, c.r, c.g, c.b);
     for (let i = 1; i < pts.length - 1; i++) A > 0 ? P.i.push(i0, i0 + i + 1, i0 + i) : P.i.push(i0, i0 + i, i0 + i + 1);
   }
+  // 把一塊現成的網格（{p,n,u,c,i}，見 goods.js）放進合併批次；ry 轉向，s 是 [x, y, z] 縮放，tint 乘在頂點顏色上
+  mesh(mat, g, x, y, z, ry, s, tint) {
+    const P = this.part(mat), c = this.tint(tint), r = c.r, q = c.g, b = c.b, i0 = P.p.length / 3; this.push(x, y, z, ry); this.m.scale(V.set(...s)); this.nm = NM.getNormalMatrix(this.m);
+    for (let i = 0, n = g.p.length / 3; i < n; i++) { const a = i * 3; this.vert(P, g.p[a], g.p[a + 1], g.p[a + 2], g.n[a], g.n[a + 1], g.n[a + 2], g.u[i * 2], g.u[i * 2 + 1], g.c[a] * r, g.c[a + 1] * q, g.c[a + 2] * b); }
+    for (const i of g.i) P.i.push(i0 + i); this.pop();
+  }
+  // 平滑曲面：f(u, v) 給出點，u、v 從 0 到 1；正面朝 ∂u × ∂v。UV 依中線長度換算成公尺，紋理沿 u
+  surf(mat, f, nu, nv, tint) {
+    const P = this.part(mat), k = 1 / (this.tile[this.code(mat)] || 1), c = this.tint(tint), i0 = P.p.length / 3, e = .01, D = (a, b) => [b[0] - a[0], b[1] - a[1], b[2] - a[2]], len = g => { let l = 0; for (let i = 0; i < 12; i++) l += Math.hypot(...D(g(i / 12), g((i + 1) / 12))); return l; }, lu = len(t => f(t, .5)) * k, lv = len(t => f(.5, t)) * k; this.nm = NM.getNormalMatrix(this.m);
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, v = j / nv, a = Math.max(e, Math.min(1 - e, u)), b = Math.max(e, Math.min(1 - e, v)), [ux, uy, uz] = D(f(a - e, b), f(a + e, b)), [vx, vy, vz] = D(f(a, b - e), f(a, b + e)); this.vert(P, ...f(u, v), uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx, u * lu, v * lv, c.r, c.g, c.b); }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = i0 + j * (nu + 1) + i, d = a + nu + 1; P.i.push(a, a + 1, d + 1, a, d + 1, d); }
+  }
   build(mats, group) {
     for (const [name, P] of Object.entries(this.parts)) {
       if (!mats[name]) throw new Error('沒有這種材質：' + name);

@@ -492,6 +492,8 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `trunk=g1uv2` | 同上，改用接縫修復候選（uvfix2）。**不是預設** |
 | `trunk=g1uv2c` | 外觀同 `g1uv2`，碰撞改成貼合樹幹的版本（uvfix2c）。**不是預設** |
 | `style=sample` | 街道與室內手繪樣板：起始之鎮全鎮換成手繪貼圖，旅人道具店與鐵風武器店一樓室內換材質與陳設，**不是預設**。不寫或寫了不認得的值都是 `default`。見下方「街道手繪樣板」 |
+| `loft=sample` | 二樓客房樣板：起始之宿二樓換材質與客房陳設，**不是預設**。要和 `style=sample` 一起寫才有作用；不寫或寫了不認得的值都是 `default`。可和 `furniture=v2` 併用。見下方「起始之宿二樓客房」 |
+| `furniture=v2` | 傢俱小物模型版：旅人道具店的瓶罐、布、書、陶罐與櫃台背面改用模型，**不是預設**。要和 `style=sample` 一起寫才有作用；不寫或寫了不認得的值都是 `v1`。見下方「傢俱 v2」 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
@@ -510,6 +512,8 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `trunk requested mode`、`actual trunk mode`、`trunk fallback reason` | 木質版本的同三項，一律顯示；換上候選時附棵數 |
 | `style requested mode`、`actual style mode`、`style fallback reason` | 街道樣板的同三項，一律顯示；換上時附貼圖張數 |
 | `interior <建築 id> requested mode`、`actual interior mode`、`interior fallback reason` | 室內樣板的同三項，每間店一組，只在網址寫 `style=sample` 時出現；換上時附傢俱件數與專用貼圖張數 |
+| `loft requested mode`、`actual loft mode`、`loft fallback reason` | 二樓樣板的同三項，只在網址寫 `loft=sample` 時出現；換上時附傢俱件數與專用貼圖張數 |
+| `furniture requested mode`、`actual furniture mode`、`furniture fallback reason` | 傢俱小物版本的同三項，只在網址寫 `furniture=v2` 時出現；換上時附模型種數 |
 | `audio track`、`bus` | 目前場景的曲目與狀態；是否已解鎖、靜音、音量，以及讀不到的曲目。`audio=off` 時顯示 `audio: off` |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
@@ -594,7 +598,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 `?layout=town-of-beginnings-avenue&style=sample` 把起始之鎮全鎮換成手繪貼圖：38 棟程序化建築的外牆、屋頂與門窗框，大道路面、路緣、人行道，水池公園、圓形廣場、側街、南門外與黑鐵宮前庭的鋪面，以及路燈基座、長椅、花壇、攤位、推車、噴泉、告示牌的石木布材質。佔地、街上的碰撞與 layout 的街道資料都不變。
 
-維持原樣的有：黑鐵宮、南門、四座轉移門（glTF 模型，自帶貼圖）、圍牆、草地、水面、金屬與玻璃，以及兩間店以外的室內。
+維持原樣的有：黑鐵宮、南門、四座轉移門（glTF 模型，自帶貼圖）、圍牆、草地、水面、金屬與玻璃，以及兩間店（加 `loft=sample` 時還有起始之宿二樓）以外的室內。
 
 - 設定都在 `js/style.js` 的 `SAMPLE`：範圍、貼圖、每格公尺數、底色、原材質對應哪一種樣板材質。
 - 貼圖在 `assets/street/`，都是 512² webp，木紋沿貼圖的橫向。`stone`、`plaster`、`planks`、`timber` 由專案原創的手繪圖裁切、校正而成；`terracotta`（屋頂）與 `floor-light`（室內地板）是程序化繪製，設計提示詞、參數、seed 與雜湊記在 `assets/street/SOURCES.json`。`roof.webp` 是第一版樣板的屋頂，已由 `terracotta` 取代，目前沒有引用。
@@ -607,10 +611,26 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - `SAMPLE.rooms` 列出哪一棟用哪組傢俱：旅人道具店用 `furnitureSets.shop-sample`，鐵風武器店用 `weapons-sample`；預設仍用 `shop`、`weapons`。陳設都是**編排**，無原作出處，是通用的商店傢俱、雜貨、刀劍與鍛冶工具。
 - 牆、天花、樑與傢俱用手繪灰泥和木紋，和街道共用貼圖。地板用室內專用的淺色 `floor-light`。臨街牆補上腰板與門窗木框，只有外觀，貼牆不到 10 cm。
 - 照明走原本的傢俱點光，仍由固定 5 盞（手機 3 盞）的燈池分配。兩間都是正中央那盞和預設同位置，另外兩盞填了 `"inside": true`，人在店裡才會亮，不會透牆照到店面，也不佔街上的燈。壁燈只有發光材質，不佔點光。
-- 回退分三層：街道貼圖讀不到，街道與室內一起退；`floor-light` 讀不到，兩間店的室內一起退，街道照換；某一間的傢俱組不存在或有不認得的類型，只有那一間退。
+- 回退分三層：街道貼圖讀不到，街道與室內一起退；`floor-light` 讀不到，所有室內樣板一起退，街道照換；某一間的傢俱組不存在或有不認得的類型，只有那一間退。
 - 為道具店新增的傢俱類型：`bottles`（擺在檯面的小瓶）、`scales`（天平）、`openbox`（敞口箱，`goods` 可填 `scrolls`、`rope`）、`walllamp`（壁燈）；`shelf` 的 `goods` 多了 `potions`、`sundry`。
 - 為武器店新增的傢俱類型：`swordrack`（劍架）、`polerack`（長兵器架）、`showcase`（玻璃展示櫃）、`workbench`（工作台，含虎鉗、鎚、鉗）、`quenchtub`（淬火桶）、`grindstone`（磨輪）都會擋人；`blades`（平放的劍）、`wallarms`（掛牆的劍，`goods: "shield"` 是圓盾）只有外觀。`swordrack` 與 `blades` 的 `from` 是從第幾種刀劍開始排。
 - `bottles`、`scales`、`blades` 的 `y` 是檯面高度，沒有自己的碰撞。
+
+#### 起始之宿二樓客房（`?style=sample&loft=sample`）
+
+- 只寫 `style=sample` 時二樓維持原樣。要換哪一棟寫在 `SAMPLE.loft`，`storey: 2` 代表換的是 `upstairs` 的二樓；一樓不變。傢俱用 `furnitureSets.loft-sample`，預設仍用 `loft`。陳設是**編排**，無原作出處。
+- 樓板、樓梯、護欄、門窗位置與碰撞都沒有動。地板是在原樓板上鋪一層 3 mm 的 `floor-light`，四面牆補腰板，都只有外觀。
+- 吊燈與提燈和 `loft` 同位置。兩盞床頭油燈填了 `"inside": true`；二樓的 `inside` 燈還要人上到樓梯中段以上才會亮，不會改到一樓的燈光。
+- 新增的傢俱類型：`guestbed`（`color` 被子、`throw` 床尾毯）、`nightstand`（填 `"lamp": false` 就不放油燈）、`wardrobe`、`dresser`（`goods: "wash"` 是臉盆與水壺，省略是花瓶）、`teatable` 都會擋人；`curtains` 只有外觀，`at` 填窗戶所在的牆面。
+
+#### 傢俱 v2（`?style=sample&furniture=v2`）
+
+- 只作用在 `SAMPLE.rooms` 裡填了 `goods: true` 的旅人道具店：三種藥水瓶、三種書、布疊與布捲、陶罐、櫃台背面的抽屜與格架，改用 `assets/goods/shop-goods-v2.glb`。只寫 `style=sample` 就是 v1，兩版並存。
+- **碰撞與擺位和 v1 相同**：碰撞仍由層架、桌、櫃台負責；選哪種書、哪種布由位置算出，不取用傢俱共用的亂數，後面的陳設才不會跟著變。
+- 玻璃感是畫在貼圖上的液體與高光，加上低粗糙度，**全部不透明**，沒有透明排序問題。
+- 模型讀進來後併入整棟的合併網格（`Batch.mesh`），三種材質共用一張圖集。只有網址要求時才會下載 `js/goods.js` 與模型。
+- 模型讀不到、內容損壞或少件，自動退回 v1，街道與室內樣板照換，覆疊層變紅字並寫出原因。
+- 模型由 `tools/goods-v2/build.py` 產生（Python＋numpy＋PIL，沒有使用生圖模型），參數與雜湊記在 `assets/goods/SOURCES.json`。
 
 ## 背景音樂
 

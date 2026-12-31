@@ -1,0 +1,74 @@
+{
+ "shop-goods-v2.glb": {
+  "method": "程序化建模與繪製：Python 3＋numpy＋PIL。幾何由輪廓、剖面與格線參數算出，圖集逐區用筆觸函式畫成。沒有使用生圖模型",
+  "source": {
+   "wood 區": "assets/street/timber.webp 裁切（專案原創手繪圖，未改色）",
+   "其餘 21 區": null
+  },
+  "design_prompt": "手繪動畫背景風的雜貨店小物。三種藥水瓶（圓肚、長身、切面方肩），玻璃感靠畫出來：厚瓶底、透光的液體、明亮的液面線、窗形高光，全部不透明；軟木塞、麻線、只有圖案的紙標籤。書有圓背、竹節、書口與燙金線。布是摺好的布疊與布捲，看得到圓摺邊、層次與捲心。陶罐半截釉、布蓋綁繩。櫃台背面有八個小抽屉、四個大抽屉與兩組格架，銅鈕、標籤框。暖色、低彩度、不寫實。",
+  "prompt_note": "這段文字是定義外觀用的設計稿，由程式參數實作；沒有送進任何生圖模型",
+  "params": {
+   "seed": 20270102,
+   "potion_colors": [
+    "#b8283c",
+    "#1f8f86",
+    "#d0922c",
+    "#7378b8",
+    "#5f8a4a"
+   ],
+   "liquid_level": 0.58,
+   "atlas": [
+    1024,
+    1024
+   ],
+   "atlas_jpeg_quality": 90,
+   "roughness": {
+    "glass": 0.1,
+    "matte": 0.88,
+    "glaze": 0.36
+   },
+   "metallicFactor": 0,
+   "color0_scale": "1/1.3",
+   "compression": "無（檔案小，未用 gltfpack）"
+  },
+  "triangles": {
+   "flask-0-0": 860,
+   "flask-0-1": 860,
+   "flask-0-2": 860,
+   "flask-0-3": 860,
+   "flask-0-4": 860,
+   "flask-1-0": 646,
+   "flask-1-1": 646,
+   "flask-1-2": 646,
+   "flask-1-3": 646,
+   "flask-1-4": 646,
+   "flask-2-0": 324,
+   "flask-2-1": 324,
+   "flask-2-2": 324,
+   "flask-2-3": 324,
+   "flask-2-4": 324,
+   "book-0": 230,
+   "book-1": 98,
+   "book-2": 158,
+   "cloth-a": 2016,
+   "cloth-b": 1652,
+   "cloth-roll": 720,
+   "jar": 912,
+   "counter-back": 11484
+  },
+  "tool": "docs/walk/tools/goods-v2/build.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "PIL": "10.2.0"
+  },
+  "bytes": 985920,
+  "sha256": "6b99569ec6d79fb5cb6b6003bf9c115508b3d6356ce4fff2643fd58dedba05b7",
+  "texture": {
+   "embedded": "image/jpeg",
+   "size": "1024x1024",
+   "bytes": 187729,
+   "sha256": "72e417b2ca51b150c8c225fe3e436d8976063623a45aa77a213e83bb223e8269"
+  }
+ }
+}

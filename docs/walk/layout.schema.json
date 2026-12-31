@@ -803,7 +803,13 @@
                     "wallarms",
                     "workbench",
                     "quenchtub",
-                    "grindstone"
+                    "grindstone",
+                    "guestbed",
+                    "nightstand",
+                    "wardrobe",
+                    "dresser",
+                    "teatable",
+                    "curtains"
                   ]
                 },
                 "yaw": {
@@ -837,7 +843,8 @@
                     "sundry",
                     "scrolls",
                     "rope",
-                    "shield"
+                    "shield",
+                    "wash"
                   ]
                 },
                 "color": {
@@ -845,6 +852,15 @@
                   "pattern": "^#[0-9a-fA-F]{6}$"
                 },
                 "back": {},
+                "throw": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "guestbed：床尾毯的顏色"
+                },
+                "lamp": {
+                  "type": "boolean",
+                  "description": "nightstand：填 false 就不放油燈"
+                },
                 "inside": {
                   "type": "boolean",
                   "description": "這件傢俱的燈只在人進到這棟時才亮"
