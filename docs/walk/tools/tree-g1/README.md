@@ -12,6 +12,7 @@ python3 docs/walk/tools/tree-g1/build.py docs/walk/tools/tree-g1/broadleaf-a-g1s
 |---|---|
 | `build.py` | 生成器 |
 | `broadleaf-a-g1s2-deep.json` | 闊葉 a 接入候選（`?trunk=g1`）的全部參數 |
+| `broadleaf-a-g1s2-deep-uvfix.json` | 同一候選的 UV 修正版（`?trunk=g1uv`），只差 `unwrapRings: true` 與輸出檔名；樹皮仍取自 `broadleaf-tree-a-g1s2-deep.glb`，那個檔不能刪 |
 | `broadleaf-a.skeleton-full.json`、`-lite.json` | v4 的生長結果：枝的級別、枝群、端點，以及每片葉長在哪根枝的哪個位置。`source` 記錄對應的 v4 GLB 雜湊，GLB 換版就不能用 |
 
 設定檔欄位：
@@ -28,6 +29,6 @@ python3 docs/walk/tools/tree-g1/build.py docs/walk/tools/tree-g1/broadleaf-a-g1s
 
 枝群數＝主枝數 × `l1PerLimb`，和骨架不符會直接停止。
 
-**`unwrapRings`**：候選 `g1s2-deep` 是用 `false` 做的，次枝洞口那一圈有一片面的圈向座標會跳整圈，貼圖被擠扁、紋理歪斜（主幹主枝面積約 12%，都在離地 4.8 m 以上）。改成 `true` 可修正，但輸出雜湊會變，等於新的候選，要重新驗收。新樹種請一律用 `true`。
+**`unwrapRings`**：候選 `g1s2-deep` 是用 `false` 做的，次枝洞口那一圈有一片面的圈向座標會跳整圈，貼圖被擠扁、紋理歪斜（主幹主枝面積約 12%，都在離地 4.8 m 以上）。改成 `true` 可修正，但輸出雜湊會變，等於新的候選，要重新驗收；`broadleaf-a-g1s2-deep-uvfix.json` 就是這樣做出來的。新樹種請一律用 `true`。
 
 做出新檔後：把 GLB 與 `.clusters.bin` 放進 `docs/walk/models/`，把程式印出的 `SUMS` 值填進 `js/leaf.js`，再到 `js/trunk.js` 指定。
