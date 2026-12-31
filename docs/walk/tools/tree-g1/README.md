@@ -14,6 +14,9 @@ python3 docs/walk/tools/tree-g1/build.py docs/walk/tools/tree-g1/broadleaf-a-g1s
 | `broadleaf-a-g1s2-deep.json` | 闊葉 a 接入候選（`?trunk=g1`）的全部參數 |
 | `broadleaf-a-g1s2-deep-uvfix.json` | 同一候選的 UV 修正版（`?trunk=g1uv`），只差 `unwrapRings: true` 與輸出檔名；樹皮仍取自 `broadleaf-tree-a-g1s2-deep.glb`，那個檔不能刪 |
 | `broadleaf-a-g1s2-deep-uvfix2.json` | 接縫修復候選（`?trunk=g1uv2`）：以 uvfix 為底，加 `uv.joints` 與 lite 的 `gapRings`、`collarSub` |
+| `collision.py` | 碰撞版產生器：讀既有 GLB，只換 `COL_` 節點，另存新檔。用法見下方「碰撞版」 |
+| `collision_measure.py` | 碰撞的幾何量測與門檻判定，見 STANDARDS.md 第 5 節 |
+| `broadleaf-a-g1s2-deep-uvfix2c.json` | uvfix2 的碰撞版（`?trunk=g1uv2c`），給 `collision.py` 用 |
 | `broadleaf-a.skeleton-full.json`、`-lite.json` | v4 的生長結果：枝的級別、枝群、端點，以及每片葉長在哪根枝的哪個位置。`source` 記錄對應的 v4 GLB 雜湊，GLB 換版就不能用 |
 
 設定檔欄位：
@@ -41,5 +44,27 @@ python3 docs/walk/tools/tree-g1/build.py docs/walk/tools/tree-g1/broadleaf-a-g1s
 **`mesh.gapRings`**（選填）：在指定次枝洞口之後補一圈一般環。兩個洞口之間沒有環時，斜拉的面會讓切面積偏離設計值。補一圈會影響下一個分岔的「母前」，要重量全部分岔。**`mesh.collarSub`**（選填）：`weld.always` 的次枝，枝領第一段依比例多切幾圈，外形不變。
 
 量測標準與例外（含共環分岔例外條款）見 [STANDARDS.md](STANDARDS.md)。
+
+## 碰撞版
+
+`build.py` 會把 v4 的單一碰撞盒原樣複製過來，沒有配合新的幹形。`collision.py` 另外把它換成貼合樹幹的一組方盒：
+
+```bash
+python3 docs/walk/tools/tree-g1/collision.py docs/walk/tools/tree-g1/broadleaf-a-g1s2-deep-uvfix2c.json <輸出目錄> --check
+```
+
+只需要 numpy。可見網格、貼圖、材質的位元組照抄，寫完會逐項比對，有任何不同就以 1 結束；枝群檔也照抄。
+
+| `fit` 欄位 | 意思 |
+|---|---|
+| `sides`、`phase` | 每段用幾邊形近似、起始角度。8 邊＝4 個轉了 0°、45°、90°、135° 的方盒疊在一起；4 就是單一方盒 |
+| `centre` | 量支撐距離的原點 x、z |
+| `bottom`、`tops` | 碰撞底，與由下往上各段的頂（公尺） |
+| `fitFrom` | 最底段從哪個高度開始貼合。0.3 m 以下玩家會跨過去，貼太低會讓整根變粗 |
+| `maxShrink` | 相鄰兩段每個方向最多內縮多少。理由見 STANDARDS.md 第 5 節 |
+
+改了參數：重跑、把新雜湊填進 `expect`、跑 `collision_measure.py`，再重做引擎走測。
+
+## 接進場景
 
 做出新檔後：把 GLB 與 `.clusters.bin` 放進 `docs/walk/models/`，把程式印出的 `SUMS` 值填進 `js/leaf.js`，再到 `js/trunk.js` 指定。

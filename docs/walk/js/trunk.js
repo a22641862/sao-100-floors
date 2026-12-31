@@ -1,8 +1,8 @@
-// 木質版本（枝幹幾何＋樹皮）開關。預設 v4；?trunk=g1 把闊葉 a 換成 G1 接入候選，?trunk=g1uv 換成同一候選的樹皮 UV 修正版（uvfix），?trunk=g1uv2 再換成接縫修復候選（uvfix2），都只在 layouts 列出的場景。
+// 木質版本（枝幹幾何＋樹皮）開關。預設 v4；?trunk=g1 把闊葉 a 換成 G1 接入候選，?trunk=g1uv 換成同一候選的樹皮 UV 修正版（uvfix），?trunk=g1uv2 再換成接縫修復候選（uvfix2），?trunk=g1uv2c 是 uvfix2 同一外觀、碰撞改成貼合樹幹的版本（uvfix2c），都只在 layouts 列出的場景。
 // 做法是載入時改模型網址，layout 資料不動；和 leaf、shrub 等葉材質開關互不影響，可以同時使用。
 export const TRUNK_DEFAULT = 'v4';
 const G1 = { layouts: ['horunka'], from: /\/broadleaf-tree-a-v4(-lite)?\.glb$/, to: '/broadleaf-tree-a-g1s2-deep$1.glb', name: '闊葉 a v4' };
-export const TRUNKS = { g1: G1, g1uv: { ...G1, to: '/broadleaf-tree-a-g1s2-deep-uvfix$1.glb' }, g1uv2: { ...G1, to: '/broadleaf-tree-a-g1s2-deep-uvfix2$1.glb' } };
+export const TRUNKS = { g1: G1, g1uv: { ...G1, to: '/broadleaf-tree-a-g1s2-deep-uvfix$1.glb' }, g1uv2: { ...G1, to: '/broadleaf-tree-a-g1s2-deep-uvfix2$1.glb' }, g1uv2c: { ...G1, to: '/broadleaf-tree-a-g1s2-deep-uvfix2c$1.glb' } };
 export const trunkMode = Q => { const v = Q.get('trunk'); return v !== null && Object.hasOwn(TRUNKS, v) ? v : TRUNK_DEFAULT; };
 
 // 狀態：requested 網址要求、actual 實際、reason 沒換的原因、trees 換上的棵數、files 換上的檔名。

@@ -1,0 +1,26 @@
+{
+ "$comment": "闊葉 a 的 G1 碰撞版 uvfix2c（?trunk=g1uv2c）：可見內容與 uvfix2 逐位元組相同，只換碰撞節點。給 collision.py 用，欄位說明見同目錄 README.md",
+ "id": "broadleaf-tree-a-g1s2-deep-uvfix2c",
+ "version": "col/1",
+ "bark": "broadleaf_bark_a",
+ "node": "COL_trunk",
+ "lods": {
+  "full": {"suffix": "", "source": "broadleaf-tree-a-g1s2-deep-uvfix2.glb", "sha256": "b760bfe726a6c8265ff3e4c36d43c4ebb52515bd90b3e1b42f6ed03681b77141"},
+  "lite": {"suffix": "-lite", "source": "broadleaf-tree-a-g1s2-deep-uvfix2-lite.glb", "sha256": "ba089e1f2f2e6f1ef33157fce95ea274ede56003f22841760d5566a26a90d5ba"}
+ },
+ "fit": {
+  "sides": 8,
+  "phase": 0,
+  "centre": [0, 0.04],
+  "bottom": 0,
+  "fitFrom": 0.1,
+  "tops": [0.5, 0.9, 1.3, 1.7, 2.1, 2.5, 3.0],
+  "maxShrink": 0.011
+ },
+ "expect": {
+  "broadleaf-tree-a-g1s2-deep-uvfix2c.glb": "76bcb1cc29cf64cc7fbf0094f5a8ff5e13cc0020eecbc161f04f5f8bab98b1fb",
+  "broadleaf-tree-a-g1s2-deep-uvfix2c.clusters.bin": "4b680755f5cfd67cfc8ff33b67bb17674a809f3bdb35dea89a0ed406a4a2ffc9",
+  "broadleaf-tree-a-g1s2-deep-uvfix2c-lite.glb": "e384783a445953cd67e8316315ef2faeac9774804c70dc498e5f7491d79abce3",
+  "broadleaf-tree-a-g1s2-deep-uvfix2c-lite.clusters.bin": "cf44183352a1e405d54895eae64c7e12ef9efc5946153d90cd7d7b0a9d9a25e6"
+ }
+}
