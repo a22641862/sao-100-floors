@@ -14,6 +14,15 @@
       "appliedGainDb": -3.5,
       "bus": "bgm",
       "sha256": "84547fbcae937e94ac8e624442529bb5825be029447bb79cdca3fdf13ae7199b",
+      "fallback": {
+        "path": "audio/bgm/town-of-beginnings-avenue.mp3",
+        "format": "mp3",
+        "decodeLead": 0,
+        "encoderDelaySamples": 1105,
+        "lufsI": -20.0,
+        "truePeakDbtp": -7.8,
+        "sha256": "7bf4a0b22247ccbcef0fb577c960e85352049cc852d9f85c56a2c68d76e69943"
+      },
       "source": {
         "title": "Morning Light in the Town",
         "generator": "SUNO V6.1 生成",
@@ -34,6 +43,15 @@
       "appliedGainDb": -4.8,
       "bus": "bgm",
       "sha256": "69d60682d2e09e065fd32288e6a42d5be3be7442d770e5bf6b62a91ad3f73996",
+      "fallback": {
+        "path": "audio/bgm/horunka.mp3",
+        "format": "mp3",
+        "decodeLead": 0,
+        "encoderDelaySamples": 1105,
+        "lufsI": -20.0,
+        "truePeakDbtp": -7.5,
+        "sha256": "30552eb5c66d8abdc7329a331ac00ea0b584ff3a95c96a9ca3d7ed1ba80add1e"
+      },
       "source": {
         "title": "Sunlight in the Glade",
         "generator": "SUNO V6.1 生成",
@@ -54,6 +72,15 @@
       "appliedGainDb": -5.0,
       "bus": "bgm",
       "sha256": "08650654d543a84e88ab2543b5e8953156a516ab945293ac13adc86b4ff15d5d",
+      "fallback": {
+        "path": "audio/bgm/west-fields.mp3",
+        "format": "mp3",
+        "decodeLead": 0,
+        "encoderDelaySamples": 1105,
+        "lufsI": -20.0,
+        "truePeakDbtp": -7.8,
+        "sha256": "2dc7e4b360799432fba57a3ea0b93ec49ea90a689cbad84f0a7627164ad9f04d"
+      },
       "source": {
         "title": "Vast Rolling Fields",
         "generator": "SUNO V6.1 生成",
