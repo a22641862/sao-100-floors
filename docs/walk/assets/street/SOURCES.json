@@ -1,0 +1,106 @@
+{
+ "terracotta.webp": {
+  "method": "程序化繪製：Python 3＋numpy＋PIL，逐片疊畫。沒有使用生圖模型，也沒有以任何圖檔為底",
+  "source": null,
+  "design_prompt": "手繪動畫背景風的陶瓦屋頂，正視、無透視、無文字。一排排圓唇平瓦錯縫疊放，上排壓住下排；每片瓦的下緣是圓弧瓦唇，受光處有一道暖亮的筆觸，唇下對下一排投出柔邊的深色陰影。暖色陶土：磚橘、赭紅、淡杏橘，逐片深淺與色相略有不同，少數幾片偏褐或偏淺，像新舊瓦混鋪。瓦面有順著坡面的水彩乾筆筆觸與淡淡的風化斑，不要寫實的顆粒與高光。整體暖而不刺眼，和米黃石牆、奶油灰泥放在一起協調。四邊可無縫拼接。",
+  "prompt_note": "這段文字是定義外觀用的設計稿，由繪製程式的參數實作；沒有送進任何生圖模型",
+  "params": {
+   "seed": 20261231,
+   "columns": 8,
+   "rows": 10,
+   "tile_width_m": 0.3,
+   "exposure_m": 0.24,
+   "lip_round": 0.42,
+   "colors": [
+    "#c06a45",
+    "#b45c40",
+    "#c97d54",
+    "#bb6342",
+    "#a35240",
+    "#d09468",
+    "#ab6d50"
+   ],
+   "weights": [
+    0.28,
+    0.2,
+    0.16,
+    0.18,
+    0.07,
+    0.05,
+    0.06
+   ],
+   "hue_jitter_deg": 2.5,
+   "value_jitter": 0.07,
+   "webp_quality": 88
+  },
+  "supersample": 4,
+  "tool": "logs/street2/tools/paint.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "PIL": "10.2.0"
+  },
+  "size": "512x512",
+  "bytes": 30452,
+  "sha256": "0ac59f98a5623c8859ea52ab7bc8e320cba625c34cc50bb8ecfb6c22417d1a5f",
+  "avg": [
+   168,
+   98,
+   68
+  ],
+  "seam_step": {
+   "x_wrap": 7.74,
+   "x_interior_median": 3.58,
+   "x_interior_max": 10.08,
+   "y_wrap": 17.97,
+   "y_interior_median": 2.04,
+   "y_interior_max": 18.51
+  }
+ },
+ "floor-light.webp": {
+  "method": "程序化繪製：Python 3＋numpy＋PIL，逐片疊畫。沒有使用生圖模型，也沒有以任何圖檔為底",
+  "source": null,
+  "design_prompt": "手繪動畫背景風的室內木地板，正上方俯視、無透視、無文字。淺色橡木與樺木的寬板橫向平鋪、錯縫接合；底色是淡蜂蜜米色，偏灰、低彩度，不要橘紅。逐片深淺略有不同，板縫是柔和的暖褐細線，板的上緣有一道淡淡的亮邊。木紋是沿著板長的水彩筆觸，偶爾有小木節。踩舊的居家地板，乾淨、溫和、不反光。四邊可無縫拼接。",
+  "prompt_note": "這段文字是定義外觀用的設計稿，由繪製程式的參數實作；沒有送進任何生圖模型",
+  "params": {
+   "seed": 20270101,
+   "boards": 8,
+   "board_width_m": 0.19,
+   "metres_across": 1.9,
+   "joints_per_board": 2,
+   "colors": [
+    "#d3bd98",
+    "#c9b08a",
+    "#dac7a6",
+    "#c2aa88",
+    "#d6bd94"
+   ],
+   "hue_jitter_deg": 3,
+   "value_jitter": 0.05,
+   "webp_quality": 86
+  },
+  "supersample": 4,
+  "tool": "logs/street2/tools/paint.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "PIL": "10.2.0"
+  },
+  "size": "512x512",
+  "bytes": 12136,
+  "sha256": "854f4c8b6359e958d825a01b8df9d4e8d9f4aa189dedc836aad82dab27e4262d",
+  "avg": [
+   195,
+   173,
+   138
+  ],
+  "seam_step": {
+   "x_wrap": 1.85,
+   "x_interior_median": 0.42,
+   "x_interior_max": 9.52,
+   "y_wrap": 14.27,
+   "y_interior_median": 2.11,
+   "y_interior_max": 32.66
+  }
+ }
+}

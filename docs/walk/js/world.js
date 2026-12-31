@@ -52,7 +52,7 @@ const ICON = {
   scroll: g => { g.strokeRect(-20, -26, 40, 52); for (const y of [-12, 0, 12]) g.fillRect(-12, y - 2, 24, 4); }
 };
 
-export function buildWorld(L, { mobile, base, style = null }) { // style：街道樣板（style.js），平常是 null
+export function buildWorld(L, { mobile, base, style = null }) { // style：全鎮樣板（style.js），平常是 null
   const group = new THREE.Group(), { m: mats, tile, ready } = makeMaterials(L.materials, mobile, base), b = new Batch(tile), colliders = new Colliders(), lights = [], interact = [], signs = [], doors = [];
   if (style) { Object.assign(mats, style.mats); Object.assign(tile, style.tile); }
   const v = new THREE.Vector3();
@@ -142,13 +142,14 @@ export function buildWorld(L, { mobile, base, style = null }) { // style：街�
     colliders.bowls.push(w);
   };
   // ---- 廣場：與路面同高；沒有接到街道的邊補路緣石 ----
+  b.skin = style?.plaza || null;
   (L.plazas || []).forEach((d, i) => {
     const s = G0.shapes[i], p = s.box, k = .26, before = G0.shapes.slice(0, i), others = G0.shapes.filter(q => q !== s); if (!mats[d.material]) throw new Error(`plazas 第 ${i + 1} 座：沒有材質 ${d.material}`);
     if (s.circle) {
       if (s.pit) { pit(d, s.bowl, i, others); return; }
       if (s.bowl) bowl(d, s.bowl, i); else slab(d.material, solidParts([...new Set([...before, ...pits])]).reduce((ps, q) => carve(ps, q.poly), [s.poly]), 0); const R = s.r, n = 64;
       for (let j = 0; j < n; j++) { const a = j * Math.PI * 2 / n, c = (j + 1) * Math.PI * 2 / n, at = (r, t) => [s.x + r * Math.cos(t), s.z + r * Math.sin(t)], seg = [at(R, a), at(R + k, a), at(R + k, c), at(R, c)]; slab('ashlar', [...solidParts(others).map(q => q.poly), corners(G0.strip), ...(terr ? [corners(terr)] : [])].reduce((ps, q) => carve(ps, q), [seg]), .15, 0xd8cec8); }
-    } else for (const r of minus(p, before.filter(q => !q.circle).map(q => q.box))) box(d.material, r, -.1, .2, undefined, 1, discs.filter(q => q.bowl || before.includes(q)));
+    } else for (const r of minus(p, before.filter(q => !q.circle).map(q => q.box))) { const put = q => box(d.material, q, -.1, .2, undefined, 1, discs.filter(q => q.bowl || before.includes(q))), rest = style ? minus(r, style.seams) : [r]; rest.forEach(put); if (style) { b.skin = style.edge; minus(r, rest).forEach(put); b.skin = style.plaza; } } // 樣板：兩種鋪面交接處鋪一道收邊石
     if (!s.circle) for (const c of [{ x0: p.x0 - k, x1: p.x1 + k, z0: p.z0 - k, z1: p.z0 }, { x0: p.x0 - k, x1: p.x1 + k, z0: p.z1, z1: p.z1 + k }, { x0: p.x0 - k, x1: p.x0, z0: p.z0, z1: p.z1 }, { x0: p.x1, x1: p.x1 + k, z0: p.z0, z1: p.z1 }]) for (const r of minus(c, [G0.strip, ...P, ...(G0.terrace ? [G0.terrace] : [])])) box('ashlar', r, .02, .26, 0xd8cec8);
     if (d.water) { // 水池：size 是含石框的外緣；水面比框頂低 0.18 m
       // 最後的 []：石框不避開圓形廣場，否則放在圓形廣場裡的水池會整圈被切掉
@@ -160,10 +161,12 @@ export function buildWorld(L, { mobile, base, style = null }) { // style：街�
       basins.push({ has: (x, z) => inRect(n, x, z), y: .06 });
     }
   });
+  b.skin = null;
   if (field) { terrainMesh(field, mats, tile, group, b, ready); colliders.fields.push(field); }
   const block = (x, z, w, h, d, y = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: 0, y0: y, y1: y + h });
   // ---- 高度區 ----
   for (const r of [...RAISED, ...INNER]) {
+    b.skin = INNER.includes(r) ? null : style?.plaza || null; // INNER 是室內樓梯，不換
     const m = r.d.material, w = r.hx * 2, l = r.hz * 2, rise = r.to - r.from, low = r.onTerrain ? (lifted(r) ? r.from - .05 : r.low) : r.from > 0 ? r.from - .05 : -.05; if (!mats[m]) throw new Error(`${r.kind}：沒有材質 ${m}`); const trim = r.d.trim || 'ashlar'; if (!mats[trim]) throw new Error(`${r.kind}：沒有材質 ${trim}`);
     b.at(r.x, 0, r.z, r.yaw, 0, 0, () => {
       if (r.kind === 'platform') { if (r.onTerrain) b.box(trim, 0, (r.to - .1 + r.low) / 2, 0, w, r.to - .1 - r.low, l, 0xe0d5cf, .65); else b.box(trim, 0, (r.to - .1) / 2 - .025, 0, w, r.to - .05, l, 0xe0d5cf, .65); b.box(m, 0, r.to - .05, 0, w - .5, .1, l - .5); for (const q of [-1, 1]) { b.box(trim, 0, r.to - .07, q * (r.hz - .1), w + .1, .14, .3, 0xfff4ea); b.box(trim, q * (r.hx - .1), r.to - .07, 0, .3, .14, l - .5, 0xfff4ea); } }
@@ -177,6 +180,7 @@ export function buildWorld(L, { mobile, base, style = null }) { // style：街�
     else { const n = Math.ceil(l / .25), t = l / n; for (let i = 0; i < n; i++) { const z = r.hz - (i + .5) * t, y1 = slopeAt(r, z + t / 2); if (y1 < (r.onTerrain ? r.from : 0) + .05) continue; colliders.add({ x: r.x + z * r.s, z: r.z + z * r.c, hx: r.hx, hz: t / 2, yaw: r.yaw, y0: r.onTerrain ? low : r.from > 0 ? r.from - .05 : 0, y1, raised: true }); } }
   }
   // ---- 懸空樓板 ----
+  b.skin = style?.deck || null;
   for (const r of DECKS) {
     if (r.quiet) { colliders.add({ x: r.x, z: r.z, hx: r.hx, hz: r.hz, yaw: r.yaw, y0: r.to - r.thick, y1: r.to, raised: true }); continue; } // 室內樓板已由建築畫好
     const d = r.d, th = deckThickness(d), trim = d.trim || 'ashlar', w = r.hx * 2, l = r.hz * 2; for (const m of [d.material, trim]) if (!mats[m]) throw new Error(`decks：沒有材質 ${m}`);
@@ -188,6 +192,7 @@ export function buildWorld(L, { mobile, base, style = null }) { // style：街�
       b.at(x, r.to, z, r.yaw + (alongX ? 0 : Math.PI / 2), 0, 0, () => railing(b, len, trim === 'ashlar' ? 'timber' : trim));
     }
   }
+  b.skin = null;
   // 看不見的邊界要比最高的可站面多 3 m，從山頂起跳也越不過去
   const FENCE = 3 + (field ? Math.max(0, field.max, ...RAISED.filter(r => r.onTerrain).map(r => r.to)) : 0);
   // ---- 外框：有 perimeter 蓋圍牆，沒有就放看不見的邊界 ----

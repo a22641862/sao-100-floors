@@ -795,7 +795,15 @@
                     "bottles",
                     "scales",
                     "openbox",
-                    "walllamp"
+                    "walllamp",
+                    "swordrack",
+                    "polerack",
+                    "showcase",
+                    "blades",
+                    "wallarms",
+                    "workbench",
+                    "quenchtub",
+                    "grindstone"
                   ]
                 },
                 "yaw": {
@@ -828,7 +836,8 @@
                     "potions",
                     "sundry",
                     "scrolls",
-                    "rope"
+                    "rope",
+                    "shield"
                   ]
                 },
                 "color": {
@@ -860,6 +869,10 @@
                 },
                 "dz": {
                   "type": "number"
+                },
+                "from": {
+                  "type": "integer",
+                  "description": "swordrack、blades：從第幾種刀劍開始排"
                 }
               },
               "required": [

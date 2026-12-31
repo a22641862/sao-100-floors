@@ -491,7 +491,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `trunk=g1uv` | 同上，改用樹皮 UV 修正版（uvfix）。**不是預設** |
 | `trunk=g1uv2` | 同上，改用接縫修復候選（uvfix2）。**不是預設** |
 | `trunk=g1uv2c` | 外觀同 `g1uv2`，碰撞改成貼合樹幹的版本（uvfix2c）。**不是預設** |
-| `style=sample` | 街道與室內手繪樣板：起始之鎮大道南段換成手繪貼圖，旅人道具店一樓室內換材質與陳設，**不是預設**。不寫或寫了不認得的值都是 `default`。見下方「街道手繪樣板」 |
+| `style=sample` | 街道與室內手繪樣板：起始之鎮全鎮換成手繪貼圖，旅人道具店與鐵風武器店一樓室內換材質與陳設，**不是預設**。不寫或寫了不認得的值都是 `default`。見下方「街道手繪樣板」 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
@@ -509,7 +509,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `shrub requested mode`、`actual shrub mode`、`shrub fallback reason` | 帶刺灌木的同三項，網址寫 `shrub=a` 時不出現 |
 | `trunk requested mode`、`actual trunk mode`、`trunk fallback reason` | 木質版本的同三項，一律顯示；換上候選時附棵數 |
 | `style requested mode`、`actual style mode`、`style fallback reason` | 街道樣板的同三項，一律顯示；換上時附貼圖張數 |
-| `interior requested mode`、`actual interior mode`、`interior fallback reason` | 室內樣板的同三項，只在網址寫 `style=sample` 時出現；換上時附建築 id 與傢俱件數 |
+| `interior <建築 id> requested mode`、`actual interior mode`、`interior fallback reason` | 室內樣板的同三項，每間店一組，只在網址寫 `style=sample` 時出現；換上時附傢俱件數與專用貼圖張數 |
 | `audio track`、`bus` | 目前場景的曲目與狀態；是否已解鎖、靜音、音量，以及讀不到的曲目。`audio=off` 時顯示 `audio: off` |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
@@ -592,20 +592,25 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 ### 街道手繪樣板（預設關閉，`?style=sample` 預覽）
 
-`?layout=town-of-beginnings-avenue&style=sample` 把大道南口到第一個巷口（z 0～−54）換成手繪貼圖：起始之宿、旅人道具店、鐵風武器店、南門鍛冶屋四棟的外觀，加上這一段的路面、路緣、人行道、路燈基座、告示牌和攤位。其他街段、佔地與街上的碰撞都不變。室內只換旅人道具店一樓，見下方。
+`?layout=town-of-beginnings-avenue&style=sample` 把起始之鎮全鎮換成手繪貼圖：38 棟程序化建築的外牆、屋頂與門窗框，大道路面、路緣、人行道，水池公園、圓形廣場、側街、南門外與黑鐵宮前庭的鋪面，以及路燈基座、長椅、花壇、攤位、推車、噴泉、告示牌的石木布材質。佔地、街上的碰撞與 layout 的街道資料都不變。
+
+維持原樣的有：黑鐵宮、南門、四座轉移門（glTF 模型，自帶貼圖）、圍牆、草地、水面、金屬與玻璃，以及兩間店以外的室內。
 
 - 設定都在 `js/style.js` 的 `SAMPLE`：範圍、貼圖、每格公尺數、底色、原材質對應哪一種樣板材質。
-- 貼圖在 `assets/street/`，五張 512² webp，由專案原創的手繪圖裁切、校正透視並修接縫而成。石板瓦、路面、人行道與石砌牆共用 `stone.webp`，只差尺度與底色。木紋沿貼圖的橫向。
-- 路面在巷口用一道 0.6 m、與路面齊平的石帶收邊，只是地面換材質，沒有高差。
-- 五張貼圖有任何一張讀不到，整段都留在原材質，覆疊層變紅字並寫出檔名。預設模式不會下載這些貼圖。
+- 貼圖在 `assets/street/`，都是 512² webp，木紋沿貼圖的橫向。`stone`、`plaster`、`planks`、`timber` 由專案原創的手繪圖裁切、校正而成；`terracotta`（屋頂）與 `floor-light`（室內地板）是程序化繪製，設計提示詞、參數、seed 與雜湊記在 `assets/street/SOURCES.json`。`roof.webp` 是第一版樣板的屋頂，已由 `terracotta` 取代，目前沒有引用。
+- 屋頂：`terracotta` 一格 2.4 m，每片瓦寬 0.30 m、露出 0.24 m，瓦唇朝下坡。原本是石板瓦的屋頂也用同一張，底色壓成深褐，和橘瓦區隔。
+- 收邊：大道兩端（南門下、水池公園口）、廣場口、側街口與街尾各有一道 0.6 m、與路面齊平的石帶（`band`、`seams`），只是換材質，沒有高差。
+- 五張街道貼圖有任何一張讀不到，整鎮都留在原材質，覆疊層變紅字並寫出檔名。預設模式不會下載這些貼圖。
 
-#### 旅人道具店室內（同一個 `?style=sample`）
+#### 兩間店的室內（同一個 `?style=sample`）
 
-- 牆、地板、天花、樑與傢俱換成手繪灰泥和木紋，和街道共用 `plaster`、`planks`、`timber`，沒有新增貼圖檔。臨街牆補上腰板與門窗木框，只有外觀，貼牆不到 10 cm。
-- 傢俱改用 layout 的 `furnitureSets.shop-sample`；預設仍用 `shop`。陳設是**編排**，無原作出處，都是通用的商店傢俱與雜貨。
-- 照明是兩盞吊燈加櫃台一盞提燈，走原本的傢俱點光，仍由固定 5 盞（手機 3 盞）的燈池分配。正中央那盞和預設同位置；另外兩盞填了 `"inside": true`，人在店裡才會亮，所以不會透牆照到店面，也不佔街上的燈。壁燈只有發光材質，不佔點光。
-- 設定在 `js/style.js` 的 `SAMPLE.room`。傢俱組不存在或有不認得的類型時，只有室內留在現況，街道照換；共用的貼圖讀不到時，街道與室內一起退回。
-- 為此新增的傢俱類型：`bottles`（擺在檯面的小瓶）、`scales`（天平）、`openbox`（敞口箱，`goods` 可填 `scrolls`、`rope`）、`walllamp`（壁燈）；`shelf` 的 `goods` 多了 `potions`、`sundry`。`bottles` 與 `scales` 的 `y` 是檯面高度，沒有自己的碰撞。
+- `SAMPLE.rooms` 列出哪一棟用哪組傢俱：旅人道具店用 `furnitureSets.shop-sample`，鐵風武器店用 `weapons-sample`；預設仍用 `shop`、`weapons`。陳設都是**編排**，無原作出處，是通用的商店傢俱、雜貨、刀劍與鍛冶工具。
+- 牆、天花、樑與傢俱用手繪灰泥和木紋，和街道共用貼圖。地板用室內專用的淺色 `floor-light`。臨街牆補上腰板與門窗木框，只有外觀，貼牆不到 10 cm。
+- 照明走原本的傢俱點光，仍由固定 5 盞（手機 3 盞）的燈池分配。兩間都是正中央那盞和預設同位置，另外兩盞填了 `"inside": true`，人在店裡才會亮，不會透牆照到店面，也不佔街上的燈。壁燈只有發光材質，不佔點光。
+- 回退分三層：街道貼圖讀不到，街道與室內一起退；`floor-light` 讀不到，兩間店的室內一起退，街道照換；某一間的傢俱組不存在或有不認得的類型，只有那一間退。
+- 為道具店新增的傢俱類型：`bottles`（擺在檯面的小瓶）、`scales`（天平）、`openbox`（敞口箱，`goods` 可填 `scrolls`、`rope`）、`walllamp`（壁燈）；`shelf` 的 `goods` 多了 `potions`、`sundry`。
+- 為武器店新增的傢俱類型：`swordrack`（劍架）、`polerack`（長兵器架）、`showcase`（玻璃展示櫃）、`workbench`（工作台，含虎鉗、鎚、鉗）、`quenchtub`（淬火桶）、`grindstone`（磨輪）都會擋人；`blades`（平放的劍）、`wallarms`（掛牆的劍，`goods: "shield"` 是圓盾）只有外觀。`swordrack` 與 `blades` 的 `from` 是從第幾種刀劍開始排。
+- `bottles`、`scales`、`blades` 的 `y` 是檯面高度，沒有自己的碰撞。
 
 ## 背景音樂
 
