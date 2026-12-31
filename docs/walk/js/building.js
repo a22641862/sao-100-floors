@@ -35,7 +35,7 @@ export function buildBuilding(ctx, d, set, set2) {
   const K = kit(b, solid, world, yaw, R, d.id, F0);
   const up = d.upstairs && n > 1 ? stairwell(d) : null, clear = (x, z, m) => !up || x < up.hole.x0 - m || x > up.hole.x1 + m || z > up.hole.z1 + m;
   b.push(d.position[0], F0, d.position[1], yaw);
-  const skin = ctx.style?.building(d) || null, face = on => { b.skin = on ? skin : null; }; // 街道樣板只換外觀：畫外牆、屋頂、門窗框時打開，畫室內時關掉
+  const skin = ctx.style?.building(d) || null, room = ctx.style?.room(d) || null, face = on => { b.skin = on ? skin : room?.skin || null; }; // 街道樣板：畫外牆、屋頂、門窗框時用外觀替換表；室內用 room 的（只有指定的店有，其餘是 null）
 
   // ---- 一樓：真的有厚度的牆，內外材質不同 ----
   const door = d.door, dx = door ? door.offset || 0 : 0, dw = door ? door.width || 1.3 : 0, holes = [], front = [];
@@ -53,6 +53,7 @@ export function buildBuilding(ctx, d, set, set2) {
   b.box('planks', 0, .5, -hd + T + IN + .02, w - 2 * T - .2, 1, .04, DK); b.box('timber', 0, 1.03, -hd + T + IN + .03, w - 2 * T - .2, .07, .07, DK);
   b.box(M.floor || 'planks', 0, -.05, 0, w - .1, .1, dp - .1, C.floor || 0xd8c4a8); for (const q of minus({ x0: -hw + .05, x1: hw - .05, z0: -hd + .05, z1: hd - .05 }, up ? [up.hole] : [])) b.box('planks', (q.x0 + q.x1) / 2, H - .06, (q.z0 + q.z1) / 2, q.x1 - q.x0, .12, q.z1 - q.z0, 0x9a8468);
   const nb = Math.round(w / 1.9); for (let i = 1; i < nb; i++) { const x = -hw + i * w / nb, z0 = -hd + T + .025 + (clear(x, -hd, .12) ? 0 : STAIR.width + IN), z1 = hd - T - .025; b.box('timber', x, H - .24, (z0 + z1) / 2, .2, .26, z1 - z0, 0x8f7a66); } b.box('timber', 0, H - .4, 0, w - 2 * T - .05, .3, .26, 0x8f7a66);
+  if (room) trimInside();
   // 碰撞：窗戶算實心，門洞留空，門楣以上擋相機
   const wallH = F0 + H;
   if (door && d.enterable) { const L = dx - dw / 2 + hw, Rr = hw - dx - dw / 2; solid(-hw + L / 2, hd - T / 2 - IN / 2, L, T + IN, 0, wallH); solid(hw - Rr / 2, hd - T / 2 - IN / 2, Rr, T + IN, 0, wallH); solid(dx, hd - T / 2, dw, T, F0 + DOOR_H, wallH); } else solid(0, hd - T / 2, w, T, 0, wallH);
@@ -95,11 +96,21 @@ export function buildBuilding(ctx, d, set, set2) {
 
   // ---- 室內 ----
   face(false);
-  const furnish = (items, k, y0, zc, half, blocked) => { for (const it of items) { const def = PIECES[it.type]; if (!def) throw new Error(`傢俱組 ${d.furniture}：沒有 ${it.type}`); const [u, v] = it.at, a = (it.yaw || 0) * Math.PI / 180, ihw = hw - T - IN, x = u * ihw + (it.dx || 0), z = zc + v * half + (it.dz || 0); if (blocked(x, z, it)) continue; b.at(x, y0, z, a, 0, 0, () => def(k.at(x, z, a), it)); } }, hang = ['rug', 'chandelier', 'lantern'];
-  if (d.enterable) furnish(set.items, K, 0, 0, hd - T - IN, (x, z, it) => (Math.abs(x - dx) < dw / 2 + .5 && z > hd - T - IN - 1.6 && !hang.includes(it.type)) || !clear(x, z, .55));
+  const furnish = (items, k, y0, zc, half, blocked) => { for (const it of items) { const def = PIECES[it.type]; if (!def) throw new Error(`傢俱組 ${d.furniture}：沒有 ${it.type}`); const [u, v] = it.at, a = (it.yaw || 0) * Math.PI / 180, ihw = hw - T - IN, x = u * ihw + (it.dx || 0), z = zc + v * half + (it.dz || 0); if (blocked(x, z, it)) continue; const q = k.at(x, z, a); if (it.inside) q.light = (...v) => { k.light(...v).inside = true; }; b.at(x, y0, z, a, 0, 0, () => def(q, it)); } }, // inside：這盞燈只有人在這間屋裡才亮，不會照到外牆或佔掉街上的燈
+     hang = ['rug', 'chandelier', 'lantern'];
+  if (d.enterable) furnish((room || set).items, K, 0, 0, hd - T - IN, (x, z, it) => (Math.abs(x - dx) < dw / 2 + .5 && z > hd - T - IN - 1.6 && !hang.includes(it.type)) || !clear(x, z, .55));
   furnish2.forEach(f => f());
   if (d.note) ctx.interact.push({ p: world(...(d.note.at ? [d.note.at[0] * (hw - .6), d.note.at[1] * (hd - .6)] : [0, 0])), text: d.note.text, label: d.note.label || '查看', name: d.name, y: F0 });
   b.pop();
+
+  // 室內樣板的收邊：臨街牆補腰板，門洞與窗洞加木框，蓋住內外牆交界。都貼在牆面 10 cm 內，不加碰撞
+  function trimInside() {
+    const zf = hd - T - IN, x0 = -hw + T + .1, x1 = hw - T - .1, wide = holes.map(h => ({ x0: h.a - .12, x1: h.b + .12, z0: 0, z1: 1 }));
+    wall(b, 'planks', 'x', zf - .02, x0, x1, 0, 1, .04, holes, DK); for (const q of minus({ x0, x1, z0: 0, z1: 1 }, wide)) b.box('timber', (q.x0 + q.x1) / 2, 1.03, zf - .03, q.x1 - q.x0, .07, .07, DK);
+    const casing = (h, z, s, sill) => { const m = (h.a + h.b) / 2, l = h.b - h.a, hh = h.y1 - h.y0; for (const q of [-1, 1]) b.box('timber', m + q * (l / 2 + .05), h.y0 + hh / 2, z - s * .02, .155, hh, .1, DK); b.box('timber', m, h.y1 + .07, z - s * .035, l + .34, .14, .07, DK); if (sill) b.box('timber', m, h.y0 - .035, z - s * .05, l + .34, .07, .1, DK); };
+    for (const h of holes) casing(h, zf, 1, h.y0 > 0); for (const h of back) casing(h, -zf, -1, true);
+    if (door) b.box('timber', dx, DOOR_H - .015, hd - (T + IN) / 2, dw, .05, T + IN + .02, DK); // 門頂襯板
+  }
 
   // 打開的二樓：四面有厚度的牆、有開口的樓板、室內樓梯、護欄，選配陽台
   function loft(y, h, depth, zc, fz) {

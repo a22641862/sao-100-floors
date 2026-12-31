@@ -747,6 +747,9 @@
       "additionalProperties": {
         "type": "object",
         "properties": {
+          "$comment": {
+            "type": "string"
+          },
           "items": {
             "type": "array",
             "items": {
@@ -788,7 +791,11 @@
                     "cart",
                     "well",
                     "bell",
-                    "fountain"
+                    "fountain",
+                    "bottles",
+                    "scales",
+                    "openbox",
+                    "walllamp"
                   ]
                 },
                 "yaw": {
@@ -817,7 +824,11 @@
                   "enum": [
                     "books",
                     "cloth",
-                    "bread"
+                    "bread",
+                    "potions",
+                    "sundry",
+                    "scrolls",
+                    "rope"
                   ]
                 },
                 "color": {
@@ -825,6 +836,10 @@
                   "pattern": "^#[0-9a-fA-F]{6}$"
                 },
                 "back": {},
+                "inside": {
+                  "type": "boolean",
+                  "description": "這件傢俱的燈只在人進到這棟時才亮"
+                },
                 "set": {
                   "type": "boolean"
                 },
