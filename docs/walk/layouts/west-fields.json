@@ -1,5 +1,5 @@
 {
- "$comment": "街區：第 1 層西草原（野外第一單元，2026-12-28 Soda 定稿）。正典骨架：起始之鎮西方平原獵場（本篇 Vol.1 第 2 章）、波狀丘陵（Floor Data “rippling plains”）、四方定位北森林／南湖／東城牆／西空（Vol.1 第 2 章）、素土路與散生針葉樹（動畫 E1 幀）、Frenzy Boar 棲地（Vol.1 第 2 章＋Floor Data）。代表性編排（非正典）：區尺度 520×480 m 切片、丘陵位置與薄層緩坡作法（每層 ≤0.25 m、grass 同色，待高度場引擎重做）、南側湖位置與 60×40 m 尺度（原文指南湖、Floor Data 作東北，從原文並明標）、土路路線、樹木擺位（腳本種子 20261228 生成，擺位表另存）、岩石簇（canyon-rock 模型，collision nodes，頂高同原 rubble 平台）、告示牌文字。故 canon 標 false。無 perimeter（開放區、隱形邊界，迷宮塔區先例）；草地基底廣場排 plazas 最後且不加 wall:false（引擎定版）；street 為必填的小塊藏於基底下。樹為 Soda 製 glTF 針葉樹（pine-tree-a/b/c，COL_trunk 碰撞、collision nodes），不用引擎內建 planter 樹（引擎定版）。告示牌文字（已填入 props note，原文留存於此）：林前空地牌「北邊是森林地帶，林深處為未探索區。」；主線旁牌「此地為 Frenzy Boar 棲息平原，新手狩獵區——注意落單的野豬。」（皆編排、中性措辭）。連結：東緣轉移門 [232,0] 往起始之鎮西側街尾圓廣場，落點 [-78,-211.75] 距鎮側門 8 m（定版落點規則）；鎮側 portal 落點 [224,0] 距本門 8 m。單位公尺；x 向東、z 向南。",
+ "$comment": "街區：第 1 層西草原（野外第一單元，2026-12-28 Soda 定稿）。正典骨架：起始之鎮西方平原獵場（本篇 Vol.1 第 2 章）、波狀丘陵（Floor Data “rippling plains”）、四方定位北森林／南湖／東城牆／西空（Vol.1 第 2 章）、素土路與散生針葉樹（動畫 E1 幀）、Frenzy Boar 棲地（Vol.1 第 2 章＋Floor Data）。代表性編排（非正典）：區尺度 520×480 m 切片、丘陵位置與高度（原為薄層平台，G5-21 改由高度場 hill 生成，頂高 3.6／1.98 m 不變）、南側湖位置與 60×40 m 尺度（原文指南湖、Floor Data 作東北，從原文並明標）、土路路線、樹木擺位（腳本種子 20261228 生成，擺位表另存）、岩石簇（canyon-rock 模型，collision nodes，頂高同原 rubble 平台）、告示牌文字。故 canon 標 false。無 perimeter（開放區、隱形邊界，迷宮塔區先例）；草地基底廣場排 plazas 最後且不加 wall:false（引擎定版）；street 為必填的小塊藏於基底下。樹為 Soda 製 glTF 針葉樹（pine-tree-a/b/c，COL_trunk 碰撞、collision nodes），不用引擎內建 planter 樹（引擎定版）。告示牌文字（已填入 props note，原文留存於此）：林前空地牌「北邊是森林地帶，林深處為未探索區。」；主線旁牌「此地為 Frenzy Boar 棲息平原，新手狩獵區——注意落單的野豬。」（皆編排、中性措辭）。連結：東緣轉移門 [232,0] 往起始之鎮西側街尾圓廣場，落點 [-78,-211.75] 距鎮側門 8 m（定版落點規則）；鎮側 portal 落點 [224,0] 距本門 8 m。單位公尺；x 向東、z 向南。 高度場（G5-21）：道路為 path（原 soda-dirt #8a6f4d，染色值 #725534 依前後截圖校正到同樣的顯示色），湖岸沙地為 blend.water（原 soda-sand #b8a888，染色值 #a89168 同法校正），湖水為 waters（水位 0.4 m 同原水面），石框為 4 塊 onTerrain 平台（外緣 60×40 m、頂高 0.58 m 同原石框）。",
  "$schema": "../layout.schema.json",
  "schema": 1,
  "unit": "metre",
@@ -7,18 +7,6 @@
  "name": "第 1 層・西草原",
  "bgm": "west-fields",
  "canon": false,
- "materials": {
-  "soda-dirt": {
-   "base": "plaster",
-   "color": "#8a6f4d",
-   "metres": 2
-  },
-  "soda-sand": {
-   "base": "plaster",
-   "color": "#b8a888",
-   "metres": 2
-  }
- },
  "street": {
   "centre": [
    0,
@@ -206,60 +194,6 @@
  "plazas": [
   {
    "centre": [
-    -4,
-    0
-   ],
-   "size": [
-    472,
-    6
-   ],
-   "material": "soda-dirt"
-  },
-  {
-   "centre": [
-    -40,
-    -84
-   ],
-   "size": [
-    6,
-    168
-   ],
-   "material": "soda-dirt"
-  },
-  {
-   "centre": [
-    -60,
-    78
-   ],
-   "size": [
-    6,
-    156
-   ],
-   "material": "soda-dirt"
-  },
-  {
-   "centre": [
-    -60,
-    188
-   ],
-   "size": [
-    84,
-    64
-   ],
-   "material": "soda-sand",
-   "water": {
-    "centre": [
-     -60,
-     188
-    ],
-    "size": [
-     60,
-     40
-    ]
-   }
-  },
-  {
-   "centre": [
     0,
     0
    ],
@@ -270,318 +204,190 @@
    "material": "grass"
   }
  ],
+ "heightfields": [
+  {
+   "id": "west-fields",
+   "centre": [
+    0,
+    0
+   ],
+   "size": [
+    520,
+    480
+   ],
+   "cell": 2,
+   "material": "grass",
+   "base": 0,
+   "edge": {
+    "blend": 12
+   },
+   "features": [
+    {
+     "type": "hill",
+     "centre": [
+      -120,
+      -60
+     ],
+     "radius": [
+      47,
+      35
+     ],
+     "height": 3.6
+    },
+    {
+     "type": "hill",
+     "centre": [
+      60,
+      90
+     ],
+     "radius": [
+      37,
+      27
+     ],
+     "height": 1.98
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       -237,
+       0
+      ],
+      [
+       229,
+       0
+      ]
+     ],
+     "width": 6,
+     "tint": "#8a6f4d"
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       -40,
+       0
+      ],
+      [
+       -40,
+       -165
+      ]
+     ],
+     "width": 6,
+     "tint": "#8a6f4d"
+    },
+    {
+     "type": "path",
+     "points": [
+      [
+       -60,
+       0
+      ],
+      [
+       -60,
+       153
+      ]
+     ],
+     "width": 6,
+     "tint": "#8a6f4d"
+    },
+    {
+     "type": "pad",
+     "centre": [
+      224,
+      0
+     ],
+     "radius": 11.5,
+     "height": 0
+    },
+    {
+     "type": "pad",
+     "centre": [
+      232,
+      0
+     ],
+     "radius": 11.5,
+     "height": 0
+    }
+   ],
+   "blend": {
+    "water": {
+     "mud": "#a89168",
+     "wet": "#a89168",
+     "reach": 18
+    },
+    "path": {
+     "soil": "#725534",
+     "feather": 2
+    }
+   },
+   "waters": [
+    {
+     "centre": [
+      -60,
+      188
+     ],
+     "size": [
+      59,
+      39
+     ],
+     "level": 0.4
+    }
+   ]
+  }
+ ],
  "platforms": [
   {
    "centre": [
-    -120,
-    -60
+    -60,
+    168.25
    ],
    "size": [
-    64.0,
-    48.0
-   ],
-   "height": 0.24,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    60.93,
-    45.71
-   ],
-   "height": 0.48,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    57.86,
-    43.43
-   ],
-   "height": 0.72,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    54.79,
-    41.14
-   ],
-   "height": 0.96,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    51.71,
-    38.86
-   ],
-   "height": 1.2,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    48.64,
-    36.57
-   ],
-   "height": 1.44,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    45.57,
-    34.29
-   ],
-   "height": 1.68,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    42.5,
-    32.0
-   ],
-   "height": 1.92,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    39.43,
-    29.71
-   ],
-   "height": 2.16,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    36.36,
-    27.43
-   ],
-   "height": 2.4,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    33.29,
-    25.14
-   ],
-   "height": 2.64,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    30.21,
-    22.86
-   ],
-   "height": 2.88,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    27.14,
-    20.57
-   ],
-   "height": 3.12,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    24.07,
-    18.29
-   ],
-   "height": 3.36,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    -120,
-    -60
-   ],
-   "size": [
-    21.0,
-    16.0
-   ],
-   "height": 3.6,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
     60,
-    90
+    0.5
    ],
-   "size": [
-    48.0,
-    36.0
-   ],
-   "height": 0.22,
-   "material": "grass",
-   "trim": "grass"
+   "height": 0.58,
+   "material": "ashlar",
+   "onTerrain": true
   },
   {
    "centre": [
-    60,
-    90
+    -60,
+    207.75
    ],
    "size": [
-    44.25,
-    33.12
+    60,
+    0.5
    ],
-   "height": 0.44,
-   "material": "grass",
-   "trim": "grass"
+   "height": 0.58,
+   "material": "ashlar",
+   "onTerrain": true
   },
   {
    "centre": [
-    60,
-    90
+    -89.75,
+    188
    ],
    "size": [
-    40.5,
-    30.25
+    0.5,
+    39
    ],
-   "height": 0.66,
-   "material": "grass",
-   "trim": "grass"
+   "height": 0.58,
+   "material": "ashlar",
+   "onTerrain": true
   },
   {
    "centre": [
-    60,
-    90
+    -30.25,
+    188
    ],
    "size": [
-    36.75,
-    27.38
+    0.5,
+    39
    ],
-   "height": 0.88,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    60,
-    90
-   ],
-   "size": [
-    33.0,
-    24.5
-   ],
-   "height": 1.1,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    60,
-    90
-   ],
-   "size": [
-    29.25,
-    21.62
-   ],
-   "height": 1.32,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    60,
-    90
-   ],
-   "size": [
-    25.5,
-    18.75
-   ],
-   "height": 1.54,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    60,
-    90
-   ],
-   "size": [
-    21.75,
-    15.88
-   ],
-   "height": 1.76,
-   "material": "grass",
-   "trim": "grass"
-  },
-  {
-   "centre": [
-    60,
-    90
-   ],
-   "size": [
-    18.0,
-    13.0
-   ],
-   "height": 1.98,
-   "material": "grass",
-   "trim": "grass"
+   "height": 0.58,
+   "material": "ashlar",
+   "onTerrain": true
   }
  ],
  "props": [
