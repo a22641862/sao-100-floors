@@ -15,6 +15,7 @@ import argparse, hashlib, io, json, math, os, struct, sys
 import numpy as np
 from PIL import Image
 from scipy.interpolate import CubicSpline
+from scipy.optimize import minimize
 
 HERE = os.path.dirname(os.path.abspath(__file__)); MODELS = os.path.normpath(os.path.join(HERE, '../../models')) + '/'
 TAU = 2 * math.pi; UP = np.array([0., 1, 0]); BK = TW = LF = COL = None      # 節點名稱，由設定檔填入
@@ -133,14 +134,50 @@ def lab(rgb):
 
 
 class Bark:
-    N = 128
-    def __init__(s, png): im = Image.open(io.BytesIO(png)).convert('RGB'); s.png = png; s.asp = im.height / im.width; s.lab = lab(np.asarray(im.resize((s.N, s.N), Image.BOX), float))
+    def __init__(s, png, N=128): s.N = N; im = Image.open(io.BytesIO(png)).convert('RGB'); s.png = png; s.asp = im.height / im.width; s.lab = lab(np.asarray(im.resize((s.N, s.N), Image.BOX), float))
     def at(s, uv): i = np.floor(np.asarray(uv) * s.N).astype(int) % s.N; return s.lab[i[..., 1], i[..., 0]]
 
     def best(s, A, B):
         """A：母枝側 UV、B：子枝側 UV（同點對應）。回傳 (位移, 最佳平均色差, 全部位移的平均色差)"""
         a = s.at(A); g = np.arange(0, s.N, 2); i = np.floor(np.asarray(B) * s.N).astype(int); X = s.lab[(i[:, 1][:, None, None] + g[None, :, None]) % s.N, (i[:, 0][:, None, None] + g[None, None, :]) % s.N]
         e = np.linalg.norm(X - a[:, None, None], axis=-1).mean(0); k = np.unravel_index(e.argmin(), e.shape); return np.array([g[k[1]], g[k[0]]]) / s.N, float(e.min()), float(e.mean())
+
+
+def match_uv(bark, A, rings, S=9):
+    """次枝接點的位移：在 bark（較細的格）上找「最差一邊的平均色差＋整圈平均的一半」最小的位移、折線起點與鏡射方向。只平移與換起點，不增加變形。
+    A：母枝在洞口環上的座標；rings：{起點: 次枝第 0 圈座標}。回傳 (位移, 起點, 方向, 各邊平均色差)"""
+    n = len(A) - 1; f = (np.arange(S) + .5) / S; N = bark.N; T = bark.lab.astype(np.float32); cut = lambda R: (R[:-1, None] + (R[1:] - R[:-1])[:, None] * f[None, :, None]).reshape(-1, 2); a = bark.at(cut(np.asarray(A))).astype(np.float32)[:, None, None]
+    def scan(p, sg, gx, gy):
+        i = np.floor(cut(rings[p] * [sg, 1]) * N).astype(int); X = T[(i[:, 1][:, None, None] + gy[None, :, None]) % N, (i[:, 0][:, None, None] + gx[None, None, :]) % N]; m = np.sqrt(((X - a) ** 2).sum(-1)).reshape(n, S, len(gy), len(gx)).mean(1); sc = m.max(0) + .5 * m.mean(0); k = np.unravel_index(sc.argmin(), sc.shape); return float(sc[k]), p, sg, int(gx[k[1]]), int(gy[k[0]]), m[(slice(None),) + k]
+    g = np.arange(0, N, 4); top = sorted((scan(p, sg, g, g) for p in rings for sg in (1, -1)), key=lambda x: x[:5])[:4]; w = np.arange(-4, 5); b = min((scan(p, sg, x + w, y + w) for _, p, sg, x, y, _ in top), key=lambda x: x[:5]); return np.array([b[3], b[4]]) / N, b[1], b[2], b[5]      # 先每 4 格掃，再細修前 4 名
+
+
+def fold(n, p, sg, w): q = (np.arange(n + 1) - p) * TAU / n % TAU; return np.minimum(q, TAU - q) * w * sg      # 鏡射座標的 u：從第 p 欄起算，半圈折返
+
+
+def weld_uv(P, tris, base, A, m, asp, tile, axis, w):
+    """次枝接點：第 0 圈固定用母枝在洞口環上的座標 A（兩側取到同一個貼圖點，接縫依構造連續），第 m+1 圈起維持次枝自身座標（只准整體平移），
+    中間各圈由最小化變形求得。P：頂點；tris：[(三個 (圈, 欄), 三個頂點編號)]，欄 n 與欄 0 是同一點；base：各圈自身座標；axis：每個三角形的枝軸；w：權重
+    A 為 None：不接母枝，第 0..m 圈都放開（只收斂變形），平移不動。能量（面積加權）＝拉伸 (r＋1/r)/2−1，加 dir·sin²(紋理直向與枝軸夾角)，加 dens·ln²(貼圖密度比)；後兩項有界或成長慢，拉伸項擋住退化面。回傳各圈新座標"""
+    sz = [len(b) - 1 for b in base[:m + 2]]; at = np.concatenate([[0], np.cumsum(sz)]); n = sz[0]; K = np.array([1, asp]); W = lambda uv: np.asarray(uv) * K * tile                              # 換成公尺，兩向同尺度
+    ids = np.array([[at[i] + j % sz[i] for i, j in t] for t, _ in tris]); V = np.array([v for _, v in tris]); e1, e2 = P[V[:, 1]] - P[V[:, 0]], P[V[:, 2]] - P[V[:, 0]]; N = np.cross(e1, e2); ar = np.linalg.norm(N, axis=1) / 2; N = unit(N); ax = axis - N * (axis * N).sum(1)[:, None]; st = np.linalg.norm(ax, axis=1); ax = unit(ax); ar = ar / ar.sum()
+    a11, a12, a22 = (e1 * e1).sum(1), (e1 * e2).sum(1), (e2 * e2).sum(1); x1, x2 = (e1 * ax).sum(1), (e2 * ax).sum(1)
+    B0 = np.concatenate([W(b[:-1]) for b in base[:m + 2]]); r0 = n if A is not None else 0; free = at[m + 1] - r0
+    if r0: B0[:n] = W(A[:n])
+    def full(z): Z = np.broadcast_to(B0, z.shape[:-1] + B0.shape).copy(); o = z[..., None, :2] * (r0 > 0); Z[..., n:, :] += o; Z[..., r0:r0 + free, :] += z[..., 2:].reshape(z.shape[:-1] + (free, 2)); return Z
+    def energy(z):
+        T = full(z)[..., ids, :]; u, v = T[..., 1, :] - T[..., 0, :], T[..., 2, :] - T[..., 0, :]; D = u[..., 0] * v[..., 1] - u[..., 1] * v[..., 0]; D2 = D * D + 1e-14
+        # ∂P/∂u＝(e1·v2 − e2·u2)/D、∂P/∂v＝(e2·u1 − e1·v1)/D
+        a, b, c, d = v[..., 1], -u[..., 1], -v[..., 0], u[..., 0]; E = (a * a * a11 + 2 * a * b * a12 + b * b * a22) / D2; G = (c * c * a11 + 2 * c * d * a12 + d * d * a22) / D2; det = np.sqrt(np.maximum(a11 * a22 - a12 ** 2, 1e-20) / D2)
+        cs = (c * x1 + d * x2) ** 2 / np.maximum(D2 * G, 1e-20); return (ar * ((E + G) / (2 * det) - 1 + w['dir'] * (1 - np.minimum(cs, 1)) * (st > .2) + w['dens'] * np.log(det) ** 2)).sum(-1)
+    H = 1e-6
+    def fg(z): S = np.eye(len(z)) * H; e = energy(np.concatenate([z + S, z - S])); return float(energy(z)), (e[:len(z)] - e[len(z):]) / (2 * H)
+    o = W(A[:n]).mean(0) - W(base[0][:n]).mean(0) if r0 else 0; best = None
+    for dv in w['start'] if r0 else [0]:                                                    # 整體平移的幾個起點；中間各圈由母枝座標線性過渡
+        z = np.zeros(2 + 2 * free); z[:2] = o + np.array([0, dv * tile])
+        for i in range(1, m + 1) if r0 else (): f = 1 - i / (m + 1); z[2 + 2 * n * (i - 1):2 + 2 * n * i] = (f * (B0[:n] - (W(base[0][:n]) + z[:2]))).ravel()
+        q = minimize(fg, z, jac=True, method='L-BFGS-B', options=dict(maxiter=600, maxfun=1200)); best = q if best is None or q.fun < best.fun - 1e-9 else best
+    Z = np.round(full(best.x) / (K * tile), 5); Z = [Z[at[i]:at[i + 1]] for i in range(m + 1)]; off = np.round(best.x[:2] / (K * tile), 5); return ([np.concatenate([A[:n], A[:1]])] if r0 else []) + [np.concatenate([Z[i], Z[i][:1]]) for i in range(1 if r0 else 0, m + 1)] + [b + off * (r0 > 0) for b in base[m + 1:]], float(best.fun)
 
 
 def edge_uv(uv, n=5): f = np.arange(n) / n; return np.concatenate([uv[i] + (uv[i + 1] - uv[i]) * f[:, None] for i in range(len(uv) - 1)])
@@ -286,6 +323,7 @@ class Tree:
         # 中央主枝：環數減半後續行，同一條中心線、同一組 UV（圈向 2 次不變）
         seg2_ = Q['lead']; ph2 = ph[0] + TAU * np.arange(seg2_) / seg2_; top = rows[-1]['q']; hs = s.l1_holes(s.lead, seg2_, ph2); lim = [h['q'] - h['h'] for h in hs]; ql = [top + .28, top + .75] + [q for q in np.arange(top + 1.35, s.qend[s.lead] - .1, .62)]; ql = [q for q in ql if all(not (h['q'] - h['h'] - .05 < q < h['q'] + h['h'] + .05) for h in hs)]
         if Q['lite']: ql = [q for q in ql if q < min(lim)][::2]
+        gap = set(Q.get('gapRings', [])); at = Q.get('gapAt', 1.); ql = ql + [min(a['q'] + a['h'] + at * s.Rt(a['q'] + a['h'] + .01), (a['q'] + a['h'] + b['q'] - b['h']) / 2) for a, b in zip(hs, hs[1:]) if a['name'][1] in gap]     # 指定的次枝洞口上緣外 gapAt 倍半徑（枝領結束處）補一圈一般環，最遠到兩洞口正中
         up = s.rows_with_holes(C, s.Rt, ql, seg2_, ph2, hs, None, lambda q: np.full(3, 255 * s.shade(q - top, s.qend[s.lead] - top)), 'lead', lambda q, p: s.lobes(float(np.interp(q, CT.s, CT.p[:, 1])), p)); s.loops(up, hs, seg2_)
         rr = rows + up; s.emit(rr, dict(rep=s.cfg['uv']['trunkRepeat'], mirror=0), None, H + hs, 'trunk', BK); s.terminal(s.lead, rr[-1])
         s.base_ids = rows[0]['ids']
@@ -349,12 +387,14 @@ class Tree:
             H, loop = hole['H'], hole['loop']; m = len(loop); P = np.array([s.M.P[i] for i in loop]) - H; u, v, t = C.frame(0); a = np.unwrap(np.arctan2(P @ v, P @ u)); ph = np.mean(a - TAU / m * np.arange(m)) + TAU / m * np.arange(m); ax = P @ t; assert m == seg; rows = [dict(ids=loop, ph=ph, s=ax, r=I['r'], q=0., holes=[])]
             n = hole['nrm']; sb = float(np.clip(t @ n, .35, 1)); q1 = max(.045, 1.15 * I['r'] * math.sqrt(1 - sb * sb) / sb + .02); e = float(smooth(.5, .9, hole['ratio'])); cq = ((q1 * (.55 + .1 * e), .42 - .1 * e, 1.25 - .2 * e), (q1 + .035 + .03 * e, 1., 1.06 - .04 * e)) if not Q['lite'] else ((q1 + .03, 1., 1.08),)
             for q, w, fl in cq: X = (1 - w) * (C.pos(q) + P) + w * ring(C, q, ph, R(q) * fl); rows.append(dict(ids=s.M.add(X, r255), ph=ph, s=q + (1 - w) * ax, r=R(q), q=q, holes=[]))
+            sub = Q.get('collarSub', []) if g in s.cfg['uv'].get('joints', {}).get('weld', {}).get('always', []) else []                                     # 指定要接母枝座標的次枝，枝領第一段依比例多切幾圈：頂點落在原本的面上，外形不變，只讓貼圖有地方過渡
+            if sub: a, b = rows[0], rows[1]; rows[1:1] = [dict(ids=s.M.add([s.M.P[i] * (1 - f) + s.M.P[j] * f for i, j in zip(a['ids'], b['ids'])], r255), ph=ph, s=a['s'] * (1 - f) + b['s'] * f, r=a['r'] * (1 - f) + b['r'] * f, q=b['q'] * f, holes=[]) for f in sub]
             qs = [qu(u) for u in Q['l1u']]
         else:
             ph = last['ph'][0] + TAU * np.arange(seg) / seg; u, v, t = C.frame(0); uo, vo, _ = s.TC[li].frame(last['q']); d = math.cos(ph[0]) * uo + math.sin(ph[0]) * vo; ph = math.atan2(d @ v, d @ u) + TAU * np.arange(seg) / seg; rows = [dict(ids=last['ids'], ph=last['ph'], s=np.zeros(len(last['ids'])), r=last['r'], q=0., holes=[])]; qs = [qu(u) for u in ((.10,) if Q['lite'] else (.05, .13, .24)) + tuple(Q['l1u'])]
         for q in qs: rows.append(dict(ids=s.M.add(ring(C, q, ph, R(q)), r255), ph=ph, s=np.full(seg, q), r=R(q), q=q, holes=[]))
         q = C.L; rows.append(dict(ids=s.M.add(ring(C, q, ph, rend), r255), ph=ph, s=np.full(seg, q), r=rend, q=q, holes=[])); tip = s.M.add([C.pos(q) + C.t[-1] * .012], r255)[0]
-        s.emit(rows, dict(mirror=1, hole=hole, cont=last), None, [], part, TW); s.strips[-1]['tip'] = (tip, rend)
+        s.emit(rows, dict(mirror=1, hole=hole, cont=last), None, [], part, TW); s.strips[-1].update(tip=(tip, rend), sub=len(sub) if hole else 0, collar=len(cq) + len(sub) if hole else 0)
         # 網格是折線：葉與下一級枝以同一條折線為準
         pq = np.array([r['q'] for r in rows]); pu = np.interp(pq, C.s, uu); pc = np.array([C.pos(q) for q in pq]); t1 = s.ones[g]; s.poly[g] = (pu, pc - (t1['p0'] + np.outer(pu * I['L'], t1['dir'])), np.array([r['r'] for r in rows])); I['un'] = dict((id(t), u) for t, u in zip(kids, un))
 
@@ -398,12 +438,28 @@ class Tree:
                 o.append(dict(level='主幹→主枝' if kind == 'limb' else '主枝→次枝', parent=li, child=c, y=float(h['H'][1]), before=at(C, lo), after=at(C, hi), kid=at(K, q)))
         return o
 
+    def collar(s, st, m):
+        """一根次枝第 0..m+1 圈之間的三角形（和 strip 的切法相同）：(頂點, [((圈, 欄)×3, 頂點×3)], 各三角形的枝軸)"""
+        q = Mesh(); R = st['rows']; C = s.tube[st['part'][1]]; P = np.array(s.M.P)
+        for i in range(m + 1): a, b = R[i]['ids'], R[i + 1]['ids']; q.strip(a, b, [(i, j) for j in range(len(a) + 1)], [(i + 1, j) for j in range(len(b) + 1)], 0)
+        return P, list(zip(q.UV, q.F)), np.array([C.t[np.linalg.norm(C.p - P[list(v)].mean(0), axis=1).argmin()] for v in q.F])
+
     def faces(s, bark):
         M = s.M; M.F, M.UV, M.part = [], [], []; node = []; rep = dict(limb=[], l1=[], cont=[]); holeuv = {}; s.tile = s.cfg['uv']['twigTile']
         for st in s.strips:
             rows, cfg = st['rows'], st['uv']; mir = cfg['mirror']; off = np.zeros(2)
             meanr = np.mean([r['r'] for r in rows]) if mir else 0; uv = child_uv(rows, meanr, bark.asp, s.tile, 1 if mir else cfg.get('rep', 1), off, s.cfg['uv']['unwrapRings'])
-            if cfg.get('hole'): h = cfg['hole']; A = holeuv[h['name']]; o, best, avg = bark.best(edge_uv(A), edge_uv(uv[0])); rep['limb' if h['name'][0] == 'limb' else 'l1'].append((best, avg)); off = o
+            jo = s.cfg['uv'].get('joints') if cfg.get('hole') and cfg['hole']['name'][0] == 'l1' else None
+            if jo:                                                           # 次枝洞口三步：1) 枝領貼圖形狀收斂到最小變形 2) 用最差一邊挑位移、折線起點與方向 3) 殘差仍超過 weldOver 的，或指定的，第一圈改接母枝座標、枝領內過渡
+                A = holeuv[cfg['hole']['name']]; m = st['collar']; g_ = st['part'][1]; n = len(A) - 1; s.fine = getattr(s, 'fine', None) or Bark(bark.png, 256); P, T, axis = s.collar(st, m); cand = {p: weld_uv(P, T, [np.stack([fold(n, p, 1, meanr / s.tile), u[:, 1]], 1) for u in uv], None, m, bark.asp, s.tile, axis, jo['relax'])[0] for p in range(n)}
+                o, p, sg, em = match_uv(s.fine, A, {p: c[0] for p, c in cand.items()}); uv = [u * [sg, 1] + o for u in cand[p]]; w = jo['weld']; hot = g_ in w['always'] or em.max() > w['over']; s.jointlog = getattr(s, 'jointlog', {}); s.jointlog[g_] = dict(edges=[round(float(x), 2) for x in em], start=p, sign=sg, weld=bool(hot)); rep['l1'].append((float(em.max()), float(em.mean())))
+                if hot:                                                      # 接母枝座標時，折線起點與方向取變形最小的一組
+                    Z = [weld_uv(P, T, [np.stack([fold(n, p, g, meanr / s.tile), u[:, 1]], 1) for u in cand[p]], A, m, bark.asp, s.tile, axis, w) for p in range(n) for g in (1, -1)]; k = min(range(len(Z)), key=lambda i: round(Z[i][1], 6)); uv, e = Z[k]; s.jointlog[g_].update(energy=round(e, 4), start=k // 2, sign=1 - k % 2 * 2)
+            elif jo: pass
+            elif cfg.get('hole'): h = cfg['hole']; A = holeuv[h['name']]; o, best, avg = bark.best(edge_uv(A), edge_uv(uv[0])); rep['limb' if h['name'][0] == 'limb' else 'l1'].append((best, avg)); off = o
+            elif cfg.get('cont') is not None and s.cfg['uv'].get('joints') and len(rows[1]['ids']) % 2 == 0:    # 主枝梢延續成末端次枝：只放開第 0 圈，收斂到最小變形，再用最差一邊挑位移。次枝一圈是奇數欄時，鏡射折線必有一欄寬 0，收斂會把旁邊的面擠扁，所以照舊只平移
+                A = holeuv[('end', st['part'][1] // s.K)]; s.fine = getattr(s, 'fine', None) or Bark(bark.png, 256); P, T, axis = s.collar(st, 0); c = weld_uv(P, T, uv, None, 0, bark.asp, s.tile, axis, s.cfg['uv']['joints']['relax'])[0]
+                o, _, sg, em = match_uv(s.fine, A, {0: c[0]}); uv = [u * [sg, 1] + o for u in c]; rep['cont'].append((float(em.max()), float(em.mean()))); s.jointlog = getattr(s, 'jointlog', {}); s.jointlog[st['part'][1]] = dict(edges=[round(float(x), 2) for x in em], cont=True)
             elif cfg.get('cont') is not None: A = holeuv[('end', st['part'][1] // s.K)]; o, best, avg = bark.best(edge_uv(A), edge_uv(uv[0])); rep['cont'].append((best, avg)); off = o
             elif 'off' in cfg: off = cfg['off']
             uv = [u + off for u in uv]; n0 = len(M.F)
@@ -481,6 +537,7 @@ def build(cfg, lod, out):
     nd, _ = t.nodes(bark); leaf = dict(ref[LF], POSITION=(ref[LF]['POSITION'].astype(float) + np.repeat(mv, 4, 0)).astype(np.float32)); name = cfg['id'] + L['suffix']; f = os.path.join(out, name)
     write(f + '.glb', {**nd, LF: leaf, COL: ref[COL]}, png, leaf_png, g, cfg['generatorTag']); sc = sidecar(leaf['POSITION'], np.array([twigs[k]['g'] for k in sk['leafTwig']]), sk['groups']); open(f + '.clusters.bin', 'wb').write(sc)
     print(f"{name}：主幹主枝 {len(nd[BK]['index']) // 3}＋枝條 {len(nd[TW]['index']) // 3} 三角形，葉 {len(mv)}，枝群 {sk['groups']}；js/leaf.js 的 SUMS 填 0x{fnv(np.frombuffer(sc, np.uint8)):08x}")
+    if hasattr(t, 'jointlog'): print('  次枝接點（各邊平均色差是接母枝座標前的殘差）：'); [print(f'   {g:3}', json.dumps(j)) for g, j in sorted(t.jointlog.items())]
     return {name + e: sha(open(f + e, 'rb').read()) for e in ('.glb', '.clusters.bin')}
 
 

@@ -123,7 +123,7 @@ const patch = (src, list, name) => { for (const [a, b] of list) { if (src.split(
 const FAULT = { __proto__: null, compile: s => s + '\n#error leaf.fault\n', link: s => s.replace('varying vec3 vLeafLight;', 'varying vec4 vLeafLight;') };
 // 各樹種自己的設定。key 是著色器的識別字，lit 記「受光材質 → 原材質」供回退時換回；都分開，一種樹退回 A 不會牽動另一種
 // mean：葉貼圖不透明處（alpha ≥ .45）的平均亮度（線性）
-const BROAD = { q: 'leaf', key: 'leaf-lit', def: LEAF_DEFAULT, palettes: PALETTES, params: LEAF, url: /\/broadleaf-tree-([ab]-v4|a-g1s2-deep(-uvfix)?)(-lite)?\.glb$/, material: 'leaf_single', mean: .283, name: '闊葉 v4', lit: new WeakMap() };
+const BROAD = { q: 'leaf', key: 'leaf-lit', def: LEAF_DEFAULT, palettes: PALETTES, params: LEAF, url: /\/broadleaf-tree-([ab]-v4|a-g1s2-deep(-uvfix2?)?)(-lite)?\.glb$/, material: 'leaf_single', mean: .283, name: '闊葉 v4', lit: new WeakMap() };
 export const NEEDLE = { q: 'pine', key: 'pine-lit', def: 'b', palettes: { b: {} }, params: PINE, url: /\/pine-tree-[abc]-v4(-lite)?\.glb$/, material: 'pine_bunch', mean: .2577, name: '針葉 v4', lit: new WeakMap() };
 // tint：柳葉 COLOR_0 本身帶的偏黃色相（線性平均）。著色器會再乘一次 COLOR_0 的色相，所以四色先除掉它，畫面才會是 WILLOW 寫的顏色
 export const WEEPING = { q: 'willow', key: 'willow-lit', def: 'b', palettes: { b: {} }, params: WILLOW, url: /\/marsh-willow-v4\.glb$/, material: 'leaf_single', mean: .283, tint: [.9066, 1, .7263], name: '沼澤柳 v4', lit: new WeakMap() };
@@ -147,6 +147,7 @@ const LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.col
 const SUMS = { 'broadleaf-tree-a-v4': 0x0bb98fce, 'broadleaf-tree-a-v4-lite': 0x9b32d54f, 'broadleaf-tree-b-v4': 0x9c75966b, 'broadleaf-tree-b-v4-lite': 0xa9c182df,
   'broadleaf-tree-a-g1s2-deep': 0xabf8e312, 'broadleaf-tree-a-g1s2-deep-lite': 0x4edfefc5, // ?trunk=g1 的接入候選（js/trunk.js）
   'broadleaf-tree-a-g1s2-deep-uvfix': 0xabf8e312, 'broadleaf-tree-a-g1s2-deep-uvfix-lite': 0x4edfefc5, // ?trunk=g1uv；葉片與枝群沒變，所以值和 g1 相同
+  'broadleaf-tree-a-g1s2-deep-uvfix2': 0xabf8e312, 'broadleaf-tree-a-g1s2-deep-uvfix2-lite': 0x4edfefc5, // ?trunk=g1uv2；同上
   'pine-tree-a-v4': 0x7b1a4dcf, 'pine-tree-a-v4-lite': 0x7007476f, 'pine-tree-b-v4': 0xd3303798, 'pine-tree-b-v4-lite': 0xc97fa59a, 'pine-tree-c-v4': 0xc3eff8fe, 'pine-tree-c-v4-lite': 0xb966f9f3,
   'marsh-willow-v4': 0xe19c2a65,
   'ancient-tree-v5': 0x9763405a,

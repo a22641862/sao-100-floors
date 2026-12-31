@@ -1,0 +1,123 @@
+{
+ "$comment": "闊葉 a 的 G1 接縫修復候選 uvfix2（?trunk=g1uv2）：以 uvfix 為底，加 uv.joints（次枝接點接縫）與 lite 的 gapRings、collarSub。欄位說明見同目錄 README.md",
+ "id": "broadleaf-tree-a-g1s2-deep-uvfix2",
+ "version": "g1s2-deep/1",
+ "generatorTag": "build_broadleaf_a_g1.py",
+ "nodes": {
+  "bark": "broadleaf_bark_a",
+  "twigs": "broadleaf_twigs_a",
+  "leaves": "broadleaf_leaves_a",
+  "collision": "COL_trunk"
+ },
+ "bark": {
+  "glb": "broadleaf-tree-a-g1s2-deep.glb",
+  "image": 0,
+  "sha256": "f55eecb95e131b00c3517106dd40a9312074333b467d2b8d5206ed55904ace35"
+ },
+ "tree": {
+  "origin": [0.0, 4.25, 0.0],
+  "limbs": [
+   [2.0, 8.3, 0.9, 0.17],
+   [-2.1, 8.6, -0.6, 0.18],
+   [0.2, 9.4, 0.1, 0.15]
+  ],
+  "leader": 2,
+  "l1PerLimb": 9,
+  "trunkProfile": [
+   [0, 0.425],
+   [0.6, 0.412],
+   [1.2, 0.392],
+   [2.0, 0.366],
+   [3.0, 0.338],
+   [3.7, 0.322]
+  ],
+  "barkColour": [104.0, 90.0, 74.0],
+  "twig": {
+   "l2Radius": 0.0122,
+   "l2RefLength": 1.15,
+   "l3Radius": 0.0052,
+   "tipRadius": 0.0046,
+   "colours": [
+    [88, 74, 58],
+    [99, 85, 66],
+    [110, 96, 72]
+   ]
+  }
+ },
+ "shape": {
+  "rng": 4202,
+  "yf": 3.95,
+  "order": [1, 0],
+  "hole": [0.25, 0.22],
+  "open": [0.7, 0.86],
+  "half": [0.66, 0.7],
+  "forkRadius": [null, 0.285],
+  "lean": [0.07, 0.02],
+  "leanBias": [0.02, 0, 0],
+  "sway": [
+   [-0.055, 0.045],
+   [0.04, 0.075],
+   [-0.05, -0.02]
+  ],
+  "swayY": [1.2, 2.6],
+  "roots": 4,
+  "limbBulge": 0.045,
+  "lobeFade": [
+   [0.2, 1.1],
+   [3, 5]
+  ]
+ },
+ "uv": {
+  "twigTile": 0.55,
+  "trunkRepeat": 2,
+  "unwrapRings": true,
+  "joints": {
+   "relax": {"dir": 4, "dens": 0.1},
+   "weld": {"always": [3, 11], "over": 7.2, "dir": 2, "dens": 0.1, "start": [0]}
+  }
+ },
+ "lods": {
+  "full": {
+   "suffix": "",
+   "skeleton": "broadleaf-a.skeleton-full.json",
+   "mesh": {
+    "tseg": 18,
+    "lead": 9,
+    "lseg": 10,
+    "lhole": [3, 2],
+    "s1": 6,
+    "h1": 2,
+    "s2": 3,
+    "term": 5,
+    "trings": [-0.1, 0, 0.1, 0.24, 0.45, 0.8, 1.35, 2.0, 2.65, 3.2],
+    "l1u": [0.34, 0.66],
+    "lite": false
+   }
+  },
+  "lite": {
+   "suffix": "-lite",
+   "skeleton": "broadleaf-a.skeleton-lite.json",
+   "mesh": {
+    "tseg": 12,
+    "lead": 6,
+    "lseg": 8,
+    "lhole": [2, 2],
+    "s1": 4,
+    "h1": 1,
+    "s2": 3,
+    "term": 4,
+    "trings": [-0.1, 0, 0.16, 0.5, 1.4, 2.6],
+    "l1u": [0.55],
+    "lite": true,
+    "gapRings": [18, 19, 21],
+    "collarSub": [0.35]
+   }
+  }
+ },
+ "expect": {
+  "broadleaf-tree-a-g1s2-deep-uvfix2.glb": "b760bfe726a6c8265ff3e4c36d43c4ebb52515bd90b3e1b42f6ed03681b77141",
+  "broadleaf-tree-a-g1s2-deep-uvfix2.clusters.bin": "4b680755f5cfd67cfc8ff33b67bb17674a809f3bdb35dea89a0ed406a4a2ffc9",
+  "broadleaf-tree-a-g1s2-deep-uvfix2-lite.glb": "ba089e1f2f2e6f1ef33157fce95ea274ede56003f22841760d5566a26a90d5ba",
+  "broadleaf-tree-a-g1s2-deep-uvfix2-lite.clusters.bin": "cf44183352a1e405d54895eae64c7e12ef9efc5946153d90cd7d7b0a9d9a25e6"
+ }
+}
