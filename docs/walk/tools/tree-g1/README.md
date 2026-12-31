@@ -31,4 +31,6 @@ python3 docs/walk/tools/tree-g1/build.py docs/walk/tools/tree-g1/broadleaf-a-g1s
 
 **`unwrapRings`**：候選 `g1s2-deep` 是用 `false` 做的，次枝洞口那一圈有一片面的圈向座標會跳整圈，貼圖被擠扁、紋理歪斜（主幹主枝面積約 12%，都在離地 4.8 m 以上）。改成 `true` 可修正，但輸出雜湊會變，等於新的候選，要重新驗收；`broadleaf-a-g1s2-deep-uvfix.json` 就是這樣做出來的。新樹種請一律用 `true`。
 
+量測標準與例外（含共環分岔例外條款）見 [STANDARDS.md](STANDARDS.md)。
+
 做出新檔後：把 GLB 與 `.clusters.bin` 放進 `docs/walk/models/`，把程式印出的 `SUMS` 值填進 `js/leaf.js`，再到 `js/trunk.js` 指定。
