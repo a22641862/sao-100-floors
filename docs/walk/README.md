@@ -494,6 +494,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `style=sample` | 街道與室內手繪樣板：起始之鎮全鎮換成手繪貼圖，旅人道具店與鐵風武器店一樓室內換材質與陳設，**不是預設**。不寫或寫了不認得的值都是 `default`。見下方「街道手繪樣板」 |
 | `loft=sample` | 二樓客房樣板：起始之宿二樓換材質與客房陳設，**不是預設**。要和 `style=sample` 一起寫才有作用；不寫或寫了不認得的值都是 `default`。可和 `furniture=v2` 併用。見下方「起始之宿二樓客房」 |
 | `furniture=v2` | 傢俱小物模型版：旅人道具店的瓶罐、布、書、陶罐與櫃台背面改用模型，**不是預設**。要和 `style=sample` 一起寫才有作用；不寫或寫了不認得的值都是 `v1`。見下方「傢俱 v2」 |
+| `storey=42` | 挑高樣板：起始之宿一樓層高 3.4 → 4.2 m、樓上各層 3 → 4.2 m，**不是預設**，只作用在這一棟。不綁 `style`，可和 `style`、`loft`、`furniture` 任意併用；寫了不認得的值會忽略，並在覆疊層註記。見下方「挑高樣板」 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
@@ -514,6 +515,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `interior <建築 id> requested mode`、`actual interior mode`、`interior fallback reason` | 室內樣板的同三項，每間店一組，只在網址寫 `style=sample` 時出現；換上時附傢俱件數與專用貼圖張數 |
 | `loft requested mode`、`actual loft mode`、`loft fallback reason` | 二樓樣板的同三項，只在網址寫 `loft=sample` 時出現；換上時附傢俱件數與專用貼圖張數 |
 | `furniture requested mode`、`actual furniture mode`、`furniture fallback reason` | 傢俱小物版本的同三項，只在網址寫 `furniture=v2` 時出現；換上時附模型種數 |
+| `storey requested mode`、`actual storey mode`、`storey fallback reason` | 挑高樣板的同三項，只在網址寫了 `storey` 時出現；換上時附建築 id 與層高 |
 | `density <建築 id> requested mode`、`actual density mode`、`density fallback reason` | 室內密度增量的同三項，每間一組，跟著該間的室內樣板出現；擺上時附件數 |
 | `audio track`、`bus` | 目前場景的曲目與狀態；是否已解鎖、靜音、音量，以及讀不到的曲目。`audio=off` 時顯示 `audio: off` |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
@@ -623,6 +625,14 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 樓板、樓梯、護欄、門窗位置與碰撞都沒有動。地板是在原樓板上鋪一層 3 mm 的 `floor-light`，四面牆補腰板，都只有外觀。
 - 吊燈與提燈和 `loft` 同位置。兩盞床頭油燈填了 `"inside": true`；二樓的 `inside` 燈還要人上到樓梯中段以上才會亮，不會改到一樓的燈光。
 - 新增的傢俱類型：`guestbed`（`color` 被子、`throw` 床尾毯）、`nightstand`（填 `"lamp": false` 就不放油燈）、`wardrobe`、`dresser`（`goods: "wash"` 是臉盆與水壺，省略是花瓶）、`teatable` 都會擋人；`curtains` 只有外觀，`at` 填窗戶所在的牆面。
+
+#### 挑高樣板（`?storey=42`）
+
+- 設定在 `js/storey.js`。讀完 layout、蓋場景之前，只把起始之宿的 `storeyHeight` 與 `upperHeight` 換成 4.2；layout JSON 不改。**二樓的淨高由 `upperHeight` 決定**，所以兩個都要換。第三層外觀帶同樣是 4.2 m，總高增加 3.2 m。
+- 牆、轉角石、樓上窗位、樓板、樓梯、護欄、樑與屋頂由 `building.js` 照新參數長出來。一樓櫥窗、門洞與招牌高度是固定值，不變。
+- 傢俱的高度寫死在 `furniture.js`，由 `storey.js` 的 `fit` 校正：吊燈與提燈抬到吊桿接上天花，窗簾跟著窗抬高，桌燈與立著的傢俱不動。
+- 樓梯變長，二樓樓梯口往西多開 1.11 m，壓到的幾件列在 `move`，以 layout 裡的 `at` 對應。**改了 `loft` 或 `loft-sample` 那幾件的 `at`，`move` 也要跟著改**，否則傢俱會被樓梯口的淨空規則拿掉。
+- 放不下樓梯（`stairwell()` 的 `fits` 為 false）或找不到建築時整棟維持原樣，覆疊層變紅字並寫出原因。
 
 #### 傢俱 v2（`?style=sample&furniture=v2`）
 
