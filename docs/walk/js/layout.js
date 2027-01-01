@@ -73,6 +73,7 @@ export function validate(L) {
     }
     if (!(b.storeys >= 1)) err.push(`${n}：storeys 至少 1`);
     if (!(b.storeyHeight >= 3)) err.push(`${n}：storeyHeight 至少 3 m`);
+    if (b.fitCeiling != null && typeof b.fitCeiling !== 'boolean') err.push(`${n}：fitCeiling 只能是 true 或 false`);
     for (const k of ['ground', 'upper', 'roof', 'frame']) if (!b.materials || !b.materials[k]) err.push(`${n}：缺 materials.${k}`);
     if (b.enterable && !(L.furnitureSets || {})[b.furniture]) err.push(`${n}：找不到傢俱組 ${b.furniture}`);
     if (b.upstairs) {

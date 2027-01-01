@@ -454,7 +454,8 @@
     13,
     10
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -494,7 +495,8 @@
     12,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -538,7 +540,8 @@
     12,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -582,7 +585,8 @@
     12,
     10
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -629,7 +633,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -668,7 +673,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -707,7 +713,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -746,7 +753,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -785,7 +793,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -824,7 +833,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "jetty": 0.4,
    "enterable": true,
@@ -863,7 +873,8 @@
     12,
     8
    ],
-   "storeyHeight": 3.0,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 1,
    "jetty": 0.0,
    "enterable": false,

@@ -285,6 +285,10 @@
           "upperHeight": {
             "type": "number"
           },
+          "fitCeiling": {
+            "type": "boolean",
+            "description": "填 true：吊燈、提燈、煙道與吊繩接到這棟的天花，窗簾跟著窗抬高。層高不是原本的 3～3.5 m 時填"
+          },
           "jetty": {
             "type": "number",
             "description": "二樓外挑，公尺"

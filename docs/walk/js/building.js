@@ -3,6 +3,10 @@ import { PIECES, IRON, BRASS, DK } from './furniture.js';
 import { rng } from './textures.js';
 import { minus } from './ground.js';
 const T = .26, IN = .08, DOOR_H = 2.1;
+// fitCeiling（layout 的建築欄位）：傢俱的高度是寫死的，層高改大時用這條規則接回天花與窗。
+// ROD 吊桿頂端的原高度、SLAB 天花板厚、BITE 插進天花的深度；樓上的窗台是層高的 0.36 倍（facade），UPPER 是寫死窗簾時的樓上層高
+const ROD = 3.2, SLAB = .12, BITE = .02, UPPER = 3, HANG = ['chandelier', 'lantern'];
+const riseOf = (type, h, upper) => HANG.includes(type) ? h - SLAB + BITE - ROD : upper && type === 'curtains' ? (h - UPPER) * .36 : 0;
 
 export function hashId(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0; }
 
@@ -96,7 +100,7 @@ export function buildBuilding(ctx, d, set, set2) {
 
   // ---- 室內 ----
   face(false);
-  const furnish = (items, k, y0, zc, half, blocked) => { for (const raw of items) { const [it, rise] = d.fit ? d.fit(k === K ? 1 : 2, raw) : [raw, 0], def = PIECES[it.type]; if (!def) throw new Error(`傢俱組 ${d.furniture}：沒有 ${it.type}`); const [u, v] = it.at, a = (it.yaw || 0) * Math.PI / 180, ihw = hw - T - IN, x = u * ihw + (it.dx || 0), z = zc + v * half + (it.dz || 0); if (blocked(x, z, it)) continue; const q = k.at(x, z, a); if (k === K && room?.goods) q.goods = room.goods; if (it.dense) q.dense = (k === K ? room : attic)?.dense; if (it.inside) q.light = (...v) => { const l = k.light(...v); l.inside = true; if (y0) l.above = F0 + y0 - 1.5; }; b.at(x, y0 + rise, z, a, 0, 0, () => def(q, it)); } }, // fit 只有挑高樣板（storey.js）才有，rise 是這件要抬高多少。inside：這盞燈只有人在這間屋裡才亮，不會照到外牆或佔掉街上的燈；二樓的還要人上到二樓（above），才不會改到一樓
+  const furnish = (items, k, y0, zc, half, blocked) => { for (const it of items) { const tall = k === K ? H : d.upperHeight || 3, rise = d.fitCeiling ? riseOf(it.type, tall, k !== K) : 0, def = PIECES[it.type]; if (!def) throw new Error(`傢俱組 ${d.furniture}：沒有 ${it.type}`); const [u, v] = it.at, a = (it.yaw || 0) * Math.PI / 180, ihw = hw - T - IN, x = u * ihw + (it.dx || 0), z = zc + v * half + (it.dz || 0); if (blocked(x, z, it)) continue; const q = k.at(x, z, a); if (d.fitCeiling) q.top = tall - SLAB + BITE; if (k === K && room?.goods) q.goods = room.goods; if (it.dense) q.dense = (k === K ? room : attic)?.dense; if (it.inside) q.light = (...v) => { const l = k.light(...v); l.inside = true; if (y0) l.above = F0 + y0 - 1.5; }; b.at(x, y0 + rise, z, a, 0, 0, () => def(q, it)); } }, // rise 是這件要抬高多少，top 給煙道與吊繩接到天花，都只有 fitCeiling 的建築才有。inside：這盞燈只有人在這間屋裡才亮，不會照到外牆或佔掉街上的燈；二樓的還要人上到二樓（above），才不會改到一樓
      hang = ['rug', 'chandelier', 'lantern'];
   if (d.enterable) furnish((room || set).items, K, 0, 0, hd - T - IN, (x, z, it) => (Math.abs(x - dx) < dw / 2 + .5 && z > hd - T - IN - 1.6 && !hang.includes(it.type)) || !clear(x, z, .55));
   furnish2.forEach(f => f());

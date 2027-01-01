@@ -44,7 +44,8 @@
     14,
     11
    ],
-   "storeyHeight": 3.4,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 3,
    "shopWindows": [
     -4,
@@ -96,7 +97,8 @@
     13,
     10
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     -4,
@@ -140,7 +142,8 @@
     13,
     10
    ],
-   "storeyHeight": 3.4,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     -4,
@@ -192,7 +195,8 @@
     13,
     10
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     -4,
@@ -236,7 +240,8 @@
     12,
     10
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     1.2,
@@ -285,7 +290,8 @@
     12,
     10
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     -4,
@@ -334,7 +340,8 @@
     13,
     10.5
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     1.2,
@@ -383,7 +390,8 @@
     13,
     10
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     -3.5,
@@ -432,7 +440,9 @@
     13,
     10
    ],
-   "storeyHeight": 3.4,
+   "storeyHeight": 4.2,
+   "upperHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 3,
    "shopWindows": [
     -4,
@@ -480,7 +490,8 @@
     13,
     10
    ],
-   "storeyHeight": 3.4,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     -3.5
@@ -523,7 +534,8 @@
     12,
     10
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     -4.2,
@@ -567,7 +579,8 @@
     12,
     10
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "shopWindows": [
     -3.5
@@ -616,7 +629,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2
   },
   {
@@ -654,7 +668,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2
   },
   {
@@ -692,7 +707,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2
   },
   {
@@ -730,7 +746,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2
   },
   {
@@ -768,7 +785,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2
   },
   {
@@ -806,7 +824,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2
   },
   {
@@ -844,7 +863,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2
   },
   {
@@ -882,7 +902,8 @@
     11,
     9
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2
   },
   {
@@ -894,7 +915,7 @@
     "width": 1.4
    },
    "enterable": true,
-   "furniture": "house",
+   "furniture": "house-r",
    "jetty": 0.4,
    "id": "tol-farm-inn",
    "materials": {
@@ -921,7 +942,9 @@
     13,
     10
    ],
-   "storeyHeight": 3.3,
+   "storeyHeight": 4.2,
+   "upperHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 2,
    "upstairs": {
     "side": "right",
@@ -1017,7 +1040,8 @@
     7,
     7
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 3
   },
   {
@@ -1044,7 +1068,8 @@
     7,
     7
    ],
-   "storeyHeight": 3.2,
+   "storeyHeight": 4.2,
+   "fitCeiling": true,
    "storeys": 3
   },
   {
@@ -2954,6 +2979,60 @@
     }
    ]
   },
+  "house-r": {
+   "items": [
+    {
+     "at": [
+      0,
+      -0.1
+     ],
+     "type": "table"
+    },
+    {
+     "at": [
+      -0.35,
+      -0.1
+     ],
+     "type": "chair"
+    },
+    {
+     "at": [
+      0.35,
+      -0.1
+     ],
+     "type": "chair"
+    },
+    {
+     "at": [
+      -0.49,
+      -1
+     ],
+     "dz": 0.25,
+     "type": "shelf"
+    },
+    {
+     "at": [
+      0,
+      0.1
+     ],
+     "type": "rug"
+    },
+    {
+     "at": [
+      0.55,
+      -0.55
+     ],
+     "type": "bed"
+    },
+    {
+     "at": [
+      0,
+      0.2
+     ],
+     "type": "chandelier"
+    }
+   ]
+  },
   "inn": {
    "items": [
     {
@@ -3349,7 +3428,7 @@
     },
     {
      "at": [
-      0,
+      -0.45,
       -0.95
      ],
      "type": "shelf"
