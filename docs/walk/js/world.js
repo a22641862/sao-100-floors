@@ -52,9 +52,10 @@ const ICON = {
   scroll: g => { g.strokeRect(-20, -26, 40, 52); for (const y of [-12, 0, 12]) g.fillRect(-12, y - 2, 24, 4); }
 };
 
-export function buildWorld(L, { mobile, base, style = null }) { // style：全鎮樣板（style.js），平常是 null
+export function buildWorld(L, { mobile, base, style = null, gfx = null }) { // style：全鎮樣板（style.js）、gfx：渲染管線樣板的材質（gfx.js），平常都是 null
   const group = new THREE.Group(), { m: mats, tile, ready } = makeMaterials(L.materials, mobile, base), b = new Batch(tile), colliders = new Colliders(), lights = [], interact = [], signs = [], doors = [];
   if (style) { Object.assign(mats, style.mats); Object.assign(tile, style.tile); }
+  if (gfx) { Object.assign(mats, gfx.mats); Object.assign(tile, gfx.tile); }
   const v = new THREE.Vector3();
   const leaves = (x, y, z, rad, n, flat, color, colors) => { const r = rng(hashId([x, y, z, n].join())); for (let i = 0; i < n; i++) { const a = r() * 6.283, e = Math.acos(2 * r() - 1), q = rad * (.55 + .45 * r()), nx = Math.sin(e) * Math.cos(a), ny = Math.cos(e), nz = Math.sin(e) * Math.sin(a), s = flat ? .24 : .3 + rad * .2; const px = x + nx * q, py = y + ny * (flat || q), pz = z + nz * (flat || q), c = color && r() < .4 ? color : colors[r() * colors.length | 0]; b.at(px, py, pz, r() * 6.28, r() * 2 - 1, 0, () => b.poly('leaf', [[-s / 2, -s / 2, 0], [s / 2, -s / 2, 0], [s / 2, s / 2, 0], [-s / 2, s / 2, 0]], c, [[0, 0], [1, 0], [1, 1], [0, 1]])); } };
   const GREEN = [0x6f8a44, 0x86984e, 0x587542];

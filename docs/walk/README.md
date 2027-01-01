@@ -516,6 +516,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `band=3m` | 建築候選：不可進入的樓上外觀帶改成 3 m，**不是預設**。目前是起始之宿、廣場旅館、風車旅館。見下方「建築候選」 |
 | `window=view` | 建築候選：起始之宿二樓改成觀景窗，**不是預設**。可和 `band=3m` 併用，也不必搭配 `style=sample`。見下方「建築候選」 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
+| `gfx=aaa` | 3A 向渲染管線樣板：HDR 後期鏈（泛光、ACES、調色、暗角、FXAA）、地面與樹幹材質、貼圖 AO、霧與太陽光暈、較細的陰影、葉片風擺，**不是預設**，只作用在 `horunka`，參數在 `js/gfx.js` 的 `GFX`。只改外觀，碰撞與擺位不變。和 `env=c` 互斥（同時寫時 gfx 不啟用），可和其他開關併用。後期鏈故障時自動改回直接繪製，原因寫在 `stats=1` 的 `gfx fallback reason`；測試用的 `gfx.fault=compile`、`target`、`ao`、`ao-compile` 會故意製造故障 |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 

@@ -4,6 +4,7 @@
 // 例外是試驗中的局部透光（lux，預設關閉）：只有它會看鏡頭方向。
 import * as THREE from '../vendor/three.module.min.js';
 import { SUN } from './sky.js';
+import { WIND, sway } from './gfx.js';
 
 // 網址沒寫 leaf（或寫了不認得的值）時用哪一版：'a' 原版、'b' 受光版、'b1' 受光版的候選色票
 export const LEAF_DEFAULT = 'b';
@@ -117,6 +118,8 @@ vec3 slOuter=slShade*slAmb;slOuter+=(slBody-slOuter)*vLeafLight.z; // 外層：�
 slLeaf=mix(slLeaf,max(mix(slFloor,slOuter,vLeafLux.y*smoothstep(1.05,1.25,slOver)),slFloor),slLux.w*slBack);
 slLeaf+=(mix(slBase,slLit,.5*vLeafLux.x)-slShade)*(slSunK*slLux.x*slBack*vLeafLux.x*mix(1.,vLeafLux.y,slLux.z)*smoothstep(1.35,1.8,slOver)); // 乘日光量：沒有日光就沒有透光
 vec3 outgoingLight=slLeaf*slInk+`]];
+// 風擺（只有 ?gfx=aaa 啟用）：只在頂點位置上加位移，受光、法線、色票都不動；沒啟用時著色器和沒有這項功能時一字不差
+const WIND_VERT = [['attribute vec4 clusterDir;', 'attribute vec4 clusterDir;uniform vec4 slWind;'], ['#include <begin_vertex>', '#include <begin_vertex>' + sway()]];
 const patch = (src, list, name) => { for (const [a, b] of list) { if (src.split(a).length !== 2) throw new Error(`葉材質：${name} 找不到唯一的插入點「${a.slice(0, 40)}」`); src = src.replace(a, () => b); } return src; };
 
 // 測試專用（?leaf.fault=compile 或 link）：故意讓葉著色器在 GPU 編譯或連結時失敗，用來驗證回退。沒寫就原封不動。
@@ -131,14 +134,14 @@ export const WEEPING = { q: 'willow', key: 'willow-lit', def: 'b', palettes: { b
 export const AGED = { q: 'ancient', key: 'ancient-lit', def: 'b', palettes: { b: {} }, params: ANCIENT, url: /\/ancient-tree-v5\.glb$/, material: 'leaf_single', mean: .283, name: '古樹 v5', lit: new WeakMap() };
 // 只換葉片：深色內核（thorn_shrub）與細枝（thorn_twigs）是另外的節點，沒有命名材質，名稱對不上就不會動到
 export const THORNY = { q: 'shrub', key: 'shrub-lit', def: 'b', palettes: { b: {} }, params: SHRUB, url: /\/thorn-shrub-v4\.glb$/, material: 'leaf_single', mean: .283, name: '帶刺灌木 v4', lit: new WeakMap() };
-function makeMaterial(src, U, fault, lux, S = BROAD) {
+function makeMaterial(src, U, fault, lux, S = BROAD, windy = false) {
   const m = new THREE.MeshLambertMaterial({ name: src.name + '_lit', map: src.map, alphaTest: src.alphaTest, side: src.side, vertexColors: true });
   // 先改好著色器：插入點對不上會在這裡就丟錯、退回原材質。陰影比例要在 getShadow 之後、累加之前套用，所以先展開 lights_fragment_begin
   const lib = THREE.ShaderLib.lambert, vs = patch(lib.vertexShader, VERT, 'vertex'), fs = patch(lib.fragmentShader.replace('#include <lights_fragment_begin>', () => LIGHTS), FRAG, 'fragment');
-  const xv = lux ? patch(vs, LUX_VERT, 'vertex 透光') : vs, xf = lux ? patch(fs, LUX_FRAG, 'fragment 透光') : fs, gs = fault ? fault(xf) : xf;
+  const lv = lux ? patch(vs, LUX_VERT, 'vertex 透光') : vs, xv = windy ? patch(lv, WIND_VERT, 'vertex 風擺') : lv, xf = lux ? patch(fs, LUX_FRAG, 'fragment 透光') : fs, gs = fault ? fault(xf) : xf;
   if (!LIGHTS.includes('slShadow')) throw new Error('葉材質：找不到日光陰影的插入點');
-  m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = xv; s.fragmentShader = gs; };
-  m.customProgramCacheKey = () => lux ? S.key + '-lux' : S.key; S.lit.set(m, src); return m;
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, U, windy ? WIND : null); s.vertexShader = xv; s.fragmentShader = gs; };
+  m.customProgramCacheKey = () => S.key + (lux ? '-lux' : '') + (windy ? '-wind' : ''); S.lit.set(m, src); return m;
 }
 const LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? getShadow\( directionalShadowMap\[ i \].*? : 1\.0);/, 'directLight.color *= mix( 1.0, $1, slShadow );');
 
@@ -163,7 +166,7 @@ function readClusters(buf, geo) {
 }
 
 // 回傳 null＝A 原版。否則回傳 (gltf, 模型網址) => gltf，載入後換掉葉材質；任何一步失敗就保留原材質，並用 onFail 回報原因。
-export function leafSwap(Q, layout, exposure, onFail, S = BROAD) {
+export function leafSwap(Q, layout, exposure, onFail, S = BROAD, windy = false) {
   const D = S.params, mode = leafMode(Q, S); if (mode === 'a' || !D.layouts.includes(layout)) return null;
   const o = { ...D, ...S.palettes[mode] }; for (const k in D) { const v = Q.get(S.q + '.' + k); if (v === null || k === 'layouts') continue; if (typeof D[k] === 'string' ? /^[0-9a-f]{6}$/i.test(v) : v !== '' && isFinite(v)) o[k] = typeof D[k] === 'string' ? v : +v; }
   const sky = new THREE.Color(0xc4d6ee), gnd = new THREE.Color(0x9a7d62), sun = new THREE.Color(0xffdcae), val = v => ({ value: v }), ink = h => { const c = unTone(h, exposure), t = S.tint; return t ? c.setRGB(c.r / t[0], c.g / t[1], c.b / t[2]) : c; }; // 基準光：main.js 的預設日光與半球光
@@ -173,7 +176,7 @@ export function leafSwap(Q, layout, exposure, onFail, S = BROAD) {
   const unit = v => Math.max(0, Math.min(1, v)), lux = o.lux > 0 || o.midSep > 0; if (lux) U.slLux = val(new THREE.Vector4(unit(o.lux), 1 + Math.max(0, o.luxPow), unit(o.luxDepth), unit(o.midSep)));
   const swap = async (g, url) => {
     if (!S.url.test(url)) return g; const hit = []; g.scene.traverse(n => { if (n.isMesh && n.material.name === S.material) hit.push(n); });
-    try { const r = await fetch(url.replace(/\.glb$/, '.clusters.bin')); if (!r.ok) throw new Error('讀不到枝群檔 ' + r.status); const b = await r.arrayBuffer(), a = hit.map(n => readClusters(b, n.geometry)); checkSum(b, url.split('/').at(-1).slice(0, -4)); hit.forEach((n, i) => { n.geometry.setAttribute('clusterDir', a[i]); n.material = makeMaterial(n.material, U, FAULT[Q.get(S.q + '.fault')], lux, S); }); }
+    try { const r = await fetch(url.replace(/\.glb$/, '.clusters.bin')); if (!r.ok) throw new Error('讀不到枝群檔 ' + r.status); const b = await r.arrayBuffer(), a = hit.map(n => readClusters(b, n.geometry)); checkSum(b, url.split('/').at(-1).slice(0, -4)); hit.forEach((n, i) => { n.geometry.setAttribute('clusterDir', a[i]); n.material = makeMaterial(n.material, U, FAULT[Q.get(S.q + '.fault')], lux, S, windy); }); }
     catch (e) { console.warn('葉材質沿用原版：' + url, e); onFail?.(`${url.split('/').at(-1)}：${e.message}`); } return g;
   };
   swap.uniforms = U; swap.params = o; return swap;
@@ -182,7 +185,8 @@ export function leafSwap(Q, layout, exposure, onFail, S = BROAD) {
 // 葉材質的實際狀態與回退。要求 B 或 B1 時，只要有一個模型用不了、或葉著色器在 GPU 上編譯／連結失敗，整個場景都退回 A，不會混用。
 // 狀態：requested 網址要求、actual 實際、reason 沒用上受光材質的原因、meshes 目前使用受光材質的網格數。
 // S：樹種設定，預設是闊葉；針葉傳 NEEDLE、沼澤柳傳 WEEPING、古樹傳 AGED、帶刺灌木傳 THORNY，各有一份獨立的狀態。
-export function makeLeaf(Q, renderer, S = BROAD) {
+// windy：(layout) => 這個場景的葉片要不要風擺（gfx.js），預設都不要。
+export function makeLeaf(Q, renderer, S = BROAD, windy = () => false) {
   const requested = leafMode(Q, S), LIT = S.lit, KEY = S.key; let broken = ''; // GPU 失敗後，到重新整理前都不再試
   const lit = root => { const a = []; root.traverse(o => { if (o.isMesh && LIT.has(o.material)) a.push(o); }); return a; };
   const restore = root => { const old = new Set(); for (const o of lit(root)) { old.add(o.material); o.material = LIT.get(o.material); } old.forEach(m => m.dispose()); };
@@ -191,7 +195,7 @@ export function makeLeaf(Q, renderer, S = BROAD) {
     requested,
     // 載入一個場景：swap 交給 loadModels，載完呼叫 done 取得狀態
     load(layout) {
-      const errs = [], covered = S.params.layouts.includes(layout), swap = broken ? null : leafSwap(Q, layout, renderer.toneMappingExposure, m => errs.push(m), S);
+      const errs = [], covered = S.params.layouts.includes(layout), swap = broken ? null : leafSwap(Q, layout, renderer.toneMappingExposure, m => errs.push(m), S, windy(layout));
       return { swap, done(root) {
         if (errs.length) restore(root); const n = lit(root).length;
         return { requested, actual: n ? requested : 'a', meshes: n, reason: requested === 'a' || n ? '' : !covered ? '此場景不在 B 範圍（非故障）' : broken || errs.join('；') || '場景裡沒有' + S.name };
