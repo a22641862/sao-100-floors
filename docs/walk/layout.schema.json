@@ -809,7 +809,9 @@
                     "wardrobe",
                     "dresser",
                     "teatable",
-                    "curtains"
+                    "curtains",
+                    "goods",
+                    "signboard"
                   ]
                 },
                 "yaw": {
@@ -889,6 +891,48 @@
                 "from": {
                   "type": "integer",
                   "description": "swordrack、blades：從第幾種刀劍開始排"
+                },
+                "$comment": {
+                  "type": "string"
+                },
+                "dense": {
+                  "type": "boolean",
+                  "description": "室內樣板的密度增量：模型檔（assets/goods/density-*.glb）讀不到時，同一間填 true 的陳設整批不擺"
+                },
+                "on": {
+                  "enum": [
+                    "shelf",
+                    "top",
+                    "hang",
+                    "floor",
+                    "rack",
+                    "furniture"
+                  ],
+                  "description": "goods：擺在哪裡，只供密度統計，不影響畫面"
+                },
+                "list": {
+                  "type": "array",
+                  "description": "goods：每筆 [件名, x, y, z, 轉向°, 縮放, 染色, 前傾°, 側傾°]，局部座標，前四項必填",
+                  "items": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 9
+                  }
+                },
+                "solid": {
+                  "type": "array",
+                  "description": "goods：落地時的碰撞方塊 [寬, 高, 深]；檯面、層架、掛件不填",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120,
+                  "description": "signboard：牌面文字"
                 }
               },
               "required": [

@@ -2,6 +2,7 @@
 // 街道只換材質：layout 資料、幾何形狀、碰撞都不動。glTF 模型（黑鐵宮、南門、轉移門）、圍牆與草地沿用原材質。
 // 室內只有 rooms 指定的店：換表面材質，並改用該店 set 那組傢俱（碰撞與燈跟著傢俱走）。storey: 2 是二樓，和一樓互不影響。陳設是編排，無原作出處。
 // 子開關 ?loft=sample（要搭配 style=sample）：起始之宿二樓才換成客房樣板；不寫時二樓維持原樣。
+// 傢俱組裡 dense: true 的陳設是密度增量：跟著該間既有的開關出現，模型每間一個檔（rooms 的 dense）。讀不到或資料有誤時只拿掉那一間的增量，其餘照換。
 // 子開關 ?furniture=v2（要搭配 style=sample）：goods 的那間店，瓶罐、布、書、陶罐與櫃台背面改用模型（goods.js）。擺位與碰撞和 v1 相同；不寫就是 v1。
 import * as THREE from '../vendor/three.module.min.js';
 import { PIECES } from './furniture.js';
@@ -25,8 +26,8 @@ const SAMPLE = {
   ground: { road: { setts: 'st-road' }, curb: { ashlar: 'st-stone' }, sidewalk: { ashlar: 'st-walk' } }, edge: { setts: 'st-block', ashlar: 'st-block', 'soda-stone': 'st-block', 'soda-cobble': 'st-block' },
   plaza: { 'soda-stone': 'st-walk', 'soda-cobble': 'st-court', ashlar: 'st-stone', rubble: 'st-stone' }, // 廣場、平台、台階
   // 室內樣板：哪一棟、用哪組傢俱。skin 是原材質 → 室內材質（和街道共用貼圖），floor 是地板材質；files 是室內專用貼圖，讀不到時只有室內退回
-  rooms: [{ building: 'tob-item-shop', set: 'shop-sample', goods: true }, { building: 'tob-weapon-shop', set: 'weapons-sample' }],
-  loft: { building: 'tob-inn-hajimari', storey: 2, set: 'loft-sample' }, // 只有 ?loft=sample 才加進來
+  rooms: [{ building: 'tob-item-shop', set: 'shop-sample', goods: true, dense: 'density-shop.glb' }, { building: 'tob-weapon-shop', set: 'weapons-sample', dense: 'density-weapons.glb' }],
+  loft: { building: 'tob-inn-hajimari', storey: 2, set: 'loft-sample', dense: 'density-loft.glb' }, // 只有 ?loft=sample 才加進來
   room: { files: { 'floor-light': .8 }, floor: 'in-floor', skin: { plaster: 'in-plaster', planks: 'in-planks', timber: 'in-timber', cloth: 'st-cloth' } }
 };
 export const STYLES = { sample: SAMPLE };
@@ -34,8 +35,8 @@ export const styleMode = Q => { const v = Q.get('style'); return v !== null && O
 
 const keyOf = (id, storey) => storey === 2 ? `${id}#2` : id;
 // 交給 buildWorld 的樣板：mats／tile 併入材質表，其餘回答「這裡要換成哪一組」；不換時一律回傳 null。rooms：建築 id（二樓加 #2）→ 室內樣板
-function skinOf(S, maps, rooms, goods) {
-  const mats = { ...goods?.mats }, tile = {}, [z0, z1] = S.zone, w = S.band;
+function skinOf(S, maps, rooms, goods, dense) {
+  const mats = { ...goods?.mats, ...dense }, tile = {}, [z0, z1] = S.zone, w = S.band;
   for (const [code, [file, metres, color, side]] of Object.entries(S.mats)) { if (!maps[file]) continue; mats[code] = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .94, color, map: maps[file], side: side ?? THREE.FrontSide }); tile[code] = metres; }
   return {
     mats, tile, plaza: S.plaza, edge: S.edge, deck: S.building, seams: S.seams.map(([a, b, c, d]) => ({ x0: a, x1: b, z0: c, z1: d })), building: () => S.building, room: (d, storey) => rooms.get(keyOf(d.id, storey)) || null, prop: () => S.prop,
@@ -48,9 +49,14 @@ function skinOf(S, maps, rooms, goods) {
 
 // 一間室內樣板的資料：傢俱組要存在、每一件都是認得的類型。有問題就丟出原因，只有這一間維持現況
 function roomOf(S, L, { building, set, storey }) {
-  const { skin, floor } = S.room, items = L.furnitureSets?.[set]?.items; if (!L.buildings.some(b => b.id === building && b.enterable)) throw new Error(`找不到可進入的建築 ${building}`); if (storey === 2 && !L.buildings.find(b => b.id === building).upstairs) throw new Error(`${building} 沒有開放二樓`);
+  const { skin, floor } = S.room, all = L.furnitureSets?.[set]?.items, items = Array.isArray(all) ? all.filter(i => !i.dense) : all; if (!L.buildings.some(b => b.id === building && b.enterable)) throw new Error(`找不到可進入的建築 ${building}`); if (storey === 2 && !L.buildings.find(b => b.id === building).upstairs) throw new Error(`${building} 沒有開放二樓`);
   if (!Array.isArray(items) || !items.length) throw new Error(`找不到傢俱組 ${set}`); const bad = items.find(i => !Object.hasOwn(PIECES, i.type) || !Array.isArray(i.at) || i.at.length !== 2 || !i.at.every(Number.isFinite)); if (bad) throw new Error(`傢俱組 ${set}：${bad.type} 的類型或 at 不對`);
-  for (const code of [floor, ...Object.values(skin)]) if (!S.mats[code]) throw new Error(`沒有材質 ${code}`); return { skin, floor, items };
+  for (const code of [floor, ...Object.values(skin)]) if (!S.mats[code]) throw new Error(`沒有材質 ${code}`); return { skin, floor, items, extra: all.filter(i => i.dense) };
+}
+// 密度增量的資料檢查：類型、擺位、模型件名、告示文字。有問題就丟出原因，只有這一間的增量不擺
+function denseOf(extra, names) {
+  const good = i => Object.hasOwn(PIECES, i.type) && Array.isArray(i.at) && i.at.length === 2 && i.at.every(Number.isFinite) && (i.type !== 'signboard' || typeof i.note === 'string' && i.note.trim() && i.note.length <= 120) && (i.type !== 'goods' || Array.isArray(i.list)), bad = extra.find(i => !good(i)); if (bad) throw new Error(`密度增量：${bad.type} 的資料不對`);
+  for (const i of extra) for (const q of i.list || []) if (!names.has(q[0]) || !q.slice(1, 4).every(Number.isFinite) || q.length < 4) throw new Error(`密度增量：沒有模型 ${q[0]}，或擺位不對`);
 }
 
 // 狀態：requested 網址要求、actual 實際、reason 沒換的原因、files 換上的檔名。
@@ -62,7 +68,7 @@ export function makeStyle(Q) {
     requested,
     // 載入一個場景：prepare 在蓋場景之前呼叫，回傳樣板或 null；不需要時 prepare 本身就是 null
     load(L) {
-      const covered = !!S && S.layout === L.id, rooms = new Map(), roomError = {}; let on = false, error = '', goods = null, goodsError = '';
+      const covered = !!S && S.layout === L.id, rooms = new Map(), roomError = {}, dense = new Map(); let on = false, error = '', goods = null, goodsError = '';
       const prepare = !covered ? null : async () => {
         const tl = new THREE.TextureLoader(), late = new Promise((_, no) => setTimeout(no, 15000, new Error('等待超過 15 秒')));
         const read = async (maps, [name, ratio]) => {
@@ -72,15 +78,19 @@ export function makeStyle(Q) {
         // 兩組一起下載、各自回報：回傳 [貼圖, 錯誤]
         const group = async files => { const maps = {}, r = await Promise.allSettled(Object.entries(files).map(f => read(maps, f))), bad = r.find(q => q.status === 'rejected'); if (bad) for (const t of Object.values(maps)) t.dispose(); return bad ? [{}, bad.reason] : [maps, null]; };
         const model = wanted === 'v2' ? Promise.race([import('./goods.js').then(m => m.loadGoods()), late]).catch(e => { goodsError = `模型讀取失敗：${e.message}`; console.warn('傢俱 v2 沿用 v1：', e); return null; }) : null;
-        const [[maps, bad], [inner, innerBad], kit] = await Promise.all([group(S.files), group(S.room.files), model]);
+        const list = loftWanted === DEFAULT ? S.rooms : [...S.rooms, S.loft], packs = Promise.all(list.map(r => Promise.race([import('./goods.js').then(m => m.loadDense(r.dense)), late]).catch(e => ({ file: r.dense, error: `模型讀取失敗：${e.message}` }))));
+        const [[maps, bad], [inner, innerBad], kit, kits] = await Promise.all([group(S.files), group(S.room.files), model, packs]);
         if (bad) { error = `貼圖讀取失敗：${bad.message}`; console.warn('街道樣板沿用原材質：', bad); for (const t of Object.values(inner)) t.dispose(); return null; }
         on = true; if (innerBad) console.warn('室內樣板沿用現況：', innerBad);
-        for (const r of loftWanted === DEFAULT ? S.rooms : [...S.rooms, S.loft]) if (innerBad) roomError[keyOf(r.building, r.storey)] = `室內貼圖讀取失敗：${innerBad.message}`; else try { rooms.set(keyOf(r.building, r.storey), roomOf(S, L, r)); } catch (e) { roomError[keyOf(r.building, r.storey)] = `室內資料有誤：${e.message}`; console.warn(`室內樣板 ${r.building} 沿用現況：`, e); }
+        for (const r of list) if (innerBad) roomError[keyOf(r.building, r.storey)] = `室內貼圖讀取失敗：${innerBad.message}`; else try { rooms.set(keyOf(r.building, r.storey), roomOf(S, L, r)); } catch (e) { roomError[keyOf(r.building, r.storey)] = `室內資料有誤：${e.message}`; console.warn(`室內樣板 ${r.building} 沿用現況：`, e); }
         if (kit) for (const r of S.rooms) if (r.goods && rooms.has(r.building)) { goods = kit; rooms.get(r.building).goods = kit.put; }
-        return skinOf(S, { ...maps, ...inner }, rooms, goods);
+        // 密度增量：接在該間原本的陳設後面。三個檔的圖集相同，材質共用第一份，不多佔 draw call
+        let shared = null; list.forEach((r, i) => { const id = keyOf(r.building, r.storey), room = rooms.get(id), k = kits[i], st = { file: k.file, actual: DEFAULT, items: 0, pieces: 0, reason: '' }; dense.set(id, st); if (!room) { st.reason = roomError[id]; return; } if (!room.extra.length) { st.reason = '沒有密度增量資料（非故障）'; return; }
+          try { if (k.error) throw new Error(k.error); denseOf(room.extra, k.names); room.items = [...room.items, ...room.extra]; room.dense = k.put; if (shared) for (const m of Object.values(k.mats)) { m.map.dispose(); m.dispose(); } else shared = k.mats; st.actual = requested; st.items = room.extra.length; st.pieces = room.extra.reduce((n, q) => n + (q.list?.length || 1), 0); } catch (e) { st.reason = e.message; console.warn(`密度增量 ${id} 不擺：`, e); } });
+        return skinOf(S, { ...maps, ...inner }, rooms, goods, shared);
       };
       const away = `此場景不在 ${requested} 範圍（非故障）`;
-      const stateOf = ({ building, storey }) => { const id = keyOf(building, storey), r = rooms.get(id); return { id, requested, actual: r ? requested : DEFAULT, files: r ? Object.keys(S.room.files).map(n => `${n}.webp`) : [], items: r?.items.length || 0, reason: r ? '' : !covered ? away : on ? roomError[id] : `街道樣板沒有換上（${error}）` }; };
+      const stateOf = ({ building, storey }) => { const id = keyOf(building, storey), r = rooms.get(id); return { id, requested, actual: r ? requested : DEFAULT, files: r ? Object.keys(S.room.files).map(n => `${n}.webp`) : [], items: r?.items.length || 0, reason: r ? '' : !covered ? away : on ? roomError[id] : `街道樣板沒有換上（${error}）`, dense: dense.get(id) || { file: '', actual: DEFAULT, items: 0, pieces: 0, reason: !covered ? away : `街道樣板沒有換上（${error}）` } }; };
       return { prepare, done: () => ({ requested, actual: on ? requested : DEFAULT, files: on ? Object.keys(S.files).map(n => `${n}.webp`) : [], reason: !S || on ? '' : !covered ? away : error,
         furniture: { requested: wanted, actual: goods ? 'v2' : 'v1', files: goods ? [goods.file] : [], pieces: goods?.pieces || 0, reason: goods || wanted === 'v1' ? '' : !S ? '要搭配 style=sample（非故障）' : !covered ? away : goodsError || '道具店的室內樣板沒有換上' },
         loft: loftWanted === DEFAULT || !S ? { requested: loftWanted, actual: DEFAULT, files: [], items: 0, reason: loftWanted === DEFAULT ? '' : '要搭配 style=sample（非故障）' } : stateOf(S.loft),

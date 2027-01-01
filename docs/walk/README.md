@@ -514,6 +514,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `interior <建築 id> requested mode`、`actual interior mode`、`interior fallback reason` | 室內樣板的同三項，每間店一組，只在網址寫 `style=sample` 時出現；換上時附傢俱件數與專用貼圖張數 |
 | `loft requested mode`、`actual loft mode`、`loft fallback reason` | 二樓樣板的同三項，只在網址寫 `loft=sample` 時出現；換上時附傢俱件數與專用貼圖張數 |
 | `furniture requested mode`、`actual furniture mode`、`furniture fallback reason` | 傢俱小物版本的同三項，只在網址寫 `furniture=v2` 時出現；換上時附模型種數 |
+| `density <建築 id> requested mode`、`actual density mode`、`density fallback reason` | 室內密度增量的同三項，每間一組，跟著該間的室內樣板出現；擺上時附件數 |
 | `audio track`、`bus` | 目前場景的曲目與狀態；是否已解鎖、靜音、音量，以及讀不到的曲目。`audio=off` 時顯示 `audio: off` |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
@@ -628,9 +629,18 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 只作用在 `SAMPLE.rooms` 裡填了 `goods: true` 的旅人道具店：三種藥水瓶、三種書、布疊與布捲、陶罐、櫃台背面的抽屜與格架，改用 `assets/goods/shop-goods-v2.glb`。只寫 `style=sample` 就是 v1，兩版並存。
 - **碰撞與擺位和 v1 相同**：碰撞仍由層架、桌、櫃台負責；選哪種書、哪種布由位置算出，不取用傢俱共用的亂數，後面的陳設才不會跟著變。
 - 玻璃感是畫在貼圖上的液體與高光，加上低粗糙度，**全部不透明**，沒有透明排序問題。
-- 模型讀進來後併入整棟的合併網格（`Batch.mesh`），三種材質共用一張圖集。只有網址要求時才會下載 `js/goods.js` 與模型。
+- 模型讀進來後併入整棟的合併網格（`Batch.mesh`），三種材質共用一張圖集。`shop-goods-v2.glb` 只有網址寫 `furniture=v2` 時才會下載。
 - 模型讀不到、內容損壞或少件，自動退回 v1，街道與室內樣板照換，覆疊層變紅字並寫出原因。
 - 模型由 `tools/goods-v2/build.py` 產生（Python＋numpy＋PIL，沒有使用生圖模型），參數與雜湊記在 `assets/goods/SOURCES.json`。
+
+#### 室內密度增量（`dense: true`，併入上面三個開關）
+
+- 道具店、武器店的增量跟著 `style=sample`，起始之宿二樓的跟著 `loft=sample`，沒有新的網址參數；預設模式不會下載，也不會畫。內容是層架補貨、檯面雜物、牆面掛物、角落堆疊，二樓另有屏風隔出的三個睡眠區與一個閱讀角。全部是**編排**，無原作出處。
+- 資料在 `furnitureSets` 的 `shop-sample`、`weapons-sample`、`loft-sample` 後半，每筆都填 `"dense": true`。原本的陳設、碰撞與燈一項都沒改；增量不新增點光，油燈火苗只是發光材質。
+- `goods`：一筆擺多件模型。`list` 每項是 `[件名, x, y, z, 轉向°, 縮放, 染色, 前傾°, 側傾°]`，座標相對於 `at` 與 `yaw`，前四項必填。檯面、層架與掛件不擋人；落地的填 `solid: [寬, 高, 深]`。`on` 只供密度統計。
+- `signboard`：掛牆小告示牌，`note` 最多 120 字，沒有碰撞。
+- 模型每間一個檔：`density-shop.glb`、`density-weapons.glb`、`density-loft.glb`，共用圖集 `density-atlas.jpg`，都在 `assets/goods/`。由 `tools/density-v1/build.py` 產生（Python＋numpy＋PIL，沒有使用生圖模型），參數、seed 與雜湊記在 `SOURCES.json`。
+- 某一間的模型讀不到、內容損壞，或 `dense` 資料有誤，只有那一間不擺增量，其餘樣板照換；圖集讀不到則三間都不擺。覆疊層變紅字並寫出原因。
 
 ## 背景音樂
 

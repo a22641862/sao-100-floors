@@ -70,5 +70,454 @@
    "bytes": 187729,
    "sha256": "72e417b2ca51b150c8c225fe3e436d8976063623a45aa77a213e83bb223e8269"
   }
+ },
+ "density-atlas.jpg": {
+  "method": "程序化繪製：Python 3＋numpy＋PIL，逐區用筆觸函式畫成。沒有使用生圖模型",
+  "source": {
+   "wood 區": "assets/street/timber.webp 裁切（專案原創手繪圖，未改色）",
+   "其餘各區": null
+  },
+  "design_prompt": "手繪動畫背景風的雜貨、鍛冶與客房小物材質：灰階玻璃瓶身、鋼、鐵、藤編、乾草、礦石、手寫帳頁（只有筆畫、不可讀）、白瓷藍邊、果皮、枝葉紋織布；其餘沿用 goods-v2 的皮革、書頁、布、麻繩、銅、釉。暖色、低彩度、不寫實。",
+  "prompt_note": "這段文字是定義外觀用的設計稿，由程式參數實作；沒有送進任何生圖模型",
+  "params": {
+   "seed": 20270103,
+   "size": [
+    1024,
+    1024
+   ],
+   "jpeg_quality": 88,
+   "areas": {
+    "spine0": [
+     4,
+     492,
+     96,
+     248
+    ],
+    "spine1": [
+     108,
+     492,
+     96,
+     248
+    ],
+    "spine2": [
+     212,
+     492,
+     96,
+     248
+    ],
+    "leather": [
+     316,
+     492,
+     116,
+     248
+    ],
+    "pages": [
+     440,
+     492,
+     116,
+     248
+    ],
+    "wood": [
+     564,
+     492,
+     456,
+     248
+    ],
+    "cloth0": [
+     4,
+     752,
+     200,
+     264
+    ],
+    "cloth1": [
+     212,
+     752,
+     200,
+     264
+    ],
+    "spiral": [
+     420,
+     752,
+     128,
+     128
+    ],
+    "clothside": [
+     420,
+     888,
+     128,
+     128
+    ],
+    "cork": [
+     556,
+     752,
+     88,
+     80
+    ],
+    "twine": [
+     556,
+     840,
+     88,
+     56
+    ],
+    "brass": [
+     556,
+     904,
+     88,
+     112
+    ],
+    "label0": [
+     652,
+     752,
+     88,
+     104
+    ],
+    "label1": [
+     652,
+     864,
+     88,
+     104
+    ],
+    "dark": [
+     652,
+     976,
+     88,
+     40
+    ],
+    "glaze": [
+     748,
+     752,
+     176,
+     264
+    ],
+    "linen": [
+     932,
+     752,
+     88,
+     264
+    ],
+    "phial": [
+     4,
+     4,
+     196,
+     472
+    ],
+    "steel": [
+     208,
+     4,
+     200,
+     232
+    ],
+    "iron": [
+     208,
+     244,
+     200,
+     232
+    ],
+    "wicker": [
+     416,
+     4,
+     200,
+     232
+    ],
+    "herb": [
+     416,
+     244,
+     200,
+     232
+    ],
+    "ore": [
+     624,
+     4,
+     200,
+     232
+    ],
+    "script": [
+     624,
+     244,
+     200,
+     232
+    ],
+    "china": [
+     832,
+     4,
+     184,
+     112
+    ],
+    "fruit": [
+     832,
+     124,
+     184,
+     112
+    ],
+    "screen": [
+     832,
+     244,
+     184,
+     232
+    ]
+   }
+  },
+  "tool": "docs/walk/tools/density-v1/build.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "PIL": "10.2.0"
+  },
+  "bytes": 186371,
+  "sha256": "aacf2e2c658c183a30f012815df7b8951f041878b11bfffd61f2556a652564ce"
+ },
+ "density-shop.glb": {
+  "method": "程序化建模：Python 3＋numpy。幾何由輪廓、剖面與折線參數算出，貼圖是外部檔 density-atlas.jpg。沒有使用生圖模型",
+  "source": null,
+  "note": "編排用的世界觀通用物，無原作出處",
+  "params": {
+   "seed": 20270103,
+   "roughness": {
+    "matte": 0.88,
+    "glaze": 0.38
+   },
+   "metallicFactor": 0,
+   "color0_scale": "1/1.3",
+   "compression": "KHR_mesh_quantization（座標 int16、法線 int8）"
+  },
+  "triangles": {
+   "ledge": 16,
+   "bottle": 200,
+   "jug": 336,
+   "pot": 912,
+   "tin": 42,
+   "casket": 76,
+   "pouch": 294,
+   "ledger": 82,
+   "inkwell": 178,
+   "candle": 330,
+   "rail": 6,
+   "peg": 40,
+   "cloth": 72,
+   "cloth2": 36,
+   "rolls": 192,
+   "mug": 180,
+   "books-flat-0": 328,
+   "books-flat-1": 486,
+   "rope": 768,
+   "sack": 368,
+   "keg": 608,
+   "vial": 138,
+   "coins": 756,
+   "books-flat-2": 256,
+   "books-flat-3": 690,
+   "books-row-0": 742,
+   "books-row-1": 742,
+   "books-row-2": 730,
+   "scrolls": 864,
+   "scroll-jar": 976,
+   "basket": 384,
+   "basket-fruit": 1088,
+   "basket-bread": 600,
+   "basket-yarn": 784,
+   "dishes": 1380,
+   "bowl": 192,
+   "lavender": 1576,
+   "herb-0": 594,
+   "herb-1": 594,
+   "herb-2": 594,
+   "garlic": 440,
+   "sickle": 108,
+   "hatchet": 98,
+   "trowel": 96,
+   "ladle": 132,
+   "pan": 168,
+   "shears": 232,
+   "saw": 46,
+   "satchel": 148,
+   "rucksack": 288,
+   "sack-open": 420,
+   "crate": 204,
+   "crate-fruit": 1254,
+   "crate-bottles": 2604,
+   "keg-side": 680,
+   "bucket": 410,
+   "broom": 164,
+   "bolt": 196,
+   "cloth6": 108,
+   "lamp": 544
+  },
+  "tool": "docs/walk/tools/density-v1/build.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "PIL": "10.2.0"
+  },
+  "bytes": 823760,
+  "sha256": "0f7ae40114060b6d12454c13bd9ec331a8dba4bce855590ccc9f6a7fed958c8b"
+ },
+ "density-weapons.glb": {
+  "method": "程序化建模：Python 3＋numpy。幾何由輪廓、剖面與折線參數算出，貼圖是外部檔 density-atlas.jpg。沒有使用生圖模型",
+  "source": null,
+  "note": "編排用的世界觀通用物，無原作出處",
+  "params": {
+   "seed": 20270103,
+   "roughness": {
+    "matte": 0.88,
+    "glaze": 0.38
+   },
+   "metallicFactor": 0,
+   "color0_scale": "1/1.3",
+   "compression": "KHR_mesh_quantization（座標 int16、法線 int8）"
+  },
+  "triangles": {
+   "ledge": 16,
+   "bottle": 200,
+   "jug": 336,
+   "pot": 912,
+   "tin": 42,
+   "casket": 76,
+   "pouch": 294,
+   "ledger": 82,
+   "inkwell": 178,
+   "candle": 330,
+   "rail": 6,
+   "peg": 40,
+   "cloth": 72,
+   "cloth2": 36,
+   "rolls": 192,
+   "mug": 180,
+   "books-flat-0": 328,
+   "books-flat-1": 486,
+   "rope": 768,
+   "sack": 368,
+   "keg": 608,
+   "coins": 756,
+   "blade-0": 228,
+   "blade-1": 228,
+   "blade-2": 264,
+   "blade-3": 228,
+   "blade-4": 228,
+   "sheathed": 208,
+   "spear-0": 234,
+   "spear-1": 234,
+   "spear-2": 234,
+   "axe": 220,
+   "mace": 240,
+   "shield-0": 548,
+   "shield-1": 152,
+   "shield-2": 176,
+   "helmet": 362,
+   "gauntlets": 516,
+   "cuirass": 632,
+   "ingots-0": 60,
+   "ingots-1": 60,
+   "ingots-2": 60,
+   "ore-0": 462,
+   "ore-1": 462,
+   "ore-2": 462,
+   "billets": 132,
+   "blank": 42,
+   "whetstone": 32,
+   "straps": 420,
+   "chain": 810,
+   "tray": 512,
+   "quiver": 372,
+   "hide": 284,
+   "oilcan": 144,
+   "hammer": 76,
+   "tongs": 100,
+   "saw": 46,
+   "hatchet": 98,
+   "shears": 232,
+   "bucket": 410,
+   "crate": 204,
+   "crate-coal": 804,
+   "crate-ore": 588,
+   "broom": 164
+  },
+  "tool": "docs/walk/tools/density-v1/build.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "PIL": "10.2.0"
+  },
+  "bytes": 613840,
+  "sha256": "25a7c58ef9e356248432afa2c34ab131a1427a9c777e9722f4d6fafa8b45ce7a"
+ },
+ "density-loft.glb": {
+  "method": "程序化建模：Python 3＋numpy。幾何由輪廓、剖面與折線參數算出，貼圖是外部檔 density-atlas.jpg。沒有使用生圖模型",
+  "source": null,
+  "note": "編排用的世界觀通用物，無原作出處",
+  "params": {
+   "seed": 20270103,
+   "roughness": {
+    "matte": 0.88,
+    "glaze": 0.38
+   },
+   "metallicFactor": 0,
+   "color0_scale": "1/1.3",
+   "compression": "KHR_mesh_quantization（座標 int16、法線 int8）"
+  },
+  "triangles": {
+   "ledge": 16,
+   "bottle": 200,
+   "jug": 336,
+   "pot": 912,
+   "tin": 42,
+   "casket": 76,
+   "pouch": 294,
+   "ledger": 82,
+   "inkwell": 178,
+   "candle": 330,
+   "rail": 6,
+   "peg": 40,
+   "cloth": 72,
+   "cloth2": 36,
+   "rolls": 192,
+   "mug": 180,
+   "books-flat-0": 328,
+   "books-flat-1": 486,
+   "rope": 768,
+   "sack": 368,
+   "keg": 608,
+   "books-flat-2": 256,
+   "books-flat-3": 690,
+   "books-row-0": 742,
+   "books-row-1": 742,
+   "books-row-2": 730,
+   "basket": 384,
+   "basket-fruit": 1088,
+   "basket-bread": 600,
+   "basket-yarn": 784,
+   "dishes": 1380,
+   "bowl": 192,
+   "lamp": 544,
+   "lavender": 1576,
+   "daisies": 1212,
+   "plant": 456,
+   "satchel": 148,
+   "rucksack": 288,
+   "screen": 276,
+   "lowcase": 2832,
+   "trunk": 120,
+   "cushion": 100,
+   "cloak": 448,
+   "tapestry": 174,
+   "frame": 92,
+   "slippers": 120,
+   "basin": 240,
+   "pitcher": 280,
+   "teaset": 504,
+   "chess": 1128,
+   "scrolls": 864,
+   "herb-0": 594,
+   "herb-1": 594,
+   "vial": 138,
+   "cloth6": 108
+  },
+  "tool": "docs/walk/tools/density-v1/build.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4",
+   "PIL": "10.2.0"
+  },
+  "bytes": 798088,
+  "sha256": "0bc23ed4972db56062d0fad96c1abdf48e13ef14b5d464960ac89915527e8aee"
  }
 }
