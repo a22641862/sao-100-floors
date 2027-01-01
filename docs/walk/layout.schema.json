@@ -240,6 +240,32 @@
         "additionalProperties": false
       }
     },
+    "windowTypes": {
+      "type": "object",
+      "description": "窗戶類型，給建築的 windows 引用。高度都是離該層地板的公尺數",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "$comment": {
+            "type": "string"
+          },
+          "sill": {
+            "type": "number",
+            "minimum": 0.3,
+            "description": "窗台高。開放的二樓至少 1.1"
+          },
+          "head": {
+            "type": "number",
+            "description": "窗楣高，至少比窗台高 0.6、比層高低 0.4"
+          }
+        },
+        "required": [
+          "sill",
+          "head"
+        ],
+        "additionalProperties": false
+      }
+    },
     "buildings": {
       "type": "array",
       "items": {
@@ -288,6 +314,54 @@
           "fitCeiling": {
             "type": "boolean",
             "description": "填 true：吊燈、提燈、煙道與吊繩接到這棟的天花，窗簾跟著窗抬高。層高不是原本的 3～3.5 m 時填"
+          },
+          "bandHeight": {
+            "type": "number",
+            "minimum": 2.4,
+            "maximum": 6,
+            "description": "不可進入的樓上外觀帶高度，公尺。省略就和 upperHeight 相同；開放的二樓永遠用 upperHeight"
+          },
+          "windows": {
+            "$ref": "#/$defs/windows"
+          },
+          "variants": {
+            "type": "object",
+            "description": "候選資料，鍵是網址開關的寫法。只有網址寫了該開關才套用",
+            "properties": {
+              "band=3m": {
+                "type": "object",
+                "properties": {
+                  "$comment": {
+                    "type": "string"
+                  },
+                  "bandHeight": {
+                    "type": "number",
+                    "minimum": 2.4,
+                    "maximum": 6
+                  }
+                },
+                "required": [
+                  "bandHeight"
+                ],
+                "additionalProperties": false
+              },
+              "window=view": {
+                "type": "object",
+                "properties": {
+                  "$comment": {
+                    "type": "string"
+                  },
+                  "windows": {
+                    "$ref": "#/$defs/windows"
+                  }
+                },
+                "required": [
+                  "windows"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
           },
           "jetty": {
             "type": "number",
@@ -1969,6 +2043,16 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "windows": {
+      "type": "object",
+      "description": "樓層（2 起算）→ windowTypes 的代號。沒寫的樓層照舊公式：窗台 = 層高 × 0.36 + 0.1、窗高 1.25",
+      "patternProperties": {
+        "^[0-9]+$": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "model": {
       "type": "object",
       "properties": {

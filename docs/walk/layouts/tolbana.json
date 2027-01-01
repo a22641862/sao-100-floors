@@ -443,6 +443,11 @@
    "storeyHeight": 4.2,
    "upperHeight": 4.2,
    "fitCeiling": true,
+   "variants": {
+    "band=3m": {
+     "bandHeight": 3
+    }
+   },
    "storeys": 3,
    "shopWindows": [
     -4,

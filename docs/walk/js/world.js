@@ -85,7 +85,7 @@ export function buildWorld(L, { mobile, base, style = null }) { // style：全�
       tree: s => { const r = rng(s * 99), h = 2.3 + r() * .6, A = [[0xd99a3e, 0xc9803a, 0xe0b04e], [0x86984e, 0x9aa858, 0x6f8a44], [0xb8623e, 0xd08a48, 0xa8503c]][s % 3]; B.lathe('timber', 0, .55, 0, [[.17, 0], [.12, .5], [.09, h], [.03, h + .9]], 8, DK); for (let i = 0; i < 5; i++) { const a = i * 1.257 + r(), q = .75 + r() * .35, x = Math.cos(a) * q, z = Math.sin(a) * q, y = h + .4 + r() * .8; B.at(Math.cos(a) * q / 2, (h + y) / 2 + .1, Math.sin(a) * q / 2, -a, 0, Math.atan2(y - h + .4, q) - Math.PI / 2, () => B.cyl('timber', 0, -.6, 0, .04, 1.1, 5, DK)); leaves(x, y, z, .95, mobile ? 80 : 130, 0, 0, A); } leaves(0, h + 1.5, 0, 1.05, mobile ? 90 : 150, 0, 0, A); }
     }; return K;
   };
-  const ctx = { inner: INNER, float: FLOAT, decks: DECKS, railing, b, kit, colliders, doors, signs, interact, style, floorY: FLOOR_Y };
+  const ctx = { inner: INNER, float: FLOAT, decks: DECKS, railing, b, kit, colliders, doors, signs, interact, style, windowTypes: L.windowTypes, floorY: FLOOR_Y };
   for (const d of L.buildings) {
     const h = raisedAt(SOLID, ...d.position); if (d.model) { modelParts(ctx, d, lights, footAt(d)); continue; }
     ctx.floorY = h === null ? FLOOR_Y : h + FLOOR_Y; // 平台上的建築：底下墊一層石基

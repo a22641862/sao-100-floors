@@ -61,6 +61,16 @@
    "storeyHeight": 4.2,
    "upperHeight": 4.2,
    "fitCeiling": true,
+   "variants": {
+    "band=3m": {
+     "bandHeight": 3
+    },
+    "window=view": {
+     "windows": {
+      "2": "view"
+     }
+    }
+   },
    "storeys": 3,
    "upstairs": {
     "side": "right",
@@ -800,6 +810,11 @@
    "storeyHeight": 4.2,
    "upperHeight": 4.2,
    "fitCeiling": true,
+   "variants": {
+    "band=3m": {
+     "bandHeight": 3
+    }
+   },
    "storeys": 3,
    "upstairs": {
     "side": "left",
@@ -6055,6 +6070,13 @@
   "road": 11,
   "sidewalk": 3,
   "zone": 44
+ },
+ "windowTypes": {
+  "view": {
+   "$comment": "觀景窗：眼高 1.6 m 平視與俯視都看得到街道。離該層地板的公尺數",
+   "sill": 1.15,
+   "head": 2.95
+  }
  },
  "unit": "metre",
  "platforms": [

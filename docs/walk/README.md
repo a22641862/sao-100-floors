@@ -27,6 +27,9 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `position`、`rotation`、`size` | 位置、朝向、[面寬, 進深] |
 | `storeys`、`storeyHeight`、`upperHeight`、`jetty` | 樓數、一樓層高（至少 3）、樓上層高（預設 3）、外挑 |
 | `fitCeiling` | 填 `true`：吊燈、煙道、吊繩接到這棟的天花，樓上窗簾跟著窗抬高 |
+| `bandHeight` | 選填，不可進入的樓上外觀帶高度（2.4～6）。不填就跟 `upperHeight` 一樣；開放的二樓永遠用 `upperHeight`，不受影響 |
+| `windows` | 選填，`{ "樓層": "窗戶類型" }`，類型定義在頂層 `windowTypes`。不填就照舊公式，見「窗戶類型」 |
+| `variants` | 選填，候選資料，只有網址寫了對應的開關才套用，見「建築候選」 |
 | `materials` | `ground`、`upper`、`roof`、`floor` 填材質代號；`frame` 是 `timber` 或 `stone` |
 | `colors` | 乘在材質上的色調，如 `"wall": "#f3e6cf"` |
 | `roof` | `type`：`gable` 山牆朝街、`eaves` 屋簷朝街、`stepped` 階梯山牆；`pitch` 斜度；`dormers` 老虎窗位置（限 `eaves`） |
@@ -35,6 +38,20 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `sign`、`awning`、`note` | 招牌、遮陽棚、互動文字 |
 
 傢俱的 `at` 是室內比例座標（-1 到 1，z = 1 是臨街面），改建築尺寸時傢俱會跟著走；`dx`、`dz` 是額外的公尺偏移。擋到門口的傢俱會自動略過。可用的 `type` 見 `js/furniture.js`。
+
+### 窗戶類型
+
+頂層 `windowTypes` 定義類型，`sill` 是窗台高、`head` 是窗楣高，都是離該層地板的公尺數；建築再用 `windows` 指定哪一層用哪一種：
+
+```json
+"windowTypes": { "view": { "sill": 1.15, "head": 2.95 } },
+"buildings": [{ "windows": { "2": "view" } }]
+```
+
+- 沒指定的樓層照舊公式：窗台＝該層高 × 0.36 ＋ 0.1、窗高 1.25。適合高窗、閣樓、儲藏室。
+- 外框、窗台、窗台下的橫木與花台、窗簾都跟著同一組數字。窗的位置與寬度不變。
+- 指定在開放的二樓時，外牆與內牆會真的開洞、裝透明玻璃，看得到外面；碰撞也照同一份牆洞切開，但窗仍是整面牆厚的實心，人過不去，也站不上窗台。沒指定時，二樓的窗只是貼在牆兩面的外觀。
+- 開放的二樓窗台至少 1.1 m（高過腰板與 1.0 m 的跳高），其他樓層至少 0.3 m；窗高至少 0.6 m，窗楣至少低於層高 0.4 m。不合會報錯並指名。
 
 ### 掛自己的貼圖
 
@@ -496,6 +513,8 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `loft=sample` | 二樓客房樣板：起始之宿二樓換材質與客房陳設，**不是預設**。要和 `style=sample` 一起寫才有作用；不寫或寫了不認得的值都是 `default`。可和 `furniture=v2` 併用。見下方「起始之宿二樓客房」 |
 | `furniture=v2` | 傢俱小物模型版：旅人道具店的瓶罐、布、書、陶罐與櫃台背面改用模型，**不是預設**。要和 `style=sample` 一起寫才有作用；不寫或寫了不認得的值都是 `v1`。見下方「傢俱 v2」 |
 | `storey=42` | 已是預設，加不加都相同，只為舊連結保留；寫了不認得的值會忽略，並在覆疊層註記。見下方「層高 4.2 m」 |
+| `band=3m` | 建築候選：不可進入的樓上外觀帶改成 3 m，**不是預設**。目前是起始之宿、廣場旅館、風車旅館。見下方「建築候選」 |
+| `window=view` | 建築候選：起始之宿二樓改成觀景窗，**不是預設**。可和 `band=3m` 併用，也不必搭配 `style=sample`。見下方「建築候選」 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
@@ -517,6 +536,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `loft requested mode`、`actual loft mode`、`loft fallback reason` | 二樓樣板的同三項，只在網址寫 `loft=sample` 時出現；換上時附傢俱件數與專用貼圖張數 |
 | `furniture requested mode`、`actual furniture mode`、`furniture fallback reason` | 傢俱小物版本的同三項，只在網址寫 `furniture=v2` 時出現；換上時附模型種數 |
 | `storey requested mode`、`actual storey mode`、`storey fallback reason` | 層高參數的同三項，只在網址寫了 `storey` 時出現；值是 `42` 時附建築 id 與層高 |
+| `band requested mode`、`actual band mode`、`band fallback reason` | 外觀帶候選的同三項，只在網址寫了 `band` 時出現；套用時附棟數、建築 id 與高度。`window` 的三項相同，附樓層與窗戶類型 |
 | `density <建築 id> requested mode`、`actual density mode`、`density fallback reason` | 室內密度增量的同三項，每間一組，跟著該間的室內樣板出現；擺上時附件數 |
 | `audio track`、`bus` | 目前場景的曲目與狀態；是否已解鎖、靜音、音量，以及讀不到的曲目。`audio=off` 時顯示 `audio: off` |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
@@ -629,10 +649,24 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 #### 層高 4.2 m（預設；`?storey=42` 只為舊連結保留）
 
-- 程式生成的建築一樓都是 4.2 m，開放二樓的幾棟樓上各層也是 4.2 m，直接寫在 layout 的 `storeyHeight`、`upperHeight`。沒有開放二樓的，樓上外觀帶維持 3 m。模型建築不受影響。
+- 程式生成的建築一樓都是 4.2 m，開放二樓的幾棟樓上各層也是 4.2 m，直接寫在 layout 的 `storeyHeight`、`upperHeight`。沒有開放二樓的，樓上外觀帶維持 3 m。三層旅館的第三層不可進入，預設跟著 `upperHeight` 是 4.2 m，可用 `bandHeight` 分開。模型建築不受影響。
 - 傢俱的高度寫死在 `furniture.js`。建築填 `"fitCeiling": true` 時，吊燈與提燈抬到吊桿接上天花，壁爐、烤爐、鍛爐的煙道與香草束的吊繩接到天花，樓上的窗簾跟著窗抬高；其餘傢俱不動。不填就是原本的高度。
 - 樓梯隨層高變長（層高 ÷ 0.72）。**改了開放二樓那幾棟的層高或傢俱，要檢查樓梯腳與樓梯口**：壓到的傢俱會跨在開口上，或被淨空規則拿掉。
 - `?storey=42` 加不加畫面都相同，`js/storey.js` 只回報狀態，不改資料。
+
+#### 建築候選（`?band=3m`、`?window=view`）
+
+候選寫在建築自己的 `variants`，鍵就是網址的寫法，值只能有該開關的那一個欄位：
+
+```json
+"variants": { "band=3m": { "bandHeight": 3 }, "window=view": { "windows": { "2": "view" } } }
+```
+
+- 哪幾棟有候選、候選值多少都由 layout 決定；`js/variant.js` 只認得開關名稱與它能改的欄位。沒寫開關時不讀 `variants`，寫錯也不影響預設畫面。
+- `band=3m`：起始之宿、廣場旅館、風車旅館的第三層由 4.2 m 改成 3 m，屋頂與它的碰撞整體下移 1.2 m。一樓、二樓、佔地、門、樓梯、事件點都不變。
+- `window=view`：起始之宿二樓前後共 8 扇窗，窗台 1.61 → 1.15 m、窗高 1.25 → 1.80 m，眼高 1.6 m 看得到街道。
+- 候選資料只要有一棟不合格，該開關在整個場景都不套用，覆疊層變紅字並指名。場景沒有候選資料、或網址寫了不認得的值，都維持現況並註記「非故障」。
+- 要定案：把 `variants` 裡的欄位搬到建築本身，再刪掉該筆候選。
 
 #### 傢俱 v2（`?style=sample&furniture=v2`）
 

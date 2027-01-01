@@ -1,6 +1,6 @@
 import { heightErrors, raisedList, raisedAt, covers } from './height.js';
 import { portalErrors } from './portal.js';
-import { stairwell } from './building.js';
+import { stairwell, upperOf } from './building.js';
 import { rect, hits, plazaShape, bowlErrors, pitProbe, wallErrors, groundPlan } from './ground.js';
 import { fieldErrors, fieldOf, spread, FLAT, REST } from './terrain.js';
 // layout JSON 的讀取與檢查。資料有錯就明講是哪一棟、哪個欄位。
@@ -36,6 +36,19 @@ function siteErrors(L) {
   }
   const [x, z] = L.spawn.position; if (T.height(x, z) !== null) { const gap = spread(top, x, z, REST); if (gap > FLAT) err.push(`spawn：[${x}, ${z}] 周圍 ${REST} m 內高差 ${n2(gap)} m，不是平地，請加 pad 整平`); }
   for (const e of groundPlan(L).edges) if (e.k === 'G' && (e.axis === 'z' ? e.at > F.x0 && e.at < F.x1 && e.a < F.z1 && e.b > F.z0 : e.at > F.z0 && e.at < F.z1 && e.a < F.x1 && e.b > F.x0)) { err.push(`高度場 ${T.d.id}：街區外框（${e.axis} = ${n2(e.at)}）從中間穿過，基底廣場請不要加 wall: false`); break; }
+  return err;
+}
+// 外觀帶高度與窗戶類型。validate 用它查正式資料，variant.js 用它查套上候選之後的資料
+export function storeyErrors(b, L) {
+  const err = [], n = `建築 ${b.id || '(無 id)'}`, open = !!b.upstairs, first = open ? 3 : 2;
+  if (b.bandHeight != null) { if (!(Number.isFinite(b.bandHeight) && b.bandHeight >= 2.4 && b.bandHeight <= 6)) err.push(`${n}：bandHeight 要是 2.4～6 m`); if (!(b.storeys >= first)) err.push(`${n}：沒有不可進入的樓上外觀帶，不能填 bandHeight（storeys 至少 ${first}）`); }
+  if (b.windows == null) return err; if (typeof b.windows !== 'object' || Array.isArray(b.windows)) { err.push(`${n}：windows 要是 { "樓層": "窗戶類型" }`); return err; }
+  for (const [k, t] of Object.entries(b.windows)) {
+    const f = +k, w = `${n}：windows 的 ${k} 樓`; if (!/^\d+$/.test(k) || f < 2 || f > b.storeys) { err.push(`${w}不存在，只能填 2～${b.storeys}`); continue; }
+    const q = L.windowTypes && Object.hasOwn(L.windowTypes, t) ? L.windowTypes[t] : null, h = upperOf(b, f - 1), low = open && f === 2 ? 1.1 : .3; if (!q) { err.push(`${w}：windowTypes 沒有 ${t}`); continue; }
+    if (!Number.isFinite(q.sill) || !Number.isFinite(q.head)) { err.push(`${w}：windowTypes.${t} 要有 sill 與 head（公尺）`); continue; }
+    if (q.sill < low) err.push(`${w}：窗台 ${q.sill} m 太低，至少 ${low} m${low > 1 ? '（開放的樓層要高過跳躍高度與腰板）' : ''}`); if (q.head - q.sill < .6) err.push(`${w}：窗高至少 0.6 m`); if (q.head > h - .4) err.push(`${w}：窗楣 ${q.head} m 太高，層高 ${h} m 時最多 ${+(h - .4).toFixed(2)} m`);
+  }
   return err;
 }
 export function validate(L) {
@@ -74,6 +87,7 @@ export function validate(L) {
     if (!(b.storeys >= 1)) err.push(`${n}：storeys 至少 1`);
     if (!(b.storeyHeight >= 3)) err.push(`${n}：storeyHeight 至少 3 m`);
     if (b.fitCeiling != null && typeof b.fitCeiling !== 'boolean') err.push(`${n}：fitCeiling 只能是 true 或 false`);
+    err.push(...storeyErrors(b, L));
     for (const k of ['ground', 'upper', 'roof', 'frame']) if (!b.materials || !b.materials[k]) err.push(`${n}：缺 materials.${k}`);
     if (b.enterable && !(L.furnitureSets || {})[b.furniture]) err.push(`${n}：找不到傢俱組 ${b.furniture}`);
     if (b.upstairs) {

@@ -18,17 +18,18 @@ export class Batch {
     P.p.push(V.x, V.y, V.z); P.n.push(N.x, N.y, N.z); P.u.push(u, v); P.c.push(r, g, b);
   }
   tint(t) { C.set(t ?? 0xffffff); return C; }
-  // ao：底部壓暗，讓牆腳不會像浮在地上。
-  box(mat, x, y, z, sx, sy, sz, tint, ao = 1) {
+  // ao：底部壓暗，讓牆腳不會像浮在地上。lit 是頂部的明暗，only 只畫哪一軸的兩面（0 x、1 y、2 z），把一面牆切成許多格時才需要給
+  box(mat, x, y, z, sx, sy, sz, tint, ao = 1, lit = 1, only = -1) {
     const P = this.part(mat), k = 1 / (this.tile[this.code(mat)] || 1), c = this.tint(tint), r = c.r, g = c.g, b = c.b; this.nm = NM.getNormalMatrix(this.m);
     const hx = sx / 2, hy = sy / 2, hz = sz / 2, grain = mat === 'timber' || mat === 'planks', off = mat === 'timber' ? (Math.abs(x * 7.3 + y * 3.1 + z * 5.7) % 1) : 0;
     const F = [[2, 1, 0, 1], [2, 1, 0, -1], [0, 1, 2, 1], [0, 1, 2, -1], [0, 2, 1, 1], [0, 2, 1, -1]], h = [hx, hy, hz], o = [x, y, z];
     for (const [a, w, n, s] of F) {
+      if (only >= 0 && n !== only) continue;
       const i0 = P.p.length / 3, nn = [0, 0, 0]; nn[n] = s; const swap = grain && h[w] > h[a];
       for (const [da, dw] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
         const q = [0, 0, 0]; q[a] = o[a] + da * h[a]; q[w] = o[w] + dw * h[w]; q[n] = o[n] + s * h[n];
         let u = q[a] * k + off, v = q[w] * k + off; if (swap) [u, v] = [v, u];
-        const f = q[1] < o[1] ? ao : 1; this.vert(P, q[0], q[1], q[2], ...nn, u, v, r * f, g * f, b * f);
+        const f = q[1] < o[1] ? ao : lit; this.vert(P, q[0], q[1], q[2], ...nn, u, v, r * f, g * f, b * f);
       }
       const flip = (n === 2 ? 1 : -1) * s > 0; // 讓每一面都朝外
       if (flip) P.i.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3); else P.i.push(i0, i0 + 2, i0 + 1, i0, i0 + 3, i0 + 2);
