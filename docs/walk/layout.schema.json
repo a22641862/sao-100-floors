@@ -903,6 +903,10 @@
                   "type": "boolean",
                   "description": "室內樣板的密度增量：模型檔（assets/goods/density-*.glb）讀不到時，同一間填 true 的陳設整批不擺"
                 },
+                "center": {
+                  "type": "boolean",
+                  "description": "室內樣板的中央填充（要和 dense 一起填 true）：模型檔（assets/goods/center-*.glb）讀不到時，同一間填 true 的陳設整批不擺，密度增量照擺"
+                },
                 "on": {
                   "enum": [
                     "shelf",

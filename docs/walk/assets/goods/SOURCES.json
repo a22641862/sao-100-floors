@@ -519,5 +519,89 @@
   },
   "bytes": 798088,
   "sha256": "0bc23ed4972db56062d0fad96c1abdf48e13ef14b5d464960ac89915527e8aee"
+ },
+ "center-shop.glb": {
+  "method": "程序化建模：Python 3＋numpy。幾何由輪廓、剖面與折線參數算出，地毯花紋是頂點色，貼圖沿用外部檔 density-atlas.jpg。沒有使用生圖模型",
+  "source": null,
+  "note": "編排用的世界觀通用物，無原作出處",
+  "params": {
+   "seed": 20270104,
+   "roughness": {
+    "matte": 0.88,
+    "glaze": 0.38
+   },
+   "metallicFactor": 0,
+   "color0_scale": "1/1.3",
+   "compression": "KHR_mesh_quantization（座標 int16、法線 int8）"
+  },
+  "triangles": {
+   "island": 1004,
+   "stock-table": 892,
+   "kilim-shop": 1768,
+   "mat-shop": 1020
+  },
+  "tool": "docs/walk/tools/center-v1/build.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4"
+  },
+  "bytes": 189676,
+  "sha256": "79095e8614632fde34dd87898c48a892b3eec818d0a816368f7f13de5f1b914e"
+ },
+ "center-weapons.glb": {
+  "method": "程序化建模：Python 3＋numpy。幾何由輪廓、剖面與折線參數算出，地毯花紋是頂點色，貼圖沿用外部檔 density-atlas.jpg。沒有使用生圖模型",
+  "source": null,
+  "note": "編排用的世界觀通用物，無原作出處",
+  "params": {
+   "seed": 20270104,
+   "roughness": {
+    "matte": 0.88,
+    "glaze": 0.38
+   },
+   "metallicFactor": 0,
+   "color0_scale": "1/1.3",
+   "compression": "KHR_mesh_quantization（座標 int16、法線 int8）"
+  },
+  "triangles": {
+   "dais": 378,
+   "armstand": 848,
+   "kilim-arms": 1528,
+   "mat-arms": 912
+  },
+  "tool": "docs/walk/tools/center-v1/build.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4"
+  },
+  "bytes": 171436,
+  "sha256": "cf97a35d3627caee5df80d8e71d495befe659b42b6ac83ecdd525cc36edd7051"
+ },
+ "center-loft.glb": {
+  "method": "程序化建模：Python 3＋numpy。幾何由輪廓、剖面與折線參數算出，地毯花紋是頂點色，貼圖沿用外部檔 density-atlas.jpg。沒有使用生圖模型",
+  "source": null,
+  "note": "編排用的世界觀通用物，無原作出處",
+  "params": {
+   "seed": 20270104,
+   "roughness": {
+    "matte": 0.88,
+    "glaze": 0.38
+   },
+   "metallicFactor": 0,
+   "color0_scale": "1/1.3",
+   "compression": "KHR_mesh_quantization（座標 int16、法線 int8）"
+  },
+  "triangles": {
+   "long-table": 392,
+   "long-bench": 100,
+   "runner": 18,
+   "kilim-loft": 2056
+  },
+  "tool": "docs/walk/tools/center-v1/build.py",
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "1.26.4"
+  },
+  "bytes": 122632,
+  "sha256": "9c2bcc9f4c693ef64ed6aafebdaa94985f386c7a71cfb072926e15656666e4be"
  }
 }

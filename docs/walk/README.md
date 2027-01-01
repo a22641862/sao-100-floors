@@ -652,6 +652,13 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 模型每間一個檔：`density-shop.glb`、`density-weapons.glb`、`density-loft.glb`，共用圖集 `density-atlas.jpg`，都在 `assets/goods/`。由 `tools/density-v1/build.py` 產生（Python＋numpy＋PIL，沒有使用生圖模型），參數、seed 與雜湊記在 `SOURCES.json`。
 - 某一間的模型讀不到、內容損壞，或 `dense` 資料有誤，只有那一間不擺增量，其餘樣板照換；圖集讀不到則三間都不擺。覆疊層變紅字並寫出原因。
 
+#### 中央填充（`dense: true` 再加 `center: true`，同樣併入上面的開關）
+
+- 道具店是島台與補貨台，武器店是展示台與立式兵器架，起始之宿二樓是起居區長桌與兩張長凳，底下各鋪地毯。全部是**編排**，無原作出處。不新增點光；落地的填 `solid` 會擋人，地毯與檯面小物沒有碰撞。
+- 大件模型每間一個檔：`center-shop.glb`、`center-weapons.glb`、`center-loft.glb`，共用 `density-atlas.jpg`，由 `tools/center-v1/build.py` 產生（程序化，沒有使用生圖模型）。檯面小物沿用 `density-*.glb` 的件。
+- 某一間的 `center-*.glb` 讀不到、損壞，或 `center` 資料有誤，只拿掉那一間的中央組。同一間的 `density-*.glb` 讀不到時，中央組也不擺。覆疊層每間多三行 `center`，故障時變紅字。
+- **走道至少留 1.2 m。武器店的工作台前與左長兵器架前已經剛好 1.20 m，這兩處周邊不要再加落地物。**
+
 ## 背景音樂
 
 layout 頂層填 `"bgm": "<曲目代號>"`，代號對應 `audio/manifest.json` 的 `tracks`，慣例和 layout id 相同。省略就是安靜。目前有音樂的是 `town-of-beginnings-avenue`、`horunka`、`west-fields`。
