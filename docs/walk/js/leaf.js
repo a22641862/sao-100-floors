@@ -14,7 +14,7 @@ export const leafMode = (Q, S = BROAD) => { const v = Q.get(S.q); return v === '
 
 // 全部可用網址覆寫，例：?leaf=b&leaf.group=0.7&leaf.leaf=0.3&leaf.lit=d8e070
 export const LEAF = {
-  layouts: ['horunka'],
+  layouts: ['horunka', 'forest-slice-preview'],
   group: .8, leaf: .2,          // 枝群方向／單葉法線的權重（初始測試值）
   crown: .5,                    // 枝群方向裡，「枝群在樹冠的位置」佔多少（0＝只看葉在枝群裡的位置）
   mid: .02, midSoft: .3,        // 暗→中：受光值的中心與半寬
@@ -54,7 +54,7 @@ export const WILLOW = {
 // 古樹 v5（H-4.2b-3，預設 B）：?ancient=a 回到原版，只在 horunka 與 south-tower-forest，與 leaf、pine、willow 互不影響；參數用 ancient.* 覆寫，例：?ancient=b&ancient.crown=.35
 // 受光法與數值都和闊葉相同，枝群也是 L1 細枝；只有四色不同，取自古樹原版在這兩個場景的實際畫面（中、近八鏡位的樹冠像素，依亮度百分位），不是其他樹種的色票
 export const ANCIENT = {
-  layouts: ['horunka', 'south-tower-forest'],
+  layouts: ['horunka', 'south-tower-forest', 'forest-slice-preview'],
   group: .8, leaf: .2, crown: .5, mid: .02, midSoft: .3, high: .53, highSoft: .22, shadow: .5, depth: 1, floor: .9, detail: .5,
   lit: '759429', base: '507615', shade: '3a6120', deep: '173c20' // 暗部兩階在 H-4.2b-INT 提亮（原 315c12／0a2e10），近看陰面才分得出葉群
 };
@@ -62,7 +62,7 @@ export const ANCIENT = {
 // 帶刺灌木 v4（H-4.2b-4，預設 B）：?shrub=a 回到原版，與 leaf、pine、willow、ancient 互不影響；參數用 shrub.* 覆寫，例：?shrub=b&shrub.group=.8&shrub.leaf=.2&shrub.detail=.5（闊葉起始值）
 // 受光法與闊葉相同，枝群以 40 根枝為單位（每枝 9 葉）。四色取自灌木原版在 horunka 與 north-canyon 的實際畫面（中、近十鏡位的葉像素，依亮度四等分、各取平均），不是其他樹種的色票
 export const SHRUB = {
-  layouts: ['horunka', 'ne-marsh', 'north-canyon', 'south-tower-forest'],
+  layouts: ['horunka', 'ne-marsh', 'north-canyon', 'south-tower-forest', 'forest-slice-preview'],
   group: .6, leaf: .4,          // 比闊葉弱：每枝只有 9 葉，照闊葉的 .8／.2 會讓整簇葉變成同一塊亮綠
   crown: .5, mid: .02, midSoft: .3, high: .53, highSoft: .22, shadow: .5, depth: 1, floor: .9,
   detail: .8,                   // 比闊葉高：保留貼圖的深色葉緣，葉片才不會糊在一起

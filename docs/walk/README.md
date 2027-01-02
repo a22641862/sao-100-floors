@@ -369,6 +369,14 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 範例：`/walk/?layout=_terrain-test`
 
+### 森林樣板 preview（`forest-slice-preview`）
+
+`/walk/?layout=forest-slice-preview`：獨立的灰模場景，用來試空間、視線與動線，不是正式場景，也不對應原作地點。環狀土路約 83 m，西側一條約 8 m 的短支路通到水塘，走一圈回到起點，不用傳送，也沒有從其他場景連過來。
+
+- 地形全部是高度場 `features`；四周的邊界是 50° 以上的土坡，走路、衝刺、踩著灌木連跳都翻不過去。
+- 只用現行模型。為了顯示現行版外觀，`js/leaf.js` 的闊葉、古樹、灌木清單與 `js/trunk.js` 的清單各加了這個場景一筆；下文各開關寫的作用場景，這四項都另外包含它。
+- `gfx`、`env` 在這個場景不作用。
+
 ### 地標用 glTF 模型
 
 建築加上 `model` 就改用模型，不再需要 `storeys`、`materials`、`roof`，但要有 `height`：

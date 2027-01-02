@@ -3,7 +3,7 @@
 // 做法是載入時改模型網址，layout 資料不動；和 leaf、shrub 等葉材質開關互不影響，可以同時使用。
 export const TRUNK_DEFAULT = 'g1uv2c';
 const V4 = 'v4'; // layout 資料裡的原版，也是候選檔讀不到時的回退目標；和預設值是兩回事
-const G1 = { layouts: ['horunka'], from: /\/broadleaf-tree-a-v4(-lite)?\.glb$/, to: '/broadleaf-tree-a-g1s2-deep$1.glb', name: '闊葉 a v4' };
+const G1 = { layouts: ['horunka', 'forest-slice-preview'], from: /\/broadleaf-tree-a-v4(-lite)?\.glb$/, to: '/broadleaf-tree-a-g1s2-deep$1.glb', name: '闊葉 a v4' };
 export const TRUNKS = { g1: G1, g1uv: { ...G1, to: '/broadleaf-tree-a-g1s2-deep-uvfix$1.glb' }, g1uv2: { ...G1, to: '/broadleaf-tree-a-g1s2-deep-uvfix2$1.glb' }, g1uv2c: { ...G1, to: '/broadleaf-tree-a-g1s2-deep-uvfix2c$1.glb' } };
 export const trunkMode = Q => { const v = Q.get('trunk'); return v === V4 || v !== null && Object.hasOwn(TRUNKS, v) ? v : TRUNK_DEFAULT; };
 
