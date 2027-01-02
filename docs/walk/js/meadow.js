@@ -4,7 +4,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { rng } from './textures.js';
 import { groundPlan, rect } from './ground.js';
-import { GFX, WIND } from './gfx.js';
+import { GFX, WIND, sound } from './gfx.js';
 
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), step = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, val = value => ({ value }), F = n => Number.isInteger(n) ? n + '.' : String(n);
 const NOISE = 256, REACH = 4; // REACH：控制圖記錄離土路邊緣 ±4 m 內的距離
@@ -99,6 +99,7 @@ export function makeMeadow(L, { env, sun, mobile, fault, ao }) {
   function material(layer, grass) {
     const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, vertexColors: !grass, side: THREE.DoubleSide, envMap: env, envMapIntensity: GFX.ground.env }), U = { ...paint, ...blow, ...ao, zLayer: val(new THREE.Vector4(layer.full, layer.end, layer.sway / GFX.wind.amplitude, layer.tip || 0)) };
     m.name = grass ? '草' : '小物'; const V = [['#include <common>', (grass ? PAINT + (ao ? SHADE : '') : '\nuniform sampler2D zNoise;') + HEAD], ['#include <begin_vertex>', GROW(grass ? BLADES(ao) : BITS) + (fault === 'grass-compile' && grass ? '\n#error gfx.fault\n' : '')]];
+    sound(fault === 'grass-hook' ? [...V, ['#include <grass_fault>']] : V, UPRIGHT); // 插入點對不上就丟錯，由 gfx.js 整階退回 aaa；不檢查的話會靜默少掉效果
     m.onBeforeCompile = s => { Object.assign(s.uniforms, U); for (const [k, t] of V) s.vertexShader = s.vertexShader.replace(k, () => k + t); for (const [k, t] of UPRIGHT) s.fragmentShader = s.fragmentShader.replace(k, () => k + t); };
     m.customProgramCacheKey = () => 'gfx-meadow-' + (grass ? 'grass' + (ao ? '-ao' : '') : 'decor'); mats.push(m); return m;
   }

@@ -79,7 +79,19 @@ export function fieldOf(L) { const d = L.heightfields?.[0]; if (!d) return null;
 export function spread(at, x, z, r) { let lo = at(x, z), hi = lo; const n = Math.max(2, Math.ceil(r / .25)); for (let i = 1; i <= n; i++) for (let a = 0; a < 24; a++) { const h = at(x + Math.cos(a * Math.PI / 12) * r * i / n, z + Math.sin(a * Math.PI / 12) * r * i / n); lo = Math.min(lo, h); hi = Math.max(hi, h); } return hi - lo; }
 
 const num = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite), pos = v => Number.isFinite(v) && v > 0, r2 = v => +v.toFixed(2);
-// 高度場本身的資料檢查：格式、範圍、水深、和其他地面的關係。錯誤都指名是第幾個特徵。
+// blend 的資料檢查。blend 只影響外觀，寫錯不擋進場：world.js 會退回沒有 blend 的原始地表，原因寫在 ?stats=1 與主控台
+export function blendErrors(d) {
+  if (d.blend == null) return []; const n = `高度場 ${d.id || '(無 id)'}`, err = [], obj = v => v && typeof v === 'object' && !Array.isArray(v); if (!obj(d.blend)) return [`${n}：blend 要是物件`];
+  for (const [k, v] of Object.entries(d.blend)) {
+    const m = `${n}：blend.${k}`; if (!Object.hasOwn(MIX, k)) { err.push(`${m} 不認得，只能是 ${Object.keys(MIX).join('、')}`); continue; } if (!obj(v)) { err.push(`${m} 要是物件`); continue; }
+    for (const [q, e] of Object.entries(v)) if (!Object.hasOwn(MIX[k], q)) err.push(`${m}.${q} 不認得，只能是 ${Object.keys(MIX[k]).join('、')}`); else if (TINTS.includes(q) ? !/^#[0-9a-f]{6}$/i.test(e) : !Number.isFinite(e)) err.push(`${m}.${q} ${TINTS.includes(q) ? '格式要是 #rrggbb' : '要是數字'}`);
+    const e = { ...MIX[k], ...v }; if (k === 'water' && !(e.band >= 0 && e.rise > 0 && e.reach > 0)) err.push(`${m}：band 要 0 以上，rise、reach 要大於 0（公尺）`);
+    if (k === 'path' && e.feather <= 0) err.push(`${m}.feather 要大於 0（公尺）`); if (k === 'tile') { if (e.scale <= 0) err.push(`${m}.scale 要大於 0`); if (e.mix < 0 || e.mix > 1) err.push(`${m}.mix 要在 0～1（0 = 關閉）`); }
+    if (k === 'slope' && !(e.from >= 0 && e.to > e.from && e.to <= 90)) err.push(`${m}：要 0 ≤ from < to ≤ 90（度）`);
+  }
+  return err;
+}
+// 高度場本身的資料檢查：格式、範圍、水深、和其他地面的關係。錯誤都指名是第幾個特徵。blend 另外由 blendErrors 檢查
 export function fieldErrors(L) {
   if (L.heightfields == null) return []; if (!Array.isArray(L.heightfields)) return ['heightfields 要是陣列']; if (!L.heightfields.length) return [];
   if (L.heightfields.length > 1) return ['heightfields：每張地圖只能有一塊高度場'];
@@ -92,16 +104,6 @@ export function fieldErrors(L) {
   if (d.base != null && !Number.isFinite(d.base)) err.push(`${n}：base 要是數字（公尺）`);
   const blend = d.edge?.blend ?? EDGE; if (!(blend >= d.cell && blend <= Math.min(...d.size) / 2)) err.push(`${n}：edge.blend 要在 ${d.cell} m 以上、不超過短邊的一半`);
   if (d.noise && !(Number.isInteger(d.noise.seed) && d.noise.amplitude >= 0 && d.noise.wavelength >= d.cell * 2)) err.push(`${n}：noise 要有 seed（整數）、amplitude（0 以上）、wavelength（至少 ${d.cell * 2} m）`);
-  if (d.blend != null) {
-    const obj = v => v && typeof v === 'object' && !Array.isArray(v); if (!obj(d.blend)) err.push(`${n}：blend 要是物件`);
-    else for (const [k, v] of Object.entries(d.blend)) {
-      const m = `${n}：blend.${k}`; if (!MIX[k]) { err.push(`${m} 不認得，只能是 ${Object.keys(MIX).join('、')}`); continue; } if (!obj(v)) { err.push(`${m} 要是物件`); continue; }
-      for (const [q, e] of Object.entries(v)) if (!(q in MIX[k])) err.push(`${m}.${q} 不認得，只能是 ${Object.keys(MIX[k]).join('、')}`); else if (TINTS.includes(q) ? !/^#[0-9a-f]{6}$/i.test(e) : !Number.isFinite(e)) err.push(`${m}.${q} ${TINTS.includes(q) ? '格式要是 #rrggbb' : '要是數字'}`);
-      const e = { ...MIX[k], ...v }; if (k === 'water' && !(e.band >= 0 && e.rise > 0 && e.reach > 0)) err.push(`${m}：band 要 0 以上，rise、reach 要大於 0（公尺）`);
-      if (k === 'path' && e.feather <= 0) err.push(`${m}.feather 要大於 0（公尺）`); if (k === 'tile') { if (e.scale <= 0) err.push(`${m}.scale 要大於 0`); if (e.mix < 0 || e.mix > 1) err.push(`${m}.mix 要在 0～1（0 = 關閉）`); }
-      if (k === 'slope' && !(e.from >= 0 && e.to > e.from && e.to <= 90)) err.push(`${m}：要 0 ≤ from < to ≤ 90（度）`);
-    }
-  }
   const box = { x0: d.centre[0] - d.size[0] / 2, x1: d.centre[0] + d.size[0] / 2, z0: d.centre[1] - d.size[1] / 2, z1: d.centre[1] + d.size[1] / 2 }, inside = p => p[0] >= box.x0 && p[0] <= box.x1 && p[1] >= box.z0 && p[1] <= box.z1;
   if (d.features != null && !Array.isArray(d.features)) return [...err, `${n}：features 要是陣列`]; if (d.waters != null && !Array.isArray(d.waters)) return [...err, `${n}：waters 要是陣列`];
   const F = d.features || [], tag = i => `${n} 的 features 第 ${i + 1} 個（${F[i]?.type ?? '無 type'}）`; let late = -1;

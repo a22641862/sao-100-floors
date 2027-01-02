@@ -89,7 +89,7 @@ export const sway = (height = GFX.wind.height, scale = 1) => `
 {vec3 wdP=(modelMatrix*vec4(transformed,1.)).xyz;float wdA=slWind.y*${f1(scale)}*clamp(position.y/${f1(height)},0.,1.),wdT=slWind.x*slWind.z,wdH=dot(wdP.xz,vec2(.31,.23));
 transformed.x+=wdA*(.7*sin(wdT+wdH)+.3*sin(wdT*2.7+wdH*3.1+wdP.y*1.3));transformed.z+=wdA*(.7*sin(wdT*.83+wdH*1.4+1.9)+.3*sin(wdT*2.1+wdH*2.3+wdP.y*1.7));}`;
 
-// 測試專用：gfx.fault=compile 弄壞合成著色器、target 畫布建立失敗、ao 生成 AO 貼圖時失敗、ao-compile 弄壞 AO 著色器。zelda 階另有 grass 種草失敗、ground 地表貼圖生成失敗、grass-compile 與 ground-compile 弄壞各自的著色器、import 讀不到 meadow.js
+// 測試專用：gfx.fault=compile 弄壞合成著色器、target 畫布建立失敗、ao 生成 AO 貼圖時失敗、ao-compile 弄壞 AO 著色器。zelda 階另有 grass 種草失敗、grass-hook 草的插入點對不上、ground 地表貼圖生成失敗、grass-compile 與 ground-compile 弄壞各自的著色器、import 讀不到 meadow.js
 const BREAK = '\n#error gfx.fault\n', VERT = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const LUM = 'const vec3 W=vec3(.2126,.7152,.0722);';
 const BRIGHT = `uniform sampler2D src;uniform vec2 texel;uniform vec3 bright;varying vec2 vUv;${LUM}
@@ -183,7 +183,7 @@ function makeAO(L) {
 // 在內建著色器的插入點後面接程式碼。先確認每個插入點都恰好有一個，對不上就丟錯；真正編譯時只做替換，不會在畫面迴圈裡丟錯
 const luma = t => { const d = t.image.data, c = new THREE.Color(); let s = 0, n = 0; for (let i = 0; i < d.length; i += 4 * 61, n++) { c.setRGB(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255, THREE.SRGBColorSpace); s += .2126 * c.r + .7152 * c.g + .0722 * c.b; } return s / n; }; // 貼圖的平均亮度（線性）
 const LIB = THREE.ShaderLib.physical, hook = (src, list) => { for (const [a, b] of list) src = src.replace(a, () => a + b); return src; };
-const sound = (V, F = []) => { for (const [s, l] of [[LIB.vertexShader, V], [LIB.fragmentShader, F]]) for (const [a] of l) if (s.split(a).length !== 2) throw new Error(`著色器找不到唯一的插入點「${a}」`); };
+export const sound = (V, F = []) => { for (const [s, l] of [[LIB.vertexShader, V], [LIB.fragmentShader, F]]) for (const [a] of l) if (s.split(a).length !== 2) throw new Error(`著色器找不到唯一的插入點「${a}」`); };
 const AO_V = [['#include <common>', '\nvarying vec3 vGfxAt;varying float vGfxUp;'], ['#include <begin_vertex>', '\nvGfxAt=(modelMatrix*vec4(transformed,1.)).xyz;vGfxUp=normalize(mat3(modelMatrix)*objectNormal).y;']];
 // 只壓朝上、離地 0.6 m 內的面（牆面與窗台不動）；超出貼圖範圍前先淡出
 const AO_F = [['#include <common>', '\nuniform sampler2D gfxAO;uniform vec4 gfxBox;uniform vec2 gfxCap;varying vec3 vGfxAt;varying float vGfxUp;'],
@@ -198,7 +198,7 @@ const plain = m => { m.onBeforeCompile = () => {}; m.customProgramCacheKey = () 
 // 後期鏈、AO、天空、風擺、單一材質各自退回，不會牽動其他部分；後期鏈故障後，到重新整理前都不再嘗試。
 export function makeGfx(Q, { renderer, sky, scene, sun, hemi, bake, mobile, blocked = '' }) {
   const requested = gfxMode(Q), fault = Q.get('gfx.fault'), on = requested !== DEFAULT && !blocked, covers = id => on && GFX.layouts.includes(id);
-  const off = id => requested === DEFAULT ? '' : blocked || `此場景不在 ${requested} 範圍（非故障）`;
+  const odd = Q.get('gfx'), off = id => requested === DEFAULT ? odd && odd !== DEFAULT ? `不認得的 gfx 值「${odd.slice(0, 20)}」，維持原版（非故障）` : '' : blocked || `此場景不在 ${requested} 範圍（非故障）`;
   const idle = () => ({ requested, actual: DEFAULT, reason: off(), parts: null });
   if (!on) return { requested, windy: () => false, load: () => ({ prepare: null, decorate: null, done: idle }), apply: () => null, tick() {}, resize() {}, render: () => false, check: () => false };
 

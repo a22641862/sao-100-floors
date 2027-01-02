@@ -335,6 +335,14 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 坡度取自頂點，一格的邊緣會和鄰格平均，所以比實際三角形略緩。
 - 現行設定：`ne-marsh` 用較深的泥色，`rise` 0.3、`reach` 18；`north-canyon` 用 22°～40°，走不上去的坡大致就是全岩色。兩張的路面土色都用彩度較低的 `#5f4d3a`。`west-fields` 把 `water.mud`、`water.wet` 都設成沙色，`reach` 18，當作湖岸沙地；石框是 4 塊 `onTerrain` 薄平台，水面範圍剛好等於石框內緣。
 
+**地表安全回退**
+
+`blend` 只影響外觀，所以它出問題不會擋住進場：參數寫錯、著色器找不到唯一的插入點、編譯失敗、地表貼圖讀不到（或等滿 15 秒），都會自動退回**沒有 `blend` 的原始地表**，原因寫在主控台與 `?stats=1`。高度、路徑、碰撞、燈光、霧與音訊都不受影響。編譯失敗後，到重新整理前不再重試。
+
+- 程式在 `js/guard.js`，分階清單在 `js/world.js` 的 `terrainMesh`。之後新增地表候選時放在清單最前面，失敗會先退回場景現在的地表，再不行才是原始地表。
+- 網頁不會因為 `blend` 寫錯而報錯，改完請開 `?stats=1` 確認 `actual ground mode` 是 `blend`；腳本可用 `js/terrain.js` 的 `blendErrors`。
+- 測試用的 `ground.fault=hook`、`compile`、`link` 會故意製造故障。
+
 **坡度與跳躍**（只在高度場範圍內生效，其他地面照舊）
 
 - **40° 以下走得上去**，走路和衝刺都貼著地面。
@@ -523,9 +531,9 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `storey=42` | 已是預設，加不加都相同，只為舊連結保留；寫了不認得的值會忽略，並在覆疊層註記。見下方「層高 4.2 m」 |
 | `band=3m` | 建築候選：不可進入的樓上外觀帶改成 3 m，**不是預設**。目前是起始之宿、廣場旅館、風車旅館。見下方「建築候選」 |
 | `window=view` | 建築候選：起始之宿二樓改成觀景窗，**不是預設**。可和 `band=3m` 併用，也不必搭配 `style=sample`。見下方「建築候選」 |
-| `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
+| `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV`。天空著色器的常數對不上或編譯失敗時整組不套、維持原版環境，其他功能照常；測試用的 `env.fault=const`、`compile` 會故意製造故障 |
 | `gfx=aaa` | 3A 向渲染管線樣板：HDR 後期鏈（泛光、ACES、調色、暗角、FXAA）、地面與樹幹材質、貼圖 AO、霧與太陽光暈、較細的陰影、葉片風擺，**不是預設**，只作用在 `horunka`，參數在 `js/gfx.js` 的 `GFX`。只改外觀，碰撞與擺位不變。和 `env=c` 互斥（同時寫時 gfx 不啟用），可和其他開關併用。後期鏈故障時自動改回直接繪製，原因寫在 `stats=1` 的 `gfx fallback reason`；測試用的 `gfx.fault=compile`、`target`、`ao`、`ao-compile` 會故意製造故障 |
-| `gfx=zelda` | 手繪草原樣板：`gfx=aaa` 的全部內容，再加實體草（InstancedMesh，近密遠疏，隨距離逐叢縮小收尾，和葉片共用同一個風的節奏）、草地與土路的多層混色與柔邊、散佈小物（小花、矮草本、小石，**全部是編排**）、飽和草綠／暖陽／遠景藍調的色票，**不是預設**，只作用在 `horunka` 村西木柵欄外的路線兩側。參數在 `js/gfx.js` 的 `GFX.zelda`，程式在 `js/meadow.js`（只有這一階才下載）。草與小物沒有碰撞、不投影。任何一項失敗就整階退回 `gfx=aaa`，原因寫在 `stats=1`；測試用的 `gfx.fault=grass`、`ground`、`grass-compile`、`ground-compile`、`import` 會故意製造故障 |
+| `gfx=zelda` | 手繪草原樣板：`gfx=aaa` 的全部內容，再加實體草（InstancedMesh，近密遠疏，隨距離逐叢縮小收尾，和葉片共用同一個風的節奏）、草地與土路的多層混色與柔邊、散佈小物（小花、矮草本、小石，**全部是編排**）、飽和草綠／暖陽／遠景藍調的色票，**不是預設**，只作用在 `horunka` 村西木柵欄外的路線兩側。參數在 `js/gfx.js` 的 `GFX.zelda`，程式在 `js/meadow.js`（只有這一階才下載）。草與小物沒有碰撞、不投影。任何一項失敗就整階退回 `gfx=aaa`，原因寫在 `stats=1`；測試用的 `gfx.fault=grass`、`grass-hook`、`ground`、`grass-compile`、`ground-compile`、`import` 會故意製造故障 |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 
@@ -548,6 +556,8 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `storey requested mode`、`actual storey mode`、`storey fallback reason` | 層高參數的同三項，只在網址寫了 `storey` 時出現；值是 `42` 時附建築 id 與層高 |
 | `band requested mode`、`actual band mode`、`band fallback reason` | 外觀帶候選的同三項，只在網址寫了 `band` 時出現；套用時附棟數、建築 id 與高度。`window` 的三項相同，附樓層與窗戶類型 |
 | `density <建築 id> requested mode`、`actual density mode`、`density fallback reason` | 室內密度增量的同三項，每間一組，跟著該間的室內樣板出現；擺上時附件數 |
+| `ground requested mode`、`actual ground mode`、`ground fallback reason` | 地表著色器的同三項，只在 layout 的高度場寫了 `blend` 時出現。`actual` 是 `plain` 代表退回原始地表，見「地表安全回退」 |
+| `env requested mode`、`actual env mode`、`env fallback reason` | 環境對照的同三項，只在網址寫了 `env` 時出現；`actual` 是 `a` 代表原版環境 |
 | `audio track`、`bus` | 目前場景的曲目與狀態；是否已解鎖、靜音、音量，以及讀不到的曲目。`audio=off` 時顯示 `audio: off` |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |
 | `FPS`、`frame time` | 最近 5 秒的中位數 |
