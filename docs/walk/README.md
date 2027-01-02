@@ -301,6 +301,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `features` | 否 | 特徵清單，**依序套用**；`path` 與 `pad` 一定放最後 |
 | `waters` | 否 | 水面：`centre`、`size`、`level`（水位）。範圍內低於水位的地方就是水，不需要石框 |
 | `blend` | 否 | 材質混合：依水位與坡度染色，見下方。不寫就維持原本的染色 |
+| `cover` | 否 | 森林地被候選的遮罩與參數，只有網址寫 `ground=forest` 或 `ground=forest-paint` 才作用，見「森林樣板 preview」 |
 
 | 特徵 | 欄位 | 效果 |
 |---|---|---|
@@ -339,9 +340,9 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 
 `blend` 只影響外觀，所以它出問題不會擋住進場：參數寫錯、著色器找不到唯一的插入點、編譯失敗、地表貼圖讀不到（或等滿 15 秒），都會自動退回**沒有 `blend` 的原始地表**，原因寫在主控台與 `?stats=1`。高度、路徑、碰撞、燈光、霧與音訊都不受影響。編譯失敗後，到重新整理前不再重試。
 
-- 程式在 `js/guard.js`，分階清單在 `js/world.js` 的 `terrainMesh`。之後新增地表候選時放在清單最前面，失敗會先退回場景現在的地表，再不行才是原始地表。
+- 程式在 `js/guard.js`，分階清單在 `js/world.js` 的 `terrainMesh`。網址要求的候選排在清單最前面，失敗會先退回場景現在的地表，再不行才是原始地表。
 - 網頁不會因為 `blend` 寫錯而報錯，改完請開 `?stats=1` 確認 `actual ground mode` 是 `blend`；腳本可用 `js/terrain.js` 的 `blendErrors`。
-- 測試用的 `ground.fault=hook`、`compile`、`link` 會故意製造故障。
+- 測試用的 `ground.fault=hook`、`compile`、`link` 會故意製造故障；森林候選另有 `forest-import`、`forest-hook`、`forest-grass`、`forest-ground-compile`、`forest-grass-compile`、`forest-decor-compile`、`forest-water-compile`。
 
 **坡度與跳躍**（只在高度場範圍內生效，其他地面照舊）
 
@@ -385,6 +386,20 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 - 坡肩以外的樹與灌木走不到，只當遠景，`collision` 都是 `none`；要移進可走範圍時得改回 `nodes`。
 - 只用現行模型。為了顯示現行版外觀，`js/leaf.js` 的闊葉、古樹、灌木清單與 `js/trunk.js` 的清單各加了這個場景一筆；下文各開關寫的作用場景，這四項都另外包含它。
 - `gfx`、`env` 在這個場景不作用。
+
+**森林地被候選（`ground=forest`，不是預設）**
+
+| 網址 | 內容 |
+|---|---|
+| 不寫 | 修形後的灰模，和候選加入之前逐位元相同，也不下載 `js/forest.js` |
+| `&ground=forest-paint` | 只換地表：土路柔邊、草色斑塊、裸土、樹根落葉圈、陡坡配色、濕土與泥。沒有草、水面不動 |
+| `&ground=forest` | 再加地被（近帶草、遠帶草、蕨、落葉、小石，**擺位全部是編排**）與水塘的水面外觀 |
+
+- 技術從 `js/meadow.js`（gfx2）移植，兩邊互不引用；`gfx=zelda` 的行為沒有變。程式裡沒有任何座標：路取自有 `tint` 的 `path`，水取自 `waters`，樹根取自 `props`，遮罩與參數全部寫在高度場的 `cover`，欄位說明在 `layout.schema.json`。其他場景的高度場補上 `cover` 也能用。
+- `cover` 每一項都要填，沒有預設值。寫錯或缺項會退回場景原本的地表，原因寫在 `stats=1`。
+- 只影響外觀：不改高度、水位、碰撞，不投影。水緣只往水裡縮，不會超出原本的水線。
+- 任何一部分失敗（讀不到模組、插入點、編譯、參數、取樣和地面不合），整個候選一起收掉，水面也還原。
+- 場景沒有 `cover`，或 `ground` 的值不認得時維持原樣，`stats=1` 註明非故障。
 
 ### 地標用 glTF 模型
 
@@ -535,6 +550,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV`。天空著色器的常數對不上或編譯失敗時整組不套、維持原版環境，其他功能照常；測試用的 `env.fault=const`、`compile` 會故意製造故障 |
 | `gfx=aaa` | 3A 向渲染管線樣板：HDR 後期鏈（泛光、ACES、調色、暗角、FXAA）、地面與樹幹材質、貼圖 AO、霧與太陽光暈、較細的陰影、葉片風擺，**不是預設**，只作用在 `horunka`，參數在 `js/gfx.js` 的 `GFX`。只改外觀，碰撞與擺位不變。和 `env=c` 互斥（同時寫時 gfx 不啟用），可和其他開關併用。後期鏈故障時自動改回直接繪製，原因寫在 `stats=1` 的 `gfx fallback reason`；測試用的 `gfx.fault=compile`、`target`、`ao`、`ao-compile` 會故意製造故障 |
 | `gfx=zelda` | 手繪草原樣板：`gfx=aaa` 的全部內容，再加實體草（InstancedMesh，近密遠疏，隨距離逐叢縮小收尾，和葉片共用同一個風的節奏）、草地與土路的多層混色與柔邊、散佈小物（小花、矮草本、小石，**全部是編排**）、飽和草綠／暖陽／遠景藍調的色票，**不是預設**，只作用在 `horunka` 村西木柵欄外的路線兩側。參數在 `js/gfx.js` 的 `GFX.zelda`，程式在 `js/meadow.js`（只有這一階才下載）。草與小物沒有碰撞、不投影。任何一項失敗就整階退回 `gfx=aaa`，原因寫在 `stats=1`；測試用的 `gfx.fault=grass`、`grass-hook`、`ground`、`grass-compile`、`ground-compile`、`import` 會故意製造故障 |
+| `ground=forest` | 森林地被候選：地表混色、草、蕨、落葉、小石與水塘水面外觀，**不是預設**，只作用在高度場寫了 `cover` 的場景（目前是 `forest-slice-preview`）。`ground=forest-paint` 只換地表。失敗會退回場景原本的地表。見「森林樣板 preview」 |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 
@@ -557,7 +573,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `storey requested mode`、`actual storey mode`、`storey fallback reason` | 層高參數的同三項，只在網址寫了 `storey` 時出現；值是 `42` 時附建築 id 與層高 |
 | `band requested mode`、`actual band mode`、`band fallback reason` | 外觀帶候選的同三項，只在網址寫了 `band` 時出現；套用時附棟數、建築 id 與高度。`window` 的三項相同，附樓層與窗戶類型 |
 | `density <建築 id> requested mode`、`actual density mode`、`density fallback reason` | 室內密度增量的同三項，每間一組，跟著該間的室內樣板出現；擺上時附件數 |
-| `ground requested mode`、`actual ground mode`、`ground fallback reason` | 地表著色器的同三項，只在 layout 的高度場寫了 `blend` 時出現。`actual` 是 `plain` 代表退回原始地表，見「地表安全回退」 |
+| `ground requested mode`、`actual ground mode`、`ground fallback reason` | 地表著色器的同三項，只在 layout 的高度場寫了 `blend`，或網址寫了 `ground` 時出現；森林候選生效時多兩行：地被各層數量、水面。`actual` 是 `plain` 代表退回原始地表，見「地表安全回退」 |
 | `env requested mode`、`actual env mode`、`env fallback reason` | 環境對照的同三項，只在網址寫了 `env` 時出現；`actual` 是 `a` 代表原版環境 |
 | `audio track`、`bus` | 目前場景的曲目與狀態；是否已解鎖、靜音、音量，以及讀不到的曲目。`audio=off` 時顯示 `audio: off` |
 | `Pixel Ratio` | 目前的像素比與起始值；低於起始值代表自動降過解析度 |

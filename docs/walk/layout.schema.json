@@ -1644,6 +1644,957 @@
               }
             }
           },
+          "cover": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "森林地被候選：只有網址寫了 ?ground=forest 或 forest-paint 才作用，只影響畫面。每一項都要填，寫錯或缺項會退回場景原本的地表",
+            "properties": {
+              "colors": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "色票（打光前的底色）",
+                "properties": {
+                  "deep": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "草地暗塊"
+                  },
+                  "base": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "草地主色"
+                  },
+                  "light": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "草地亮塊"
+                  },
+                  "tip": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "草尖"
+                  },
+                  "floor": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "裸土主色"
+                  },
+                  "humus": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "裸土暗塊"
+                  },
+                  "litter": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "樹根落葉圈"
+                  },
+                  "bank": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "陡坡土色"
+                  },
+                  "moss": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "陡坡草苔色"
+                  },
+                  "soil": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "路面主色"
+                  },
+                  "clay": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "路面暗塊"
+                  },
+                  "rim": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "路緣苔土"
+                  },
+                  "wet": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "濕土"
+                  },
+                  "mud": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "水邊的泥"
+                  },
+                  "fern": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "蕨"
+                  },
+                  "leafA": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "落葉色之一"
+                  },
+                  "leafB": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "落葉色之二"
+                  },
+                  "stone": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "小石"
+                  },
+                  "shallow": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "淺水"
+                  },
+                  "deepWater": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "description": "深水"
+                  }
+                },
+                "required": [
+                  "deep",
+                  "base",
+                  "light",
+                  "tip",
+                  "floor",
+                  "humus",
+                  "litter",
+                  "bank",
+                  "moss",
+                  "soil",
+                  "clay",
+                  "rim",
+                  "wet",
+                  "mud",
+                  "fern",
+                  "leafA",
+                  "leafB",
+                  "stone",
+                  "shallow",
+                  "deepWater"
+                ]
+              },
+              "path": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "土路邊緣，對象是有 tint 的 path",
+                "properties": {
+                  "ragged": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "description": "大鋸齒、小鋸齒的幅度與過渡半寬，公尺"
+                  },
+                  "clear": {
+                    "type": "number",
+                    "description": "地被離路緣至少多遠，公尺"
+                  },
+                  "soft": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "路緣外草由無到滿的寬度，公尺"
+                  }
+                },
+                "required": [
+                  "ragged",
+                  "clear",
+                  "soft"
+                ]
+              },
+              "patch": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "草的斑塊",
+                "properties": {
+                  "scale": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "斑塊尺度，公尺"
+                  },
+                  "range": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "雜訊（平均 0.5、標準差 0.16）低於第一個數字算裸土、高於第二個算全草"
+                  },
+                  "least": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "裸土處仍保留的覆蓋率"
+                  }
+                },
+                "required": [
+                  "scale",
+                  "range",
+                  "least"
+                ]
+              },
+              "slope": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "坡度",
+                "properties": {
+                  "range": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "草開始變少、變到 keep 的坡度，度"
+                  },
+                  "keep": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "陡坡保留的覆蓋率"
+                  },
+                  "paint": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "地表換成陡坡配色的坡度範圍，度"
+                  }
+                },
+                "required": [
+                  "range",
+                  "keep",
+                  "paint"
+                ]
+              },
+              "wet": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "濕度，以 waters 的水位與實際水線為準",
+                "properties": {
+                  "rise": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "高出水位多少公尺以內算濕"
+                  },
+                  "reach": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "離水線多遠以內算濕，公尺"
+                  },
+                  "shore": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "水岸帶：離水線多遠開始淡出、到哪裡為止，公尺"
+                  }
+                },
+                "required": [
+                  "rise",
+                  "reach",
+                  "shore"
+                ]
+              },
+              "roots": {
+                "type": "object",
+                "description": "樹根、灌木、石頭的遮罩。鍵是模型檔名的一部分，取第一個符合的；尺寸會乘上 model.scale",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "一種物件",
+                  "properties": {
+                    "clear": {
+                      "type": "number",
+                      "description": "這個半徑內不長草，公尺"
+                    },
+                    "litter": {
+                      "type": "number",
+                      "description": "落葉圈的外半徑，公尺；0 = 沒有"
+                    },
+                    "dark": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "腳邊地面壓暗的比例"
+                    }
+                  },
+                  "required": [
+                    "clear",
+                    "litter",
+                    "dark"
+                  ]
+                }
+              },
+              "detail": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "保留多少地表貼圖的明暗"
+              },
+              "wind": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "草的風擺",
+                "properties": {
+                  "amplitude": {
+                    "type": "number",
+                    "description": "振幅，公尺"
+                  },
+                  "frequency": {
+                    "type": "number",
+                    "description": "頻率，rad/s"
+                  },
+                  "direction": {
+                    "type": "number",
+                    "description": "風向，度"
+                  },
+                  "wave": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "波長，公尺"
+                  },
+                  "ink": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "description": "草根明暗、波峰提亮、逆光提亮"
+                  }
+                },
+                "required": [
+                  "amplitude",
+                  "frequency",
+                  "direction",
+                  "wave",
+                  "ink"
+                ]
+              },
+              "layers": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "地被分層",
+                "properties": {
+                  "near": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "近帶草：密、葉細",
+                    "properties": {
+                      "density": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 30,
+                        "description": "每平方公尺候選點數，實際數量再乘遮罩"
+                      },
+                      "grass": {
+                        "type": "number",
+                        "description": "草的覆蓋率遮罩佔的權重"
+                      },
+                      "root": {
+                        "type": "number",
+                        "description": "樹根落葉圈的權重"
+                      },
+                      "shore": {
+                        "type": "number",
+                        "description": "水岸帶的權重"
+                      },
+                      "verge": {
+                        "type": "number",
+                        "description": "路緣帶的權重"
+                      },
+                      "base": {
+                        "type": "number",
+                        "description": "到處都有的基本機率"
+                      },
+                      "reach": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "離路緣多遠開始變疏、到哪裡為止，公尺"
+                      },
+                      "slope": {
+                        "type": "number",
+                        "description": "坡度上限，度"
+                      },
+                      "full": {
+                        "type": "number",
+                        "description": "離鏡頭多遠開始變少，公尺"
+                      },
+                      "end": {
+                        "type": "number",
+                        "description": "離鏡頭多遠全部收掉，公尺，要大於 full"
+                      },
+                      "cell": {
+                        "type": "number",
+                        "minimum": 4,
+                        "description": "分塊邊長，公尺"
+                      },
+                      "size": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "寬度倍率或尺寸的下限、上限"
+                      },
+                      "height": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "高度下限、上限，公尺；落葉與小石不用"
+                      },
+                      "blades": {
+                        "type": "number",
+                        "description": "每叢幾片葉"
+                      },
+                      "rows": {
+                        "type": "number",
+                        "description": "每片葉幾節"
+                      },
+                      "spread": {
+                        "type": "number",
+                        "description": "叢的半徑，公尺"
+                      },
+                      "width": {
+                        "type": "number",
+                        "description": "葉寬的一半，公尺"
+                      },
+                      "bend": {
+                        "type": "number",
+                        "description": "葉尖外彎，公尺"
+                      },
+                      "sway": {
+                        "type": "number",
+                        "description": "風擺倍率"
+                      },
+                      "tip": {
+                        "type": "number",
+                        "description": "葉尖混入 tip 色的比例"
+                      }
+                    },
+                    "required": [
+                      "density",
+                      "grass",
+                      "root",
+                      "shore",
+                      "verge",
+                      "base",
+                      "reach",
+                      "slope",
+                      "full",
+                      "end",
+                      "cell",
+                      "size",
+                      "height",
+                      "blades",
+                      "rows",
+                      "spread",
+                      "width",
+                      "bend",
+                      "sway",
+                      "tip"
+                    ]
+                  },
+                  "far": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "遠帶草：疏、葉寬",
+                    "properties": {
+                      "density": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 30,
+                        "description": "每平方公尺候選點數，實際數量再乘遮罩"
+                      },
+                      "grass": {
+                        "type": "number",
+                        "description": "草的覆蓋率遮罩佔的權重"
+                      },
+                      "root": {
+                        "type": "number",
+                        "description": "樹根落葉圈的權重"
+                      },
+                      "shore": {
+                        "type": "number",
+                        "description": "水岸帶的權重"
+                      },
+                      "verge": {
+                        "type": "number",
+                        "description": "路緣帶的權重"
+                      },
+                      "base": {
+                        "type": "number",
+                        "description": "到處都有的基本機率"
+                      },
+                      "reach": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "離路緣多遠開始變疏、到哪裡為止，公尺"
+                      },
+                      "slope": {
+                        "type": "number",
+                        "description": "坡度上限，度"
+                      },
+                      "full": {
+                        "type": "number",
+                        "description": "離鏡頭多遠開始變少，公尺"
+                      },
+                      "end": {
+                        "type": "number",
+                        "description": "離鏡頭多遠全部收掉，公尺，要大於 full"
+                      },
+                      "cell": {
+                        "type": "number",
+                        "minimum": 4,
+                        "description": "分塊邊長，公尺"
+                      },
+                      "size": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "寬度倍率或尺寸的下限、上限"
+                      },
+                      "height": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "高度下限、上限，公尺；落葉與小石不用"
+                      },
+                      "blades": {
+                        "type": "number",
+                        "description": "每叢幾片葉"
+                      },
+                      "rows": {
+                        "type": "number",
+                        "description": "每片葉幾節"
+                      },
+                      "spread": {
+                        "type": "number",
+                        "description": "叢的半徑，公尺"
+                      },
+                      "width": {
+                        "type": "number",
+                        "description": "葉寬的一半，公尺"
+                      },
+                      "bend": {
+                        "type": "number",
+                        "description": "葉尖外彎，公尺"
+                      },
+                      "sway": {
+                        "type": "number",
+                        "description": "風擺倍率"
+                      },
+                      "tip": {
+                        "type": "number",
+                        "description": "葉尖混入 tip 色的比例"
+                      }
+                    },
+                    "required": [
+                      "density",
+                      "grass",
+                      "root",
+                      "shore",
+                      "verge",
+                      "base",
+                      "reach",
+                      "slope",
+                      "full",
+                      "end",
+                      "cell",
+                      "size",
+                      "height",
+                      "blades",
+                      "rows",
+                      "spread",
+                      "width",
+                      "bend",
+                      "sway",
+                      "tip"
+                    ]
+                  },
+                  "fern": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "蕨",
+                    "properties": {
+                      "density": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 30,
+                        "description": "每平方公尺候選點數，實際數量再乘遮罩"
+                      },
+                      "grass": {
+                        "type": "number",
+                        "description": "草的覆蓋率遮罩佔的權重"
+                      },
+                      "root": {
+                        "type": "number",
+                        "description": "樹根落葉圈的權重"
+                      },
+                      "shore": {
+                        "type": "number",
+                        "description": "水岸帶的權重"
+                      },
+                      "verge": {
+                        "type": "number",
+                        "description": "路緣帶的權重"
+                      },
+                      "base": {
+                        "type": "number",
+                        "description": "到處都有的基本機率"
+                      },
+                      "reach": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "離路緣多遠開始變疏、到哪裡為止，公尺"
+                      },
+                      "slope": {
+                        "type": "number",
+                        "description": "坡度上限，度"
+                      },
+                      "full": {
+                        "type": "number",
+                        "description": "離鏡頭多遠開始變少，公尺"
+                      },
+                      "end": {
+                        "type": "number",
+                        "description": "離鏡頭多遠全部收掉，公尺，要大於 full"
+                      },
+                      "cell": {
+                        "type": "number",
+                        "minimum": 4,
+                        "description": "分塊邊長，公尺"
+                      },
+                      "size": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "寬度倍率或尺寸的下限、上限"
+                      },
+                      "height": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "高度下限、上限，公尺；落葉與小石不用"
+                      },
+                      "sway": {
+                        "type": "number",
+                        "description": "風擺倍率"
+                      }
+                    },
+                    "required": [
+                      "density",
+                      "grass",
+                      "root",
+                      "shore",
+                      "verge",
+                      "base",
+                      "reach",
+                      "slope",
+                      "full",
+                      "end",
+                      "cell",
+                      "size",
+                      "height",
+                      "sway"
+                    ]
+                  },
+                  "leaf": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "落葉",
+                    "properties": {
+                      "density": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 30,
+                        "description": "每平方公尺候選點數，實際數量再乘遮罩"
+                      },
+                      "grass": {
+                        "type": "number",
+                        "description": "草的覆蓋率遮罩佔的權重"
+                      },
+                      "root": {
+                        "type": "number",
+                        "description": "樹根落葉圈的權重"
+                      },
+                      "shore": {
+                        "type": "number",
+                        "description": "水岸帶的權重"
+                      },
+                      "verge": {
+                        "type": "number",
+                        "description": "路緣帶的權重"
+                      },
+                      "base": {
+                        "type": "number",
+                        "description": "到處都有的基本機率"
+                      },
+                      "reach": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "離路緣多遠開始變疏、到哪裡為止，公尺"
+                      },
+                      "slope": {
+                        "type": "number",
+                        "description": "坡度上限，度"
+                      },
+                      "full": {
+                        "type": "number",
+                        "description": "離鏡頭多遠開始變少，公尺"
+                      },
+                      "end": {
+                        "type": "number",
+                        "description": "離鏡頭多遠全部收掉，公尺，要大於 full"
+                      },
+                      "cell": {
+                        "type": "number",
+                        "minimum": 4,
+                        "description": "分塊邊長，公尺"
+                      },
+                      "size": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "寬度倍率或尺寸的下限、上限"
+                      },
+                      "height": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "高度下限、上限，公尺；落葉與小石不用"
+                      }
+                    },
+                    "required": [
+                      "density",
+                      "grass",
+                      "root",
+                      "shore",
+                      "verge",
+                      "base",
+                      "reach",
+                      "slope",
+                      "full",
+                      "end",
+                      "cell",
+                      "size",
+                      "height"
+                    ]
+                  },
+                  "stone": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "description": "小石",
+                    "properties": {
+                      "density": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 30,
+                        "description": "每平方公尺候選點數，實際數量再乘遮罩"
+                      },
+                      "grass": {
+                        "type": "number",
+                        "description": "草的覆蓋率遮罩佔的權重"
+                      },
+                      "root": {
+                        "type": "number",
+                        "description": "樹根落葉圈的權重"
+                      },
+                      "shore": {
+                        "type": "number",
+                        "description": "水岸帶的權重"
+                      },
+                      "verge": {
+                        "type": "number",
+                        "description": "路緣帶的權重"
+                      },
+                      "base": {
+                        "type": "number",
+                        "description": "到處都有的基本機率"
+                      },
+                      "reach": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "離路緣多遠開始變疏、到哪裡為止，公尺"
+                      },
+                      "slope": {
+                        "type": "number",
+                        "description": "坡度上限，度"
+                      },
+                      "full": {
+                        "type": "number",
+                        "description": "離鏡頭多遠開始變少，公尺"
+                      },
+                      "end": {
+                        "type": "number",
+                        "description": "離鏡頭多遠全部收掉，公尺，要大於 full"
+                      },
+                      "cell": {
+                        "type": "number",
+                        "minimum": 4,
+                        "description": "分塊邊長，公尺"
+                      },
+                      "size": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "寬度倍率或尺寸的下限、上限"
+                      },
+                      "height": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "description": "高度下限、上限，公尺；落葉與小石不用"
+                      }
+                    },
+                    "required": [
+                      "density",
+                      "grass",
+                      "root",
+                      "shore",
+                      "verge",
+                      "base",
+                      "reach",
+                      "slope",
+                      "full",
+                      "end",
+                      "cell",
+                      "size",
+                      "height"
+                    ]
+                  }
+                },
+                "required": [
+                  "near",
+                  "far",
+                  "fern",
+                  "leaf",
+                  "stone"
+                ]
+              },
+              "water": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "水面的深淺與水緣；水位、範圍與碰撞照 waters，不會改",
+                "properties": {
+                  "edge": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "水深多少開始看得到水、多少到完整，公尺"
+                  },
+                  "ragged": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "水緣大小兩種不規則的幅度，以水深公尺計"
+                  },
+                  "depth": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "淺水色、深水色的水深，公尺"
+                  },
+                  "opacity": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "description": "淺水、深水的不透明度"
+                  }
+                },
+                "required": [
+                  "edge",
+                  "ragged",
+                  "depth",
+                  "opacity"
+                ]
+              }
+            },
+            "required": [
+              "colors",
+              "path",
+              "patch",
+              "slope",
+              "wet",
+              "roots",
+              "detail",
+              "wind",
+              "layers",
+              "water"
+            ]
+          },
           "waters": {
             "type": "array",
             "description": "水面；低於水位的地方自然是水，最深 0.6 m",

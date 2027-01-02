@@ -53,7 +53,7 @@ const ICON = {
   scroll: g => { g.strokeRect(-20, -26, 40, 52); for (const y of [-12, 0, 12]) g.fillRect(-12, y - 2, 24, 4); }
 };
 
-export function buildWorld(L, { mobile, base, style = null, gfx = null, ground = makeGround() }) { // style：全鎮樣板（style.js）、gfx：渲染管線樣板的材質（gfx.js），平常都是 null；ground：地表著色器的安全回退（guard.js）
+export function buildWorld(L, { mobile, base, style = null, gfx = null, ground = makeGround(), cover = null }) { // style：全鎮樣板（style.js）、gfx：渲染管線樣板的材質（gfx.js），平常都是 null；ground：地表著色器的安全回退（guard.js）；cover：網址要求的地表候選（guard.js 的 prepare），平常是 null
   const group = new THREE.Group(), { m: mats, tile, ready } = makeMaterials(L.materials, mobile, base), b = new Batch(tile), colliders = new Colliders(), lights = [], interact = [], signs = [], doors = [];
   if (style) { Object.assign(mats, style.mats); Object.assign(tile, style.tile); }
   if (gfx) { Object.assign(mats, gfx.mats); Object.assign(tile, gfx.tile); }
@@ -164,7 +164,7 @@ export function buildWorld(L, { mobile, base, style = null, gfx = null, ground =
     }
   });
   b.skin = null;
-  let groundState = { requested: 'plain', actual: 'plain', reason: '' }; if (field) { groundState = terrainMesh(field, mats, tile, group, b, ready, ground); colliders.fields.push(field); }
+  let groundState = { requested: 'plain', actual: 'plain', reason: '' }; if (field) { groundState = terrainMesh(field, mats, tile, group, b, ready, ground, cover, L, mobile); colliders.fields.push(field); } if (cover?.note) groundState.reason = cover.note;
   const block = (x, z, w, h, d, y = 0) => colliders.add({ x, z, hx: w / 2, hz: d / 2, yaw: 0, y0: y, y1: y + h });
   // ---- 高度區 ----
   for (const r of [...RAISED, ...INNER]) {
@@ -252,7 +252,7 @@ export function buildWorld(L, { mobile, base, style = null, gfx = null, ground =
   const rows = Math.max(1, Math.ceil(signs.length / 2));
   mats.sign = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, map: canvasTexture(1024, rows * 256, g => signs.forEach((s, i) => { const x = (i % 2) * 512, y = (i / 2 | 0) * 256; g.fillStyle = '#33524e'; g.fillRect(x, y, 512, 256); g.strokeStyle = '#d8b46a'; g.lineWidth = 8; g.strokeRect(x + 14, y + 14, 484, 228); g.save(); g.translate(x + 256, y + 88); g.scale(1.55, 1.55); g.fillStyle = g.strokeStyle = '#f0ddb0'; g.lineWidth = 5; g.lineCap = g.lineJoin = 'round'; ICON[s.d.sign.icon]?.(g); g.restore(); g.fillStyle = '#f0ddb0'; g.font = '600 56px "Noto Serif TC","Songti TC","Noto Serif CJK TC","PMingLiU",serif'; g.textAlign = 'center'; g.fillText(s.d.sign.text, x + 256, y + 212, 450); })) });
   signs.forEach((s, i) => { const u = (i % 2) * .5, w = 1 - ((i / 2 | 0) + 1) / rows, h = 1 / rows; for (const q of [-1, 1]) { const p = s.at(q); b.at(p[0], p[1], p[2], s.yaw + q * Math.PI / 2, 0, 0, () => b.poly('sign', [[-.52, -.29, 0], [.52, -.29, 0], [.52, .29, 0], [-.52, .29, 0]], 0xffffff, [[u, w], [u + .5, w], [u + .5, w + h], [u, w + h]])); } });
-  b.build(mats, group);
+  b.build(mats, group); groundState.cover?.attach();
 
   // ---- 自動門：雙扇、向內開 ----
   for (const d of doors) {
@@ -265,7 +265,7 @@ export function buildWorld(L, { mobile, base, style = null, gfx = null, ground =
   const roomAt = (x, z) => prints.find(({ f }) => { const dx = x - f.x, dz = z - f.z, c = Math.cos(f.yaw), s = Math.sin(f.yaw); return Math.abs(dx * c - dz * s) < f.hx && Math.abs(dx * s + dz * c) < f.hz; });
   // 世界邊界，任何資料漏洞都不會讓人掉出去
   const B0 = G0.bounds, bounds = { x0: B0.x0 + .5, x1: B0.x1 - .5, z0: B0.z0 + .5, z1: B0.z1 };
-  const tick = t => { mats.water.normalMap.offset.set(t * .035, t * .022); };
+  const tick = t => { mats.water.normalMap.offset.set(t * .035, t * .022); groundState.cover?.tick(t); };
   // 世界以外是空的：越過外牆真的會掉下去
   const e9 = 1e-6, within = (r, x, z) => x >= r.x0 - e9 && x <= r.x1 + e9 && z >= r.z0 - e9 && z <= r.z1 + e9;
   const groundAt = (x, z, ref = Infinity) => { if (!lands.some(r => within(r, x, z)) && !(terr && within(terr, x, z))) return -60; let base = solidAt(x, z); for (const q of basins) if (q.has(x, z) && (q.y <= ref || base > ref)) { base = q.y; break; } return layerOver(base, x, z, ref); };
@@ -277,8 +277,8 @@ export function buildWorld(L, { mobile, base, style = null, gfx = null, ground =
 const W0 = 0xffffff;
 // 高度場的畫面：一片共用頂點的網格＋每片水域一個水平面。路與陡坡用頂點顏色染色；有 blend 時再加上水邊的泥與濕土，路面改用土色，貼圖用兩種比例取樣。
 // 地表分兩階：blend（layout 寫了 blend 才有）→ plain（沒有 blend 的原始地表）。blend 的參數、插入點、貼圖或編譯有問題就退到 plain，畫面和沒寫 blend 的 layout 相同；形狀在分階之前就做好，不受影響。
-// 之後的地表候選（例如森林）加在這個清單最前面，失敗就先退回這個場景現在的地表。回傳目前的狀態
-function terrainMesh(T, mats, tile, group, b, ready, ground) {
+// 網址要求的候選（cover，目前是森林地被 forest.js）排在清單最前面，任何一部分失敗就整個收掉、先退回這個場景現在的地表。回傳目前的狀態；state.cover 是生效中的候選，沒有就是 null
+function terrainMesh(T, mats, tile, group, b, ready, ground, cover, L, mobile) {
   const code = T.d.material, mat = mats[code]; if (!mat) throw new Error(`高度場 ${T.d.id}：沒有材質 ${code}`);
   const w = T.nx + 1, n = w * (T.nz + 1), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), idx = new Uint32Array(T.nx * T.nz * 6), k = 1 / (tile[code] || 1), degs = new Float64Array(n), at = (i, j) => i < 0 || j < 0 || i > T.nx || j > T.nz ? 0 : T.H[j * w + i];
   for (let j = 0, q = 0; j <= T.nz; j++) for (let i = 0; i <= T.nx; i++, q++) {
@@ -289,8 +289,8 @@ function terrainMesh(T, mats, tile, group, b, ready, ground) {
   const shape = colour => { const geo = new THREE.BufferGeometry(); for (const [name, arr, size] of [['position', pos, 3], ['normal', nor, 3], ['uv', uv, 2]]) geo.setAttribute(name, new THREE.BufferAttribute(arr, size)); geo.setAttribute('color', colour); geo.setIndex(new THREE.BufferAttribute(idx, 1)); return geo; };
   const m = new THREE.Mesh(undefined, mat), loaded = () => !!mat.map?.image?.width, pictured = !!mat.map, early = loaded(), luma = c => .2126 * c.r + .7152 * c.g + .0722 * c.b; let repaint; m.name = '高度場'; m.castShadow = m.receiveShadow = true;
   // 換上一階地表：顏色與材質都備妥才動網格。mix4 是 blend 的參數，null 就是原始地表
-  const dress = mix4 => {
-    const cs = mix4 ? 4 : 3, col = new Float32Array(n * cs).fill(1), colour = new THREE.BufferAttribute(col, cs), steep = Float32Array.from(degs, d => mix4 ? mix4.rock(d) : Math.max(0, Math.min(1, (d - 36) / 8))), ROCK = new THREE.Color(mix4?.colors.rock || '#857d72'), skin = mix4 ? toneable(mat, mix4.tile, ground.fault) : null;
+  const dress = (mix4, grown) => {
+    const cs = mix4 ? 4 : 3, col = new Float32Array(n * cs).fill(1), colour = new THREE.BufferAttribute(col, cs), steep = Float32Array.from(degs, d => mix4 ? mix4.rock(d) : Math.max(0, Math.min(1, (d - 36) / 8))), ROCK = new THREE.Color(mix4?.colors.rock || '#857d72'), skin = mix4 ? toneable(mat, mix4.tile, ground.fault) : null, worn = grown?.skin || skin?.m || mat;
     // 頂點顏色會乘上貼圖，所以先除掉貼圖的平均色，染出來才是指定的顏色
     repaint = () => {
       const avg = new THREE.Color(1, 1, 1), img = mat.map?.image;
@@ -299,19 +299,21 @@ function terrainMesh(T, mats, tile, group, b, ready, ground) {
         const s = [0, 0, 0]; let m = 0; for (let i = 0; i < d.length; i += step, m++) for (let k = 0; k < 3; k++) s[k] += d[i + k] / 255; avg.setRGB(s[0] / m, s[1] / m, s[2] / m, THREE.SRGBColorSpace);
       }
       if (skin) skin.tone.value.setRGB(avg.r, avg.g, avg.b).multiplyScalar(1 / Math.max(.02, luma(avg)));
+      if (grown) { grown.mean.x = Math.max(.02, luma(avg)); return; } // 候選的底色全由自己的著色器畫，只借貼圖的明暗；頂點顏色維持全白
       avg.multiply(mat.color);
       const dye = c => [c.r / Math.max(.02, avg.r), c.g / Math.max(.02, avg.g), c.b / Math.max(.02, avg.b)], mix = (q, c, t, keep = 1) => { for (let i = 0; i < 3; i++) col[q * cs + i] += (c[i] - col[q * cs + i]) * t; if (skin) col[q * 4 + 3] += (keep - col[q * 4 + 3]) * t; }, rock = dye(ROCK), dyes = {};
       col.fill(1); if (mix4) { const mud = dye(new THREE.Color(mix4.colors.mud)), wet = dye(new THREE.Color(mix4.colors.wet)), soil = dye(new THREE.Color(mix4.colors.soil)); for (let q = 0; q < n; q++) { if (mix4.wet[q]) mix(q, wet, mix4.wet[q], .35); if (mix4.mud[q]) mix(q, mud, mix4.mud[q], 0); if (mix4.path[q]) mix(q, soil, mix4.path[q], 0); } }
       else for (const [q, [tint, t]] of T.soil) mix(q, dyes[tint] ||= dye(new THREE.Color(tint)), t); for (let q = 0; q < n; q++) if (steep[q]) mix(q, rock, steep[q], 0); colour.needsUpdate = true;
     };
-    repaint(); const old = [m.geometry, m.material]; m.geometry = shape(colour); m.material = skin ? skin.m : mat; // 幾何一律另建（共用同一份頂點陣列）：釋放過的幾何再拿來畫，three 不會重建，地面會整片消失
+    repaint(); const old = [m.geometry, m.material]; m.geometry = shape(colour); m.material = worn; // 幾何一律另建（共用同一份頂點陣列）：釋放過的幾何再拿來畫，three 不會重建，地面會整片消失
     old[0].dispose(); if (old[1] !== mat) old[1].dispose();
   };
   const plain = { mode: 'plain', use: () => dress(null) }, blend = { mode: 'blend', key: 'field-blend', use() { const bad = blendErrors(T.d); if (bad.length) throw new Error(bad.join('；')); ground.anchors(BLEND_AT); dress(blendOf(T)); } };
-  const state = ground.load(T.d.blend == null ? [plain] : [blend, plain]); group.add(m);
+  let grown = null; const forest = cover?.mode && { mode: cover.mode, key: cover.KEY, use() { if (cover.lost) throw new Error(cover.lost); grown = cover.makeCover({ L, T, mat, pool: mats.water, group, mobile, bare: cover.mode === 'forest-paint', fault: ground.fault, anchors: l => ground.anchors(l) }); try { dress(null, grown); } catch (e) { this.undo(); throw e; } }, undo() { grown.dispose(); grown = null; } };
+  const state = ground.load([forest, T.d.blend != null && blend, plain].filter(Boolean)); Object.defineProperty(state, 'cover', { get: () => grown }); group.add(m);
   if (pictured) ready.then(() => {
     if (state.requested !== 'plain' && !loaded()) { // 地表貼圖讀不到，或等滿 15 秒還沒到：退回原始地表，用底色畫
-      state.fall(mat.map ? '地表貼圖等待超過 15 秒' : '地表貼圖讀不到'); if (mat.map) { const bare = mat.clone(); bare.map = bare.normalMap = null; m.material = bare; }
+      while (state.actual !== 'plain') state.fall(mat.map ? '地表貼圖等待超過 15 秒' : '地表貼圖讀不到'); if (mat.map) { const bare = mat.clone(); bare.map = bare.normalMap = null; m.material = bare; }
     } else if (state.actual !== 'plain' && m.material.normalMap !== mat.normalMap) { m.material.normalMap = mat.normalMap; m.material.needsUpdate = true; } // 只有法線圖讀不到
     if (!early) repaint(); // 自訂貼圖要等載入完才知道平均色
   });
