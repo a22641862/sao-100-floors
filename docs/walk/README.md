@@ -517,6 +517,7 @@ python3 docs/walk/tests/acceptance.py    # 驗收測試，在 repo 根目錄執�
 | `window=view` | 建築候選：起始之宿二樓改成觀景窗，**不是預設**。可和 `band=3m` 併用，也不必搭配 `style=sample`。見下方「建築候選」 |
 | `env=c` | 環境對照：天空、日光、陰影、霧，參數在 `js/env.js` 的 `ENV` |
 | `gfx=aaa` | 3A 向渲染管線樣板：HDR 後期鏈（泛光、ACES、調色、暗角、FXAA）、地面與樹幹材質、貼圖 AO、霧與太陽光暈、較細的陰影、葉片風擺，**不是預設**，只作用在 `horunka`，參數在 `js/gfx.js` 的 `GFX`。只改外觀，碰撞與擺位不變。和 `env=c` 互斥（同時寫時 gfx 不啟用），可和其他開關併用。後期鏈故障時自動改回直接繪製，原因寫在 `stats=1` 的 `gfx fallback reason`；測試用的 `gfx.fault=compile`、`target`、`ao`、`ao-compile` 會故意製造故障 |
+| `gfx=zelda` | 手繪草原樣板：`gfx=aaa` 的全部內容，再加實體草（InstancedMesh，近密遠疏，隨距離逐叢縮小收尾，和葉片共用同一個風的節奏）、草地與土路的多層混色與柔邊、散佈小物（小花、矮草本、小石，**全部是編排**）、飽和草綠／暖陽／遠景藍調的色票，**不是預設**，只作用在 `horunka` 村西木柵欄外的路線兩側。參數在 `js/gfx.js` 的 `GFX.zelda`，程式在 `js/meadow.js`（只有這一階才下載）。草與小物沒有碰撞、不投影。任何一項失敗就整階退回 `gfx=aaa`，原因寫在 `stats=1`；測試用的 `gfx.fault=grass`、`ground`、`grass-compile`、`ground-compile`、`import` 會故意製造故障 |
 | `audio=off` | 完全關閉背景音樂：不下載音訊程式與音檔，也不建立 AudioContext |
 | `stats=1` | 左上角顯示幀時間、繪製量、解析度、葉材質狀態；按「量測 3×30 秒」自動走固定路線 |
 
